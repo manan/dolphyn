@@ -1,0 +1,29 @@
+image:
+  name: hashicorp/terraform:1.2.7
+  entrypoint:
+    - '/usr/bin/env'
+    - 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+
+stages:
+  - validate
+  - production_deploy
+
+validate_terraform_definitions:
+  stage: validate
+  script:
+    - cd infra/
+    - terraform init -backend=false
+    - terraform validate
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+production_terraform_apply:
+  stage: production_deploy
+  script:
+    - cd infra/
+    - terraform init
+    - terraform workspace select production || terraform workspace new production
+    - terraform plan
+    - terraform apply -auto-approve
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
