@@ -1,0 +1,7 @@
+# Enabling IAM users to access EKS cluster
+---
+developers:
+  - nouser # need at least one for tf role binding
+admins:
+  - dolphyn-manan
+  - dolphyn-admin-1
