@@ -28,3 +28,16 @@ variable "domain_namespaces" {
     dev        = "dev."
   }
 }
+
+#####################################################
+# Database                                          #
+#####################################################
+variable "db_username" {
+  description = "Username for RDS instance"
+  default     = "postgres"
+}
+
+variable "db_password" {
+  description = "Password for RDS instance"
+  sensitive   = true
+}
