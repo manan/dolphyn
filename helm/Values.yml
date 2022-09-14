@@ -1,0 +1,13 @@
+---
+container:
+  image: "379272637238.dkr.ecr.us-west-2.amazonaws.com/main"
+  tag: "latest"
+  port: 3000
+  replicas: 1
+
+ingress:
+  lbGroup: fin-cluster
+  securityGroup: fin-production-alb
+  host: api.prod.dolphyn.io
+  path: /
+
