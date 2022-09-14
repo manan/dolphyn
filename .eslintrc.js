@@ -8,8 +8,6 @@ module.exports =  {
         sourceType:  'module',
     },
     rules: {
-        "@typescript-eslint/array-type": ["error", "generic"],
-        "@typescript-eslint/interface-name-prefix": ["error", "always"],
         "quotes": ["error", "single"],
         "@typescript-eslint/no-non-null-assertion": ["off"],
         "@typescript-eslint/no-use-before-define": ["off"],
