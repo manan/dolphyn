@@ -69,7 +69,7 @@ production_api_dryrun:
     - pip3 install awscli
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
-    - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yml --dry-run
+    - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yaml --dry-run
 
 
 production_api_deployment:
@@ -84,4 +84,4 @@ production_api_deployment:
     - pip3 install awscli
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
-    - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yml
+    - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yaml

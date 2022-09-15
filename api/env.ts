@@ -20,7 +20,7 @@ export const env = {
         version: getOsEnv('APP_VERSION', '-'),
         port: normalizePort(process.env.PORT || getOsEnv('APP_PORT', '3000')),
         routePrefix: getOsEnv('APP_ROUTE_PREFIX', ''),
-        signingSecret: getOsEnv('APP_SIGNING_SECRET'),
+        signingSecret: getOsEnv('APP_SIGNING_SECRET', ''),
         controllers: getPath('api/services/**/*.controller.ts')
     },
     log: {
