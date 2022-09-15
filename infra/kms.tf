@@ -5,3 +5,11 @@ resource "aws_kms_key" "fin_eks" {
   enable_key_rotation      = true
   deletion_window_in_days  = 30
 }
+
+output "fin_eks_encryption_key_arn" {
+  value = aws_kms_key.fin_eks.arn
+}
+
+output "fin_eks_encryption_key_id" {
+  value = aws_kms_key.fin_eks.id
+}
