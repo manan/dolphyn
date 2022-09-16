@@ -24,7 +24,6 @@ export const expressLoader: BootstrapFrameworkLoader = (settings?: BootstrapSett
          */
         const app: Application = createExpressServer({
             classTransformer: true,
-            routePrefix: env.app.routePrefix,
             defaultErrorHandler: false,
             validation: true,
 

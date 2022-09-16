@@ -11,6 +11,8 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
     alb.ingress.kubernetes.io/ssl-redirect: "443"
     alb.ingress.kubernetes.io/security-groups: {{ .Values.ingress.securityGroup }}
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/success-codes: 200-299
     external-dns.alpha.kubernetes.io/hostname: {{ .Values.ingress.host }}
     external-dns.alpha.kubernetes.io/alias: "true"
 spec:
