@@ -1,0 +1,15 @@
+---
+container:
+  image: "379272637238.dkr.ecr.us-west-2.amazonaws.com/main-ui"
+  tag: "latest"
+  port: 8080
+  replicas: 1
+
+ingress:
+  lbGroup: fin-cluster
+  securityGroup: fin-production-alb
+  host: ui.prod.dolphyn.io
+  path: /
+
+
+serviceName: ui

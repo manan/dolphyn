@@ -22,8 +22,11 @@ validate_terraform_definitions:
 
 lint_and_build:
   stage: validate
-  image: node:14.17
+  image: node:18.7
+  # image: node:14.17
   script:
+    - npm config set @tiptap-pro:registry https://registry.tiptap.dev/
+    - npm config set //registry.tiptap.dev/:_authToken ${NPM_TOKEN}
     - yarn install
     - yarn run lint
     - yarn run build
@@ -45,6 +48,27 @@ build_and_push_docker_image:
     - docker push $ECR_REPO:latest
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - api/*
+
+build_and_push_docker_image_for_ui:
+  stage: build_push
+  image: docker:19.03.5
+  services:
+    - docker:19.03.5-dind
+  script:
+    - apk add python3
+    - pip3 install awscli==1.18.8
+    - $(aws ecr get-login --no-include-email --region us-west-2)
+    - cd ui
+    - docker build --build-arg NPM_TOKEN=$NPM_TOKEN --pull --compress -t $ECR_REPO_UI:$CI_COMMIT_SHORT_SHA .
+    - docker push $ECR_REPO_UI:$CI_COMMIT_SHORT_SHA
+    - docker tag $ECR_REPO_UI:$CI_COMMIT_SHORT_SHA $ECR_REPO_UI:latest
+    - docker push $ECR_REPO_UI:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*
 
 production_terraform_apply:
   stage: production_infra
@@ -70,7 +94,10 @@ production_api_dryrun:
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
     - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yaml --dry-run
-
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - api/*
 
 production_api_deployment:
   stage: production_deploy
@@ -85,3 +112,43 @@ production_api_deployment:
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
     - helm upgrade --install ${APP_NAME} helm/ --namespace ${KUBERNETES_NAMESPACE} --set container.tag=$CI_COMMIT_SHORT_SHA --values helm/Values.yaml
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - api/*
+
+production_ui_dryrun:
+  stage: production_predeploy
+  image: devth/helm:v3.2.4
+  variables:
+    APP_NAME: ui
+    KUBERNETES_NAMESPACE: fin
+    KUBERNETES_CLUSTER: fin-production-cluster
+  before_script:
+    - apk add python3
+    - pip3 install awscli
+    - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
+  script:
+    - helm upgrade --install ${APP_NAME} helm_ui/ --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI container.tag=$CI_COMMIT_SHORT_SHA container.port=8080 ingress.host=ui.prod.dolphyn.io serviceName=ui --values helm/Values.yaml --dry-run
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*
+
+production_ui_deployment:
+  stage: production_deploy
+  image: devth/helm:v3.2.4
+  variables:
+    APP_NAME: ui
+    KUBERNETES_NAMESPACE: fin
+    KUBERNETES_CLUSTER: fin-production-cluster
+  before_script:
+    - apk add python3
+    - pip3 install awscli
+    - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
+  script:
+    - helm upgrade --install ${APP_NAME} helm_ui/ --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI container.tag=$CI_COMMIT_SHORT_SHA container.port=8080 ingress.host=ui.prod.dolphyn.io serviceName=ui --values helm/Values.yaml
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*

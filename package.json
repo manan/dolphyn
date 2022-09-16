@@ -1,7 +1,8 @@
 {
   "private": true,
   "workspaces": [
-    "api"
+    "api",
+    "ui"
   ],
   "scripts": {
     "build": "tsc --project tsconfig.json",

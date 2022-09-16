@@ -1,0 +1,171 @@
+.CodeMirror {
+    font-family: 'Menlo-Regular', 'Inconsolata' !important;
+    font-weight: 400;
+    font-size: var(--editor-font-size) !important;
+    color: var(--default-color) !important;
+    background: transparent !important;
+    height: auto !important;
+}
+
+.CodeMirror pre {
+    font-family: 'DejaVuSansMono' !important;
+    /* font-family: 'SF Mono' !important; */
+    background: transparent;
+}
+
+.CodeMirror-cursor {
+    border-left: 1px solid var(--cursor-color);
+}
+
+.CodeMirror-gutters {
+    background: transparent !important;
+    border: none !important;
+}
+
+.CodeMirror-scroll {
+    height: auto !important;
+    overflow: auto !important;
+}
+
+.CodeMirror-linewidget {
+    background: var(--background);
+}
+
+.CodeMirror-linenumber{
+    padding: 0 37px 0 5px !important;
+    color: var(--line-number-color) !important;
+}
+
+.CodeMirror-selected {
+    /* background: rgba(10, 189, 227, 0.1) !important; */
+    background: var(--selection-background) !important;
+}
+
+.CodeMirror-focused .CodeMirror-selected {
+    /* background: rgba(10, 189, 227, 0.1) !important; */
+    background: var(--selection-background) !important;
+}
+  
+.CodeMirror-line::selection,
+.CodeMirror-line > span::selection,
+.CodeMirror-line > span > span::selection {
+    /* background: rgba(10, 189, 227, 0.1) !important; */
+    background: var(--selection-background) !important;
+}
+
+.block-line {
+    background: rgba(46, 170, 220, 0.2);
+    transition: background 200ms ease-in-out;
+}
+
+/* Colors */
+.cm-comment { color: var(--comment-color) !important; }
+.cm-keyword, .cm-builtin { color: var(--keyword-builtin-color) !important; }
+.cm-def { color : var(--def-color) !important; }
+.cm-operator { color:var(--operator-color) !important; }
+.cm-number { color: var(--number-color) !important; }
+.cm-string { color: var(--string-color) !important; }
+.cm-variable, .cm-variable-2, .cm-property { color: var(--var-property-color) !important; }
+.cm-meta { color: var(--meta-color) !important; };
+.placeholder { 
+    color: var(--placeholder-color) !important;
+    user-select: none !important;
+}
+
+.CodeMirror-hints { 
+    position:absolute;
+    z-index:99;
+    overflow:hidden;
+    list-style:none;
+    margin:0;
+    padding:2px;
+    -webkit-box-shadow:2px 3px 5px rgba(0,0,0,.2);
+    -moz-box-shadow:2px 3px 5px rgba(0,0,0,.2);
+    box-shadow:2px 3px 5px rgba(0,0,0,.2);
+    border-radius:3px;
+    border:1px solid silver;
+    background:#fff;
+    font-size:90%;
+    font-family:monospace;
+    max-height:20em;
+    overflow-y:auto
+}
+.CodeMirror-hint{
+    margin:0;
+    padding:0 4px;
+    border-radius:2px;
+    white-space:pre;
+    color:#000;
+    cursor:pointer
+}
+li.CodeMirror-hint-active{
+    background:#08f;
+    color:#fff
+}
+
+.cm-matchhighlight {
+    z-index: 99;
+    color: pink;
+}
+
+.CodeMirror-dialog {
+    position: absolute;
+    left: 0; right: 0;
+    background: inherit;
+    z-index: 99;
+    padding: .1em .8em;
+    overflow: hidden;
+    color: inherit;
+}
+
+.page-link {
+    cursor: pointer;
+    color: var(--page-link-color) !important;
+    background-image: linear-gradient(to right, var(--page-link-line-color) 0%, var(--page-link-line-color) 100%);
+    background-repeat: repeat-x !important;
+    background-position: 0px 100% !important;
+    background-size: 100% 1px !important;
+    transition: background 100ms ease-in-out, color 100ms ease-in-out;
+}
+
+.page-link:hover {
+    color: var(--page-link-hover-color) !important;
+}
+
+.dolphyn-model {
+    cursor: pointer;
+    color: var(--dolphyn-model-color) !important;
+    background-image: linear-gradient(to right, var(--page-link-line-color) 0%, var(--page-link-line-color) 100%);
+    background-repeat: repeat-x !important;
+    background-position: 0px 100% !important;
+    background-size: 100% 1px !important;
+    transition: background 100ms ease-in-out, color 100ms ease-in-out;
+}
+
+.dolphyn-model:hover {
+    color: var(--dolphyn-model-hover-color) !important;
+}
+
+.has-comment {
+    background: rgba(255, 195, 18, 0.14) !important;
+    border-bottom: 2px solid rgba(255, 195, 18,1.0) !important;
+    padding-bottom: 2px !important;
+}
+
+.block-param {
+    background: var(--block-param-background) !important;
+    border-radius: 2px;
+    padding: 2px 4px;
+    color: var(--block-param-color) !important;
+}
+
+.cm-mustache {
+    background: var(--block-param-background) !important;
+    border-radius: 1px;
+    padding: 1px;
+    color: var(--block-param-color) !important;
+}
+
+.cm-mustache .CodeMirror-selected {
+    background: red !important;
+}

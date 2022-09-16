@@ -1,0 +1,104 @@
+/* eslint-disable no-unused-vars */
+import { defineComponent } from 'vue';
+
+import showdown from 'showdown';
+import theme from '@/global/theme';
+import global from '@/global/global';
+
+export default defineComponent({
+  data() {
+    return {
+      mixinMdStyle: {
+        margin: 0,
+        display: 'inline-block',
+      },
+      tagOpacity: 0.25,
+      tableCellOpacity: 0.08,
+      softOpacity: 0.16,
+      hoverOpacity: 0.16,
+      activeOpacity: 0.24,
+      chartOpacity: 0.3,
+    };
+  },
+  computed: {
+    appTheme() {
+      return theme.appTheme();
+    },
+    mixinWidthStyle() {
+      return {
+        width: '100%',
+      };
+    },
+    widthWithSidebar() {
+      if (global.state.sidebar.isClosed) {
+        return {
+          width: '100vw',
+        };
+      }
+      return {
+        width: `calc(100vw - ${global.state.sidebar.width}px)`,
+      };
+    },
+  },
+  methods: {
+    mapFromValueToIdForTag(value) {
+      return theme.mapFromValueToIdForTag(value);
+    },
+    imgSrcPath(iconName) {
+      if (theme.state.isDarkMode) {
+        return `../icons/${iconName}-dark.svg`;
+      }
+
+      return `../icons/${iconName}.svg`;
+    },
+    mdToHtml(str) {
+      return new showdown.Converter().makeHtml(str);
+    },
+    rgbWithOpacity(rgb, opacity) {
+      return rgb.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+    },
+    rgbaTorgb(rgba) {
+      return `${rgba.replace('rgba', 'rgb').split(', ').slice(0, 3).join(', ')})`;
+    },
+    softenColors(colorDict) {
+      const tempDict = { ...colorDict };
+      Object.keys(tempDict).forEach((k, i) => {
+        tempDict[k] = this.rgbWithOpacity(tempDict[k], this.softOpacity);
+      });
+
+      return tempDict;
+    },
+    // given rgb1 and rgb2 and fraction
+    // rgb1 and rgb2 are of form rgb(1, 2, 3)
+    // calcualte a new rgb value that is `fraction` distance between rgb1 and rgb2
+    // if fraction = 1, result should be rgb2
+    // if fraction = 0, result should be rgb1
+    twoToneRgbMapping(rgb1, rgb2, fraction) {
+      const rgb1List = rgb1.slice(4, -1).split(', ');
+      const rgb2List = rgb2.slice(4, -1).split(', ');
+
+      if (rgb1List.length !== 3 || rgb2List.length !== 3) return '';
+
+      const startColor = {
+        red: parseInt(rgb1List[0], 10),
+        green: parseInt(rgb1List[1], 10),
+        blue: parseInt(rgb1List[2], 10),
+      };
+      const endColor = {
+        red: parseInt(rgb2List[0], 10),
+        green: parseInt(rgb2List[1], 10),
+        blue: parseInt(rgb2List[2], 10),
+      };
+
+      let diffRed = endColor.red - startColor.red;
+      let diffGreen = endColor.green - startColor.green;
+      let diffBlue = endColor.blue - startColor.blue;
+
+      diffRed = (diffRed * fraction) + startColor.red;
+      diffGreen = (diffGreen * fraction) + startColor.green;
+      diffBlue = (diffBlue * fraction) + startColor.blue;
+
+      return `rgb(${diffRed}, ${diffGreen}, ${diffBlue})`;
+    },
+  },
+});
