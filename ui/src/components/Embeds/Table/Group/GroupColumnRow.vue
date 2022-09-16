@@ -1,0 +1,147 @@
+<template>
+  <div style="padding: 8px 0 0;">
+    <div :style="containerStyle">
+      <Grab :style="grabStyle" :dragging="dragging" />
+      <div :style="selectContainerStyle">
+        <Select
+          :style="selectStyle"
+          :selectedOption="miniOperation.selectedColumn"
+          :options="columns"
+          :defaultOption="columns[0]"
+          :dragging="dragging"
+          @selected-option="setSelectedColumn($event)"
+        />
+      </div>
+      <div :style="deleteContainerStyle" >
+        <Button
+          :leftIcon="{
+            icon: closeIcon,
+            isSecondary: true,
+          }"
+          :isSubtitle="true"
+          :tooltip="tooltips.delete"
+          :dragging="dragging"
+          @mouseup="deleteRow"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+/* eslint-disable no-param-reassign */
+import { mapGetters } from 'vuex';
+import * as helpers from '@/helpers/commonFunctions';
+// import * as tableFunctions from '@/helpers/tableFunctions';
+import Select from '@/components/Common/Select/Select.vue';
+import Grab from '@/components/Common/Grab.vue';
+
+import Button from '@/components/Common/Button/Button.vue';
+
+import closeIcon from '@/assets/icons/icon-close.svg';
+
+export default {
+  name: 'GroupColumnRow',
+  emits: ['did-delete-row', 'update-values'],
+  components: {
+    Select,
+    Button,
+    Grab,
+  },
+  props: {
+    tableId: String,
+    index: Number,
+    miniOperation: Object,
+    context: String,
+    dragging: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  data() {
+    return {
+      selectedColumn: {},
+      tooltips: {
+        delete: {
+          title: 'Remove column',
+          from: 'bottom',
+        },
+      },
+      containerStyle: {
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.2',
+        width: '100%',
+        userSelect: 'none',
+        fontSize: '0.875rem',
+      },
+      selectContainerStyle: {
+        margin: '0 14px',
+        flex: '1 1 auto',
+        minHeight: '36px',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        display: 'flex',
+        alignItems: 'center',
+        flexGrow: '1',
+      },
+      deleteContainerStyle: {
+        marginLeft: 'auto',
+        marginRight: '14px',
+        flexShrink: '0',
+        visibility: this.index > 0 ? 'visible' : 'hidden',
+      },
+      selectStyle: {
+        marginRight: '0',
+        justifyContent: 'space-between',
+        width: '100%',
+      },
+      grabStyle: {
+        marginLeft: '10px',
+        marginRight: '-8px',
+      },
+      closeIcon,
+    };
+  },
+  computed: {
+    ...mapGetters('modernTables', ['headerList', 'headerType']),
+    ...mapGetters('modernTables', ['headerListFromTableDock', 'headerTypeFromTableDock']),
+    ...mapGetters('modernTables', ['columnsFromTableDock']),
+    showDelete() {
+      return this.index > 0;
+    },
+    headerTypeList() {
+      return this.headerTypeFromTableDock(this.tableId);
+    },
+    columns() {
+      return this.columnsFromTableDock(this.tableId);
+    },
+  },
+  watch: {
+    selectedColumn() {
+      this.updateValues();
+    },
+  },
+  methods: {
+    deleteRow() {
+      if (this.dragging) return;
+      this.$emit('did-delete-row', { id: this.miniOperation.id, context: this.context });
+    },
+    setSelectedColumn(selectedItem) {
+      this.selectedColumn = selectedItem;
+    },
+    updateValues() {
+      if (helpers.isObjectNullOrEmpty(this.selectedColumn)) return;
+      const value = {
+        ...this.miniOperation,
+        selectedColumn: this.selectedColumn,
+      };
+      this.$emit('update-values', { miniOperation: value, context: this.context });
+    },
+  },
+  created() {
+    this.selectedColumn = this.miniOperation.selectedColumn;
+  },
+};
+</script>

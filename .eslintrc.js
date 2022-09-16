@@ -8,10 +8,11 @@ module.exports =  {
         sourceType:  'module',
     },
     rules: {
-        "quotes": ["error", "single"],
-        "@typescript-eslint/no-non-null-assertion": ["off"],
-        "@typescript-eslint/no-use-before-define": ["off"],
-        "@typescript-eslint/explicit-function-return-type": ["off"]
+        'quotes': ['error', 'single'],
+        '@typescript-eslint/no-non-null-assertion': ['off'],
+        '@typescript-eslint/no-use-before-define': ['off'],
+        '@typescript-eslint/explicit-function-return-type': ['off'],
+        '@typescript-eslint/no-empty-function': 'off',
     },
     globals : {
         'process': false,

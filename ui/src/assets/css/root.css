@@ -1,0 +1,17 @@
+:root {
+    /* Widths */
+    --sidebar-width: 240px;
+    --x-er-height:45px;
+
+    /* Colors */
+    --bg-sidebar: rgb(249, 247, 246);
+    --bg-logo: rgb(170, 169, 165);
+
+    --border-grey:#EBEBEB;
+
+    --text-heading:#333;
+    --text-dark:#4D4D4D;
+    --text-title: rgba(77, 77, 77, 0.5);
+    --text-title-hover: rgba(77, 77, 77, 0.8);
+    --text-grey:rgb(166, 166, 166);
+}

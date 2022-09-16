@@ -1,0 +1,78 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.DS_Store
+node_modules
+/dist
+
+
+# local env files
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.venv
+venv
+
+.npmrc
+
+dist
+
+.env.development
+.env
+
+# Decrypted Credentials file
+credentials/*.txt
+credentials/*.yaml
+credentials/*.json
+
+# Decrypted Credentials file
+credentials-dev/*.txt
+credentials-dev/*.yaml
+credentials-dev/*.json
+
+# Decrypted Credentials file
+credentials-prod/*.txt
+credentials-prod/*.yaml
+credentials-prod/*.json
+
+# Decrypted Credentials file
+credentials-staging/*.txt
+credentials-staging/*.yaml
+credentials-staging/*.json

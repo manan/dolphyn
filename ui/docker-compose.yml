@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  frontend:
+    image: ui
+    build:
+      context: .
+      dockerfile: ./dev.Dockerfile
+    volumes:
+      - ./src:/app/src
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./.env.development
