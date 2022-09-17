@@ -98,6 +98,7 @@ production_api_dryrun:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - api/*
+        - helm/*
 
 production_api_deployment:
   stage: production_deploy
@@ -116,6 +117,7 @@ production_api_deployment:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - api/*
+        - helm/*
 
 production_ui_dryrun:
   stage: production_predeploy
@@ -129,11 +131,14 @@ production_ui_dryrun:
     - pip3 install awscli
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
-    - helm upgrade --install ${APP_NAME} helm_ui/ --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI container.tag=$CI_COMMIT_SHORT_SHA container.port=8080 ingress.host=ui.prod.dolphyn.io serviceName=ui --values helm/Values.yaml --dry-run
+    - echo $APP_NAME
+    - helm list
+    - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm/Values.yaml --dry-run
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - ui/*
+        - helm_ui/*
 
 production_ui_deployment:
   stage: production_deploy
@@ -147,8 +152,9 @@ production_ui_deployment:
     - pip3 install awscli
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
-    - helm upgrade --install ${APP_NAME} helm_ui/ --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI container.tag=$CI_COMMIT_SHORT_SHA container.port=8080 ingress.host=ui.prod.dolphyn.io serviceName=ui --values helm/Values.yaml
+    - helm upgrade --install ${APP_NAME} helm_ui --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm/Values.yaml
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - ui/*
+        - helm_ui/*
