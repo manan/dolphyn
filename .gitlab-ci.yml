@@ -50,6 +50,7 @@ build_and_push_docker_image:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - api/*
+        - helm/*
 
 build_and_push_docker_image_for_ui:
   stage: build_push
@@ -69,6 +70,7 @@ build_and_push_docker_image_for_ui:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
         - ui/*
+        - helm_ui/*
 
 production_terraform_apply:
   stage: production_infra
