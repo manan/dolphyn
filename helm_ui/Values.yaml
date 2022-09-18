@@ -3,6 +3,7 @@ container:
   image: "379272637238.dkr.ecr.us-west-2.amazonaws.com/main-ui"
   tag: "latest"
   port: 8080
+  targetPort: 80
   replicas: 1
 
 ingress:

@@ -6,7 +6,7 @@ metadata:
 spec:
   ports:
     - port: {{ .Values.container.port }}
-      targetPort: {{ .Values.container.port }}
+      targetPort: {{ .Values.container.targetPort }}
       protocol: TCP
   type: NodePort
   selector:

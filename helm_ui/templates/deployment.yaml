@@ -19,3 +19,10 @@ spec:
           imagePullPolicy: "IfNotPresent"
           ports:
             - containerPort: {{ .Values.container.port }}
+          env:
+            - name: VITE_BACKEND_URL_HTTPS
+              value: "https://playgroundbackend.dolphyn.io"
+            - name: VITE_BACKEND_URL_WSS
+              value: "wss://playgroundbackend.dolphyn.io"
+            - name: VITE_BASE_URL
+              value: "https://ui.prod.dolphyn.io"
