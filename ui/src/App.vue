@@ -244,11 +244,9 @@ export default defineComponent({
     const t1d = performance.now();
     // await authFunctions.pullWorkspaceData(this, this.userData);
     authFunctions.pullWorkspaceData(this, this.userData);
-
     authFunctions.pullWorkspaceDataSecondary(this, this.userData);
 
     const t2 = performance.now();
-    // this.logPerformance('app-sidebar-closed', t1, t1b);
     this.logPerformance('app-user-data', t1b, t1c);
     this.logPerformance('app-user-data-pinia', t1c, t1cc);
     this.logPerformance('app-sticky-menus', t1cc, t1d);
