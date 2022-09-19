@@ -128,12 +128,6 @@ export const getters = {
     }
     return value;
   }),
-  codeCalcForPage: (statex, gettersx, rootState, rootGetters) => ((id) => {
-    if (statex.allPages[id] == null) return '';
-    const { pageType } = statex.allPages[id];
-    if (pageType === 'code' || pageType === 'block') return gettersx.codeForPageAggregate(id);
-    return codeForComponents.getCodeForComponent(id, cloneDeep(statex.allPages[id]), rootGetters);
-  }),
   childrenForPage: (statex) => ((id) => {
     const allPages = Object.values(
       statex.allPages,

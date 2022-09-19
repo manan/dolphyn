@@ -303,7 +303,7 @@ export const deleteComponentsByIndex = (context, request) => {
   });
 
   if (tempBlocksWanted.length === 0 && !request.overrideEmpty) {
-    context.addNewCodeComponentAfter(-1);
+    context.addNewDefaultComponentAfter(-1);
   }
   if (context.widths) {
     for (const id of tempBlocksUnwanted) {
@@ -436,7 +436,7 @@ export const setCodeStatus = (context, reprId) => {
 };
 
 export const runNonCodeComponent = async (context, reprId) => {
-  const code = context.codeCalcForPage(reprId);
+  const code = '';
   const obj = context.pageObject(reprId);
   const { pageType, pageSubtype } = obj;
   const isOutput = pageType === 'output';
@@ -461,57 +461,12 @@ export const runNonCodeComponent = async (context, reprId) => {
   if (isTable) {
     // run code for table internally
     context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-    // context.emitter.emit('run-code-for-dolphyn-process-result', {
-    //   id: reprId,
-    //   type: 'tableOps',
-    //   pageId: context.pageId,
-    //   code,
-    //   context: {
-    //     viewId: 'default',
-    //   },
-    // });
     await helpers.sleep(500);
     context.emitter.emit('refresh-table-dynamic', { id: reprId });
     return;
   }
   if (isChart) {
     // run code for chart internally
-    context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-    // const request = {
-    //   code,
-    //   id: reprId,
-    //   pageId: context.pageId,
-    //   type: 'chartOps',
-    // };
-    // context.emitter.emit('run-code-for-dolphyn-process-result', request);
-    context.emitter.emit('run-block', { id: reprId });
-    return;
-  }
-  if (isSQL) {
-    // run code for sql internally
-    context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-    context.emitter.emit('run-block', { id: reprId });
-    return;
-  }
-  if (isJSON) {
-    // run code for json internally
-    context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-    context.emitter.emit('run-block', { id: reprId });
-    return;
-  }
-  if (isModelEmbed) {
-    // run code for model embed
-    context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-    context.emitter.emit('run-code-for-dolphyn-process-result', {
-      code,
-      pageId: context.pageId,
-      id: reprId,
-      type: 'saveModel',
-    });
-    return;
-  }
-  if (isStatsBlock) {
-    // run code for stats block
     context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
     context.emitter.emit('run-block', { id: reprId });
     return;
@@ -546,72 +501,6 @@ export const cleanupAfterRun = async (context, reprId) => {
     context.setBlockIdActive(context.blocks[idx + 1], 'bottom');
   }
   handleScroll(context, idx + 1);
-};
-
-export const runComponent = async (context, reprId, { codeFirst = null, codeToUse = null, codeSecond = null }: codeObject) => {
-  const allBlocks = cloneDeep(context.blocks);
-  if (allBlocks.indexOf(reprId) === -1) return;
-  const obj = context.pageObject(reprId);
-  const isCode = obj.pageType === 'code';
-  const isBlock = obj.pageType === 'block';
-
-  const isRunnableBlock = isCode || isBlock;
-  if (!isRunnableBlock) {
-    await runNonCodeComponent(context, reprId);
-    return;
-  }
-
-  let code = obj.properties.code;
-  if (isBlock) {
-    code = await codeBlockFunctions.getCodeForCodeBlock(context, reprId);
-  }
-
-  if (code.trim() === '') return;
-
-  codeFirst = codeFirst ?? code;
-  codeSecond = codeSecond ?? '';
-  codeToUse = codeToUse ?? code;
-
-  setCodeStatus(context, reprId);
-  context.$store.dispatch('misc/setBlockRunStatus', { id: reprId, status: 'inProgress' });
-
-  // if code does not already have an output, create it
-  if (!doesCodeHaveOutput(context, reprId)) {
-    const componentId = await createOutput(context, { code: codeToUse });
-    context.outputInputMap[componentId] = reprId;
-    setOutputId(context, reprId, componentId);
-    setInputId(context, componentId, reprId);
-    await context.runCode(codeToUse, componentId);
-    await cleanupAfterRun(context, reprId);
-    return;
-  }
-
-  const componentId = getOutputId(context, reprId);
-  context.outputInputMap[componentId] = reprId;
-  context.$store.dispatch('modernPages/updateProperties', {
-    pageId: componentId,
-    properties: {
-      code: codeToUse,
-      fromDolphynComponent: false,
-    },
-    isInApp: context.isInApp,
-  });
-  context.$store.dispatch('modernPages/updateOutputs', {
-    pageId: componentId,
-    outputs: {
-      keys: [],
-      newline: true,
-      tempStr: '',
-    },
-    replace: true,
-    isInApp: context.isInApp,
-  });
-
-  setOutputId(context, reprId, componentId);
-  setInputId(context, componentId, reprId);
-  await context.runCode(codeToUse, componentId);
-  await cleanupAfterRun(context, reprId);
-  return;
 };
 
 export const mergeMultipleComponents = async (context, componentList) => {

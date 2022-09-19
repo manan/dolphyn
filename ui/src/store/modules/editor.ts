@@ -18,7 +18,6 @@ export const state = {
   markedTextAdditionID: '',
   commentChanged: false,
   showingInlineCommentHouse: false,
-  autoCompleteListFromJupyter: [],
   isShowingParamDocs: false,
   selectedDropIns: [],
   wordList: {},
@@ -50,7 +49,6 @@ export const getters = {
   markedTextAdditionID: (statex) => statex.markedTextAdditionID,
   commentChanged: (statex) => statex.commentChanged,
   showingInlineCommentHouse: (statex) => statex.showingInlineCommentHouse,
-  autoCompleteListFromJupyter: (statex) => statex.autoCompleteListFromJupyter,
   isShowingParamDocs: (statex) => statex.isShowingParamDocs,
   selectedDropIns: (statex) => statex.selectedDropIns,
   wordList: (statex) => ((id) => statex.wordList[id] ?? []),
@@ -132,9 +130,6 @@ export const actions = {
   },
   setShowingInlineCommentHouse({ commit }, val) {
     commit('SET_SHOWING_INLINE_COMMENT_HOUSE', val);
-  },
-  setAutoCompleteListFromJupyter({ commit }, val) {
-    commit('SET_AUTOCOMPLETE_LIST_FROM_JUPYTER', val);
   },
   setIsShowingParamDocs({ commit }, val) {
     commit('SET_IS_SHOWING_PARAM_DOCS', val);
@@ -259,9 +254,6 @@ export const mutations = {
   },
   SET_SHOWING_INLINE_COMMENT_HOUSE(statex, val) {
     statex.showingInlineCommentHouse = val;
-  },
-  SET_AUTOCOMPLETE_LIST_FROM_JUPYTER(statex, val) {
-    statex.autoCompleteListFromJupyter = val;
   },
   SET_IS_SHOWING_PARAM_DOCS(statex, val) {
     statex.isShowingParamDocs = val;

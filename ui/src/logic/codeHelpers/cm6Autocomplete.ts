@@ -126,7 +126,7 @@ const builtInClassesWithParentheses = [
 ];
 
 const buildCustomList = () => {
-  let allOptions = [];
+  let allOptions: any[] = [];
   const customClasses = builtInClassesWithParentheses.map((c) => ({ type: 'class', label: c }));
   allOptions = [...allOptions, ...customClasses];
   const customFunctions = builtInFunctionsWithParentheses.map((c) => ({ type: 'function', label: c }));
@@ -156,55 +156,10 @@ const isNextPosCharacter = (context, to) => {
   return !(nextChar === '' || nextChar === '\n' || nextChar === ']' || nextChar === ')' || nextChar === '}' || nextChar === '\'' || nextChar === '"');
 };
 
-export const fullAutoCompletePython = (context, vueContext) => {
-  const t1 = performance.now();
-  const msg = autocomplete.kernelQuery(vueContext, cm6BasicFunctions.getCode(vueContext.editor), cm6BasicFunctions.getCursor(vueContext.editor), null);
-  vueContext.emitter.emit('query-autocomplete', { msg });
-  let returnObject = completeAnyWord(context);
-  if (returnObject == null) {
-    returnObject = {
-      options: [],
-    };
-  }
-  if (!isEqual(vueContext.tokensForAutoComplete, returnObject.options)) {
-    vueContext.tokensForAutoComplete = [...returnObject.options];
-  }
-
-  if (returnObject == null) {
-    return {
-      ...returnObject,
-      options: [],
-    };
-  }
-
-  const { from } = returnObject;
-  const to = context.state.selection.main.head;
-  const token = context.state.sliceDoc(from, to).trim();
-  if (isTokenDangerous(token) || isNextPosCharacter(context, to) || vueContext.keyOverride) {
-    return {
-      ...returnObject,
-      options: [],
-    };
-  }
-  let jupyterList = [];
-  if (vueContext.autoCompleteListFromJupyter.length > 0) {
-    jupyterList = vueContext.autoCompleteListFromJupyter.filter((x) => x.label.startsWith(token));
-  }
-  // console.log(jupyterList);
-
-  const customList = buildCustomList();
-  const newOptions = uniq([...vueContext.allWordList, ...returnObject.options, ...customList, ...jupyterList]);
-  returnObject.options = newOptions;
-  const t2 = performance.now();
-  vueContext.logPerformance('autocomplete', t1, t2);
-  return returnObject;
-};
-
 export const fullAutoCompleteSQL = (context, vueContext) => {
   const returnObject = completeAnyWord(context);
   if (returnObject == null) {
     return {
-      ...returnObject,
       options: [],
     };
   }
@@ -244,73 +199,3 @@ export const fullAutoCompleteJSON = (context, vueContext) => {
   returnObject.options = [...returnObject.options];
   return returnObject;
 };
-
-// const completeAnyWordExpanded = context => {
-//   const options = [], seen = Object.create(null);
-//   const cat = context.state.charCategorizer(context.pos);
-//   let start = Math.max(0, context.pos - 50000 /* Range */), end = Math.min(context.state.doc.length, start + 50000 /* Range */ * 2);
-//   let from = context.pos;
-//   for (let cur = context.state.doc.iterRange(start, end), pos = start; !(cur.next()).done;) {
-//     let { value } = cur, start = -1;
-//     for (let i = 0;; i++) {
-//       if (i < value.length && cat(value[i]) == CharCategory.Word) {
-//         if (start < 0) {
-//           start = i;
-//         }
-//       } else if (start > -1) {
-//           if (pos + start <= context.pos && pos + i >= context.pos) {
-//             from = pos + start;
-//           }
-//           else {
-//             const word = value.slice(start, i);
-//             if (!seen[word]) {
-//               options.push({ type: "text", label: word });
-//               seen[word] = true;
-//             }
-//           }
-//           start = -1;
-//       }
-//       if (i == value.length) {
-//         break;
-//       }
-//     }
-//     pos += value.length;
-//   }
-//   return { from, options, span: /^\w*/ };
-// };
-
-// export const completeAnyWordSpecial = (context) => {
-//   const options = [];
-//   const seen = Object.create(null);
-//   const cat = context.state.charCategorizer(context.pos);
-//   let start = Math.max(0, context.pos - 50000 /* Range */);
-//   const end = Math.min(context.state.doc.length, start + 50000 /* Range */ * 2);
-//   let from = context.pos;
-//   for (let cur = context.state.doc.iterRange(start, end), pos = start; !(cur.next()).done;) {
-//     const { value } = cur;
-//     start = -1;
-//     for (let i = 0; ;i += 1) {
-//       if (i < value.length && cat(value[i]) === CharCategory.Word) {
-//         if (start < 0) {
-//           start = i;
-//         }
-//       } else if (start > -1) {
-//         if (pos + start <= context.pos && pos + i >= context.pos) {
-//           from = pos + start;
-//         } else {
-//           const word = value.slice(start, i);
-//           if (!seen[word]) {
-//             options.push({ type: 'text', label: word });
-//             seen[word] = true;
-//           }
-//         }
-//         start = -1;
-//       }
-//       if (i === value.length) {
-//         break;
-//       }
-//     }
-//     pos += value.length;
-//   }
-//   return { from, options, span: /^\w*/ };
-// };

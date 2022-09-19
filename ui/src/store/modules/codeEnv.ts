@@ -65,7 +65,7 @@ export const getters = {
   },
   variablesForTables: (statex, gettersx, rootState, rootGetters) => {
     const tables = gettersx.tablesInPage;
-    let result = [];
+    let result: any[] = [];
     tables.forEach((table) => {
       const numRows = {
         name: `${table.name}.numRows`,
@@ -98,14 +98,14 @@ export const getters = {
   },
   listVariablesForTables: (statex, gettersx, rootState, rootGetters) => {
     const tables = gettersx.tablesInPage;
-    let result = [];
+    let result: any[] = [];
     tables.forEach((table) => {
       const columnNames = {
         name: `${table.name}.columnNames`,
         info: rootGetters['modernTables/headerList'](table.pageId).slice(1),
         type: 'list',
       };
-      const columnPointers = [];
+      const columnPointers: any[] = [];
       const columnNamesArray = columnNames.info;
       columnNamesArray.forEach((col, idx) => {
         const pointer = {
