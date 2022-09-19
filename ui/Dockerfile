@@ -7,11 +7,7 @@ ARG NPM_TOKEN
 RUN npm config set "@tiptap-pro:registry" "https://registry.tiptap.dev/"
 RUN npm config set "//registry.tiptap.dev/:_authToken" $NPM_TOKEN
 
-# COPY .npmrc ./
-
 RUN yarn install
-
-# RUN rm ./.npmrc
 
 COPY ./ .
 RUN yarn run build-only
