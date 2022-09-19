@@ -165,7 +165,7 @@ export const deleteOutput = async (id, context) => {
   }
 
   if (context.blocks.length === 0) {
-    await context.addNewCodeComponentAfter(-1);
+    await context.addNewDefaultComponentAfter(-1);
   }
 };
 

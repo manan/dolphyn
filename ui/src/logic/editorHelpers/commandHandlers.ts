@@ -65,14 +65,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
     // selection.annotate(context);
   }
 
-  if (currCommand === 'code') {
-    await context.addNewAddCodeComponent({
-      pageId: context.pageId,
-      id: fromId,
-      incrementIndex: componentHandlers.doesCodeHaveOutput(context, fromId) ? 1 : 0,
-    });
-  }
-
   if (['markdown', 'text', 'callout', 'h1', 'h2', 'h3'].includes(currCommand)) {
     await embeds.markdown(context, currCommand);
   }

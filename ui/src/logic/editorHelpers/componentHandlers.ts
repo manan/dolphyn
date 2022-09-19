@@ -303,7 +303,7 @@ export const deleteComponentsByIndex = (context, request) => {
   });
 
   if (tempBlocksWanted.length === 0 && !request.overrideEmpty) {
-    context.addNewCodeComponentAfter(-1);
+    context.addNewDefaultComponentAfter(-1);
   }
   if (context.widths) {
     for (const id of tempBlocksUnwanted) {

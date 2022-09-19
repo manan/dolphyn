@@ -208,12 +208,10 @@ export default {
     ...mapGetters('editor', ['dragBlockId', 'dragStatus']),
     ...mapGetters('misc', ['searchTermInContextList', 'searchTermInCommandPopup', 'blockRunStatus']),
     ...mapGetters('misc', ['outputView', 'showingMentionList', 'showingContextList', 'contextListContext', 'showingNotification']),
-    ...mapGetters('models', ['allModels']),
     ...mapGetters('modernPages', ['currAnchor', 'currPage', 'rootPageByType', 'inputId']),
     ...mapGetters('modernPages', ['currPageId', 'pageObject', 'contains', 'outputs']),
     ...mapGetters('modernPages', ['annotations', 'configArray', 'configObject']),
     ...mapGetters('user', ['userData']),
-    ...mapState(['user', 'modernPages']),
     ...mapGetters('modernPages', ['allComponents', 'getCodeForDataIdPages']),
     ...mapGetters('modernPages', ['codeForPageAggregate', 'pullingDataForPage', 'codeCalcForPage']),
   },
@@ -221,7 +219,7 @@ export default {
     async blockDeletions(newVal) {
       await this.deleteNestedBlocks(this.pageId, newVal);
       if (this.blocks.length === 0) {
-        this.addNewCodeComponentAfter(-1);
+        this.addNewDefaultComponentAfter(-1);
       }
     },
     async dataIdToImport(id) {
@@ -513,105 +511,6 @@ export default {
       if (a.line === b.line && a.ch === b.ch) return true;
       return false;
     },
-    async setupDataView(opIncoming, id) {
-      this.emitter.emit('get-current-variables-in-kernel', { pageId: this.pageId });
-
-      const codeForTable = this.pageObject(id).properties.code ?? '';
-
-      const table = tableFunctions.createElementFromHTML(opIncoming.data.html);
-      const dataArray = tableFunctions.tableToArrays(table);
-      const extractedInfo = tableFunctions.extractFromTableData(dataArray); // types, totalRows, columnNames
-      const rowsAndColumns = tableFunctions.getRowColumnCountFromHTML(opIncoming.data.html);
-
-      let { totalRows } = rowsAndColumns;
-      if (totalRows === -1) {
-        totalRows = extractedInfo.totalRows;
-      }
-      let dfName = null;
-      let manual = true;
-
-      const isDisplayOnly = !(this.pageObject(id).properties.fromDolphynComponent);
-      // console.log(this.pageObject(id).properties);
-      if (!isDisplayOnly) {
-        dfName = codeForTable.split('\n').slice(-1)[0].split('.')[0];
-        manual = false;
-      }
-      // getting dfname by parsing code for this table
-      if (dfName == null) {
-        const codeLines = codeForTable.split('\n');
-        const onlyCodeLines = helpers.getOnlyCodeLines(codeLines);
-        dfName = onlyCodeLines.slice(-1)[0];
-        // just in case df name still has a . access
-        dfName = dfName.split('.')[0];
-      }
-
-      // setting up origin of table/chart
-      const origin = {
-        source: 'dolphyn',
-      };
-      if (manual) {
-        origin.source = 'manual';
-      }
-
-      const dataObj = {
-        id,
-        parentId: this.currPage.pageId,
-        dataArray,
-        codeForTable,
-        codeForTableOperations: '',
-        rawString: opIncoming.data.plain,
-        headerType: extractedInfo.types,
-        totalRows,
-        dfName,
-        origin,
-      };
-      await this.$store.dispatch('modernTables/updateOutputAsTable', dataObj);
-
-      if (this.outputView !== '') {
-        opIncoming.data.view = this.outputView;
-      } else {
-        opIncoming.data.view = 'table';
-      }
-      this.$store.dispatch('misc/setOutputView', '');
-
-      if (opIncoming.data.view === 'chart') {
-        // console.log('updating data if for chart');
-        // console.log({ id, name: codeForTable, parentId: this.pageId });
-        this.$store.dispatch('modernTables/updateDataIdForChart', { id, name: codeForTable, parentId: this.pageId });
-      }
-
-      this.emitter.emit('run-df-info', { pageId: this.pageId, dataId: id, dfName, manual });
-
-      // this.$store.dispatch('modernTables/setPropertyForTable', { id, name: 'totalRows', value: totalRows });
-      // this.$store.dispatch('modernTables/forceTableStateUpdate', { id });
-    },
-    async handleAddCodeFromComponent(result) {
-      if (result.pageId !== this.pageId) return;
-      const { code } = result;
-      const { componentId } = result;
-
-      // check if component even exists
-      const idx = this.blocks.indexOf(componentId);
-      if (idx === -1) return;
-
-      // check if next component is a code component
-      // const newFlag = componentHandlers.checkIfNextIdIsOfGivenType(this, componentId, 'code', 'next');
-      const newFlag = false; // we always create a second code.vue
-      if (newFlag) {
-        // if yes, add codeSecond to the beginnign of that code component
-        // const codeSecondId = this.blocks[idx + 1];
-        // this.emitter.emit('add-code-to-editor', { id: codeSecondId, code, pos: 0 });
-        return;
-      }
-      // if not, create a new Code.vue with codeSecond
-      const codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
-      const tempBlocks = cloneDeep(this.blocks);
-      tempBlocks.splice(idx + 1, 0, codeSecondId);
-      this.$store.dispatch('modernPages/updateContains', { pageId: this.pageId, contains: tempBlocks });
-      await nextTick();
-      // this.setBlockIdActive(codeSecondId, 'bottom');
-      mouseHandlers.handleScroll(this, this.blocks.indexOf(codeSecondId));
-    },
     async addDataQueryEmbed(request) {
       // console.log('inside addDataQueryEmbed');
       // console.log(request);
@@ -628,35 +527,10 @@ export default {
         await embeds.createTablePure(this, { sourceId, code: this.getCodeForDataIdPages(sourceId) ?? '' });
         return;
       }
-
-      await this.handleAddCodeFromComponent({
-        pageId: this.pageId,
-        code: this.getCodeForDataIdPages(sourceId) ?? '',
-        componentId: sourceId,
-      });
     },
     handleRemoveBlockSelection(request) {
       this.$store.dispatch('editor/resetBlockSelections');
       this.mousePressBeganAt = -1;
-    },
-    async addNewAddCodeComponent(request) {
-      if (request.pageId !== this.pageId) return;
-      const idx = componentHandlers.getIndexForBlock(this, request.id, request.slotId);
-      if (idx === -1) return;
-      const codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
-      const tempBlocks = cloneDeep(this.blocks);
-
-      let { incrementIndex } = request;
-      incrementIndex = incrementIndex ?? 0;
-      const newIdx = idx + 1 + incrementIndex;
-      tempBlocks.splice(newIdx, 0, codeSecondId);
-
-      this.$store.dispatch('modernPages/updateContains', { pageId: this.pageId, contains: tempBlocks });
-      await nextTick();
-      await helpers.sleep(50); // need a better to way to know when the component has finisghed rendering - so we can send a take focus evejt to it
-      this.setBlockIdActive(codeSecondId);
-      mouseHandlers.handleScroll(this, newIdx);
-      this.ignoreClickOnModernEditor = true;
     },
     handleDeleteComponent(request) {
       if (request.pageId !== this.pageId) return;
@@ -806,7 +680,7 @@ export default {
       await helpers.sleep(200);
       this.setBlockIdActive(newPageId, 'bottom');
     },
-    async addNewCodeComponentAfter(index) {
+    async addNewDefaultComponentAfter(index) {
       if (index == null) return null;
       const codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
       const tempBlocks = cloneDeep(this.blocks);
@@ -819,10 +693,6 @@ export default {
       this.setBlockIdActive(codeSecondId);
       mouseHandlers.handleScroll(this, newIdx);
       return codeSecondId;
-    },
-    async createEmptyCodePage({ pageId, parentId, ...other }) {
-      const result = await this.$store.dispatch('modernPages/createPage', { pageId, parentId, pageType: 'code', ...other });
-      return result;
     },
     async createEmptyRichTextPage({ pageId, parentId, ...other }) {
       const content = [

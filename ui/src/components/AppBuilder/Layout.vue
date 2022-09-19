@@ -611,7 +611,7 @@ export default {
       this.selectionMenuContext = {};
       selection.hideSelectionMenu(this);
     },
-    async addNewCodeComponentAfter(index) {
+    async addNewDefaultComponentAfter(index) {
       if (index == null) return null;
       const codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
       const tempBlocks = cloneDeep(this.blocks);
@@ -634,11 +634,11 @@ export default {
       indices = indices.filter((x) => x >= 0);
       request.indices = indices;
       if (action === 'addAbove') {
-        await this.addNewCodeComponentAfter(indices[0] - 1);
+        await this.addNewDefaultComponentAfter(indices[0] - 1);
         return;
       }
       if (action === 'addBelow') {
-        await this.addNewCodeComponentAfter(indices[0]);
+        await this.addNewDefaultComponentAfter(indices[0]);
         return;
       }
       if (action === 'addComment') {
