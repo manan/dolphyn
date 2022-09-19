@@ -51,10 +51,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
     commands.addSeedCodeBlock(context, currCommand);
   }
 
-  if (commandWindow.statisticalTestsCommands.includes(currCommand)) {
-    await embeds.embedStatsBlock(context, currCommand);
-  }
-
   if (currCommand === 'runSelection') {
     selection.hideSelectionMenu(context);
     await nextTick();
@@ -94,20 +90,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
     await embeds.createData(context, dataType);
   }
 
-  if (currCommand === 'runSQL') {
-    const componentId = await embeds.createSQL(context, '');
-    await nextTick();
-    context.emitter.emit('did-fake-click', { pageId: componentId, refName: 'selectDF' });
-  }
-
-  if (currCommand === 'createModel') {
-    await embeds.saveModelEmbed(context);
-  }
-
-  if (currCommand === 'createApi') {
-    await embeds.createApiEmbed(context);
-  }
-
   if (currCommand.startsWith('input_')) {
     const inputId = currCommand.split('_')[1];
     await embeds.embedInputParameter(context, inputId);
@@ -116,19 +98,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
   // delete fromId? - only if it is empty?
   if (isFromIdEmpty) {
     await componentHandlers.deleteComponent(context, { componentId: fromId });
-  }
-};
-
-export const runMultipleBlocksOld = async (context, blockList) => {
-  for (let i = 0; i < blockList.length; i += 1) {
-    const currBlock = blockList[i];
-    await componentHandlers.runComponent(context, currBlock, {});
-    // console.log(currBlock, context.blockRunStatus[currBlock]);
-    while (context.blockRunStatus[currBlock] === 'inProgress') {
-      await helpers.sleep(100);
-    }
-    // console.log(currBlock, context.blockRunStatus[currBlock]);
-    if (context.blockRunStatus[currBlock] === 'error') return;
   }
 };
 

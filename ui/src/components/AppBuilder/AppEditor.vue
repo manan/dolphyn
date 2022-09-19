@@ -259,16 +259,6 @@ export default {
         if (subtype != null && subtype !== constants.DATA_CONFIG_FILE_UPLOAD) {
           // we assume the data page is sql compatible - that's not always true
           // DEBT - will need more nuanced handling here
-          // await embeds.createSQL(this, id);
-          if (subtype === constants.DATA_CONFIG_MONGODB) {
-            await embeds.createJSON(this, id);
-            return;
-          }
-          if (subtype === constants.DATA_CONFIG_POSTGRES || subtype === constants.DATA_CONFIG_SNOWFLAKE) {
-            await embeds.createSQL(this, id);
-            return;
-          }
-          embeds.pasteCodeForDataSource(this, id);
           return;
         }
       }
@@ -634,14 +624,6 @@ export default {
         return;
       }
       const subtype = this.pageObject(sourceId).pageSubtype;
-      if (subtype === constants.DATA_CONFIG_MONGODB) {
-        await embeds.createJSONPure(this, sourceId);
-        return;
-      }
-      if (subtype === constants.DATA_CONFIG_POSTGRES || subtype === constants.DATA_CONFIG_SNOWFLAKE) {
-        await embeds.createSQLPure(this, sourceId);
-        return;
-      }
       if (subtype === constants.DATA_CONFIG_FILE_UPLOAD) {
         await embeds.createTablePure(this, { sourceId, code: this.getCodeForDataIdPages(sourceId) ?? '' });
         return;
