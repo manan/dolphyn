@@ -196,7 +196,6 @@ export default {
     ...mapGetters('misc', ['blockRunStatus']),
     ...mapGetters('editor', ['dragBlockId', 'dropBlockId', 'dropDirection', 'dragStatus', 'blockSelections']),
     ...mapGetters('modernPages', ['currPageId', 'pageObject', 'contains', 'outputs', 'configObject']),
-    ...mapGetters('modernPages', ['codeCalcForPage']),
     ...mapGetters('codeEnv', ['inputsInPage']),
   },
   watch: {

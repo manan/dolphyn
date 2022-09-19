@@ -213,7 +213,7 @@ export default {
     ...mapGetters('modernPages', ['annotations', 'configArray', 'configObject']),
     ...mapGetters('user', ['userData']),
     ...mapGetters('modernPages', ['allComponents', 'getCodeForDataIdPages']),
-    ...mapGetters('modernPages', ['codeForPageAggregate', 'pullingDataForPage', 'codeCalcForPage']),
+    ...mapGetters('modernPages', ['codeForPageAggregate', 'pullingDataForPage']),
   },
   watch: {
     async blockDeletions(newVal) {

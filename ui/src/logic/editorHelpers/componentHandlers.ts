@@ -436,7 +436,7 @@ export const setCodeStatus = (context, reprId) => {
 };
 
 export const runNonCodeComponent = async (context, reprId) => {
-  const code = context.codeCalcForPage(reprId);
+  const code = '';
   const obj = context.pageObject(reprId);
   const { pageType, pageSubtype } = obj;
   const isOutput = pageType === 'output';
