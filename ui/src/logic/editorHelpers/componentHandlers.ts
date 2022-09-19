@@ -563,7 +563,7 @@ export const runComponent = async (context, reprId, { codeFirst = null, codeToUs
 
   let code = obj.properties.code;
   if (isBlock) {
-    code = await codeBlockFunctions.getCodeForCodeBlock(context, reprId);
+    code = '';
   }
 
   if (code.trim() === '') return;

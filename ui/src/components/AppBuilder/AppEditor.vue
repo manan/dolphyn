@@ -200,8 +200,7 @@ export default {
       return this.codeChanged || this.commentChanged;
     },
     ...mapGetters('apiStore', ['defaultApiTemplate']),
-    ...mapGetters('blocks', ['getCodeBlockByID']),
-    ...mapGetters('codeEnv', ['currentVarsFlag', 'varDataFrameList', 'inputsInPage']),
+    ...mapGetters('codeEnv', ['varDataFrameList', 'inputsInPage']),
     ...mapGetters('data', ['dataIdToImport']),
     ...mapGetters('editor', ['editorInModal', 'editorHasFocus', 'isShowingParamDocs', 'blockIdActive', 'blockSelections', 'blockDeletions']),
     ...mapGetters('editor', ['showingLineNumbers', 'editorSmallText']),
@@ -213,8 +212,6 @@ export default {
     ...mapGetters('modernPages', ['currAnchor', 'currPage', 'rootPageByType', 'inputId']),
     ...mapGetters('modernPages', ['currPageId', 'pageObject', 'contains', 'outputs']),
     ...mapGetters('modernPages', ['annotations', 'configArray', 'configObject']),
-    ...mapGetters('modernTables', ['tableInfo', 'views', 'headersFromTableDock', 'headerIDsFromTableDock']),
-    ...mapGetters('modernTables', ['chartInfoVuex', 'chartOptions', 'chartType', 'chartTypeOption']),
     ...mapGetters('user', ['userData']),
     ...mapState(['user', 'modernPages']),
     ...mapGetters('modernPages', ['allComponents', 'getCodeForDataIdPages']),

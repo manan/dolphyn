@@ -62,7 +62,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
 
   if (currCommand === 'parameterizeSelection') {
     selection.hideSelectionMenu(context);
-    // commands.parameterize(context);
   }
 
   if (currCommand === 'annotateSelection') {
