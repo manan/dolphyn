@@ -73,11 +73,11 @@ build_and_push_docker_image_for_ui:
     - docker push $ECR_REPO_UI:latest
     - docker tag $ECR_REPO_UI:$CI_COMMIT_SHORT_SHA $GITLAB_IMAGE_UI
     - docker push $GITLAB_IMAGE_UI
-  # rules:
-  #   - if: $CI_COMMIT_BRANCH == "main"
-  #     changes:
-  #       - ui/*
-  #       - helm_ui/*
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*
+        - helm_ui/*
 
 production_terraform_apply:
   stage: production_infra
@@ -143,11 +143,11 @@ production_ui_dryrun:
     - echo $APP_NAME
     - helm list
     - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm_ui/Values.yaml --dry-run
-  # rules:
-  #   - if: $CI_COMMIT_BRANCH == "main"
-  #     changes:
-  #       - ui/*
-  #       - helm_ui/*
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*
+        - helm_ui/*
 
 production_ui_deployment:
   stage: production_deploy
@@ -162,8 +162,8 @@ production_ui_deployment:
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
     - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm_ui/Values.yaml
-  # rules:
-  #   - if: $CI_COMMIT_BRANCH == "main"
-  #     changes:
-  #       - ui/*
-  #       - helm_ui/*
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - ui/*
+        - helm_ui/*
