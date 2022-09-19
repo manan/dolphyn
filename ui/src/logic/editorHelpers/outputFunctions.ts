@@ -171,7 +171,7 @@ export const deleteOutput = async (id, context) => {
 
 export const duplicateOutput = async (id, context) => {
   const newPageId = await context.$store.dispatch('modernPages/duplicatePage', { pageId: id });
-  const idx = componentHandlers.getIndexForBlock(context, id, 0);
+  const idx = componentHandlers.getIndexForBlock(context, id);
   if (idx === -1) return;
   const tempBlocks = cloneDeep(context.blocks);
   tempBlocks.splice(idx + 1, 0, newPageId);
