@@ -141,7 +141,7 @@ production_ui_dryrun:
   script:
     - echo $APP_NAME
     - helm list
-    - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm/Values.yaml --dry-run
+    - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm_ui/Values.yaml --dry-run
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
@@ -160,7 +160,7 @@ production_ui_deployment:
     - pip3 install awscli
     - aws eks --region ${AWS_DEFAULT_REGION} update-kubeconfig --name ${KUBERNETES_CLUSTER}
   script:
-    - helm upgrade --install ${APP_NAME} helm_ui --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm/Values.yaml
+    - helm upgrade ${APP_NAME} helm_ui/ --install --namespace ${KUBERNETES_NAMESPACE} --set container.image=$ECR_REPO_UI --set container.tag=$CI_COMMIT_SHORT_SHA --set container.port=8080 --set ingress.host='ui.prod.dolphyn.io' --set serviceName=ui --values helm_ui/Values.yaml
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
