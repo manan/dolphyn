@@ -154,7 +154,6 @@ export default defineComponent({
       const changeData = socketEditor.getChangeData(newVal[newVal.length - 1]);
       if (changeData.event.type === 'create') {
         const page = changeData.event.newValue;
-        // console.log('Received create event from socket', changeData);
         this.$store.dispatch('modernPages/addPageToVuex', { page, isNewPage: true });
       } else if (changeData.event.type === 'change') {
         this.$store.dispatch('modernPages/update', {
@@ -168,7 +167,6 @@ export default defineComponent({
     },
     focusStateDataArrived(newVal) {
       const focusStateData = socketEditor.state.focusStateData[newVal[newVal.length - 1]];
-      // console.log('focusStatedataarrived', focusStateData);
       if (focusStateData.action === 'addFocus') {
         this.$store.dispatch('editor/setFocusState', { pageId: focusStateData.pageId, userId: focusStateData.userId });
       } else if (focusStateData.action === 'removeFocus') {
