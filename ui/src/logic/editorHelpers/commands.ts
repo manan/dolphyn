@@ -247,16 +247,3 @@ export const connectData = async (context, command) => {
 
   context.showPopup(component, absCursorRect, 320, customOffset);
 };
-
-export const parameterize = (context) => {
-  const selection = context.editor.getSelection();
-
-  const from = context.editor.getCursor('from');
-  context.editor.replaceSelection('');
-  codeBlockFunctions.addBookmark(context, selection, from);
-
-  // add the same bookmark to all matched strings
-  // codeBlockFunctions.addBookmarkForMatchedString(context, selection, from);
-
-  codeBlockFunctions.addRowToCodeBlockPageConfig(context, selection, selection);
-};

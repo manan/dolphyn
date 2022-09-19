@@ -67,7 +67,7 @@ export const handleMouseUpOnModernEditor = async (context, event) => {
     // add new code cell at the bottom
     if (!context.isFile) return;
     if (!context.canEdit) return;
-    await context.addNewCodeComponentAfter(index);
+    await context.addNewDefaultComponentAfter(index);
     return;
   }
 };

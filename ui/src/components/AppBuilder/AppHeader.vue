@@ -286,13 +286,10 @@ export default {
         background: this.appTheme.border,
       };
     },
-    ...mapState(['modernPages']),
     ...mapGetters('modernPages', ['currPage', 'currAnchor', 'pageType']),
     ...mapGetters('modernPages', ['pageObject', 'stickyMenus', 'isScheduled']),
     ...mapGetters('editor', ['editorIsActive']),
     ...mapGetters('user', ['userData', 'allUsers']),
-    ...mapGetters('kernels', ['kernelStatusForPage']),
-
   },
   methods: {
     sharePage(event) {

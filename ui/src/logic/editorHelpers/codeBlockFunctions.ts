@@ -101,35 +101,6 @@ export const showComponentForDocs = (context, anchor, componentData) => {
   context.showPopup(component, anchor, 400);
 };
 
-export const showBlockDocs = (context, anchor, blockId) => {
-  // Passing the block & block config
-  // May not need block long term
-  const block = context.getCodeBlockByID(blockId);
-  const blockConfig = context.configArray(blockId);
-  const componentData = {
-    block,
-    blockConfig,
-  };
-  showComponentForDocs(context, anchor, componentData);
-};
-
-export const showBlockDocsForGivenParam = (context, anchor, lineIndex, paramName) => {
-  // Passing the block & block config
-  // May not need block long term
-  const { blockId } = getBlockIDStartLineForGivenLine(context, lineIndex);
-  // console.log({ blockId });
-  if (blockId === '') return;
-  const block = context.getCodeBlockByID(blockId);
-  let blockConfig = context.configArray(blockId);
-  blockConfig = blockConfig.filter((x) => x.key.name === paramName);
-  const componentData = {
-    block,
-    blockConfig,
-  };
-  // console.log(componentData);
-  showComponentForDocs(context, anchor, componentData);
-};
-
 export const getAllBookmarks = (context) => {
   const allBookmarks: any[] = [];
   const allBookmarksComplex = context.editor.doc.getAllMarks();
@@ -275,7 +246,6 @@ export const setFocusOnBookmark = (context, from) => {
   const anchor = focusedBookmark.getBoundingClientRect();
 
   const paramName = focusedBookmark.innerText;
-  showBlockDocsForGivenParam(context, anchor, line, paramName);
 
   context.editor.focus();
   context.editor.setCursor(from);
@@ -318,68 +288,6 @@ export const isCursorAtBookmark = (context) => {
   return flag;
 };
 
-export const addRowToCodeBlockPageConfig = (context, paramName, id) => {
-  const configObject = {
-    key: {
-      icon: 'icon-type-text',
-      name: paramName,
-      id,
-    },
-    value: null,
-    options: null,
-    type: constants.BLOCK_CONFIG_TYPE_TEXT,
-    isEditable: true,
-  };
-  context.$store.dispatch('modernPages/updatePageConfigRow', { pageId: context.currPage.pageId, configObject });
-};
-
-export const setFocusOnFirstBookmark = (context, firstBookmark, line, chBegin) => {
-  const firstBookmarkLocation = firstBookmark.location;
-  const tempLine = line + firstBookmarkLocation.line;
-  let tempCh;
-  if (firstBookmarkLocation.line === 0) {
-    tempCh = chBegin + firstBookmarkLocation.ch;
-  } else {
-    tempCh = firstBookmarkLocation.ch;
-  }
-
-  context.editor.setCursor({ line: tempLine, ch: tempCh });
-  setFocusOnBookmark(context, { line: tempLine, ch: tempCh });
-  context.paramMode = true;
-  context.paramOriginalText = firstBookmark.text;
-};
-
-export const insertCodeBlockAsRawCode = async (context, newVal, allBookmarks, line, chBegin) => {
-  const codeBlock = context.getCodeBlockByID(newVal).content;
-  await helpers.sleep(200);
-  // recreating bookmarks
-  if (allBookmarks != null) {
-    recreateBookmarks(context, allBookmarks, { line, ch: chBegin });
-  }
-  // adding the codeblockId to blockPositionArray state
-  context.blockPositionArray[line] = newVal;
-  // resetting the cursor to be at the first bookmarked param if any params are available in this code block
-  if (allBookmarks != null && allBookmarks.length > 0) {
-    setFocusOnFirstBookmark(context, allBookmarks[0], line, chBegin);
-  }
-};
-
-export const highlightCodeBlock = (context, fromLine) => {
-  // Get the block
-  const blockId = context.blockPositionArray[fromLine];
-  const block = context.getCodeBlockByID(blockId);
-
-  // Get the trimmed block (there might be new line characters at start or end)
-  // const trimmedContent = block.content.trim();
-  const trimmedContent = block.content;
-  const numLines = trimmedContent.split('\n').length;
-
-  // add the line class to indicate a highlight
-  for (let i = fromLine; i < fromLine + numLines; i += 1) {
-    context.editor.addLineClass(i, 'wrap', 'block-line');
-  }
-};
-
 export const removeAllHighlights = (context) => {
   // Gets the doc object and force removes the highlight class for all lines
   // Might want to make this more refined eventually
@@ -388,35 +296,4 @@ export const removeAllHighlights = (context) => {
   for (let i = 0; i < doc.size; i += 1) {
     doc.removeLineClass(i, 'wrap', 'block-line');
   }
-};
-
-export const duplicateCodeBlock = async (context, blockId, lineIndex) => {
-  const numLines = getNumLinesInBlockByBlockId(context, blockId);
-
-  let allBookmarks;
-  if (commandWindow.seedBlockCommands.includes(blockId)) {
-    allBookmarks = blocks.seedCodeBlocks[blockId].bookmarks;
-  } else {
-    const outputs = context.outputs(blockId);
-
-    // Recreate bookmarks (params)
-    allBookmarks = outputs.allBookmarks;
-  }
-
-  // add a new line so that we can clear the space for the new block
-  context.editor.replaceRange('\n', { line: lineIndex + numLines, ch: 0 });
-  await helpers.sleep(100);
-
-  // Retrieve the code bock object and insert into the editor
-  await insertCodeBlockAsRawCode(context, blockId, allBookmarks, lineIndex + numLines + 1, 0);
-};
-
-export const getCodeForCodeBlock = async (context, blockId) => {
-  if (helpers.isObjectNullOrEmpty(context.pageObject(blockId))) return '';
-  const { contains } = context.pageObject(blockId);
-  if (contains == null || contains.length === 0) return '';
-  if (helpers.isObjectNullOrEmpty(context.pageObject(contains[0]))) {
-    await context.$store.dispatch('modernPages/getPageObject', { pageId: blockId, depth: 'advanced' });
-  }
-  return context.pageObject(contains[0]).properties?.code ?? '';
 };
