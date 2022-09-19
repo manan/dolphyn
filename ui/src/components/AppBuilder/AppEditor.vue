@@ -204,7 +204,7 @@ export default {
     ...mapGetters('data', ['dataIdToImport']),
     ...mapGetters('editor', ['editorInModal', 'editorHasFocus', 'isShowingParamDocs', 'blockIdActive', 'blockSelections', 'blockDeletions']),
     ...mapGetters('editor', ['showingLineNumbers', 'editorSmallText']),
-    ...mapGetters('editor', ['autoCompleteListFromJupyter', 'wordList']),
+    ...mapGetters('editor', ['wordList']),
     ...mapGetters('editor', ['dragBlockId', 'dragStatus']),
     ...mapGetters('misc', ['searchTermInContextList', 'searchTermInCommandPopup', 'blockRunStatus']),
     ...mapGetters('misc', ['outputView', 'showingMentionList', 'showingContextList', 'contextListContext', 'showingNotification']),
