@@ -12,8 +12,11 @@ RUN npm config set "//registry.tiptap.dev/:_authToken" $NPM_TOKEN
 RUN yarn install
 
 # RUN rm ./.npmrc
+
 COPY ./ .
 RUN yarn run build-only
+
+RUN ls -lh /app/dist/*
 
 FROM nginx as production-stage
 RUN mkdir /app
