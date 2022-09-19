@@ -206,10 +206,10 @@ export default defineComponent({
   },
   async created() {
     // TODO - handle this more cleanly down the road
-    if (!this.isLoggedIn) {
-      this.$router.push({ path: '/login' });
-      return;
-    }
+    // if (!this.isLoggedIn) {
+    //   this.$router.push({ path: '/login' });
+    //   return;
+    // }
 
     if (this.isLoggedIn) {
       await pageLoaders.setupForLoggedInUser({ userData: this.userData });
@@ -246,9 +246,9 @@ export default defineComponent({
 
     // this.$store.dispatch('modernPages/constructPageMetaData', { pageId: this.pageId });
 
-    if (!helpers.isObjectNullOrEmpty(this.userData)) {
-      this.joinSocketRooms();
-    }
+    // if (!helpers.isObjectNullOrEmpty(this.userData)) {
+    //   this.joinSocketRooms();
+    // }
 
     if (this.pageObj) {
       if (this.pageObj?.properties?.title) {
