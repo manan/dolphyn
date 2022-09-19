@@ -87,62 +87,6 @@ export const handleCmdA = (vueContext, request) => {
   return;
 };
 
-// used to run code
-export const handleShiftEnter = async (vueContext, request) => {
-  if (!vueContext.permissions.code.edit) return;
-
-  const { keyCode, context, reprId, id } = request;
-
-  const { codeFirst, codeSecond, codeSelected, direction } = context;
-
-  // check if direction of shift enter is up
-  // it means run this cell and all above
-  if (direction === 'up') {
-    const idx = vueContext.blocks.indexOf(request.componentId);
-    if (idx === -1) return;
-    const selectedComponents = cloneDeep(vueContext.blocks.filter((x, i) => (i <= idx)));
-    await commandHandlers.runMultipleBlocks(vueContext, selectedComponents);
-    return;
-  }
-
-  // check if direction of shift enter is down
-  // it means run this cell and all below
-  if (direction === 'down') {
-    const idx = vueContext.blocks.indexOf(request.componentId);
-    if (idx === -1) return;
-    const selectedComponents = cloneDeep(vueContext.blocks.filter((x, i) => (i >= idx)));
-    await commandHandlers.runMultipleBlocks(vueContext, selectedComponents);
-    return;
-  }
-
-  // otherwise this is a regular shift enter
-  let codeToUse = codeFirst;
-  if (vueContext.showingSelectionMenu) {
-    codeToUse = codeSelected;
-  }
-  if (codeToUse.trim() === '' && !vueContext.blockSelections.some((x) => x)) {
-    vueContext.showNotification({
-      text: 'Can\'t run empty code',
-      hangTime: 2000,
-    });
-    return;
-  }
-
-  // check if components are selected - if yes, just call the routine that runs selected components
-  if (vueContext.blockSelections.some((x) => x)) {
-    const selectedComponents: string[] = [];
-    vueContext.blockSelections.forEach((c, i) => {
-      if (c) {
-        selectedComponents.push(vueContext.blocks[i]);
-      }
-    });
-    await commandHandlers.runMultipleBlocks(vueContext, selectedComponents);
-    return;
-  }
-
-  await componentHandlers.runComponent(vueContext, reprId, { codeFirst, codeSecond, codeToUse });
-};
-
 // escape is handled in many ways
 export const handleEscape = async (vueContext, request) => {
   if (vueContext.showingSlashHelper) {

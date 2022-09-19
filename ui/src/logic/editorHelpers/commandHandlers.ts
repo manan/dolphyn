@@ -96,42 +96,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
 export const runMultipleBlocks = async (context, blockList) => {
   context.runningMultipleBlocks = true;
   context.progress = 0;
-  // set all blocks to queued status
-  for (let i = 0; i < blockList.length; i += 1) {
-    context.$store.dispatch('misc/setBlockRunStatus', { id: blockList[i], status: 'queued' });
-  }
-
-  for (let i = 0; i < blockList.length; i += 1) {
-    context.showNotification({
-      text: `Running blocks: ${context.progress}% complete`,
-      // hangTime: 2000,
-      persistent: true,
-    });
-    const currBlock = blockList[i];
-    await componentHandlers.runComponent(context, currBlock, {});
-
-    // if block is still queued - it means it had nothign to run - so turn it to success
-    if (context.blockRunStatus[currBlock] === 'queued') {
-      context.$store.dispatch('misc/setBlockRunStatus', { id: currBlock, status: 'success' });
-    }
-
-    // if block status is in progress, keep waiting
-    while (context.blockRunStatus[currBlock] === 'inProgress') {
-      await helpers.sleep(100);
-    }
-
-    // if currBlock has error, dequeue all the remaining blocks and return
-    if (context.blockRunStatus[currBlock] === 'error') {
-      for (let j = i + 1; j < blockList.length; j += 1) {
-        context.$store.dispatch('misc/setBlockRunStatus', { id: blockList[j], status: null });
-      }
-      context.progress = 100;
-      context.hideNotification();
-      context.runningMultipleBlocks = false;
-      return;
-    }
-    context.progress = Math.ceil(((i + 1) / blockList.length) * 100);
-  }
   context.progress = 100;
   context.hideNotification();
   context.runningMultipleBlocks = false;

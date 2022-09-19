@@ -730,11 +730,6 @@ export default {
         return;
       }
 
-      if (keyCode === 'Shift-Enter') {
-        await keyHandlers.handleShiftEnter(this, request);
-        return;
-      }
-
       if (keyCode === 'Escape') {
         await keyHandlers.handleEscape(this, request);
         return;
