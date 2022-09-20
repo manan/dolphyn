@@ -258,20 +258,20 @@ export default defineComponent({
       await this.$store.dispatch('user/getUserData', window.localStorage.getItem('d_user_id'));
     }
 
-    if (!socketEditor.state.connected) {
-      socketEditor.connectWebSocket();
-    }
+    // if (!socketEditor.state.connected) {
+    //   socketEditor.connectWebSocket();
+    // }
 
     if (helpers.isObjectNullOrEmpty(this.userData)) return;
 
-    if (socketEditor.state.connected) {
-      if (this.userData.orgId != null) {
-        logger.log('joining socketEditor room');
-        const room = `org-${this.userData.orgId}`;
-        socketEditor.joinRoom(room, this.userData);
-      }
-    }
-    socketEditor.joinRoom(this.userData.userId, this.userData);
+    // if (socketEditor.state.connected) {
+    //   if (this.userData.orgId != null) {
+    //     logger.log('joining socketEditor room');
+    //     const room = `org-${this.userData.orgId}`;
+    //     socketEditor.joinRoom(room, this.userData);
+    //   }
+    // }
+    // socketEditor.joinRoom(this.userData.userId, this.userData);
 
     window.addEventListener('beforeunload', this.cleanupBeforeUnload);
 
