@@ -24,12 +24,6 @@ const getters = {
   currModalId: (statex) => statex.currModalId,
   showingContextList: (statex) => statex.showingContextList,
   contextListContext: (statex) => statex.contextListContext,
-  isModalWide: (statex, gettersx, rootState, rootGetters) => gettersx.isModalShowing && gettersx.isStickyMenuShowing,
-  isStickyMenuShowing: (statex, gettersx, rootState, rootGetters) => {
-    if (rootGetters['modernPages/pageType'](statex.currModalId) !== 'file') return false;
-    if (rootGetters['modernPages/stickyMenus'].length === 0) return false;
-    return true;
-  },
   isModalShowing: (statex, gettersx, rootState, rootGetters) => statex.currModalId != null,
   blockRunStatus: (statex) => statex.blockRunStatus,
   showingNotification: (statex) => statex.showingNotification,

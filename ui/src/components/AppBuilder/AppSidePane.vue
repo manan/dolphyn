@@ -4,7 +4,7 @@
     @mouseleave="mouseLeave()"
   >
     <div :style="verticalStyle" />
-    <div :style="marginStyle" />
+    <!-- <div :style="marginStyle" /> -->
     <div :style="paneStyle">
       <PaneMenu
         v-for='(menu, index) in stickyMenus.slice(0, 1)'
@@ -12,9 +12,10 @@
         :menu="menu"
         :index="index"
         :pageId="pageId"
+        :side="side"
       />
     </div>
-    <transition name="fade">
+    <!-- <transition name="fade">
       <div :style="minimizeSidebarButtonStyle">
         <Button
           :isGrey="true"
@@ -25,17 +26,15 @@
           @click.stop="minimizeSidebar()"
         />
       </div>
-    </transition>
+    </transition> -->
     <SidebarResizer
-      sidebarName="stickyMenu"
-      direction="left"
+      :sidebarName="sidebarName"
+      :direction="direction"
     />
   </div>
 </template>
 <script>
-import { mapGetters } from 'vuex';
-
-import Button from '@/components/Common/Button/Button.vue';
+// import Button from '@/components/Common/Button/Button.vue';
 import SidebarResizer from '@/components/Resizer/SidebarResizer.vue';
 import chevronsRightIcon from '@/assets/icons/icon-chevrons-right.svg';
 
@@ -43,15 +42,19 @@ import PaneMenu from './PaneMenu.vue';
 
 export default {
   name: 'AppSidePane',
-  inject: ['global'],
+  inject: ['layout'],
   props: {
     pageId: {
       type: String,
     },
+    side: {
+      type: String,
+      default: 'right',
+    },
   },
   components: {
     PaneMenu,
-    Button,
+    // Button,
     SidebarResizer,
   },
   data() {
@@ -75,10 +78,23 @@ export default {
     };
   },
   computed: {
+    sidebarName() {
+      return this.layout.getStickyMenuKeyName(this.side);
+    },
+    direction() {
+      if (this.side === 'left') return 'right';
+      return 'left';
+    },
+    stickyMenus() {
+      return this.layout.getStickyMenuItems(this.side);
+    },
     containerStyle() {
+      const borderRadiusKey = this.side === 'right' ? 'borderTopLeftRadius' : 'borderTopRightRadius';
       return {
         ...this.defaultContainerStyle,
-        width: `${this.global.state.stickyMenu.width}px`,
+        width: `${this.layout.getStickyMenuWidth(this.side)}px`,
+        borderTop: `1px solid ${this.appTheme.border}`,
+        [borderRadiusKey]: '6px',
       };
     },
     verticalStyle() {
@@ -120,7 +136,6 @@ export default {
         pointerEvents: 'auto',
       };
     },
-    ...mapGetters('modernPages', ['stickyMenus']),
   },
   methods: {
     mouseOver() {
@@ -130,7 +145,7 @@ export default {
       // this.hovering = false;
     },
     minimizeSidebar() {
-      this.$store.dispatch('modernPages/popStickyMenu');
+      this.layout.popStickyMenu(this.side);
     },
   },
 };

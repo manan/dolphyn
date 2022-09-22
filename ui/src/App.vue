@@ -20,6 +20,7 @@ import { nextTick, defineComponent } from 'vue';
 import { mapGetters } from 'vuex';
 
 import global from '@/global/global';
+import layout from '@/global/layout';
 import socketEditor from '@/global/socketEditor';
 import jwtActions from '@/global/magicAuth';
 
@@ -43,6 +44,7 @@ export default defineComponent({
     socketEditor,
     jwtActions,
     theme,
+    layout,
   },
   components: {
     TheOverlayContainer,
@@ -62,10 +64,6 @@ export default defineComponent({
     };
   },
   computed: {
-    sideBarShowing() {
-      // return this.showApp && this.isValidPage;
-      return false;
-    },
     accessToken() {
       return 'dolphyn_override';
     },
@@ -144,9 +142,6 @@ export default defineComponent({
       this.$store.dispatch('notifications/loadNotificationsFromWebSocket', notes);
       socketEditor.setNotificationsArrived(false);
     },
-    sideBarShowing(newVal) {
-      global.setSidebarIsClosed(!newVal);
-    },
     showingCodeBorder() {
       window.localStorage.setItem('d_code_border', this.showingCodeBorder);
     },
@@ -215,8 +210,6 @@ export default defineComponent({
     if (this.isAuthPath(this.$route.path)) return;
     const t1 = performance.now();
 
-    global.setSidebarIsClosed(!this.sideBarShowing);
-
     const t1b = performance.now();
     if (helpers.isObjectNullOrEmpty(this.userData)) {
       await this.$store.dispatch('user/getUserData', window.localStorage.getItem('d_user_id'));
@@ -237,7 +230,7 @@ export default defineComponent({
       stickyMenus = stickyMenus.split(',');
     }
     stickyMenus = stickyMenus.filter((x) => x != null && x !== '');
-    this.$store.dispatch('modernPages/setStickyMenus', stickyMenus.slice(0, 1));
+    // layout.setStickyMenus(stickyMenus.slice(0, 1));
 
     const t1d = performance.now();
     // await authFunctions.pullWorkspaceData(this, this.userData);

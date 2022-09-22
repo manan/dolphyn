@@ -70,6 +70,7 @@ export default {
   props: {
     vProps: Object,
   },
+  inject: ['layout'],
   emits: ['dblclick-on-schema-button'],
   data() {
     return {
@@ -336,7 +337,7 @@ export default {
       return result;
     },
     escapePressed() {
-      this.$store.dispatch('modernPages/popStickyMenu');
+      this.layout.popStickyMenu();
     },
     async addNewTable(variable) {
       const { keyPath = [] } = variable;

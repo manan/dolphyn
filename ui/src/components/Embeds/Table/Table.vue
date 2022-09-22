@@ -297,7 +297,7 @@ import * as tableMetadata from '@/logic/tableHelpers/tableMetadata';
 
 export default {
   name: 'Table',
-  inject: ['global'],
+  inject: ['global', 'layout'],
   components: {
     ValueButton,
     Button,
@@ -384,8 +384,8 @@ export default {
     ...mapGetters('codeEnv', ['varDataFrameList', 'varList']),
     ...mapGetters('editor', ['editorInModal']),
     ...mapGetters('user', ['userData']),
-    ...mapGetters('modernPages', ['currPage', 'pageObject', 'stickyMenus', 'allComponents', 'currPageId', 'configObject']),
-    ...mapGetters('misc', ['isModalWide', 'isModalShowing']),
+    ...mapGetters('modernPages', ['currPage', 'pageObject', 'allComponents', 'currPageId', 'configObject']),
+    ...mapGetters('misc', ['isModalShowing']),
     totalPages() {
       if (this.searchQuery.length > 0) {
         return Math.ceil((this.tableDataVisibleColumnsWithSearch(this.searchQuery, this.id).length - 1).toString() / this.rowsPerPage(this.id));
@@ -747,7 +747,7 @@ export default {
       return this.pageObject(this.parentId)?.pageType === 'file';
     },
     isStickyMenuShowing() {
-      return this.isParentPageFile && this.stickyMenus.length > 0 && !this.isModalShowing;
+      return this.layout.isStickyMenuShowing('right');
     },
     paddingForTable() {
       return `calc(calc(${this.widthForTable} - ${this.widthWithoutPadding})/2)`;
@@ -772,7 +772,7 @@ export default {
       }
 
       if (!this.isModalShowing && this.isStickyMenuShowing) {
-        width = `calc(${this.widthWithSidebar.width} - ${this.global.state.stickyMenu.width}px)`;
+        width = `calc(${this.widthWithSidebar.width} - ${this.layout.getStickyMenuWidth('right')}px)`;
       }
 
       if (this.isModalShowing && this.isStickyMenuShowing) {
@@ -917,7 +917,7 @@ export default {
       return tables;
     },
     isWideScreen() {
-      return this.global.state.isWideScreen;
+      return this.layout.state.isWideScreen;
     },
   },
   watch: {
@@ -1247,7 +1247,7 @@ export default {
       const query = this.queryBehindTable(this.id);
       const { source, sourceId, sourceConfig } = query;
       const row = await this.$store.dispatch('integrations/getObjectById', sourceId);
-      this.$store.dispatch('modernPages/pushStickyMenu', {
+      this.layout.pushStickyMenu({
         name: 'InsertListMenu',
         displayName: row.title,
         context: {
@@ -1878,12 +1878,11 @@ export default {
       this.$store.dispatch('editor/updateTableSelection', { id: this.id, selection: { from: { rowIndex: row, columnIndex: col, value: this.tableData[row][col] } } });
 
       if (!this.canShowStickyMenuOnClick(row, col)) {
-        // this.$store.dispatch('modernPages/popStickyMenu');
         return;
       }
 
       const result = this.getResponseForCompositeColumn(row, col);
-      this.$store.dispatch('modernPages/pushStickyMenu', {
+      this.layout.pushStickyMenu({
         name: 'InsertSchemaMenu',
         displayName: this.tableData[row][col],
         context: {
