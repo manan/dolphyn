@@ -278,7 +278,7 @@ export default {
       return '';
     },
     isWideScreen() {
-      return this.global.state.isWideScreen;
+      return this.layout.state.isWideScreen;
     },
     containerStyle() {
       return {

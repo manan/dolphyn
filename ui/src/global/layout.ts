@@ -1,0 +1,154 @@
+/* eslint-disable no-unneeded-ternary */
+/* eslint-disable func-names */
+import { reactive, readonly } from 'vue';
+
+const state = reactive({
+  leftStickyMenu: {
+    items: [],
+    width: (localStorage.getItem('d_leftStickyMenu_width') ?? '385') === 'null' ? '385' : (localStorage.getItem('d_leftStickyMenu_width') ?? '385'),
+  },
+  stickyMenu: {
+    items: [],
+    width: (localStorage.getItem('d_stickyMenu_width') ?? '385') === 'null' ? '385' : (localStorage.getItem('d_stickyMenu_width') ?? '385'),
+  },
+  stickyMenusKnowledge: {
+    Environment: {
+      name: 'Environment',
+      displayName: 'Environment',
+    },
+    VariableExplorer: {
+      name: 'VariableExplorer',
+      displayName: 'Variable explorer',
+    },
+    CommentHouse: {
+      name: 'CommentHouse',
+      displayName: 'Comments',
+    },
+    InsertListMenu: {
+      name: 'InsertListMenu',
+      displayName: 'InsertListMenu',
+    },
+    InsertSchemaMenu: {
+      name: 'InsertSchemaMenu',
+      displayName: 'InsertSchemaMenu',
+    },
+  },
+  isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
+  deviceCategoryConfig: {
+    mobile: {
+      breakpoint: 550,
+      maxWidth: 500,
+    },
+    tablet: {
+      breakpoint: 1100,
+      maxWidth: 900,
+    },
+    laptop: {
+      breakpoint: 1500,
+      maxWidth: 1200,
+    },
+    desktop: {
+      breakpoint: 1900,
+      maxWidth: 1500,
+    },
+  },
+  gridLevels: {
+    dense: {
+      mobile: 6,
+      tablet: 9,
+      laptop: 12,
+      desktop: 15,
+    },
+    normal: {
+      mobile: 4,
+      tablet: 6,
+      laptop: 10,
+      desktop: 12,
+    },
+    sparse: {
+      mobile: 3,
+      tablet: 4,
+      laptop: 8,
+      desktop: 10,
+    },
+  },
+});
+
+const getStickyMenuKeyName = (side = 'right') => {
+  let stickyMenuName = 'stickyMenu';
+  if (side === 'left') {
+    stickyMenuName = 'leftStickyMenu';
+  }
+  return stickyMenuName;
+};
+
+const isStickyMenuShowing = (side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  return state[stickyMenuName].items.length > 0;
+};
+
+const getStickyMenuWidth = (side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  return parseFloat(state[stickyMenuName].width);
+};
+
+const getTotalStickyMenuWidth = () => {
+  const rightWidth = isStickyMenuShowing('right') ? parseFloat(state.stickyMenu.width) : 0;
+  const leftWidth = isStickyMenuShowing('left') ? parseFloat(state.leftStickyMenu.width) : 0;
+  return rightWidth + leftWidth;
+};
+
+const widthWithStickyPanes = () => `calc(100vw - ${getTotalStickyMenuWidth()}px)`;
+
+const getStickyMenuItems = (side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  return state[stickyMenuName].items;
+};
+
+const updateSidebarWidth = (width, sidebarName) => {
+  state[sidebarName].width = width.toString();
+};
+
+const setGlobalProperty = (name, val) => {
+  state[name] = val;
+  if (name === 'isWideScreen') {
+    localStorage.setItem('d_is_wide_screen', val);
+  }
+};
+
+const pushStickyMenu = (menu, side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  state[stickyMenuName].items = [menu];
+  const itemNames = state[stickyMenuName].items.map((x) => x.name);
+  window.localStorage.setItem('d_sticky_menus', itemNames);
+};
+
+const popStickyMenu = (side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  state[stickyMenuName].items = [];
+  const itemNames = state[stickyMenuName].items.map((x) => x.name);
+  window.localStorage.setItem('d_sticky_menus', itemNames);
+};
+
+const setStickyMenus = (menuNames, side = 'right') => {
+  const stickyMenuName = getStickyMenuKeyName(side);
+  let menuList = menuNames.map((x) => state.stickyMenusKnowledge[x]);
+  menuList = menuList.filter((x) => x != null);
+  state[stickyMenuName].items = menuList;
+  window.localStorage.setItem('d_sticky_menus', menuNames);
+};
+
+export default {
+  state: readonly(state),
+  updateSidebarWidth,
+  setGlobalProperty,
+  pushStickyMenu,
+  popStickyMenu,
+  setStickyMenus,
+  isStickyMenuShowing,
+  getStickyMenuItems,
+  widthWithStickyPanes,
+  getTotalStickyMenuWidth,
+  getStickyMenuWidth,
+  getStickyMenuKeyName,
+};

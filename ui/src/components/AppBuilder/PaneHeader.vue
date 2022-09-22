@@ -75,7 +75,7 @@ export default {
       }
       return {
         display: 'flex',
-        margin: '12px',
+        margin: '6px 12px',
         justifyContent,
       };
     },

@@ -4,25 +4,37 @@
     <NotFound :error="error" v-if="isErrorPage" />
     <div v-if="isAppPage">
       <div :style="containerStyle" ref="app">
-        <AppHeader :pageId="pageId" />
+        <AppHeader :pageId="pageId"
+          :displayMode="displayMode"
+          :density="density"
+          @selected-display-mode="changeDisplayMode($event)"
+          @selected-density="changeDensity($event)"
+        />
         <div :style="innerContainerStyle">
+          <transition name="slide">
+            <AppSidePane :style="stickyStyleLeft"
+              :side="'left'" :pageId="pageId" v-if="isLeftStickyMenuShowing" />
+          </transition>
           <div ref="scroller" :style="scrollerStyle" id="scroller">
-            <AppEditor :pageId="pageId" />
+            <AppEditor :pageId="pageId" :displayMode="displayMode" :density="density"
+              :totalStickyMenuWidth="totalStickyMenuWidth" />
           </div>
+          <transition name="slide">
+            <AppSidePane :style="stickyStyleRight"
+              :side="'right'" :pageId="pageId" v-if="isRightStickyMenuShowing" />
+          </transition>
         </div>
       </div>
-      <transition name="slide">
-        <AppSidePane :style="stickyStyle" :pageId="pageId" v-if="isStickyMenuShowing" />
-      </transition>
     </div>
   </div>
 </template>
 
 <script>
 /* eslint-disable max-len */
+/* eslint-disable no-unused-vars */
 
 import { mapGetters } from 'vuex';
-import { defineAsyncComponent, defineComponent } from 'vue';
+import { defineAsyncComponent, defineComponent, ref } from 'vue';
 
 import * as helpers from '@/helpers/commonFunctions';
 import * as pageLoaders from '@/logic/pageLoad/loaders';
@@ -30,14 +42,13 @@ import * as pageLoaders from '@/logic/pageLoad/loaders';
 import AppSidePane from '@/components/AppBuilder/AppSidePane.vue';
 
 const AppHeader = defineAsyncComponent(() => import('@/components/AppBuilder/AppHeader.vue'));
-// const AppSidePane = defineAsyncComponent(() => import('@/components/AppBuilder/AppSidePane.vue'));
 const AppEditor = defineAsyncComponent(() => import('@/components/AppBuilder/AppEditor.vue'));
 const NotFound = defineAsyncComponent(() => import('@/views/NotFound.vue'));
 const Blank = defineAsyncComponent(() => import('@/views/Blank.vue'));
 
 export default defineComponent({
   name: 'AppBuilder',
-  inject: ['global', 'jwtActions', 'socketEditor'],
+  inject: ['global', 'jwtActions', 'socketEditor', 'layout'],
   components: {
     NotFound,
     AppHeader,
@@ -47,6 +58,8 @@ export default defineComponent({
   },
   data() {
     return {
+      displayMode: 'desktop',
+      density: 'normal',
       pageObj: null,
       vObj: null,
       respStatus: null,
@@ -62,7 +75,6 @@ export default defineComponent({
         display: 'flex',
         flexDirection: 'column',
         height: '100vh',
-        // width: '100%',
         flex: '1',
         maxWidth: '100%',
         maxHeight: '100%',
@@ -82,7 +94,6 @@ export default defineComponent({
       },
       innerContainerStyleDefault: {
         display: 'flex',
-        overflow: 'hidden auto',
         marginRight: '0px',
         marginBottom: '0px',
         flexGrow: '1',
@@ -129,11 +140,7 @@ export default defineComponent({
       }
 
       const { screen } = window;
-      let width = screen.width - this.global.state.sidebar.width;
-
-      if (this.global.state.sidebar.isClosed) {
-        width = screen.width;
-      }
+      const { width } = screen;
 
       return {
         ...this.defaultFrameStyle,
@@ -141,18 +148,24 @@ export default defineComponent({
         width: `${width}px`,
       };
     },
-    stickyStyle() {
+    stickyStyleRight() {
       return {
         flexGrow: '0',
         flexShrink: '0',
-        // zIndex: '102',
         borderLeft: `1px solid ${this.appTheme.border}`,
-        alignSelf: 'flex-end',
-        position: 'absolute',
-        right: '0px',
-        top: '0px',
-        height: '100vh',
-        width: `${this.global.state.stickyMenu.width}px`,
+        height: '100%',
+        width: `${this.layout.getStickyMenuWidth('right')}px`,
+        position: 'relative',
+      };
+    },
+    stickyStyleLeft() {
+      return {
+        flexGrow: '0',
+        flexShrink: '0',
+        borderRight: `1px solid ${this.appTheme.border}`,
+        height: '100%',
+        width: `${this.layout.getStickyMenuWidth('left')}px`,
+        position: 'relative',
       };
     },
     containerStyle() {
@@ -162,15 +175,9 @@ export default defineComponent({
       };
     },
     innerContainerStyle() {
-      let { width } = this.widthWithSidebar;
-      if (this.isStickyMenuShowing) {
-        width = `calc(${this.widthWithSidebar.width} - ${this.global.state.stickyMenu.width}px)`;
-      }
-
       return {
         ...this.innerContainerStyleDefault,
-        // ...this.widthWithSidebar,
-        width,
+        width: '100%',
       };
     },
     scrollerStyle() {
@@ -179,13 +186,19 @@ export default defineComponent({
         paddingBottom: '80px',
       };
     },
+    totalStickyMenuWidth() {
+      return this.layout.getTotalStickyMenuWidth();
+    },
     isLoggedIn() {
       return this.jwtActions.isLoggedIn();
     },
-    isStickyMenuShowing() {
-      return this.stickyMenus.length > 0;
+    isRightStickyMenuShowing() {
+      return this.layout.isStickyMenuShowing('right');
     },
-    ...mapGetters('modernPages', ['pageObject', 'stickyMenus']),
+    isLeftStickyMenuShowing() {
+      return this.layout.isStickyMenuShowing('left');
+    },
+    ...mapGetters('modernPages', ['pageObject']),
   },
   methods: {
     async handleAnonymousUser() {
@@ -203,14 +216,14 @@ export default defineComponent({
       const room = `org-${this.userData.orgId}`;
       this.socketEditor.joinRoom(room, this.userData);
     },
+    changeDisplayMode(mode) {
+      this.displayMode = mode;
+    },
+    changeDensity(den) {
+      this.density = den;
+    },
   },
   async created() {
-    // TODO - handle this more cleanly down the road
-    // if (!this.isLoggedIn) {
-    //   this.$router.push({ path: '/login' });
-    //   return;
-    // }
-
     if (this.isLoggedIn) {
       await pageLoaders.setupForLoggedInUser({ userData: this.userData });
     }

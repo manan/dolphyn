@@ -23,17 +23,8 @@ const state = reactive({
   notAllowed: false,
   optionForSelectComponent: {},
   tableMenuShowing: false,
-  sidebar: {
-    hovering: false,
-    isClosed: false,
-    width: (localStorage.getItem('d_sidebar_width') ?? '280') === 'null' ? '280' : (localStorage.getItem('d_sidebar_width') ?? '280'),
-  },
-  stickyMenu: {
-    width: (localStorage.getItem('d_stickyMenu_width') ?? '385') === 'null' ? '385' : (localStorage.getItem('d_stickyMenu_width') ?? '385'),
-  },
   corePageRendered: false,
   showingPopup: false,
-  isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
 });
 
 const set = function (val) {
@@ -101,14 +92,6 @@ const goRouteChange = (val) => {
   router.go(val);
 };
 
-const hoveringOverSidebar = (isHovering) => {
-  state.sidebar.hovering = isHovering;
-};
-
-const setSidebarIsClosed = (isClosed) => {
-  state.sidebar.isClosed = isClosed;
-};
-
 const setCorePageRendered = (val) => {
   state.corePageRendered = val;
 };
@@ -117,15 +100,8 @@ const setShowingPopup = (val) => {
   state.showingPopup = val;
 };
 
-const updateSidebarWidth = (width, sidebarName) => {
-  state[sidebarName].width = width.toString();
-};
-
 const setGlobalProperty = (name, val) => {
   state[name] = val;
-  if (name === 'isWideScreen') {
-    localStorage.setItem('d_is_wide_screen', val);
-  }
 };
 
 export default {
@@ -143,11 +119,8 @@ export default {
   setSelectedOption,
   setTableMenuShowing,
   forceRouteChange,
-  hoveringOverSidebar,
-  setSidebarIsClosed,
   setCorePageRendered,
   goRouteChange,
   setShowingPopup,
-  updateSidebarWidth,
   setGlobalProperty,
 };

@@ -214,7 +214,7 @@ import * as tableMetadata from '@/logic/tableHelpers/tableMetadata';
 
 export default {
   name: 'Table',
-  inject: ['global'],
+  inject: ['global', 'layout'],
   components: {
     Button,
     // LoaderCircle,
@@ -286,8 +286,8 @@ export default {
     ...mapGetters('codeEnv', ['varDataFrameList', 'varList']),
     ...mapGetters('editor', ['editorInModal']),
     ...mapGetters('user', ['userData']),
-    ...mapGetters('modernPages', ['currPage', 'pageObject', 'stickyMenus', 'allComponents', 'currPageId', 'configObject']),
-    ...mapGetters('misc', ['isModalWide', 'isModalShowing']),
+    ...mapGetters('modernPages', ['currPage', 'pageObject', 'allComponents', 'currPageId', 'configObject']),
+    ...mapGetters('misc', ['isModalShowing']),
     totalPages() {
       return 10;
     },
@@ -613,7 +613,7 @@ export default {
       return this.pageObject(this.id, this.runId)?.parentId;
     },
     isStickyMenuShowing() {
-      return this.stickyMenus.length > 0;
+      return this.layout.isStickyMenuShowing('right');
     },
     paddingForTable() {
       return `calc(calc(${this.widthForTable} - ${this.widthWithoutPadding})/2)`;
@@ -638,7 +638,7 @@ export default {
       }
 
       if (!this.isModalShowing && this.isStickyMenuShowing) {
-        width = `calc(${this.widthWithSidebar.width} - ${this.global.state.stickyMenu.width}px)`;
+        width = `calc(${this.widthWithSidebar.width} - ${this.layout.getStickyMenuWidth('right')}px)`;
       }
 
       if (this.isModalShowing && this.isStickyMenuShowing) {
@@ -783,7 +783,7 @@ export default {
       return tables;
     },
     isWideScreen() {
-      return this.global.state.isWideScreen;
+      return this.layout.state.isWideScreen;
     },
   },
   watch: {

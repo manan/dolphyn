@@ -45,7 +45,7 @@ import forwardIcon from '@/assets/icons/icon-chevron-right.svg';
 export default {
   name: 'MenuButtonForInsert',
   emits: ['did-mouse-hover', 'focus'],
-  inject: ['global'],
+  inject: ['layout'],
   components: {
     Button,
   },
@@ -156,7 +156,7 @@ export default {
     textContainerStyle() {
       return {
         ...this.defaultTextContainerStyle,
-        maxWidth: `${this.global.state.stickyMenu.width}px`,
+        maxWidth: `${this.layout.getStickyMenuWidth('right')}px`,
       };
     },
     subtitleStyle() {
