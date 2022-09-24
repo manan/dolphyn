@@ -27,6 +27,9 @@
           </Button>
         </div>
       </transition>
+      <GenericBlock :pageId="'abc'" :translateX="60" :translateY="300" />
+      <GenericBlock :pageId="'abc'" :translateX="200" :translateY="300" />
+      <GenericBlock :pageId="'abc'" :translateX="400" :translateY="300" />
     </div>
   </div>
 </template>
@@ -44,6 +47,8 @@ import * as commandWindow from '@/utilities/commandWindow';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
+
+import GenericBlock from './GenericBlock.vue';
 
 export default {
   setup(props) {
@@ -85,6 +90,7 @@ export default {
   },
   components: {
     Button,
+    GenericBlock,
   },
   emits: ['clicked-grid-cell'],
   directives: {
