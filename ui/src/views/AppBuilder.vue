@@ -32,12 +32,15 @@
 <script>
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
+/* eslint-disable object-curly-newline */
 
 import { mapGetters } from 'vuex';
-import { defineAsyncComponent, defineComponent, ref } from 'vue';
+import { defineAsyncComponent, defineComponent, ref, provide } from 'vue';
 
 import * as helpers from '@/helpers/commonFunctions';
 import * as pageLoaders from '@/logic/pageLoad/loaders';
+
+import { useScroll, useEventListener } from '@vueuse/core';
 
 import AppSidePane from '@/components/AppBuilder/AppSidePane.vue';
 
@@ -47,6 +50,18 @@ const NotFound = defineAsyncComponent(() => import('@/views/NotFound.vue'));
 const Blank = defineAsyncComponent(() => import('@/views/Blank.vue'));
 
 export default defineComponent({
+  setup() {
+    const scroller = ref(null);
+    const { x, y } = useScroll(scroller);
+    const update = () => {
+      const scrollResult = useScroll(scroller);
+      x.value = scrollResult.x.value;
+      y.value = scrollResult.y.value;
+    };
+    useEventListener(scroller, 'resize', { passive: true });
+    provide('scrollPositionY', y);
+    return { x, y, scroller };
+  },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],
   components: {
@@ -183,6 +198,7 @@ export default defineComponent({
     scrollerStyle() {
       return {
         ...this.defaultScrollerStyle,
+        paddingTop: '20px',
         paddingBottom: '80px',
       };
     },

@@ -4,7 +4,8 @@
     @mouseover="mouseOver()"
     @mouseleave="mouseLeave()"
     @mousedown="mouseDown()"
-    @mouseup="mouseUp()"
+    @click="mouseUp()"
+    v-click-outside="mouseUp"
     role="button"
   >
     <slot name="left">
@@ -35,7 +36,7 @@
 
 <script>
 /* eslint-disable max-len */
-
+import * as directives from '@/helpers/directives';
 import Icon from '@/components/Common/Icon.vue';
 
 // isHarmful, isHelpful, isSmall, isLarge, isExtraLarge, isBlue, isSelected, isHovering (highlighting)
@@ -47,6 +48,9 @@ export default {
   name: 'Button',
   components: {
     Icon,
+  },
+  directives: {
+    'click-outside': directives.clickOutside,
   },
   props: {
     title: {
