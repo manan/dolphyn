@@ -47,10 +47,6 @@ export const dispatchCommands = async (context, currCommand, fromId, isFromIdEmp
     await commands.connectData(context, currCommand);
   }
 
-  if (commandWindow.seedBlockCommands.includes(currCommand)) {
-    commands.addSeedCodeBlock(context, currCommand);
-  }
-
   if (currCommand === 'runSelection') {
     selection.hideSelectionMenu(context);
     await nextTick();

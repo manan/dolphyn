@@ -3,7 +3,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
 /* eslint-disable import/prefer-default-export */
-import { useWindowSize, useEventListener } from '@vueuse/core';
+import { useWindowSize, useEventListener, usePointer, useScroll, useElementBounding } from '@vueuse/core';
 import { ref, type Ref, watch, watchEffect } from 'vue';
 
 import layout from '@/global/layout';
@@ -61,23 +61,42 @@ interface gridSetting {
 }
 
 export const useGridSetting = ({ density, margin = 20, displayMode, totalStickyMenuWidth }: gridSetting) => {
-  displayMode = ref(displayMode);
-  density = ref(density);
-  totalStickyMenuWidth = ref(totalStickyMenuWidth);
+  const refDisplayMode = ref(displayMode);
+  const refDensity = ref(density);
+  const refTotalStickyMenuWidth = ref(totalStickyMenuWidth);
 
   const gridCount = ref(0);
   const columnWidth = ref(0);
 
-  const settings = layout.state.gridLevels[density.value];
-  const { category, maxWidth } = useMaxAppWidth({ margin, displayMode: displayMode.value });
+  const settings = layout.state.gridLevels[refDensity.value];
+  const { category, maxWidth } = useMaxAppWidth({ margin, displayMode: refDisplayMode.value });
 
   const update = () => {
     gridCount.value = settings[category.value];
     columnWidth.value = maxWidth.value / gridCount.value;
-    // console.log(`gridCount is ${gridCount.value}, category is ${category.value}, displayMode is ${displayMode.value}`);
+    // console.log(`gridCount is ${gridCount.value}, category is ${category.value}, displayMode is ${refDisplayMode.value}`);
   };
 
   update();
   useEventListener('resize', update, { passive: true });
   return { gridCount, columnWidth, maxWidth };
+};
+
+export const usePointerWithinElement = (el) => {
+  const elementResult = useElementBounding(el);
+  const pointerResult = usePointer();
+  const scrollResult = useScroll(el);
+  const x = ref(0);
+  const y = ref(0);
+
+  const update = () => {
+    x.value = pointerResult.x.value - elementResult.x.value + scrollResult.x.value;
+    y.value = pointerResult.y.value - elementResult.y.value + scrollResult.y.value;
+  };
+
+  useEventListener(el, 'pointerdown', update, { passive: true });
+  useEventListener(el, 'pointermove', update, { passive: true });
+  useEventListener(el, 'pointerleave', update, { passive: true });
+  useEventListener(el, 'scroll', update, { passive: true });
+  return { x, y };
 };

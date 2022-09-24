@@ -203,34 +203,6 @@ export const getters = {
   }),
   configObject: (statex) => ((id) => statex.allPages[id]?.properties?.config ?? {}),
   configArray: (statex, gettersx) => ((id) => {
-    if (commandWindow.seedBlockCommands.includes(id)) {
-      const idx = commandWindow.seedBlockCommands.indexOf(id);
-      let temp = [
-        {
-          key: {
-            name: 'Description',
-          },
-          value: commandWindow.seedBlockInfo[idx].description,
-        },
-      ];
-      let params = blocks.seedCodeBlocks[id].bookmarks.map((b) => ({
-        key: {
-          name: b.text,
-        },
-        value: b.info,
-        type: b.type,
-      }));
-      params = params.filter((x) => x.value != null);
-      const keyNames: string[] = [];
-      const uniqueParams: any[] = [];
-      params.forEach((p) => {
-        if (keyNames.includes(p.key.name)) return;
-        uniqueParams.push(p);
-        keyNames.push(p.key.name);
-      });
-      temp = [...temp, ...uniqueParams];
-      return temp;
-    }
     if (statex.allPages[id] == null) return [];
     return gettersx.configObject(id)?.props ?? pageConfigFunctions.PAGE_CONFIG_DEFAULT(statex.allPages[id].pageType);
   }),

@@ -54,22 +54,22 @@ const state = reactive({
   },
   gridLevels: {
     dense: {
-      mobile: 6,
-      tablet: 9,
-      laptop: 12,
-      desktop: 15,
+      mobile: 25,
+      tablet: 40,
+      laptop: 60,
+      desktop: 75,
     },
     normal: {
-      mobile: 4,
-      tablet: 6,
-      laptop: 10,
-      desktop: 12,
+      mobile: 20,
+      tablet: 30,
+      laptop: 50,
+      desktop: 60,
     },
     sparse: {
-      mobile: 3,
-      tablet: 4,
-      laptop: 8,
-      desktop: 10,
+      mobile: 10,
+      tablet: 20,
+      laptop: 30,
+      desktop: 40,
     },
   },
 });
@@ -89,7 +89,7 @@ const isStickyMenuShowing = (side = 'right') => {
 
 const getStickyMenuWidth = (side = 'right') => {
   const stickyMenuName = getStickyMenuKeyName(side);
-  return parseFloat(state[stickyMenuName].width);
+  return isStickyMenuShowing(side) ? parseFloat(state[stickyMenuName].width) : 0;
 };
 
 const getTotalStickyMenuWidth = () => {

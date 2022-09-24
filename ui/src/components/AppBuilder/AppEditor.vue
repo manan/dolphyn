@@ -1,21 +1,32 @@
 <template>
-  <div :style="containerStyle" ref="el">
-    <div :style="innerContainerStyle">
-      <div v-for="count, index in (new Array(gridCount))" :key="index"
-        :style="getGridRowStyle(index)">
-        <div v-for="innerCount, innerIndex in (new Array(gridCount))" :key="innerIndex"
-          :style="getGridColumnStyle(innerIndex)">
-          <!-- <Button
-            :leftIcon="{ icon: plusIcon, iconSize: 24, isSecondary: true }"
-            :title="`${gridCount}`"
-            :style="getGridButtonStyle(index, innerIndex)"
-          /> -->
-          <Button
-            :title="`${gridCount}`"
-            :style="getGridButtonStyle(index, innerIndex)"
-          />
-        </div>
+  <div
+    :style="containerStyle"
+    ref="el"
+    v-click-outside="() => { showComponentMenu = false; } "
+    @mouseleave="showSelectionBox = false"
+    @mouseover="showSelectionBox = true"
+  >
+    <div :style="innerContainerStyle" ref="innerEl">
+      <div :style="gridContainterStyle" @click.stop="handleClickedGridCell(gridX, gridY)">
+        <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
+        :style="yAxisStyle(columnIndex)"></div>
+        <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
+        :style="xAxisStyle(rowIndex)"></div>
       </div>
+      <div :style="selectionBoxStyle" v-show="showSelectionBox"></div>
+      <transition name="slide">
+        <div v-if="showComponentMenu" :style="componentMenuWrapperStyle">
+          <Button
+            :leftIcon="{
+              icon: command.icon,
+              iconSize: `${menuButtonWrapperConfig.height / 2}px`,
+            }"
+            :style="menuButtonStyle"
+            :className="'macIcon'"
+            v-for="command in commands" :key="command">
+          </Button>
+        </div>
+      </transition>
     </div>
   </div>
 </template>
@@ -24,15 +35,21 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-import { computed, watch, watchEffect, ref } from 'vue';
-import { useElementSize } from '@vueuse/core';
+import { computed, watch, watchEffect, ref, onMounted, reactive, inject } from 'vue';
+import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
-import { useWindowCategory, useMaxAppWidth, useGridSetting } from '@/composables/styles';
+import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
+import * as directives from '@/helpers/directives';
+import * as commandWindow from '@/utilities/commandWindow';
+
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
 
 export default {
   setup(props) {
+    const el = ref(null);
+    const { x, y } = usePointerWithinElement(el);
+    const scrollPositionY = inject('scrollPositionY');
     const { gridCount, columnWidth, maxWidth } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
 
     const update = () => {
@@ -42,10 +59,15 @@ export default {
       columnWidth.value = gridSettingResult.columnWidth.value;
     };
 
-    watchEffect(update);
+    watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon };
+    const gridY = computed(() => Math.floor((y.value + scrollPositionY.value) / columnWidth.value));
+    const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
+    const yWithScroll = computed(() => y.value + scrollPositionY.value);
+
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll };
   },
+  inject: ['layout'],
   props: {
     pageId: {
       type: String,
@@ -64,6 +86,17 @@ export default {
   components: {
     Button,
   },
+  emits: ['clicked-grid-cell'],
+  directives: {
+    'click-outside': directives.clickOutside,
+  },
+  data() {
+    return {
+      showComponentMenu: false,
+      showSelectionBox: false,
+      componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
+    };
+  },
   computed: {
     containerStyle() {
       return {
@@ -72,6 +105,7 @@ export default {
         borderRadius: '6px',
         width: '100%',
         maxWidth: `${this.maxWidth}px`,
+        // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
       };
     },
     innerContainerStyle() {
@@ -80,7 +114,70 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
+        minHeight: `${this.maxWidth}px`,
       };
+    },
+    gridContainterStyle() {
+      return {
+        position: 'absolute',
+        height: '100%',
+        width: '100%',
+        display: 'block',
+      };
+    },
+    selectionBoxStyle() {
+      const result = {
+        position: 'absolute',
+        transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
+        border: `1px solid ${this.appTheme.primaryColor}`,
+        padding: `${this.columnWidth / 2 - 0.5}px`,
+        pointerEvents: 'none',
+      };
+      if (this.gridX === this.gridCount - 1) {
+        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+      }
+      return result;
+    },
+    componentMenuWrapperStyle() {
+      return {
+        // position: 'absolute',
+        // left: `${componentMenuPosition.x}px`,
+        // top: `${componentMenuPosition.y}px`,
+        position: 'fixed',
+        bottom: '8px',
+        left: `${this.layout.getStickyMenuWidth('left')}px`,
+        right: `${this.layout.getStickyMenuWidth('right')}px`,
+        width: `${this.menuButtonWrapperConfig.width}px`,
+        height: `${this.menuButtonWrapperConfig.height}px`,
+        display: 'flex',
+        margin: 'auto',
+        alignItems: 'stretch',
+        gap: `${this.menuButtonWrapperConfig.gap}px`,
+        background: this.appTheme.hoverBackground,
+      };
+    },
+    primaryColor() {
+      return this.appTheme.primaryColor;
+    },
+    menuButtonStyle() {
+      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
+    },
+    menuButtonWrapperConfig() {
+      const height = 48;
+      const gap = 8;
+      const numButtons = this.commands.length;
+      return {
+        height,
+        width: numButtons * height + gap * (numButtons - 1),
+        gap,
+      };
+    },
+    commands() {
+      return [
+        ...commandWindow.basics.subcommands,
+        ...commandWindow.textBlocks.subcommands,
+        ...commandWindow.inputBlocks.subcommands,
+      ];
     },
   },
   methods: {
@@ -116,6 +213,46 @@ export default {
         borderBottomRightRadius: isBottomRightCorner ? '6px' : '0px',
       };
     },
+    handleClickedGridCell(rowIndex, columnIndex) {
+      this.$emit('clicked-grid-cell', { rowIndex, columnIndex });
+      if (rowIndex === this.componentMenuPosition.gridX && columnIndex === this.componentMenuPosition.gridY) {
+        this.showComponentMenu = !this.showComponentMenu;
+      } else {
+        this.showComponentMenu = true;
+      }
+      this.componentMenuPosition.x = this.x;
+      this.componentMenuPosition.y = this.yWithScroll;
+      this.componentMenuPosition.gridX = rowIndex;
+      this.componentMenuPosition.gridY = columnIndex;
+    },
+    yAxisStyle(columnIndex) {
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        background: this.appTheme.border,
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '1px',
+        position: 'absolute',
+      };
+      if (columnIndex === 0) {
+        result.display = 'none';
+      }
+      return result;
+    },
+    xAxisStyle(rowIndex) {
+      const dist = this.columnWidth * rowIndex;
+      const result = {
+        background: this.appTheme.border,
+        width: '100%',
+        transform: `translateY(${dist}px)`,
+        height: '1px',
+        position: 'absolute',
+      };
+      if (rowIndex === 0) {
+        result.display = 'none';
+      }
+      return result;
+    },
   },
 };
 
@@ -129,4 +266,13 @@ export default {
   position: absolute;
   width: 100%;
 }
+
+.macIcon:hover {
+  transform: scale(1.2) translateY(-10px);
+}
+
+.macIcon {
+  transition: transform 200ms !important;
+}
+
 </style>
