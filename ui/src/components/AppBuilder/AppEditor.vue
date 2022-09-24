@@ -63,9 +63,6 @@ export default {
     const el = ref(null);
     const { x, y } = usePointerWithinElement(el);
 
-    const innerEl = ref(null);
-    const editorBoundingRect = useElementBounding(innerEl);
-
     const scrollPositionY = inject('scrollPositionY');
     const { gridCount, columnWidth, maxWidth } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
 
@@ -88,7 +85,7 @@ export default {
       preventDefault: true,
     });
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, target, draggableResult, editorBoundingRect };
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, target, draggableResult };
   },
   inject: ['layout'],
   props: {
