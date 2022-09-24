@@ -143,6 +143,7 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
   const position = ref<Position>(resolveUnref(options.initialValue) ?? { x: 0, y: 0 })
   const pressedDelta = ref<Position>()
   const startRect = { x: 0, y: 0 };
+  let initialValue = resolveUnref(options.initialValue);
 
   const filterEvent = (e: PointerEvent) => {
     if (options.pointerTypes)
@@ -180,8 +181,8 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
     if (!pressedDelta.value)
       return
     position.value = {
-      x: e.pageX - pressedDelta.value.x - startRect.x + resolveUnref(options.initialValue).x,
-      y: e.pageY - pressedDelta.value.y - startRect.y + resolveUnref(options.initialValue).y,
+      x: e.pageX - pressedDelta.value.x - startRect.x + initialValue.x,
+      y: e.pageY - pressedDelta.value.y - startRect.y + initialValue.y,
     }
     // console.log(e.pageX, pressedDelta.value.x, e.pageY, pressedDelta.value.y, position.value);
     // console.log(options.initialValue);
@@ -192,6 +193,7 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
   const end = (e: PointerEvent) => {
     if (!filterEvent(e)) return
     if (!pressedDelta.value) return
+    initialValue = position.value;
     pressedDelta.value = undefined
     options.onEnd?.(position.value, e);
     handleEvent(e);
