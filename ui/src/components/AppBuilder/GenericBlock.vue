@@ -35,12 +35,27 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
+import { ref, computed } from 'vue';
+import { useDraggable } from '@/composables/draggable';
+import { useBlockStore } from '@/store/blockStore';
+
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
 
 export default {
-  setup() {
-    return {};
+  setup(props) {
+    const blockStore = useBlockStore();
+
+    const target = ref(null);
+    const draggableResult = useDraggable(target, {
+      initialValue: blockStore.translate(props.pageId),
+      preventDefault: true,
+    });
+
+    const translateX = computed(() => blockStore.translate(props.pageId).x);
+    const translateY = computed(() => blockStore.translate(props.pageId).y);
+
+    return { blockStore, draggableResult, target };
   },
   props: {
     pageId: {
@@ -49,14 +64,6 @@ export default {
     blockSelected: {
       type: Boolean,
       default: false,
-    },
-    translateX: {
-      type: Number,
-      default: 0,
-    },
-    translateY: {
-      type: Number,
-      default: 0,
     },
   },
   data() {
@@ -74,7 +81,7 @@ export default {
         width: '100px',
         height: '40px',
         position: 'absolute',
-        transform: `translate3d(${this.translateX}px, ${this.translateY}px, 0px)`,
+        transform: `translate3d(${this.draggableResult.x.value}px, ${this.draggableResult.y.value}px, 0px)`,
         display: 'flex',
         padding: '8px',
         justifyContent: 'center',

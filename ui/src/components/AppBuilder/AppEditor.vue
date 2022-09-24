@@ -27,15 +27,9 @@
           </Button>
         </div>
       </transition>
-      <div ref="target">
-        <GenericBlock
-          :pageId="'abc'"
-          :translateX="draggableResult.x.value"
-          :translateY="draggableResult.y.value"
-        />
-      </div>
-      <GenericBlock :pageId="'abc'" :translateX="200" :translateY="300" />
-      <GenericBlock :pageId="'abc'" :translateX="400" :translateY="300" />
+      <GenericBlock :pageId="'abc'" />
+      <GenericBlock :pageId="'def'" />
+      <GenericBlock :pageId="'ghi'" />
     </div>
   </div>
 </template>
@@ -79,13 +73,7 @@ export default {
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
     const yWithScroll = computed(() => y.value + scrollPositionY.value);
 
-    const target = ref(null);
-    const draggableResult = useDraggable(target, {
-      initialValue: { x: 60, y: 300 },
-      preventDefault: true,
-    });
-
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, target, draggableResult };
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll };
   },
   inject: ['layout'],
   props: {
