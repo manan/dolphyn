@@ -21,7 +21,8 @@
         :title="'my block'"
         :purpose="'primary'"
         :size="'small'"
-        :style="{ height: '20px', padding: '0px 4px 0px 0px', borderRadius: 0, gap: '2px' }"
+        :style="{ height: '20px', padding: '0px 4px 0px 0px', borderRadius: 0, gap: '2px',
+          cursor: 'move' }"
       />
     </div>
 
