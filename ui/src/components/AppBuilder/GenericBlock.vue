@@ -12,12 +12,17 @@
       v-if="isActive"
       class="ghost-hide"
     >
-      <Grab
-        @mousedown.stop="grabMouseDown"
-        @click.stop="contextMenu($event)"
-        :style="{ height: '20px !important' }"
+      <Button
+        :leftIcon="{
+          icon: grabIcon,
+          isSecondary: true,
+          iconSize: 12,
+        }"
+        :title="'my block'"
+        :purpose="'primary'"
+        :size="'small'"
+        :style="{ height: '20px', padding: '0px 4px 0px 0px', borderRadius: 0, gap: '2px' }"
       />
-      <div>my block</div>
     </div>
 
     <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
@@ -29,7 +34,9 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-import Grab from '@/components/Common/Grab.vue';
+// import Grab from '@/components/Common/Grab.vue';
+import Button from '@/components/Common/Button/Button.vue';
+import grabIcon from '@/assets/icons/icon-grab.svg';
 
 export default {
   setup() {
@@ -55,10 +62,12 @@ export default {
   data() {
     return {
       hovering: false,
+      grabIcon,
     };
   },
   components: {
-    Grab,
+    // Grab,
+    Button,
   },
   computed: {
     containerStyle() {
@@ -89,7 +98,7 @@ export default {
         top: '0px',
         left: '-1px',
         alignItems: 'center',
-        paddingRight: '4px',
+        cursor: 'move',
       };
     },
     isActive() {
