@@ -35,7 +35,6 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-// import Grab from '@/components/Common/Grab.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
 
@@ -67,7 +66,6 @@ export default {
     };
   },
   components: {
-    // Grab,
     Button,
   },
   computed: {
