@@ -27,7 +27,13 @@
           </Button>
         </div>
       </transition>
-      <GenericBlock :pageId="'abc'" :translateX="60" :translateY="300" />
+      <div ref="target">
+        <GenericBlock
+          :pageId="'abc'"
+          :translateX="draggableResult.x.value"
+          :translateY="draggableResult.y.value"
+        />
+      </div>
       <GenericBlock :pageId="'abc'" :translateX="200" :translateY="300" />
       <GenericBlock :pageId="'abc'" :translateX="400" :translateY="300" />
     </div>
@@ -42,6 +48,8 @@ import { computed, watch, watchEffect, ref, onMounted, reactive, inject } from '
 import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
 import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
+import { useDraggable } from '@/composables/draggable';
+
 import * as directives from '@/helpers/directives';
 import * as commandWindow from '@/utilities/commandWindow';
 
@@ -54,6 +62,10 @@ export default {
   setup(props) {
     const el = ref(null);
     const { x, y } = usePointerWithinElement(el);
+
+    const innerEl = ref(null);
+    const editorBoundingRect = useElementBounding(innerEl);
+
     const scrollPositionY = inject('scrollPositionY');
     const { gridCount, columnWidth, maxWidth } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
 
@@ -70,7 +82,13 @@ export default {
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
     const yWithScroll = computed(() => y.value + scrollPositionY.value);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll };
+    const target = ref(null);
+    const draggableResult = useDraggable(target, {
+      initialValue: { x: 60, y: 300 },
+      preventDefault: true,
+    });
+
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, target, draggableResult, editorBoundingRect };
   },
   inject: ['layout'],
   props: {
