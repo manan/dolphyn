@@ -3,8 +3,8 @@
     :style="containerStyle"
     ref="el"
     v-click-outside="() => { showComponentMenu = false; } "
-    @mouseleave="showSelectionBox = false"
-    @mouseover="showSelectionBox = true"
+    @mouseleave="mouseLeaveEditor"
+    @mouseover="mouseOverEditor"
   >
     <div :style="innerContainerStyle" ref="innerEl">
       <div :style="gridContainterStyle" @click.stop="handleClickedGridCell(gridX, gridY)">
@@ -13,7 +13,7 @@
         <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
         :style="xAxisStyle(rowIndex)"></div>
       </div>
-      <div :style="selectionBoxStyle" v-show="showSelectionBox"></div>
+      <div :style="selectionBoxStyle" v-show="showComponentMenu"></div>
       <transition name="slide">
         <div v-if="showComponentMenu" :style="componentMenuWrapperStyle">
           <Button
@@ -128,10 +128,12 @@ export default {
     selectionBoxStyle() {
       const result = {
         position: 'absolute',
-        transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
+        // transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
+        transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
         border: `1px solid ${this.appTheme.primaryColor}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
+        background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
       };
       if (this.gridX === this.gridCount - 1) {
         result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
@@ -252,6 +254,12 @@ export default {
         result.display = 'none';
       }
       return result;
+    },
+    mouseLeaveEditor() {
+      this.showSelectionBox = false;
+    },
+    mouseOverEditor() {
+      this.showSelectionBox = true;
     },
   },
 };
