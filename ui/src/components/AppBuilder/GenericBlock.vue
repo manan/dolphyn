@@ -99,8 +99,10 @@ export default {
     const translateY = computed(() => blockStore.translate(props.pageId).y);
     const title = computed(() => blockStore.title(props.pageId));
     const content = computed(() => blockStore.title(props.pageId));
+    const width = computed(() => blockStore.width(props.pageId));
+    const height = computed(() => blockStore.height(props.pageId));
 
-    return { blockStore, draggableResult, target, title, content };
+    return { blockStore, draggableResult, target, title, content, width, height };
   },
   props: {
     pageId: {
@@ -123,8 +125,8 @@ export default {
   computed: {
     containerStyle() {
       const result = {
-        width: '100px',
-        height: '40px',
+        width: `${this.width}px`,
+        height: `${this.height}px`,
         position: 'absolute',
         transform: `translate3d(${this.draggableResult.x.value}px, ${this.draggableResult.y.value}px, 0px)`,
         display: 'flex',
