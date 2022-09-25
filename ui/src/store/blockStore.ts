@@ -40,6 +40,7 @@ export const useBlockStore = defineStore('blockStore', {
     translate: (state) => ((id) => state.blockData[id]?.translate ?? { x: 0, y: 0 }),
     width: (state) => ((id) => state.blockData[id]?.width ?? 0),
     height: (state) => ((id) => state.blockData[id]?.height ?? 0),
+    allBlocks: (state) => Object.keys(state.blockData),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {

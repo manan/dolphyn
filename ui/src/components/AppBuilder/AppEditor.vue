@@ -27,9 +27,8 @@
           </Button>
         </div>
       </transition>
-      <GenericBlock :pageId="'abc'" />
-      <GenericBlock :pageId="'def'" />
-      <GenericBlock :pageId="'ghi'" />
+
+      <GenericBlock :pageId="id" v-for="id in allBlocks" :key="id" />
     </div>
   </div>
 </template>
@@ -46,6 +45,8 @@ import { useDraggable } from '@/composables/draggable';
 
 import * as directives from '@/helpers/directives';
 import * as commandWindow from '@/utilities/commandWindow';
+
+import { useBlockStore } from '@/store/blockStore';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
@@ -73,7 +74,11 @@ export default {
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
     const yWithScroll = computed(() => y.value + scrollPositionY.value);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll };
+    // set up generic block for loop
+    const blockStore = useBlockStore();
+    const allBlocks = computed(() => blockStore.allBlocks);
+
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks };
   },
   inject: ['layout'],
   props: {
