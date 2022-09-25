@@ -41,7 +41,6 @@ import { computed, watch, watchEffect, ref, onMounted, reactive, inject } from '
 import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
 import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
-import { useDraggable } from '@/composables/draggable';
 
 import * as directives from '@/helpers/directives';
 import * as commandWindow from '@/utilities/commandWindow';

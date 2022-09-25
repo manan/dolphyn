@@ -137,7 +137,7 @@ export interface UseDraggableOptions {
  * @param target
  * @param options
  */
-export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement | null | undefined>, options: UseDraggableOptions = {}) {
+export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGElement | null | undefined>, options: UseDraggableOptions = {}) {
   const draggingElement = options.draggingElement ?? defaultWindow
   const draggingHandle = options.handle ?? target
   const position = ref<Position>(resolveUnref(options.initialValue) ?? { x: 0, y: 0 })
@@ -217,4 +217,4 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
   };
 }
 
-export type UseDraggableReturn = ReturnType<typeof useDraggable>;
+export type UseDraggableReturn = ReturnType<typeof useDraggableInGrid>;

@@ -36,7 +36,7 @@
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
 import { ref, computed } from 'vue';
-import { useDraggable } from '@/composables/draggable';
+import { useDraggableInGrid } from '@/composables/draggable';
 import { useBlockStore } from '@/store/blockStore';
 
 import Button from '@/components/Common/Button/Button.vue';
@@ -47,7 +47,7 @@ export default {
     const blockStore = useBlockStore();
 
     const target = ref(null);
-    const draggableResult = useDraggable(target, {
+    const draggableResult = useDraggableInGrid(target, {
       initialValue: blockStore.translate(props.pageId),
       preventDefault: true,
     });
