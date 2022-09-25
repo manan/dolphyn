@@ -36,6 +36,9 @@
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
 import { ref, computed, inject, watchEffect } from 'vue';
+import { throttle } from 'lodash';
+import * as helpers from '@/helpers/commonFunctions';
+
 import { useDraggableInGrid } from '@/composables/draggable';
 import { useBlockStore } from '@/store/blockStore';
 
@@ -48,12 +51,40 @@ export default {
     const gridCount = inject('gridCount');
     const columnWidth = inject('columnWidth');
 
+    const adjustScrollCore = (pos, timer) => {
+      let scrollSpeed = 0;
+      const topCutoff = window.innerHeight * 0.2;
+      const bottomCutoff = window.innerHeight - topCutoff;
+      // Scroll automatically as block is dragged to top of screen.
+      // Increase up to four times the speed towards the edges.
+      console.log(pos.y, topCutoff, bottomCutoff);
+      if (pos.y < topCutoff) {
+        scrollSpeed = 0.5 + 2.5 * ((topCutoff - pos.y) / topCutoff);
+        scrollSpeed *= -1;
+      } else if (pos.y > bottomCutoff) {
+        scrollSpeed = 0.5 + 2.5 * ((pos.y - bottomCutoff) / (window.innerHeight - bottomCutoff));
+      }
+      const scrollAmount = scrollSpeed * timer;
+      const scroller = document.getElementById('scroller');
+      scroller.scrollBy(0, scrollAmount);
+    };
+
+    const adjustScroll = () => {
+      const timer = 25;
+      return throttle((pos, evt) => {
+        adjustScrollCore(pos, timer);
+      }, timer);
+    };
+
+    const moveFunction = adjustScroll();
+
     const target = ref(null);
     const draggableResult = useDraggableInGrid(target, {
       initialValue: blockStore.translate(props.pageId),
       preventDefault: true,
       gridCount,
       columnWidth,
+      // onMove: moveFunction,
     });
 
     const translateX = computed(() => blockStore.translate(props.pageId).x);
