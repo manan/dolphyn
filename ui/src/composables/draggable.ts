@@ -204,8 +204,9 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     }
 
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
+    const rect = resolveUnref(target)!.getBoundingClientRect();
     // if drag ends to right or bottom of the editor, revert it
-    if (position.value.x > totalWidth || position.value.y > totalWidth) {
+    if (position.value.x + rect.width > totalWidth || position.value.y + rect.height > totalWidth) {
       position.value = initialValue;
       pressedDelta.value = undefined
       options.onEnd?.(position.value, e);
