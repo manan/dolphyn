@@ -288,6 +288,42 @@ const toggleDarkMode = (isDark) => {
   window.localStorage.setItem(THEME_KEY, isDark);
 };
 
+const spacing = {
+  1: '4px',
+  2: '8px',
+  3: '16px',
+  4: '24px',
+  5: '32px',
+  6: '48px',
+};
+
+const borderRadius = {
+  1: '2px',
+  2: '4px',
+  3: '8px',
+  4: '16px',
+};
+
+const fontSize = {
+  1: '0.5rem',
+  2: '0.625rem',
+  3: '0.75rem',
+  4: '0.875rem',
+  5: '1rem',
+  6: '1.25rem',
+  7: '1.5rem',
+  8: '2rem',
+};
+
+const opacity = {
+  soft: 0.16,
+  active: 0.24,
+  tag: 0.25,
+  tableCell: 0.08,
+  hover: 0.16,
+  chart: 0.3,
+};
+
 const appTheme = () => {
   if (state.isDarkMode) {
     return readonly({
@@ -297,6 +333,10 @@ const appTheme = () => {
       tags: tagsDarkTheme,
       tables: tablesDarkTheme,
       charts: chartsDarkTheme,
+      spacing,
+      borderRadius,
+      fontSize,
+      opacity,
       name: 'dark',
     });
   }
@@ -308,6 +348,10 @@ const appTheme = () => {
     tags: tagsLightTheme,
     tables: tablesLightTheme,
     charts: chartsLightTheme,
+    spacing,
+    borderRadius,
+    fontSize,
+    opacity,
     name: 'light',
   });
 };
