@@ -182,10 +182,10 @@ export default {
       const columnIndex = this.gridCount / 3;
       const dist = this.columnWidth * columnIndex;
       const result = {
-        background: this.appTheme.primaryColor,
         height: '100%',
         transform: `translateX(${dist}px)`,
-        width: '1px',
+        width: '0px',
+        borderLeft: `1px dashed ${this.appTheme.primaryColor}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -196,10 +196,10 @@ export default {
       const columnIndex = (2 * this.gridCount) / 3;
       const dist = this.columnWidth * columnIndex;
       const result = {
-        background: this.appTheme.primaryColor,
         height: '100%',
         transform: `translateX(${dist}px)`,
-        width: '1px',
+        width: '0px',
+        border: `0.5px dashed ${this.appTheme.primaryColor}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -281,7 +281,8 @@ export default {
         background: this.appTheme.border,
         height: '100%',
         transform: `translateX(${dist}px)`,
-        width: '1px',
+        width: '0px',
+        border: `0.5px solid ${this.appTheme.border}`,
         position: 'absolute',
       };
       if (columnIndex === 0) {
@@ -295,7 +296,8 @@ export default {
         background: this.appTheme.border,
         width: '100%',
         transform: `translateY(${dist}px)`,
-        height: '1px',
+        height: '0px',
+        border: `0.5px solid ${this.appTheme.border}`,
         position: 'absolute',
       };
       if (rowIndex === 0) {
