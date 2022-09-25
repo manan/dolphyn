@@ -12,6 +12,8 @@
         :style="yAxisStyle(columnIndex)"></div>
         <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
         :style="xAxisStyle(rowIndex)"></div>
+        <div :style="firstThirdLine"></div>
+        <div :style="secondThirdLine"></div>
       </div>
       <div :style="selectionBoxStyle" v-show="showComponentMenu"></div>
       <transition name="slide">
@@ -175,6 +177,34 @@ export default {
         gap: `${this.menuButtonWrapperConfig.gap}px`,
         background: this.appTheme.hoverBackground,
       };
+    },
+    firstThirdLine() {
+      const columnIndex = this.gridCount / 3;
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        background: this.appTheme.primaryColor,
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '1px',
+        position: 'absolute',
+      };
+      if (Number.isInteger(columnIndex)) return result;
+      result.display = 'none';
+      return result;
+    },
+    secondThirdLine() {
+      const columnIndex = (2 * this.gridCount) / 3;
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        background: this.appTheme.primaryColor,
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '1px',
+        position: 'absolute',
+      };
+      if (Number.isInteger(columnIndex)) return result;
+      result.display = 'none';
+      return result;
     },
     primaryColor() {
       return this.appTheme.primaryColor;
