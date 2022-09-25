@@ -170,7 +170,6 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
       x: e.pageX - rect.left,
       y: e.pageY - rect.top,
     }
-    // console.log(e.pageX, rect.left, e.pageY, rect.top, pos);
     if (options.onStart?.(pos, e) === false) return;
     pressedDelta.value = pos
     handleEvent(e)
@@ -184,15 +183,20 @@ export function useDraggable(target: MaybeComputedRef<HTMLElement | SVGElement |
       x: e.pageX - pressedDelta.value.x - startRect.x + initialValue.x,
       y: e.pageY - pressedDelta.value.y - startRect.y + initialValue.y,
     }
-    // console.log(e.pageX, pressedDelta.value.x, e.pageY, pressedDelta.value.y, position.value);
-    // console.log(options.initialValue);
-    // console.log(startRect);
     options.onMove?.(position.value, e)
     handleEvent(e)
   }
   const end = (e: PointerEvent) => {
     if (!filterEvent(e)) return
     if (!pressedDelta.value) return
+    // if drag ends outide the editor, rever it
+    if (position.value.x < 0 || position.value.y < 0) {
+      position.value = initialValue;
+      pressedDelta.value = undefined
+      options.onEnd?.(position.value, e);
+      handleEvent(e);
+      return;
+    }
     initialValue = position.value;
     pressedDelta.value = undefined
     options.onEnd?.(position.value, e);
