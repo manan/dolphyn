@@ -37,7 +37,7 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-import { computed, watch, watchEffect, ref, onMounted, reactive, inject } from 'vue';
+import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide } from 'vue';
 import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
 import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
@@ -76,6 +76,10 @@ export default {
     // set up generic block for loop
     const blockStore = useBlockStore();
     const allBlocks = computed(() => blockStore.allBlocks);
+
+    // provide gridCount and columnWidth
+    provide('gridCount', gridCount);
+    provide('columnWidth', columnWidth);
 
     return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks };
   },

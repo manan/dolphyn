@@ -128,6 +128,10 @@ export interface UseDraggableOptions {
    * Callback when dragging end.
    */
   onEnd?: (position: Position, event: PointerEvent) => void
+
+  gridCount?: MaybeComputedRef<number>
+
+  columnWidth?: MaybeComputedRef<number>
 }
 
 /**
@@ -189,7 +193,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
   const end = (e: PointerEvent) => {
     if (!filterEvent(e)) return
     if (!pressedDelta.value) return
-    // if drag ends outide the editor, rever it
+    // if drag ends to left or top of the editor, revert it
     if (position.value.x < 0 || position.value.y < 0) {
       position.value = initialValue;
       pressedDelta.value = undefined
@@ -197,6 +201,16 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
       handleEvent(e);
       return;
     }
+
+    // if drag ends to right or bottom of the editor, revert it
+    if (position.value.x > resolveUnref(options.gridCount) || position.value.y > resolveUnref(options.gridCount)) {
+      position.value = initialValue;
+      pressedDelta.value = undefined
+      options.onEnd?.(position.value, e);
+      handleEvent(e);
+      return;
+    }
+
     initialValue = position.value;
     pressedDelta.value = undefined
     options.onEnd?.(position.value, e);

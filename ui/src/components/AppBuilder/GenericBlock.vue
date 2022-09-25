@@ -35,7 +35,7 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-import { ref, computed } from 'vue';
+import { ref, computed, inject, watchEffect } from 'vue';
 import { useDraggableInGrid } from '@/composables/draggable';
 import { useBlockStore } from '@/store/blockStore';
 
@@ -45,11 +45,15 @@ import grabIcon from '@/assets/icons/icon-grab.svg';
 export default {
   setup(props) {
     const blockStore = useBlockStore();
+    const gridCount = inject('gridCount');
+    const columnWidth = inject('columnWidth');
 
     const target = ref(null);
     const draggableResult = useDraggableInGrid(target, {
       initialValue: blockStore.translate(props.pageId),
       preventDefault: true,
+      gridCount,
+      columnWidth,
     });
 
     const translateX = computed(() => blockStore.translate(props.pageId).x);
