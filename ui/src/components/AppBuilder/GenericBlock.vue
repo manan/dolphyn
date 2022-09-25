@@ -137,6 +137,7 @@ export default {
         padding: '8px',
         justifyContent: 'center',
         alignItems: 'center',
+        transition: 'transform 100ms',
       };
       if (this.isActive) {
         result.border = `1px solid ${this.appTheme.primaryColor}`;
