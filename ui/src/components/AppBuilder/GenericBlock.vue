@@ -143,6 +143,9 @@ export default {
       if (this.isActive) {
         result.border = `1px solid ${this.appTheme.primaryColor}`;
       }
+      if (this.isDragging) {
+        result.cursor = 'move';
+      }
       return result;
     },
     grabContainerStyle() {
@@ -162,6 +165,9 @@ export default {
     },
     isActive() {
       return this.blockSelected || this.hovering || this.draggableResult.isDragging.value;
+    },
+    isDragging() {
+      return this.draggableResult.isDragging.value;
     },
   },
   methods: {
