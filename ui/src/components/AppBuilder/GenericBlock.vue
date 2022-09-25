@@ -18,7 +18,7 @@
           isSecondary: true,
           iconSize: 12,
         }"
-        :title="'my block'"
+        :title="title"
         :purpose="'primary'"
         :size="'small'"
         :style="{ height: '20px', padding: '0px 4px 0px 0px', borderRadius: 0, gap: '2px',
@@ -27,7 +27,7 @@
     </div>
 
     <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
-    <div :style="{ color: appTheme.headingText, fontSize: '1rem' }" >Omkar</div>
+    <div :style="{ color: appTheme.headingText, fontSize: '1rem' }">{{ content }}</div>
   </div>
 </template>
 
@@ -58,8 +58,10 @@ export default {
 
     const translateX = computed(() => blockStore.translate(props.pageId).x);
     const translateY = computed(() => blockStore.translate(props.pageId).y);
+    const title = computed(() => blockStore.title(props.pageId));
+    const content = computed(() => blockStore.title(props.pageId));
 
-    return { blockStore, draggableResult, target };
+    return { blockStore, draggableResult, target, title, content };
   },
   props: {
     pageId: {

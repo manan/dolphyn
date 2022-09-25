@@ -15,6 +15,7 @@ export const useBlockStore = defineStore('blockStore', {
           x: 60,
           y: 300,
         },
+        title: 'Dolphyn',
       },
       def: {
         id: 'def',
@@ -24,6 +25,7 @@ export const useBlockStore = defineStore('blockStore', {
           x: 200,
           y: 300,
         },
+        title: 'Barrel Through',
       },
       ghi: {
         id: 'ghi',
@@ -33,6 +35,7 @@ export const useBlockStore = defineStore('blockStore', {
           x: 400,
           y: 300,
         },
+        title: 'Faces',
       },
     } as BlockObjects,
   }),
@@ -41,6 +44,7 @@ export const useBlockStore = defineStore('blockStore', {
     width: (state) => ((id) => state.blockData[id]?.width ?? 0),
     height: (state) => ((id) => state.blockData[id]?.height ?? 0),
     allBlocks: (state) => Object.keys(state.blockData),
+    title: (state) => ((id) => state.blockData[id]?.title ?? ''),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
