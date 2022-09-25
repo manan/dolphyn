@@ -20,7 +20,7 @@ export const useBlockStore = defineStore('blockStore', {
       def: {
         id: 'def',
         width: 100,
-        height: 40,
+        height: 60,
         translate: {
           x: 200,
           y: 300,

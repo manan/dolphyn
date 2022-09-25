@@ -187,7 +187,11 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
       x: e.pageX - pressedDelta.value.x - startRect.x + initialValue.x,
       y: e.pageY - pressedDelta.value.y - startRect.y + initialValue.y,
     }
-    options.onMove?.(position.value, e)
+    const onMoveResult: any = options.onMove?.(position.value, e);
+    // if (onMoveResult?.scrollPositionY) {
+    //   position.value.y += onMoveResult?.scrollPositionY?.value ?? 0;
+    // }
+    // console.log(`new pos y is ${position.value.y}`)
     handleEvent(e)
   }
   const end = (e: PointerEvent) => {

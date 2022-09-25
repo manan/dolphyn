@@ -35,6 +35,8 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
+/* eslint-disable arrow-body-style */
+
 import { ref, computed, inject, watchEffect } from 'vue';
 import { throttle } from 'lodash';
 import * as helpers from '@/helpers/commonFunctions';
@@ -50,33 +52,39 @@ export default {
     const blockStore = useBlockStore();
     const gridCount = inject('gridCount');
     const columnWidth = inject('columnWidth');
+    const scrollPositionY = inject('scrollPositionY');
 
-    const adjustScrollCore = (pos, timer) => {
-      let scrollSpeed = 0;
-      const topCutoff = window.innerHeight * 0.2;
-      const bottomCutoff = window.innerHeight - topCutoff;
-      // Scroll automatically as block is dragged to top of screen.
-      // Increase up to four times the speed towards the edges.
-      console.log(pos.y, topCutoff, bottomCutoff);
-      if (pos.y < topCutoff) {
-        scrollSpeed = 0.5 + 2.5 * ((topCutoff - pos.y) / topCutoff);
-        scrollSpeed *= -1;
-      } else if (pos.y > bottomCutoff) {
-        scrollSpeed = 0.5 + 2.5 * ((pos.y - bottomCutoff) / (window.innerHeight - bottomCutoff));
-      }
-      const scrollAmount = scrollSpeed * timer;
-      const scroller = document.getElementById('scroller');
-      scroller.scrollBy(0, scrollAmount);
-    };
+    // const adjustScrollCore = (pos, evt, timer) => {
+    //   let scrollSpeed = 0;
+    //   const topCutoff = window.innerHeight * 0.2;
+    //   const bottomCutoff = window.innerHeight - topCutoff;
+    //   // Scroll automatically as block is dragged to top of screen.
+    //   // Increase up to four times the speed towards the edges.
+    //   // console.log(pos.y, topCutoff, bottomCutoff);
+    //   if (evt.y < topCutoff) {
+    //     scrollSpeed = 0.5 + 2.5 * ((topCutoff - evt.y) / topCutoff);
+    //     scrollSpeed *= -1;
+    //   } else if (evt.y > bottomCutoff) {
+    //     scrollSpeed = 0.5 + 2.5 * ((evt.y - bottomCutoff) / (window.innerHeight - bottomCutoff));
+    //   }
+    //   const scrollAmount = scrollSpeed * timer;
+    //   const scroller = document.getElementById('scroller');
+    //   scroller.scrollBy(0, scrollAmount);
+    //   console.log(`scrolling in adjustScrollCore by ${scrollAmount}, event.y is ${evt.y}`);
+    //   return { scrollAmount, scrollPositionY };
+    // };
 
-    const adjustScroll = () => {
-      const timer = 25;
-      return throttle((pos, evt) => {
-        adjustScrollCore(pos, timer);
-      }, timer);
-    };
+    // const adjustScroll = () => {
+    //   const timer = 25;
+    //   // return throttle((pos, evt) => {
+    //   //   return adjustScrollCore(pos, timer);
+    //   // }, timer);
+    //   return (pos, evt) => {
+    //     return adjustScrollCore(pos, evt, timer);
+    //   };
+    // };
 
-    const moveFunction = adjustScroll();
+    // const moveFunction = adjustScroll();
 
     const target = ref(null);
     const draggableResult = useDraggableInGrid(target, {
