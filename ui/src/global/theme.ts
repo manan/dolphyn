@@ -6,22 +6,6 @@ const state = reactive({
   isDarkMode: false,
 });
 
-const sidebarLightTheme = {
-  '--selected-page-background': 'rgba(55, 53, 47, 0.08)',
-};
-
-const sidebarDarkTheme = {
-  '--selected-page-background': 'rgb(71, 76, 80)',
-};
-
-const rootLightTheme = {
-  '--subtitle-text': '#A6A6A6',
-};
-
-const rootDarkTheme = {
-  '--subtitle-text': 'rgba(255, 255, 255, 0.6)',
-};
-
 const editorLightTheme = {
   '--background': '#FFF',
   '--selection-background': '#C0E6F4',
@@ -309,12 +293,10 @@ const appTheme = () => {
     return readonly({
       ...darkTheme,
       editor: editorDarkTheme,
-      sidebar: sidebarDarkTheme,
       colors: darkColors,
       tags: tagsDarkTheme,
       tables: tablesDarkTheme,
       charts: chartsDarkTheme,
-      root: rootDarkTheme,
       name: 'dark',
     });
   }
@@ -322,12 +304,10 @@ const appTheme = () => {
   return readonly({
     ...lightTheme,
     editor: editorLightTheme,
-    sidebar: sidebarLightTheme,
     colors: lightColors,
     tags: tagsLightTheme,
     tables: tablesLightTheme,
     charts: chartsLightTheme,
-    root: rootLightTheme,
     name: 'light',
   });
 };

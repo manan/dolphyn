@@ -137,7 +137,7 @@ export default {
         padding: '8px',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: 'transform 100ms',
+        transition: 'transform 100ms ease-in-out',
         borderRadius: '2px',
       };
       if (this.isActive) {
