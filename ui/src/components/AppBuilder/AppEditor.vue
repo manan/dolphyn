@@ -151,6 +151,7 @@ export default {
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
         background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
+        borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
         result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
