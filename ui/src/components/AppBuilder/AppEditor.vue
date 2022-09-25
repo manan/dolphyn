@@ -16,6 +16,7 @@
         <div :style="secondThirdLine"></div>
       </div>
       <div :style="selectionBoxStyle" v-show="showComponentMenu"></div>
+      <div :style="hoverBoxStyle" v-show="showHoverBox"></div>
       <transition name="slide">
         <div v-if="showComponentMenu" :style="componentMenuWrapperStyle">
           <Button
@@ -112,7 +113,7 @@ export default {
   data() {
     return {
       showComponentMenu: false,
-      showSelectionBox: false,
+      showHoverBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
     };
   },
@@ -153,6 +154,22 @@ export default {
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
         background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
+        borderRadius: '2px',
+      };
+      if (this.gridX === this.gridCount - 1) {
+        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+      }
+      return result;
+    },
+    hoverBoxStyle() {
+      const result = {
+        position: 'absolute',
+        transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
+        // transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
+        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity)}`,
+        padding: `${this.columnWidth / 2 - 0.5}px`,
+        pointerEvents: 'none',
+        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
@@ -306,10 +323,10 @@ export default {
       return result;
     },
     mouseLeaveEditor() {
-      this.showSelectionBox = false;
+      this.showHoverBox = false;
     },
     mouseOverEditor() {
-      this.showSelectionBox = true;
+      this.showHoverBox = true;
     },
   },
 };
