@@ -139,6 +139,8 @@ export default {
         alignItems: 'center',
         transition: 'transform 100ms ease-in-out',
         borderRadius: '2px',
+        background: this.appTheme.mainBackground,
+        willChange: 'transform',
       };
       if (this.isActive) {
         result.border = `1px solid ${this.appTheme.primaryColor}`;

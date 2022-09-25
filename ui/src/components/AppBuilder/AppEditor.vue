@@ -16,7 +16,7 @@
         <div :style="secondThirdLine"></div>
       </div>
       <div :style="selectionBoxStyle" v-show="showComponentMenu"></div>
-      <!-- <div :style="hoverBoxStyle" v-show="showHoverBox"></div> -->
+      <div :style="hoverBoxStyle" v-show="showHoverBox"></div>
       <transition name="slide">
         <div v-if="showComponentMenu" :style="componentMenuWrapperStyle">
           <Button
