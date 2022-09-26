@@ -10,33 +10,57 @@ export const useBlockStore = defineStore('blockStore', {
     blockData: {
       abc: {
         id: 'abc',
-        width: 100,
-        height: 50,
+        width: {
+          units: 4,
+          display: 'desktop',
+          density: 'normal',
+        },
+        height: {
+          units: 2,
+          display: 'desktop',
+          density: 'normal',
+        },
         translate: {
           x: 60,
-          y: 300,
+          y: 200,
         },
         title: 'Dolphyn',
         isDragging: false,
       },
       def: {
         id: 'def',
-        width: 200,
-        height: 50,
+        width: {
+          units: 6,
+          display: 'desktop',
+          density: 'normal',
+        },
+        height: {
+          units: 2,
+          display: 'desktop',
+          density: 'normal',
+        },
         translate: {
           x: 200,
-          y: 300,
+          y: 400,
         },
         title: 'Barrel Through',
         isDragging: false,
       },
       ghi: {
         id: 'ghi',
-        width: 100,
-        height: 50,
+        width: {
+          units: 4,
+          display: 'desktop',
+          density: 'normal',
+        },
+        height: {
+          units: 2,
+          display: 'desktop',
+          density: 'normal',
+        },
         translate: {
           x: 400,
-          y: 300,
+          y: 200,
         },
         title: 'Faces',
         isDragging: false,
@@ -49,8 +73,8 @@ export const useBlockStore = defineStore('blockStore', {
   }),
   getters: {
     translate: (state) => ((id) => state.blockData[id]?.translate ?? { x: 0, y: 0 }),
-    width: (state) => ((id) => state.blockData[id]?.width ?? 0),
-    height: (state) => ((id) => state.blockData[id]?.height ?? 0),
+    width: (state) => ((id) => state.blockData[id]?.width),
+    height: (state) => ((id) => state.blockData[id]?.height),
     allBlocks: (state) => Object.keys(state.blockData),
     title: (state) => ((id) => state.blockData[id]?.title ?? ''),
     isAnyBlockDragging: (state) => Object.keys(state.blockData).some((id) => state.blockData[id]?.isDragging),

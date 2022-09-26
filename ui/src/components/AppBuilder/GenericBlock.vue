@@ -36,12 +36,15 @@
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
 /* eslint-disable arrow-body-style */
+/* eslint-disable object-property-newline */
 
 import { ref, computed, inject, watchEffect, watch } from 'vue';
 import { throttle } from 'lodash';
 import * as helpers from '@/helpers/commonFunctions';
 
 import { useDraggableInGrid } from '@/composables/draggable';
+import { useUnitsConversionForComponent } from '@/composables/styles';
+
 import { useBlockStore } from '@/store/blockStore';
 
 import Button from '@/components/Common/Button/Button.vue';
@@ -52,6 +55,9 @@ export default {
     const blockStore = useBlockStore();
     const gridCount = inject('gridCount');
     const columnWidth = inject('columnWidth');
+    const maxWidth = inject('maxWidth');
+    const density = inject('density');
+    const category = inject('category');
     const scrollPositionY = inject('scrollPositionY');
 
     // const adjustScrollCore = (pos, evt, timer) => {
@@ -102,9 +108,22 @@ export default {
     const width = computed(() => blockStore.width(props.pageId));
     const height = computed(() => blockStore.height(props.pageId));
 
+    const unitsOptions = { from: width.value, to: { density, display: category.value } };
+    const widthUnits = useUnitsConversionForComponent(width.value.units, unitsOptions).convertedUnits;
+    const heightUnits = useUnitsConversionForComponent(height.value.units, unitsOptions).convertedUnits;
+
+    const updateUnits = () => {
+      console.log('calling updateUnits');
+      const unitsOptionsNew = { from: width.value, to: { density, display: category.value } };
+      widthUnits.value = useUnitsConversionForComponent(width.value.units, unitsOptionsNew).convertedUnits.value;
+      heightUnits.value = useUnitsConversionForComponent(height.value.units, unitsOptionsNew).convertedUnits.value;
+    };
+
+    watch(() => category, updateUnits);
+
     const snappedX = computed(() => draggableResult.x.value - (draggableResult.x.value % columnWidth.value));
     const snappedY = computed(() => draggableResult.y.value - (draggableResult.y.value % columnWidth.value));
-    return { blockStore, draggableResult, target, title, content, width, height, snappedX, snappedY };
+    return { blockStore, draggableResult, target, title, content, width, height, snappedX, snappedY, widthUnits, heightUnits, columnWidth };
   },
   props: {
     pageId: {
@@ -127,8 +146,8 @@ export default {
   computed: {
     containerStyle() {
       const result = {
-        width: `${this.width}px`,
-        height: `${this.height}px`,
+        width: `${this.widthUnits * this.columnWidth}px`,
+        height: `${this.heightUnits * this.columnWidth}px`,
         position: 'absolute',
         transform: `translate3d(${this.snappedX}px, ${this.snappedY}px, 0px)`,
         display: 'flex',

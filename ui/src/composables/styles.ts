@@ -4,7 +4,7 @@
 /* eslint-disable max-len */
 /* eslint-disable import/prefer-default-export */
 import { useWindowSize, useEventListener, usePointer, useScroll, useElementBounding } from '@vueuse/core';
-import { ref, type Ref, watch, watchEffect } from 'vue';
+import { ref, type Ref, watch, watchEffect, unref } from 'vue';
 
 import layout from '@/global/layout';
 
@@ -79,7 +79,7 @@ export const useGridSetting = ({ density, margin = 20, displayMode, totalStickyM
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { gridCount, columnWidth, maxWidth };
+  return { gridCount, columnWidth, maxWidth, category };
 };
 
 export const usePointerWithinElement = (el) => {
@@ -99,4 +99,78 @@ export const usePointerWithinElement = (el) => {
   useEventListener(el, 'pointerleave', update, { passive: true });
   useEventListener(el, 'scroll', update, { passive: true });
   return { x, y };
+};
+
+export interface UnitsConversionOptionsWithGridCount {
+  from: {
+    gridCount: number;
+    maxWidth: number;
+    units?: number;
+  },
+  to: {
+    gridCount: number;
+    maxWidth: number;
+    units?: number;
+  },
+}
+
+export interface UnitsConversionOptions {
+  from: {
+    density: string;
+    display: string;
+    units?: number;
+  },
+  to: {
+    density: string;
+    display: string;
+    units?: number;
+  },
+}
+
+export const useUnitsConversionForComponent = (units: number, options: UnitsConversionOptions) => {
+  const from = unref(options.from);
+  const to = unref(options.to);
+
+  const convertedUnits = ref(units);
+
+  if (from.density === to.density && from.display === to.display) {
+    convertedUnits.value = units;
+    return { convertedUnits };
+  }
+
+  const fromDensity = layout.state.gridLevels[from.density];
+  const toDensity = layout.state.gridLevels[to.density];
+
+  const fromGridCount = fromDensity[from.display];
+  const toGridCount = toDensity[to.display];
+
+  const fromMaxWidth = layout?.state?.deviceCategoryConfig[from.display]?.maxWidth;
+  const toMaxWidth = layout?.state?.deviceCategoryConfig[to.display]?.maxWidth;
+
+  const fromColumnWidth = fromMaxWidth / fromGridCount;
+  const toColumnWidth = toMaxWidth / toGridCount;
+
+  const bigScreens = ['desktop', 'tablet'];
+  const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
+  const isWidthRelativelySmall = (units / fromGridCount) <= 0.25;
+  const isWidthRelativelyLarge = (units / fromGridCount) <= 0.75;
+  const isWidthRelativelyMedium = !isWidthRelativelyLarge && !isWidthRelativelySmall;
+
+  // if width is relatively large, maintain the ratio
+  if (isWidthRelativelyLarge) {
+    convertedUnits.value = Math.floor((units / fromGridCount) * toGridCount);
+    return { convertedUnits };
+  }
+
+  // if areBothDisplaysBig, maintain width
+  if (areBothDisplaysBig) {
+    convertedUnits.value = Math.floor((fromColumnWidth * units) / toColumnWidth);
+    return { convertedUnits };
+  }
+
+  // all other cases, maintain the ratio
+  console.log(units, fromGridCount, toGridCount);
+  convertedUnits.value = Math.floor((units / fromGridCount) * toGridCount);
+
+  return { convertedUnits };
 };

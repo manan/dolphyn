@@ -70,7 +70,7 @@ export default {
     const { x, y } = usePointerWithinElement(el);
 
     const scrollPositionY = inject('scrollPositionY');
-    const { gridCount, columnWidth, maxWidth } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
+    const { gridCount, columnWidth, maxWidth, category } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
 
     const update = () => {
       const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
@@ -94,8 +94,11 @@ export default {
     // provide gridCount and columnWidth
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
+    provide('maxWidth', maxWidth);
+    provide('category', category);
+    provide('density', props.density);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, currentDraggingElementPosition };
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, currentDraggingElementPosition, category };
   },
   inject: ['layout'],
   props: {

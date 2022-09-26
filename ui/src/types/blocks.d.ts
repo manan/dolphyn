@@ -4,8 +4,16 @@ export interface BlockObject {
     x: number;
     y: number;
   };
-  width: number;
-  height: number;
+  width: {
+    units: number;
+    display: string;
+    density: string;
+  };
+  height: {
+    units: number;
+    display: string;
+    density: string;
+  };
   title?: string;
   isDragging?: boolean;
 }
