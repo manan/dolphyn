@@ -146,6 +146,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
   const draggingHandle = options.handle ?? target
   const position = ref<Position>(resolveUnref(options.initialValue) ?? { x: 0, y: 0 })
   const pressedDelta = ref<Position>()
+  const isAtBoundary = ref<boolean>(false);
   const startRect = { x: 0, y: 0 };
   let initialValue = resolveUnref(options.initialValue);
 
@@ -188,23 +189,19 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
       y: e.pageY - pressedDelta.value.y - startRect.y + initialValue.y,
     }
 
-    // if drag foes to left or top of the editor, clamp it
-    if (position.value.x <= 0) {
-      position.value.x = 0;
-    }
-    if (position.value.y <= 0) {
-      position.value.y = 0;
-    }
-
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
     const rect = resolveUnref(target)!.getBoundingClientRect();
+
+    isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
+      || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalWidth;
+
+    // if drag goes to left or top of the editor, clamp it
+    if (position.value.x <= 0) position.value.x = 0;
+    if (position.value.y <= 0) position.value.y = 0;
+
     // if drag goes to right or bottom of the editor, clamp it
-    if (position.value.x + rect.width >= totalWidth) {
-      position.value.x = totalWidth - rect.width;
-    }
-    if (position.value.y + rect.height >= totalWidth) {
-      position.value.y = totalWidth - rect.width;
-    }
+    if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
+    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.width;
 
     const onMoveResult: any = options.onMove?.(position.value, e);
     // if (onMoveResult?.scrollPositionY) {
@@ -253,6 +250,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     ...toRefs(position),
     position,
     isDragging: computed(() => !!pressedDelta.value),
+    isDraggingAtBoundary: computed(() => !!pressedDelta.value && isAtBoundary.value),
     style: computed(() => `left:${position.value.x}px;top:${position.value.y}px;`),
   };
 }
