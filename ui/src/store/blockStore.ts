@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /* eslint-disable prefer-object-spread */
 /* eslint-disable import/prefer-default-export */
 import { defineStore } from 'pinia';
@@ -16,6 +17,7 @@ export const useBlockStore = defineStore('blockStore', {
           y: 300,
         },
         title: 'Dolphyn',
+        isDragging: false,
       },
       def: {
         id: 'def',
@@ -26,6 +28,7 @@ export const useBlockStore = defineStore('blockStore', {
           y: 300,
         },
         title: 'Barrel Through',
+        isDragging: false,
       },
       ghi: {
         id: 'ghi',
@@ -36,6 +39,7 @@ export const useBlockStore = defineStore('blockStore', {
           y: 300,
         },
         title: 'Faces',
+        isDragging: false,
       },
     } as BlockObjects,
   }),
@@ -45,6 +49,7 @@ export const useBlockStore = defineStore('blockStore', {
     height: (state) => ((id) => state.blockData[id]?.height ?? 0),
     allBlocks: (state) => Object.keys(state.blockData),
     title: (state) => ((id) => state.blockData[id]?.title ?? ''),
+    isAnyBlockDragging: (state) => Object.keys(state.blockData).some((id) => state.blockData[id]?.isDragging),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -66,6 +71,10 @@ export const useBlockStore = defineStore('blockStore', {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['translate', 'x'], value: translateX });
       blockStorage.updateProps(id, { keyPath: ['translate', 'y'], value: translateY });
+    },
+    updateIsDragging(id: string, { isDragging = false }) {
+      const blockStorage = useBlockStore();
+      blockStorage.updateProps(id, { keyPath: ['isDragging'], value: isDragging });
     },
   },
 });

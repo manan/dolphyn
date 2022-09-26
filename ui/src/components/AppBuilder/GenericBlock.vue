@@ -37,7 +37,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable arrow-body-style */
 
-import { ref, computed, inject, watchEffect } from 'vue';
+import { ref, computed, inject, watchEffect, watch } from 'vue';
 import { throttle } from 'lodash';
 import * as helpers from '@/helpers/commonFunctions';
 
@@ -104,7 +104,6 @@ export default {
 
     const snappedX = computed(() => draggableResult.x.value - (draggableResult.x.value % columnWidth.value));
     const snappedY = computed(() => draggableResult.y.value - (draggableResult.y.value % columnWidth.value));
-
     return { blockStore, draggableResult, target, title, content, width, height, snappedX, snappedY };
   },
   props: {
@@ -166,10 +165,18 @@ export default {
       };
     },
     isActive() {
-      return this.blockSelected || this.hovering || this.draggableResult.isDragging.value;
+      return this.blockSelected || this.hovering || this.draggableResult.isDragging.value || this.isAnyBlockDragging;
     },
     isDragging() {
       return this.draggableResult.isDragging.value;
+    },
+    isAnyBlockDragging() {
+      return this.blockStore.isAnyBlockDragging;
+    },
+  },
+  watch: {
+    isDragging() {
+      this.blockStore.updateIsDragging(this.pageId, { isDragging: this.isDragging });
     },
   },
   methods: {

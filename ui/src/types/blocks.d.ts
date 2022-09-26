@@ -7,6 +7,7 @@ export interface BlockObject {
   width: number;
   height: number;
   title?: string;
+  isDragging?: boolean;
 }
 
 export interface BlockObjects {

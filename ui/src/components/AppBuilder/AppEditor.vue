@@ -17,13 +17,13 @@
         :style="yAxisStyle(columnIndex)"></div>
         <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
         :style="xAxisStyle(rowIndex)"></div>
-        <div :style="firstThirdLine"></div>
-        <div :style="secondThirdLine"></div>
+        <div :style="firstThirdLine" v-if="isAnyBlockDragging"></div>
+        <div :style="secondThirdLine" v-if="isAnyBlockDragging"></div>
       </div>
-      <div :style="selectionBoxStyle" v-show="showComponentMenu"></div>
-      <div :style="hoverBoxStyle" v-show="showHoverBox"></div>
+      <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
+      <div :style="hoverBoxStyle" v-show="showHoverBox && !isAnyBlockDragging"></div>
       <transition name="slide">
-        <div v-if="showComponentMenu" :style="componentMenuWrapperStyle">
+        <div v-if="showComponentMenu && !isAnyBlockDragging" :style="componentMenuWrapperStyle">
           <Button
             :leftIcon="{
               icon: command.icon,
@@ -84,12 +84,13 @@ export default {
     // set up generic block for loop
     const blockStore = useBlockStore();
     const allBlocks = computed(() => blockStore.allBlocks);
+    const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
 
     // provide gridCount and columnWidth
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks };
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging };
   },
   inject: ['layout'],
   props: {
