@@ -147,6 +147,9 @@ export default {
       if (this.isDragging) {
         result.cursor = 'move';
       }
+      if (this.isAnyBlockDragging && !this.isActive) {
+        result.border = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
+      }
       return result;
     },
     grabContainerStyle() {
@@ -165,7 +168,7 @@ export default {
       };
     },
     isActive() {
-      return this.blockSelected || this.hovering || this.draggableResult.isDragging.value || this.isAnyBlockDragging;
+      return this.blockSelected || this.hovering || this.draggableResult.isDragging.value;
     },
     isDragging() {
       return this.draggableResult.isDragging.value;
