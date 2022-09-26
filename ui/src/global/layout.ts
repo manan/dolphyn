@@ -62,13 +62,13 @@ const state = reactive({
     normal: {
       mobile: 20,
       tablet: 30,
-      laptop: 50,
+      laptop: 48,
       desktop: 60,
     },
     sparse: {
       mobile: 10,
       tablet: 20,
-      laptop: 30,
+      laptop: 32,
       desktop: 40,
     },
   },
