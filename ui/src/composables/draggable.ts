@@ -201,7 +201,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
 
     // if drag goes to right or bottom of the editor, clamp it
     if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
-    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.width;
+    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.height;
 
     const onMoveResult: any = options.onMove?.(position.value, e);
     // if (onMoveResult?.scrollPositionY) {
