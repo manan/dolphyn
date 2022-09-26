@@ -130,7 +130,6 @@ export default {
         width: `${this.width}px`,
         height: `${this.height}px`,
         position: 'absolute',
-        // transform: `translate3d(${this.draggableResult.x.value}px, ${this.draggableResult.y.value}px, 0px)`,
         transform: `translate3d(${this.snappedX}px, ${this.snappedY}px, 0px)`,
         display: 'flex',
         padding: '8px',
