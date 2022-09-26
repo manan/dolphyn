@@ -7,7 +7,12 @@
     @mouseover="mouseOverEditor"
   >
     <div :style="innerContainerStyle" ref="innerEl">
-      <div :style="gridContainterStyle" @click.stop="handleClickedGridCell(gridX, gridY)">
+      <div :style="gridContainterStyle"
+        @mousedown.stop="showMouseDownBox = true"
+        @mouseup.stop="showMouseDownBox = false"
+        @mousemove.stop="showMouseDownBox = false"
+        @click.stop="handleClickedGridCell(gridX, gridY)"
+      >
         <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
         :style="yAxisStyle(columnIndex)"></div>
         <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
@@ -114,6 +119,7 @@ export default {
     return {
       showComponentMenu: false,
       showHoverBox: false,
+      showMouseDownBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
     };
   },
@@ -148,7 +154,6 @@ export default {
     selectionBoxStyle() {
       const result = {
         position: 'absolute',
-        // transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
         transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
         border: `1px solid ${this.appTheme.primaryColor}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
@@ -165,11 +170,10 @@ export default {
       const result = {
         position: 'absolute',
         transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
-        // transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
-        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity)}`,
+        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 1 : this.softOpacity)}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity),
+        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 0.5 : this.softOpacity),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
