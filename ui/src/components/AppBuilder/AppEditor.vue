@@ -23,9 +23,9 @@
         <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
         <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
         <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
+        <div :style="hoverBoxStyle" v-show="showHoverBox && !isAnyBlockDragging"></div>
       </div>
-      <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
-      <div :style="hoverBoxStyle" v-show="showHoverBox && !isAnyBlockDragging"></div>
       <transition name="slide">
         <div v-if="showComponentMenu && !isAnyBlockDragging" :style="componentMenuWrapperStyle">
           <Button
@@ -384,14 +384,6 @@ export default {
 </script>
 
 <style scoped>
-.grid {
-  background-image: repeating-linear-gradient(0deg,transparent,transparent 69px,#88F 69px,#88F 70px),repeating-linear-gradient(-90deg,transparent,transparent 69px,#88F 69px,#88F 70px);
-  background-size: 70px 70px;
-  height: 100%;
-  position: absolute;
-  width: 100%;
-}
-
 .macIcon:hover {
   transform: scale(1.2) translateY(-10px);
 }
