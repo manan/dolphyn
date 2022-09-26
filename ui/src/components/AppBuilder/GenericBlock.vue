@@ -56,8 +56,8 @@ export default {
     const gridCount = inject('gridCount');
     const columnWidth = inject('columnWidth');
     const maxWidth = inject('maxWidth');
-    const density = inject('density');
-    const category = inject('category');
+    // const density = inject('density');
+    // const category = inject('category');
     const scrollPositionY = inject('scrollPositionY');
 
     // const adjustScrollCore = (pos, evt, timer) => {
@@ -108,18 +108,18 @@ export default {
     const width = computed(() => blockStore.width(props.pageId));
     const height = computed(() => blockStore.height(props.pageId));
 
-    const unitsOptions = { from: width.value, to: { density, display: category.value } };
+    const unitsOptions = { from: width.value, to: { density: props.density, display: props.category } };
     const widthUnits = useUnitsConversionForComponent(width.value.units, unitsOptions).convertedUnits;
     const heightUnits = useUnitsConversionForComponent(height.value.units, unitsOptions).convertedUnits;
 
     const updateUnits = () => {
       console.log('calling updateUnits');
-      const unitsOptionsNew = { from: width.value, to: { density, display: category.value } };
+      const unitsOptionsNew = { from: width.value, to: { density: props.density, display: props.category } };
       widthUnits.value = useUnitsConversionForComponent(width.value.units, unitsOptionsNew).convertedUnits.value;
       heightUnits.value = useUnitsConversionForComponent(height.value.units, unitsOptionsNew).convertedUnits.value;
     };
 
-    watch(() => category, updateUnits);
+    watch(() => [props.density, props.category], updateUnits);
 
     const snappedX = computed(() => draggableResult.x.value - (draggableResult.x.value % columnWidth.value));
     const snappedY = computed(() => draggableResult.y.value - (draggableResult.y.value % columnWidth.value));
@@ -132,6 +132,14 @@ export default {
     blockSelected: {
       type: Boolean,
       default: false,
+    },
+    category: {
+      type: String,
+      default: 'desktop',
+    },
+    density: {
+      type: String,
+      default: 'normal',
     },
   },
   data() {

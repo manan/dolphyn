@@ -40,7 +40,8 @@
         </div>
       </transition>
 
-      <GenericBlock :pageId="id" v-for="id in allBlocks" :key="id" />
+      <GenericBlock :pageId="id" v-for="id in allBlocks"
+        :category="category" :density="density" :key="id" />
     </div>
   </div>
 </template>
@@ -77,6 +78,8 @@ export default {
       maxWidth.value = gridSettingResult.maxWidth.value;
       gridCount.value = gridSettingResult.gridCount.value;
       columnWidth.value = gridSettingResult.columnWidth.value;
+      category.value = gridSettingResult.category.value;
+      console.log(`category value is ${category.value}`);
     };
 
     watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
@@ -95,8 +98,8 @@ export default {
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
     provide('maxWidth', maxWidth);
-    provide('category', category);
-    provide('density', props.density);
+    // provide('category', category);
+    // provide('density', props.density);
 
     return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, currentDraggingElementPosition, category };
   },

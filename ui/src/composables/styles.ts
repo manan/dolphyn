@@ -153,7 +153,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const bigScreens = ['desktop', 'tablet'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
   const isWidthRelativelySmall = (units / fromGridCount) <= 0.25;
-  const isWidthRelativelyLarge = (units / fromGridCount) <= 0.75;
+  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.5;
   const isWidthRelativelyMedium = !isWidthRelativelyLarge && !isWidthRelativelySmall;
 
   // if width is relatively large, maintain the ratio
@@ -168,9 +168,8 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
     return { convertedUnits };
   }
 
-  // all other cases, maintain the ratio
-  console.log(units, fromGridCount, toGridCount);
-  convertedUnits.value = Math.floor((units / fromGridCount) * toGridCount);
+  // maintain width?
+  convertedUnits.value = Math.floor((fromColumnWidth * units) / toColumnWidth);
 
   return { convertedUnits };
 };

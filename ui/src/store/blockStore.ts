@@ -49,7 +49,7 @@ export const useBlockStore = defineStore('blockStore', {
       ghi: {
         id: 'ghi',
         width: {
-          units: 4,
+          units: 40,
           display: 'desktop',
           density: 'normal',
         },
@@ -60,7 +60,7 @@ export const useBlockStore = defineStore('blockStore', {
         },
         translate: {
           x: 400,
-          y: 200,
+          y: 0,
         },
         title: 'Faces',
         isDragging: false,
