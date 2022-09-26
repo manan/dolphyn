@@ -19,6 +19,10 @@
         :style="xAxisStyle(rowIndex)"></div>
         <div :style="firstThirdLine" v-if="isAnyBlockDragging"></div>
         <div :style="secondThirdLine" v-if="isAnyBlockDragging"></div>
+        <!-- <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <!-- <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
       </div>
       <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
       <div :style="hoverBoxStyle" v-show="showHoverBox && !isAnyBlockDragging"></div>
@@ -85,12 +89,13 @@ export default {
     const blockStore = useBlockStore();
     const allBlocks = computed(() => blockStore.allBlocks);
     const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
+    const currentDraggingElementPosition = computed(() => blockStore.currentDraggingElementPositionGetter);
 
     // provide gridCount and columnWidth
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging };
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, currentDraggingElementPosition };
   },
   inject: ['layout'],
   props: {
@@ -228,6 +233,16 @@ export default {
       result.display = 'none';
       return result;
     },
+    topBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.primaryColor}`,
+        position: 'absolute',
+      };
+      return result;
+    },
     primaryColor() {
       return this.appTheme.primaryColor;
     },
@@ -300,7 +315,7 @@ export default {
     yAxisStyle(columnIndex) {
       const dist = this.columnWidth * columnIndex;
       const result = {
-        background: this.appTheme.border,
+        // background: this.appTheme.border,
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
@@ -315,7 +330,7 @@ export default {
     xAxisStyle(rowIndex) {
       const dist = this.columnWidth * rowIndex;
       const result = {
-        background: this.appTheme.border,
+        // background: this.appTheme.border,
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',

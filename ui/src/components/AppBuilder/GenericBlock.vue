@@ -181,6 +181,12 @@ export default {
     isDragging() {
       this.blockStore.updateIsDragging(this.pageId, { isDragging: this.isDragging });
     },
+    snappedY() {
+      this.blockStore.updateCurrentDraggingElementPosition({ y: this.snappedY });
+    },
+    snappedX() {
+      this.blockStore.updateCurrentDraggingElementPosition({ x: this.snappedX });
+    },
   },
   methods: {
     grabMouseDown() {

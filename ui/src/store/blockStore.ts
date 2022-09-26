@@ -42,6 +42,10 @@ export const useBlockStore = defineStore('blockStore', {
         isDragging: false,
       },
     } as BlockObjects,
+    currentDraggingElementPosition: {
+      x: 0,
+      y: 0,
+    },
   }),
   getters: {
     translate: (state) => ((id) => state.blockData[id]?.translate ?? { x: 0, y: 0 }),
@@ -50,6 +54,7 @@ export const useBlockStore = defineStore('blockStore', {
     allBlocks: (state) => Object.keys(state.blockData),
     title: (state) => ((id) => state.blockData[id]?.title ?? ''),
     isAnyBlockDragging: (state) => Object.keys(state.blockData).some((id) => state.blockData[id]?.isDragging),
+    currentDraggingElementPositionGetter: (state) => state.currentDraggingElementPosition,
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -75,6 +80,12 @@ export const useBlockStore = defineStore('blockStore', {
     updateIsDragging(id: string, { isDragging = false }) {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['isDragging'], value: isDragging });
+    },
+    updateCurrentDraggingElementPosition(pos) {
+      this.currentDraggingElementPosition = {
+        ...this.currentDraggingElementPosition,
+        ...pos,
+      };
     },
   },
 });
