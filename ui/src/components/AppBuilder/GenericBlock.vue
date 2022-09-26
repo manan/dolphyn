@@ -146,6 +146,7 @@ export default {
       }
       if (this.isDragging) {
         result.cursor = 'move';
+        result.zIndex = 1;
       }
       if (this.isAnyBlockDragging && !this.isActive) {
         result.border = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
