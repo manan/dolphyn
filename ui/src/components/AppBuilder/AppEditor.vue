@@ -19,9 +19,9 @@
         :style="xAxisStyle(rowIndex)"></div>
         <div :style="firstThirdLine" v-if="isAnyBlockDragging"></div>
         <div :style="secondThirdLine" v-if="isAnyBlockDragging"></div>
-        <!-- <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
         <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
-        <!-- <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
         <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
       </div>
       <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
@@ -238,7 +238,37 @@ export default {
         width: '100%',
         transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
         height: '0px',
-        border: `0.5px dashed ${this.appTheme.primaryColor}`,
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+      };
+      return result;
+    },
+    bottomBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+      };
+      return result;
+    },
+    leftBoundingLine() {
+      const result = {
+        height: '100%',
+        transform: `translateX(${this.currentDraggingElementPosition.x}px)`,
+        width: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+      };
+      return result;
+    },
+    rightBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
         position: 'absolute',
       };
       return result;
