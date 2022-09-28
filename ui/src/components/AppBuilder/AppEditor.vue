@@ -1,8 +1,10 @@
+<!-- eslint-disable max-len -->
 <template>
   <div
     :style="containerStyle"
     ref="el"
-    v-click-outside="() => { showComponentMenu = false; } "
+    id="editor"
+    v-click-outside="() => { showComponentMenu = false; selectedBlockId = null; } "
     @mouseleave="mouseLeaveEditor"
     @mouseover="mouseOverEditor"
   >
@@ -17,17 +19,17 @@
         :style="yAxisStyle(columnIndex)"></div>
         <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
         :style="xAxisStyle(rowIndex)"></div>
-        <div :style="firstThirdLine" v-if="isAnyBlockDragging"></div>
-        <div :style="secondThirdLine" v-if="isAnyBlockDragging"></div>
+        <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+        <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
         <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
         <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
         <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
         <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
-        <div :style="selectionBoxStyle" v-show="showComponentMenu && !isAnyBlockDragging"></div>
-        <div :style="hoverBoxStyle" v-show="showHoverBox && !isAnyBlockDragging"></div>
+        <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+        <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
       </div>
       <transition name="slide">
-        <div v-if="showComponentMenu && !isAnyBlockDragging" :style="componentMenuWrapperStyle">
+        <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
           <Button
             :leftIcon="{
               icon: command.icon,
@@ -40,8 +42,11 @@
         </div>
       </transition>
 
-      <GenericBlock :pageId="id" v-for="id in allBlocks"
-        :category="category" :density="density" :key="id" />
+      <GenericBlock
+        v-for="id in allBlocks"
+        :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
+        @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
+      />
     </div>
   </div>
 </template>
@@ -50,7 +55,9 @@
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
-import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide } from 'vue';
+/* eslint-disable prefer-destructuring */
+
+import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide, toRefs } from 'vue';
 import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
 import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
@@ -70,38 +77,38 @@ export default {
     const el = ref(null);
     const { x, y } = usePointerWithinElement(el);
 
-    const scrollPositionY = inject('scrollPositionY');
-    const { gridCount, columnWidth, maxWidth, category } = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
+    const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
 
+    // grid calc logic
+    const { gridCount, columnWidth, maxWidth, category } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
     const update = () => {
       const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
       maxWidth.value = gridSettingResult.maxWidth.value;
       gridCount.value = gridSettingResult.gridCount.value;
       columnWidth.value = gridSettingResult.columnWidth.value;
       category.value = gridSettingResult.category.value;
-      console.log(`category value is ${category.value}`);
     };
 
     watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
-
-    const gridY = computed(() => Math.floor((y.value + scrollPositionY.value) / columnWidth.value));
+    const yWithScroll = computed(() => y.value + props.scrollPositionY);
+    const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
-    const yWithScroll = computed(() => y.value + scrollPositionY.value);
 
     // set up generic block for loop
     const blockStore = useBlockStore();
     const allBlocks = computed(() => blockStore.allBlocks);
     const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
+    const isAnyBlockResizing = computed(() => blockStore.isAnyBlockResizing);
     const currentDraggingElementPosition = computed(() => blockStore.currentDraggingElementPositionGetter);
 
     // provide gridCount and columnWidth
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
     provide('maxWidth', maxWidth);
-    // provide('category', category);
-    // provide('density', props.density);
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, scrollPositionY, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, currentDraggingElementPosition, category };
+    const selectedBlockId = inject('selectedBlockId');
+
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
   },
   inject: ['layout'],
   props: {
@@ -117,6 +124,10 @@ export default {
     density: {
       type: String,
       default: 'normal',
+    },
+    scrollPositionY: {
+      type: Number,
+      default: 0,
     },
   },
   components: {
@@ -246,6 +257,8 @@ export default {
         height: '0px',
         border: `0.5px dashed ${this.appTheme.colors.red}`,
         position: 'absolute',
+        transition: 'transform 100ms ease-in-out',
+        willChange: 'transform',
       };
       return result;
     },
@@ -266,6 +279,8 @@ export default {
         width: '0px',
         border: `0.5px dashed ${this.appTheme.colors.red}`,
         position: 'absolute',
+        transition: 'transform 100ms ease-in-out',
+        willChange: 'transform',
       };
       return result;
     },
@@ -347,6 +362,7 @@ export default {
       this.componentMenuPosition.y = this.yWithScroll;
       this.componentMenuPosition.gridX = rowIndex;
       this.componentMenuPosition.gridY = columnIndex;
+      this.selectedBlockId = null;
     },
     yAxisStyle(columnIndex) {
       const dist = this.columnWidth * columnIndex;
@@ -383,6 +399,9 @@ export default {
     },
     mouseOverEditor() {
       this.showHoverBox = true;
+    },
+    setSelectedBlockId(id) {
+      this.selectedBlockId = id;
     },
   },
 };
