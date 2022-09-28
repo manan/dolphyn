@@ -17,7 +17,7 @@
           </transition>
           <div ref="scroller" :style="scrollerStyle" id="scroller">
             <AppEditor :pageId="pageId" :displayMode="displayMode" :density="density"
-              :totalStickyMenuWidth="totalStickyMenuWidth" />
+              :totalStickyMenuWidth="totalStickyMenuWidth" :scrollPositionY="y" />
           </div>
           <transition name="slide">
             <AppSidePane :style="stickyStyleRight"
@@ -59,8 +59,10 @@ export default defineComponent({
       y.value = scrollResult.y.value;
     };
     useEventListener(scroller, 'resize', { passive: true });
-    provide('scrollPositionY', y);
-    return { x, y, scroller };
+
+    const selectedBlockId = ref(null);
+    provide('selectedBlockId', selectedBlockId);
+    return { x, y, scroller, selectedBlockId };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],

@@ -15,7 +15,10 @@ export interface BlockObject {
     density: string;
   };
   title?: string;
-  isDragging?: boolean;
+  parentId: string | null;
+  isDeleted?: boolean;
+  pageType?: string;
+  pageSubtype?: string | null;
 }
 
 export interface BlockObjects {

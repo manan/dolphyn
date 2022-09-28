@@ -122,7 +122,7 @@ export interface UseDraggableOptions {
   /**
    * Callback during dragging.
    */
-  onMove?: (position: Position, event: PointerEvent) => void
+  onMove?: (position: Position, isAtBoundary: boolean, newStart: boolean, direction: string, event: PointerEvent) => void
 
   /**
    * Callback when dragging end.
@@ -149,6 +149,9 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
   const isAtBoundary = ref<boolean>(false);
   const startRect = { x: 0, y: 0 };
   let initialValue = resolveUnref(options.initialValue);
+  const newStart = ref(true);
+  const direction = ref('down');
+  const oldY = ref(0);
 
   const filterEvent = (e: PointerEvent) => {
     if (options.pointerTypes)
@@ -168,6 +171,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
       return
     if (resolveUnref(options.exact) && e.target !== resolveUnref(target))
       return
+
     const rect = resolveUnref(target)!.getBoundingClientRect();
     startRect.x = rect.left;
     startRect.y = rect.top;
@@ -190,7 +194,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     }
 
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
-    const rect = resolveUnref(target)!.getBoundingClientRect();
+    let rect = resolveUnref(target)!.getBoundingClientRect();
 
     isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
       || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalWidth;
@@ -203,11 +207,27 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
     if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.height;
 
-    const onMoveResult: any = options.onMove?.(position.value, e);
-    // if (onMoveResult?.scrollPositionY) {
-    //   position.value.y += onMoveResult?.scrollPositionY?.value ?? 0;
-    // }
-    // console.log(`new pos y is ${position.value.y}`)
+    direction.value = position.value.y >= oldY.value ? 'down' : 'up';
+    const onMoveResult: any = options.onMove?.(position.value, isAtBoundary.value, newStart.value, direction.value, e);
+    rect = resolveUnref(target)!.getBoundingClientRect();
+
+    if (!isAtBoundary.value && !!onMoveResult) {
+      position.value.y += onMoveResult;
+    }
+
+    isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
+      || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalWidth;
+
+    // if drag goes to left or top of the editor, clamp it
+    if (position.value.x <= 0) position.value.x = 0;
+    if (position.value.y <= 0) position.value.y = 0;
+
+    // if drag goes to right or bottom of the editor, clamp it
+    if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
+    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.height;
+
+    newStart.value = false;
+    oldY.value = position.value.y;
     handleEvent(e)
   }
   const end = (e: PointerEvent) => {
@@ -216,6 +236,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
 
     initialValue = position.value;
     pressedDelta.value = undefined
+    newStart.value = true;
     options.onEnd?.(position.value, e);
     handleEvent(e);
   }

@@ -1,3 +1,4 @@
+/* eslint-disable arrow-body-style */
 /* eslint-disable no-param-reassign */
 /* eslint-disable object-curly-newline */
 /* eslint-disable no-unused-vars */
@@ -5,8 +6,13 @@
 /* eslint-disable import/prefer-default-export */
 import { useWindowSize, useEventListener, usePointer, useScroll, useElementBounding } from '@vueuse/core';
 import { ref, type Ref, watch, watchEffect, unref } from 'vue';
+import type { MaybeComputedRef } from '@vueuse/shared';
 
 import layout from '@/global/layout';
+
+const resolveUnref = (r) => {
+  return typeof r === 'function' ? r() : unref(r);
+};
 
 export const getCategoryByWidth = (value) => {
   if (value < layout.state.deviceCategoryConfig.mobile.breakpoint) return 'mobile';
@@ -19,17 +25,24 @@ export const getMaxWidthByCategory = (value) => layout.state.deviceCategoryConfi
 
 export const getBreakpointByCategory = (value) => layout.state.deviceCategoryConfig[value]?.breakpoint ?? 1500;
 
-export const useWindowCategory = ({ displayMode }) => {
+interface gridSetting {
+  density?: MaybeComputedRef<string>,
+  margin?: MaybeComputedRef<number>,
+  displayMode: MaybeComputedRef<string>,
+  totalStickyMenuWidth?: MaybeComputedRef<number>,
+}
+
+export const useWindowCategory = (options: gridSetting) => {
   const { width } = useWindowSize();
-  const category = ref(displayMode);
+  const category = ref<string>(resolveUnref(options.displayMode) ?? 'laptop');
 
   const update = () => {
     width.value -= layout.getTotalStickyMenuWidth();
     category.value = getCategoryByWidth(width.value);
-    if (displayMode == null) return;
+    if (resolveUnref(options.displayMode) == null) return;
     // if selected displayMode is smaller than the viewport derived mode, use the displayMode as the category
-    if (layout.state.deviceCategoryConfig[category.value].breakpoint > layout.state.deviceCategoryConfig[displayMode].breakpoint) {
-      category.value = displayMode;
+    if (layout.state.deviceCategoryConfig[category.value].breakpoint > layout.state.deviceCategoryConfig[resolveUnref(options.displayMode)].breakpoint) {
+      category.value = resolveUnref(options.displayMode);
     }
   };
 
@@ -38,13 +51,13 @@ export const useWindowCategory = ({ displayMode }) => {
   return { category, width };
 };
 
-export const useMaxAppWidth = ({ margin = 20, displayMode = 'laptop' }) => {
-  const { category, width } = useWindowCategory({ displayMode });
+export const useMaxAppWidth = (options: gridSetting) => {
+  const { category, width } = useWindowCategory({ displayMode: options.displayMode });
   const maxWidth = ref(0);
   const update = () => {
     maxWidth.value = Math.min(getMaxWidthByCategory(category.value), width.value);
     if (maxWidth.value === width.value && category.value !== 'mobile') {
-      maxWidth.value = width.value - 2 * margin;
+      maxWidth.value = width.value - 2 * resolveUnref(options.margin);
     }
   };
 
@@ -53,28 +66,21 @@ export const useMaxAppWidth = ({ margin = 20, displayMode = 'laptop' }) => {
   return { maxWidth, category, width };
 };
 
-interface gridSetting {
-  density: Ref | string,
-  margin: number,
-  displayMode: Ref | string,
-  totalStickyMenuWidth: Ref | number,
-}
-
-export const useGridSetting = ({ density, margin = 20, displayMode, totalStickyMenuWidth }: gridSetting) => {
-  const refDisplayMode = ref(displayMode);
-  const refDensity = ref(density);
-  const refTotalStickyMenuWidth = ref(totalStickyMenuWidth);
+export const useGridSetting = (options: gridSetting) => {
+  const displayMode = ref<string>(resolveUnref(options.displayMode) ?? 'desktop');
+  const density = resolveUnref(options.density);
+  const margin = resolveUnref(options.margin) ?? 20;
 
   const gridCount = ref(0);
   const columnWidth = ref(0);
 
-  const settings = layout.state.gridLevels[refDensity.value];
-  const { category, maxWidth } = useMaxAppWidth({ margin, displayMode: refDisplayMode.value });
+  const settings = layout.state.gridLevels[density];
+  const { category, maxWidth } = useMaxAppWidth({ margin, displayMode: options.displayMode });
 
   const update = () => {
     gridCount.value = settings[category.value];
     columnWidth.value = maxWidth.value / gridCount.value;
-    // console.log(`gridCount is ${gridCount.value}, category is ${category.value}, displayMode is ${refDisplayMode.value}`);
+    // console.log(`gridCount is ${gridCount.value}, category is ${category.value}, displayMode is ${resolveUnref(options.displayMode)}`);
   };
 
   update();
@@ -131,10 +137,10 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const from = unref(options.from);
   const to = unref(options.to);
 
-  const convertedUnits = ref(units);
+  let convertedUnits = units;
 
   if (from.density === to.density && from.display === to.display) {
-    convertedUnits.value = units;
+    convertedUnits = units;
     return { convertedUnits };
   }
 
@@ -158,18 +164,18 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if width is relatively large, maintain the ratio
   if (isWidthRelativelyLarge) {
-    convertedUnits.value = Math.floor((units / fromGridCount) * toGridCount);
+    convertedUnits = Math.floor((units / fromGridCount) * toGridCount);
     return { convertedUnits };
   }
 
   // if areBothDisplaysBig, maintain width
   if (areBothDisplaysBig) {
-    convertedUnits.value = Math.floor((fromColumnWidth * units) / toColumnWidth);
+    convertedUnits = Math.floor((fromColumnWidth * units) / toColumnWidth);
     return { convertedUnits };
   }
 
   // maintain width?
-  convertedUnits.value = Math.floor((fromColumnWidth * units) / toColumnWidth);
+  convertedUnits = Math.floor((fromColumnWidth * units) / toColumnWidth);
 
   return { convertedUnits };
 };
