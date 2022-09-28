@@ -33,8 +33,8 @@ export interface roomObject {
 
 interface ClientToServerEvents {
   hello: () => void;
-  join: ({ room: string, user: any }) => void;
-  leave: ({ room: string, user: any }) => void;
+  join: (data: roomObject) => void;
+  leave: (data: roomObject) => void;
   listen: (room: roomObject) => void;
   json: (data: any) => void;
   sync_changes: (changeData: any) => void;
@@ -59,15 +59,15 @@ interface InterServerEvents {
 
 export interface socketAPIServerState {
   connected: boolean,
-  data: {},
+  data: any,
   connection: Socket<ServerToClientEvents, ClientToServerEvents> | null,
-  apis: {},
+  apis: any,
 }
 
 export interface socketCodeServerState {
   connected: boolean,
-  data: {},
-  kernelStatus: {},
+  data: any,
+  kernelStatus: any,
   connection: Socket<ServerToClientEvents, ClientToServerEvents> | null,
 }
 

@@ -73,12 +73,17 @@ export default {
     pageId: {
       type: String,
     },
+    side: {
+      type: String,
+      default: 'right',
+    },
   },
   components: {
     PaneHeader,
     Button,
     Icon,
   },
+  inject: ['layout'],
   data() {
     return {
       isOpen: true,
@@ -332,7 +337,7 @@ export default {
       //   row = customAPIForm.buildCustomAPIRowForConnection(this.pageObject(backButtonId));
       // }
       const row = await this.$store.dispatch('integrations/getObjectById', backButtonId);
-      this.$store.dispatch('modernPages/pushStickyMenu', {
+      this.layout.pushStickyMenu({
         name: 'InsertListMenu',
         displayName: row.title,
         context: {
@@ -346,10 +351,10 @@ export default {
           allRows: row.children,
           displayId: row.id,
         },
-      });
+      }, this.side);
     },
     handleClickedCloseButton() {
-      this.$store.dispatch('modernPages/popStickyMenu');
+      this.layout.popStickyMenu(this.side);
     },
     async setupAuth() {
       if (!this.showAuthButton) return;

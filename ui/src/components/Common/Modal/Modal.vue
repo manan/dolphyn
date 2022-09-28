@@ -86,7 +86,6 @@ export default {
     },
     isWide() {
       if (this.currModalId == null) return false;
-      // return this.isEditing && this.stickyMenus.length > 0;
       return false;
     },
     isEditing() {
@@ -94,7 +93,7 @@ export default {
       return this.pageType(this.currModalId) === 'file';
     },
     ...mapGetters('misc', ['currModalId']),
-    ...mapGetters('modernPages', ['stickyMenus', 'pageType']),
+    ...mapGetters('modernPages', ['pageType']),
   },
   methods: {
     closeModal() {

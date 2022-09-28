@@ -1,784 +1,420 @@
+<!-- eslint-disable max-len -->
 <template>
   <div
-    ref="modernEditor"
     :style="containerStyle"
-    tabindex="-1"
-    @dragover="handleDragOver($event)"
-    @dragleave="handleDragLeave($event)"
-    @mouseup="handleMouseUpOnModernEditor"
-    @mousemove="handleMouseMoveOnModernEditor"
-    @mousedown="handleMouseDownOnModernEditor"
-    @mouseleave.stop="handleMouseLeaveOnModernEditor"
-    v-click-outside="clickedOutside"
+    ref="el"
+    id="editor"
+    v-click-outside="() => { showComponentMenu = false; selectedBlockId = null; } "
+    @mouseleave="mouseLeaveEditor"
+    @mouseover="mouseOverEditor"
   >
-    <LoaderCircle
-      v-if="showLoader"
-      :size="20"
-    />
-    <template v-else>
-      <Layout
-        ref="rootLayout"
-        :pageId="pageId"
-        flexDirection="column"
+    <div :style="innerContainerStyle" ref="innerEl">
+      <div :style="gridContainterStyle"
+        @mousedown.stop="showMouseDownBox = true"
+        @mouseup.stop="showMouseDownBox = false"
+        @mousemove.stop="showMouseDownBox = false"
+        @click.stop="handleClickedGridCell(gridX, gridY)"
+      >
+        <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
+        :style="yAxisStyle(columnIndex)"></div>
+        <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
+        :style="xAxisStyle(rowIndex)"></div>
+        <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+        <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+        <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
+        <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
+        <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
+        <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+        <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+      </div>
+      <transition name="slide">
+        <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
+          <Button
+            :leftIcon="{
+              icon: command.icon,
+              iconSize: `${menuButtonWrapperConfig.height / 2}px`,
+            }"
+            :style="menuButtonStyle"
+            :className="'macIcon'"
+            v-for="command in commands" :key="command">
+          </Button>
+        </div>
+      </transition>
+
+      <GenericBlock
+        v-for="id in allBlocks"
+        :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
+        @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
       />
-      <Highlighter
-        :getElements="() => nestedBlockElements"
-        @highlightstart="handleHighlightStart"
-        @highlight="handleHighlight"
-        @highlightend="handleHighlightEnd"
-        highlightAreaId="scroller"
-      />
-    </template>
+    </div>
   </div>
 </template>
 
 <script>
-/* eslint-disable no-console */
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
-/* eslint-disable no-param-reassign */
-/* eslint-disable object-curly-newline */
-/* eslint-disable max-len */
-/* eslint-disable prefer-destructuring */
 /* eslint-disable no-unused-vars */
-/* eslint-disable no-useless-return */
+/* eslint-disable prefer-destructuring */
 
-import { mapState, mapGetters } from 'vuex';
-import { cloneDeep, uniq } from 'lodash';
-import { nextTick } from 'vue';
+import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide, toRefs } from 'vue';
+import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
-import * as helpers from '@/helpers/commonFunctions';
-import * as tableFunctions from '@/helpers/tableFunctions';
-
-import * as logger from '@/utilities/logger';
-import * as constants from '@/utilities/constants';
+import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
 
 import * as directives from '@/helpers/directives';
+import * as commandWindow from '@/utilities/commandWindow';
 
-import LoaderCircle from '@/components/Common/LoaderCircle.vue';
-import Layout from '@/components/AppBuilder/Layout.vue';
-import Highlighter from '@/components/Common/Highlighter.vue';
+import { useBlockStore } from '@/store/blockStore';
 
-import * as selection from '@/logic/editorHelpers/selection';
-import * as outputFunctions from '@/logic/editorHelpers/outputFunctions';
-import * as lifeCycleFunctions from '@/logic/editorHelpers/lifeCycleFunctions';
-import * as codeBlockFunctions from '@/logic/editorHelpers/codeBlockFunctions';
-import * as commands from '@/logic/editorHelpers/commands';
-import * as embeds from '@/logic/editorHelpers/embeds';
-import * as templates from '@/logic/editorHelpers/templates';
-import * as componentHandlers from '@/logic/editorHelpers/componentHandlers';
-import * as mouseHandlers from '@/logic/editorHelpers/mouseHandlers';
-import * as workspace from '@/logic/editorHelpers/workspace';
-import * as keyHandlers from '@/logic/editorHelpers/keyHandlers';
-import * as commandHandlers from '@/logic/editorHelpers/commandHandlers';
+import Button from '@/components/Common/Button/Button.vue';
+import plusIcon from '@/assets/icons/icon-plus.svg';
+
+import GenericBlock from './GenericBlock.vue';
 
 export default {
-  setup() {
-    return {};
+  setup(props) {
+    const el = ref(null);
+    const { x, y } = usePointerWithinElement(el);
+
+    const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
+
+    // grid calc logic
+    const { gridCount, columnWidth, maxWidth, category } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
+    const update = () => {
+      const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
+      maxWidth.value = gridSettingResult.maxWidth.value;
+      gridCount.value = gridSettingResult.gridCount.value;
+      columnWidth.value = gridSettingResult.columnWidth.value;
+      category.value = gridSettingResult.category.value;
+    };
+
+    watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
+    const yWithScroll = computed(() => y.value + props.scrollPositionY);
+    const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
+    const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
+
+    // set up generic block for loop
+    const blockStore = useBlockStore();
+    const allBlocks = computed(() => blockStore.allBlocks);
+    const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
+    const isAnyBlockResizing = computed(() => blockStore.isAnyBlockResizing);
+    const currentDraggingElementPosition = computed(() => blockStore.currentDraggingElementPositionGetter);
+
+    // provide gridCount and columnWidth
+    provide('gridCount', gridCount);
+    provide('columnWidth', columnWidth);
+    provide('maxWidth', maxWidth);
+
+    const selectedBlockId = inject('selectedBlockId');
+
+    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
   },
+  inject: ['layout'],
   props: {
     pageId: {
       type: String,
     },
+    displayMode: {
+      type: String,
+    },
+    totalStickyMenuWidth: {
+      type: Number,
+    },
+    density: {
+      type: String,
+      default: 'normal',
+    },
+    scrollPositionY: {
+      type: Number,
+      default: 0,
+    },
   },
   components: {
-    LoaderCircle,
-    Layout,
-    Highlighter,
+    Button,
+    GenericBlock,
   },
-  inject: ['global', 'socketEditor', 'theme'],
-  emits: ['runcode', 'interrupt-kernel', 'restart-kernel', 'restart-user-pod', 'runcode-auto-complete'],
+  emits: ['clicked-grid-cell'],
   directives: {
     'click-outside': directives.clickOutside,
   },
   data() {
     return {
-      tag: 'editor',
-      mousePressed: false,
-      ignoreClickOnModernEditor: false,
-      mousePressBeganAt: -1,
-      intervalId: null,
-      loadingContent: true,
-      itemRefs: [],
-      currentSelectedDropIns: [],
-      selectionMenuContext: {},
-      paddingTop: 20, // this is used in click offset and container style
-      defaultContainerStyle: {
-        flexShrink: '0',
-        flexGrow: '1',
-        maxWidth: '100%',
-        // display: 'flex',
-        alignItems: 'center',
-        flexDirection: 'column',
-        fontSize: '0.875rem',
-        lineHeight: '1.5',
-        paddingLeft: 'calc(96px + env(safe-area-inset-left))',
-        paddingRight: 'calc(96px + env(safe-area-inset-right))',
-        paddingBottom: '80px',
-        paddingTop: '20px',
-        position: 'relative',
-      },
-      innerEmptyStyle: {
-        height: '100%',
-        width: '100%',
-      },
+      showComponentMenu: false,
+      showHoverBox: false,
+      showMouseDownBox: false,
+      componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
     };
   },
   computed: {
-    hasRunId() {
-      return this.runId != null;
-    },
-    showLoader() {
-      return this.loadingContent || this.pullingDataForPage(this.pageId);
-    },
-    socketConnected() {
-      return this.socketEditor.state.connected;
-    },
-    socketData() {
-      return this.socketEditor.state.data;
-    },
-    room() {
-      if (this.currPage) {
-        return this.currPage.pageId;
-      }
-      return '';
-    },
-    keyOverride() {
-      // tells blocks when to override keys
-      return this.showingSlashHelper || this.showingSelectionMenu || this.showingContextList;
-    },
-    flipPosition() {
-      return {
-        top: 'bottom',
-        bottom: 'top',
-      };
-    },
-    page() {
-      return this.pageObject(this.pageId, this.runId);
-    },
-    blocks() {
-      return this.page?.properties?.contains ?? [];
-    },
-    nestedBlocks() {
-      return this.getNestedBlocks();
-    },
-    nestedBlockElements() {
-      return this.nestedBlocks.map((blockId) => this.getElementFromBlockId(blockId));
-    },
-    isWideScreen() {
-      return this.global.state.isWideScreen;
-    },
     containerStyle() {
       return {
-        ...this.defaultContainerStyle,
-        ...this.mixinWidthStyle,
-        paddingTop: `${this.paddingTop}px`,
-        width: this.isWideScreen ? '100%' : '900px',
-        // width: '100%',
+        display: 'flex',
+        border: `1px solid ${this.appTheme.border}`,
+        borderRadius: '6px',
+        width: '100%',
+        maxWidth: `${this.maxWidth}px`,
+        // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
       };
     },
-    draggableStyle() {
+    innerContainerStyle() {
       return {
-        ...this.containerStyle,
-        padding: '0px',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        width: '100%',
+        minHeight: `${this.maxWidth}px`,
       };
     },
-    isFile() {
-      if (this.currPage == null) return false;
-      return this.currPage.pageType === 'file';
+    gridContainterStyle() {
+      return {
+        position: 'absolute',
+        height: '100%',
+        width: '100%',
+        display: 'block',
+      };
     },
-    canEdit() {
-      return this.permissions.code.edit;
-    },
-    canRun() {
-      return this.permissions.code.run && !this.hasRunId;
-    },
-    annotationsObj() {
-      return this.annotations(this.currPage?.pageId);
-    },
-    contentChanged() {
-      return this.codeChanged || this.commentChanged;
-    },
-    ...mapGetters('apiStore', ['defaultApiTemplate']),
-    ...mapGetters('codeEnv', ['varDataFrameList', 'inputsInPage']),
-    ...mapGetters('data', ['dataIdToImport']),
-    ...mapGetters('editor', ['editorInModal', 'editorHasFocus', 'isShowingParamDocs', 'blockIdActive', 'blockSelections', 'blockDeletions']),
-    ...mapGetters('editor', ['showingLineNumbers', 'editorSmallText']),
-    ...mapGetters('editor', ['wordList']),
-    ...mapGetters('editor', ['dragBlockId', 'dragStatus']),
-    ...mapGetters('misc', ['searchTermInContextList', 'searchTermInCommandPopup', 'blockRunStatus']),
-    ...mapGetters('misc', ['outputView', 'showingMentionList', 'showingContextList', 'contextListContext', 'showingNotification']),
-    ...mapGetters('modernPages', ['currAnchor', 'currPage', 'rootPageByType', 'inputId']),
-    ...mapGetters('modernPages', ['currPageId', 'pageObject', 'contains', 'outputs']),
-    ...mapGetters('modernPages', ['annotations', 'configArray', 'configObject']),
-    ...mapGetters('user', ['userData']),
-    ...mapGetters('modernPages', ['allComponents', 'getCodeForDataIdPages']),
-    ...mapGetters('modernPages', ['codeForPageAggregate', 'pullingDataForPage']),
-  },
-  watch: {
-    async blockDeletions(newVal) {
-      await this.deleteNestedBlocks(this.pageId, newVal);
-      if (this.blocks.length === 0) {
-        this.addNewDefaultComponentAfter(-1);
+    selectionBoxStyle() {
+      const result = {
+        position: 'absolute',
+        transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
+        border: `1px solid ${this.appTheme.primaryColor}`,
+        padding: `${this.columnWidth / 2 - 0.5}px`,
+        pointerEvents: 'none',
+        background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
+        borderRadius: '2px',
+      };
+      if (this.gridX === this.gridCount - 1) {
+        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
       }
+      return result;
     },
-    async dataIdToImport(id) {
-      if (this.pageId !== this.currPage?.pageId) return;
-      if (id === '') return;
-
-      // cleanup the code that was typed to search
-      this.emitter.emit('replace-code', { id: this.slashHelperContext.id, searchTerm: this.searchTermInContextList, fromSlashHelper: false });
-
-      let codeData;
-      let directDF = false;
-
-      // id starsWith _ means this is an existing data frame already in memory
-      if (id.startsWith('_')) {
-        codeData = id.slice(1);
-        directDF = true;
-      } else {
-        // id does not start with _, this means it is a data page ID
-        codeData = this.getCodeForDataIdPages(id);
+    hoverBoxStyle() {
+      const result = {
+        position: 'absolute',
+        transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
+        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 1 : this.softOpacity)}`,
+        padding: `${this.columnWidth / 2 - 0.5}px`,
+        pointerEvents: 'none',
+        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 0.5 : this.softOpacity),
+        borderRadius: '2px',
+      };
+      if (this.gridX === this.gridCount - 1) {
+        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
       }
-
-      // clean up the dataIdToImprt and searchTerm props
-      this.$store.dispatch('data/setDataIdToImport', '');
-      this.$store.dispatch('misc/setSearchTerm', '');
-
-      // codeData will be null if there is some error in reading the data ID info on our side
-      // if (codeData == null || codeData === '') return;
-
-      // for cases where specific data page is being imported, we retrieved the full page object
-      // if it is not of file upload type, we return
-      if (!directDF) {
-        const dataPageObject = this.pageObject(id);
-        if (dataPageObject == null) return;
-        const subtype = dataPageObject.pageSubtype;
-        if (subtype != null && subtype !== constants.DATA_CONFIG_FILE_UPLOAD) {
-          // we assume the data page is sql compatible - that's not always true
-          // DEBT - will need more nuanced handling here
-          return;
-        }
-      }
-
-      const { codeFirst, codeSecond } = this.slashHelperContext;
-      const componentId = await componentHandlers.createOutput(this, { code: codeData, pageSubtype: this.outputView, fromDolphynComponent: true });
-
-      let codeSecondId = null;
-
-      // add the second code (it's an empty component) only if we are at the end
-      if (componentHandlers.nearTheEnd(this, this.slashHelperContext.id) && componentHandlers.allowEmptyCodeIfNearTheEnd()) {
-        codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
-      }
-
-      componentHandlers.addNewComponent(this, { codeFirst, codeFirstId: this.slashHelperContext.id, codeSecondId, componentId, deleteCodeFirst: true });
-      await this.runCode(codeData, componentId);
-      await nextTick();
-
-      const componentIdx = this.blocks.indexOf(componentId);
-      mouseHandlers.handleScroll(this, componentIdx, { block: 'center' });
+      return result;
     },
-    blocks: {
-      deep: true,
-      handler() {
-        this.mousePressBeganAt = -1;
-      },
+    componentMenuWrapperStyle() {
+      return {
+        // position: 'absolute',
+        // left: `${componentMenuPosition.x}px`,
+        // top: `${componentMenuPosition.y}px`,
+        position: 'fixed',
+        bottom: '8px',
+        left: `${this.layout.getStickyMenuWidth('left')}px`,
+        right: `${this.layout.getStickyMenuWidth('right')}px`,
+        width: `${this.menuButtonWrapperConfig.width}px`,
+        height: `${this.menuButtonWrapperConfig.height}px`,
+        display: 'flex',
+        margin: 'auto',
+        alignItems: 'stretch',
+        gap: `${this.menuButtonWrapperConfig.gap}px`,
+        background: this.appTheme.hoverBackground,
+      };
+    },
+    firstThirdLine() {
+      const columnIndex = this.gridCount / 3;
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '0px',
+        borderLeft: `1px dashed ${this.appTheme.primaryColor}`,
+        position: 'absolute',
+      };
+      if (Number.isInteger(columnIndex)) return result;
+      result.display = 'none';
+      return result;
+    },
+    secondThirdLine() {
+      const columnIndex = (2 * this.gridCount) / 3;
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '0px',
+        border: `0.5px dashed ${this.appTheme.primaryColor}`,
+        position: 'absolute',
+      };
+      if (Number.isInteger(columnIndex)) return result;
+      result.display = 'none';
+      return result;
+    },
+    topBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+        transition: 'transform 100ms ease-in-out',
+        willChange: 'transform',
+      };
+      return result;
+    },
+    bottomBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+      };
+      return result;
+    },
+    leftBoundingLine() {
+      const result = {
+        height: '100%',
+        transform: `translateX(${this.currentDraggingElementPosition.x}px)`,
+        width: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+        transition: 'transform 100ms ease-in-out',
+        willChange: 'transform',
+      };
+      return result;
+    },
+    rightBoundingLine() {
+      const result = {
+        width: '100%',
+        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
+        height: '0px',
+        border: `0.5px dashed ${this.appTheme.colors.red}`,
+        position: 'absolute',
+      };
+      return result;
+    },
+    primaryColor() {
+      return this.appTheme.primaryColor;
+    },
+    menuButtonStyle() {
+      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
+    },
+    menuButtonWrapperConfig() {
+      const height = 48;
+      const gap = 8;
+      const numButtons = this.commands.length;
+      return {
+        height,
+        width: numButtons * height + gap * (numButtons - 1),
+        gap,
+      };
+    },
+    commands() {
+      return [
+        ...commandWindow.basics.subcommands,
+        ...commandWindow.textBlocks.subcommands,
+        ...commandWindow.inputBlocks.subcommands,
+      ];
     },
   },
   methods: {
-    getNestedBlocks(id = this.pageId) {
-      const nestedBlocks = [];
-      const blocks = this.pageObject(id)?.properties?.contains ?? [];
-      blocks.forEach((blockId) => {
-        const block = this.pageObject(blockId);
-        if (block.pageType === 'layout') {
-          nestedBlocks.push(...this.getNestedBlocks(blockId));
-        } else {
-          nestedBlocks.push(blockId);
-        }
-      });
-      return nestedBlocks;
-    },
-    async deleteNestedBlocks(id, deletionBlocks) {
-      const layout = this.$refs.rootLayout;
-      const blocks = this.pageObject(id).properties?.contains ?? [];
-      blocks.forEach((blockId) => {
-        const block = this.pageObject(blockId);
-        if (block.pageType === 'layout') {
-          this.deleteNestedBlocks(blockId, deletionBlocks);
-          const blocksInLayout = block?.properties?.contains ?? [];
-          if (blocksInLayout.length <= 1) {
-            if (blocksInLayout.length === 1 && this.pageObject(blocksInLayout[0]).pageType === 'layout') {
-              layout.unwrapLayoutComponent(blocksInLayout[0]);
-            }
-            layout.unwrapLayoutComponent(blockId);
-          }
-        } else if (deletionBlocks[blockId]) {
-          layout.removeFromLayoutComponent(id, blockId);
-        }
-      });
-    },
-    getElementFromBlockId(id) {
-      return document.querySelector(`*[data-block-id="${id}"]`);
-    },
-    getNestedBlocksWithinHeight(event) {
-      const nestedBlocks = this.nestedBlocks;
-      const withinHeightBlocks = [];
-      nestedBlocks.forEach((blockId) => {
-        const rect = this.getElementFromBlockId(blockId)?.getBoundingClientRect();
-        if (rect == null) return;
-        if (event.y >= rect.top && event.y <= rect.bottom) {
-          withinHeightBlocks.push({
-            id: blockId,
-            x: rect.left,
-          });
-        }
-      });
-      return withinHeightBlocks;
-    },
-    getHoveredNestedBlockId(event) {
-      const withinHeightBlocks = this.getNestedBlocksWithinHeight(event);
-      let minDistanceByX = Infinity;
-      let focusedBlockId = null;
-      withinHeightBlocks.forEach((block) => {
-        const distanceByX = Math.abs(event.x - block.x);
-        if (distanceByX < minDistanceByX) {
-          focusedBlockId = block.id;
-          minDistanceByX = distanceByX;
-        }
-      });
-      return focusedBlockId;
-    },
-    getFocusedNestedBlockId(event) {
-      const distanceFromEdge = (edge) => {
-        let mouseX = event.x;
-        let mouseY = event.y;
-        let x1 = edge.x1;
-        let x2 = edge.x2;
-        let y = edge.y1;
-        if (Math.abs(edge.x1 - edge.x2) < 0.1) {
-          [mouseX, mouseY] = [mouseY, mouseX];
-          x1 = edge.y1;
-          x2 = edge.y2;
-          y = edge.x1;
-        }
-        if (x1 <= mouseX && mouseX <= x2) {
-          return Math.abs(mouseY - y);
-        }
-        return Math.min(helpers.distance(x1, y, mouseX, mouseY), helpers.distance(x2, y, mouseX, mouseY));
+    getGridRowStyle(rowIndex) {
+      return {
+        height: `${this.columnWidth}px`,
+        borderBottom: rowIndex === this.gridCount - 1 ? null : `1px solid ${this.appTheme.border}`,
+        display: 'flex',
       };
-      const nestedBlocks = this.nestedBlocks;
-      let minDist = Infinity;
-      let closestBlockId;
-      nestedBlocks.forEach((blockId) => {
-        const rect = this.getElementFromBlockId(blockId)?.getBoundingClientRect();
-        if (!rect) {
-          return;
-        }
-        ['top', 'bottom'].forEach((direction) => {
-          const verticalEdge = {
-            x1: rect.left,
-            x2: rect.right,
-            y1: rect[direction],
-            y2: rect[direction],
-          };
-          const dist = distanceFromEdge(verticalEdge);
-          if (dist < minDist) {
-            minDist = dist;
-            closestBlockId = blockId;
-          }
-        });
-        ['left', 'right'].forEach((direction) => {
-          const horizontalEdge = {
-            x1: rect[direction],
-            x2: rect[direction],
-            y1: rect.top,
-            y2: rect.bottom,
-          };
-          const dist = distanceFromEdge(horizontalEdge);
-          if (dist < minDist) {
-            minDist = dist;
-            closestBlockId = blockId;
-          }
-        });
-      });
-      return closestBlockId;
     },
-    setBlockIdActive(blockId, direction = 'top') {
-      if (this.blockIdActive !== blockId) {
-        this.$store.dispatch('editor/setFocusDirection', direction);
-        this.$store.dispatch('editor/setBlockIdActive', blockId);
-      }
-    },
-    handleMouseLeaveOnModernEditor(event) {
-      this.$store.dispatch('editor/setHoverBlockId', null);
-    },
-    handleMouseUpOnModernEditor(event) {
-      mouseHandlers.handleMouseUpOnModernEditor(this, event);
-      const focusedBlockId = this.getFocusedNestedBlockId(event);
-      this.setBlockIdActive(focusedBlockId, 'direct');
-    },
-    handleMouseDownOnModernEditor() {
-      this.$store.dispatch('editor/resetBlockSelections');
-    },
-    handleMouseMoveOnModernEditor(event) {
-      // debounce
-      // const temp = helpers.debounce(() => {
-      //   mouseHandlers.handleMouseMoveOnModernEditor(this, event);
-      // }, 10);
-      // temp();
-
-      // throttle
-      // const temp = throttle(() => {
-      //   mouseHandlers.handleMouseMoveOnModernEditor(this, event);
-      // }, 100);
-      // temp();
-
-      // Show drag and plus icons on elements which the mouse is within the height, and if there are multiple, show the one with the closest x value
-      mouseHandlers.handleMouseMoveOnModernEditor(this, event);
-      const focusedBlockId = this.getHoveredNestedBlockId(event);
-      this.$store.dispatch('editor/setHoverBlockId', focusedBlockId);
-    },
-    // Edge cases for draggability
-    handleDragOver(evt) {
-      if (!this.dragBlockId) return;
-      const rootLayout = this.$refs.rootLayout.$el;
-      const rootLayoutRect = rootLayout.getBoundingClientRect();
-      let dropDirection;
-      if (evt.clientY < rootLayoutRect.top) {
-        dropDirection = 'top';
-      } else if (evt.clientY > rootLayoutRect.bottom) {
-        dropDirection = 'bottom';
-      } else if (evt.clientX < rootLayoutRect.left) {
-        dropDirection = 'left';
-      } else if (evt.clientX > rootLayoutRect.right) {
-        dropDirection = 'right';
-      } else {
-        return;
-      }
-      this.$store.dispatch('editor/setDropDirection', dropDirection);
-      const children = Array.from(rootLayout.children);
-      const result = [];
-      children.forEach((c) => {
-        const rect = c.getBoundingClientRect();
-        result.push(rect.top ?? 0);
-      });
-      let i = 0;
-      while (i + 1 < result.length && evt.clientY > result[i + 1]) {
-        i += 1;
-      }
-      this.$store.dispatch('editor/setDropBlockId', (this.page?.properties?.contains ?? [])[i]);
-    },
-    handleDragLeave(evt) {
-      if (evt.clientX === 0 && evt.clientY === 0) return;
-      const modernEditorRect = this.$refs.modernEditor.getBoundingClientRect();
-      if (evt.x <= modernEditorRect.left || evt.x >= modernEditorRect.right || evt.y <= modernEditorRect.top || evt.y >= modernEditorRect.bottom) {
-        this.$store.dispatch('editor/setDropBlockId', null);
-      }
-    },
-    handleHighlightStart() {
-    },
-    handleHighlight(elements) {
-      this.$store.dispatch('editor/setBlockSelections', Object.fromEntries(elements.map((e) => [e.getAttribute('data-block-id'), true])));
-    },
-    handleHighlightEnd() {
-      this.$parent.$el.addEventListener('mousedown', this.handleRemoveBlockSelection, { once: true });
-    },
-    clickedOutside() {
-      if (this.contextListContext === 'EditorRightClick') return;
-      this.mousePressBeganAt = -1;
-      this.setBlockIdActive(null);
-    },
-    shouldStopMouseEventPropagation(idx) {
-      const isTable = this.pageObject(this.blocks[idx])?.pageSubtype === 'table';
-      return !isTable;
-    },
-    // from Editor.vue
-    async runCode(code, id) {
-      if (!this.canRun && !this.codeRunRequestedFromInput) return;
-      if (this.currPage == null) return;
-
-      // emitting runcode event, initiating variable state update
-      const tempObj = { code, id };
-      this.$emit('runcode', tempObj);
-      this.codeChanged = true;
-      this.emitter.emit('get-current-variables-in-kernel', { pageId: this.pageId });
-    },
-    hidePopupInOverlay() {
-      this.hideRelevantPopup();
-    },
-    isEqual(a, b) {
-      if (a.line === b.line && a.ch === b.ch) return true;
-      return false;
-    },
-    async addDataQueryEmbed(request) {
-      // console.log('inside addDataQueryEmbed');
-      // console.log(request);
-      const { sourceId, df } = request;
-      if (request.pageId !== this.pageId) return;
-      if (this.pageObject(sourceId) == null) return;
-      if (df != null) {
-        const code = request?.code ?? df;
-        await embeds.createTablePure(this, { sourceId, code, composite: request.composite, query: request.query });
-        return;
-      }
-      const subtype = this.pageObject(sourceId).pageSubtype;
-      if (subtype === constants.DATA_CONFIG_FILE_UPLOAD) {
-        await embeds.createTablePure(this, { sourceId, code: this.getCodeForDataIdPages(sourceId) ?? '' });
-        return;
-      }
-    },
-    handleRemoveBlockSelection(request) {
-      this.$store.dispatch('editor/resetBlockSelections');
-      this.mousePressBeganAt = -1;
-    },
-    handleDeleteComponent(request) {
-      if (request.pageId !== this.pageId) return;
-
-      const idx = componentHandlers.getIndexForBlock(this, request.id, request.slotId);
-      if (idx === -1) return;
-
-      let { otherIds } = request;
-      otherIds = otherIds ?? [];
-
-      request.indices = [idx];
-
-      otherIds.forEach((oId) => {
-        request.indices.push(componentHandlers.getIndexForBlock(this, oId, 0));
-      });
-
-      componentHandlers.deleteComponentsByIndex(this, request);
-    },
-    async handleRunCell(request) {
-      if (request.pageId !== this.pageId) return;
-      const idx = componentHandlers.getIndexForBlock(this, request.id, request.slotId);
-      if (idx === -1) return;
-      const codeFirst = this.codeForPageAggregate(request.id);
-      const codeSecond = '';
-      const context = { codeFirst, codeSecond, codeSelected: codeFirst };
-      const keyCode = 'Shift-Enter';
-      request.context = context;
-      request.keyCode = keyCode;
-      await this.handlePressedKeys(request);
-    },
-    async handlePressedKeys(request) {
-      const { id, keyCode } = request;
-
-      let reprId = id;
-      // if id is not available in blocks array, check if its parent is available
-      // if not, we just return immediately
-      // if parent is available, then we set reprId to parent id
-      const nestedBlocks = this.nestedBlocks;
-      if (!nestedBlocks.includes(id)) {
-        if (!nestedBlocks.includes(this.pageObject(id).parentId)) return;
-        reprId = this.pageObject(id).parentId;
-      }
-
-      request.reprId = reprId;
-
-      if (keyCode === 'Slash' || keyCode === '/') {
-        // keyHandlers.handleSlash(this, request);
-        return;
-      }
-
-      if (keyCode === 'Cmd-M') {
-        await keyHandlers.handleCmdM(this, request);
-        return;
-      }
-
-      if (keyCode === 'Cmd-C') {
-        // keyHandlers.handleCmdC(this, request);
-        return;
-      }
-
-      if (keyCode === 'Cmd-A') {
-        keyHandlers.handleCmdA(this, request);
-        return;
-      }
-
-      if (keyCode === 'Escape') {
-        // await keyHandlers.handleEscape(this, request);
-        return;
-      }
-
-      if (keyCode === 'ArrowUp' || keyCode === 'ArrowLeft') {
-        if (nestedBlocks.includes(this.blockIdActive)) {
-          const newBlockId = nestedBlocks[Math.max(0, nestedBlocks.indexOf(this.blockIdActive) - 1)];
-          this.$store.dispatch('editor/setBlockIdActive', newBlockId);
-        }
-        return;
-      }
-
-      if (keyCode === 'ArrowDown' || keyCode === 'ArrowRight') {
-        if (nestedBlocks.includes(this.blockIdActive)) {
-          const newBlockId = nestedBlocks[Math.min(nestedBlocks.length - 1, nestedBlocks.indexOf(this.blockIdActive) + 1)];
-          this.$store.dispatch('editor/setBlockIdActive', newBlockId);
-        }
-        return;
-      }
-
-      if (keyCode === 'Enter') {
-        // keyHandlers.handleEnter(this, request);
-        return;
-      }
-
-      if (keyCode === 'Backspace') {
-        await keyHandlers.handleBackspace(this, request);
-        return;
-      }
-
-      if (keyCode.length === 1) {
-        // keyHandlers.handleSingleChar(this, request);
-        return;
-      }
-    },
-    async handleDidSelectTableSource(request) {
-      if (request.parentId !== this.pageId) return;
-      const { originId, value, view } = request;
-      // originId is the Table Id
-      // value is the page Id of the source
-      // if it starts with _ -> it's a dataframe in memory
-      // otherwise it's the pageId
-      if (view == null) return;
-      await this.$store.dispatch('misc/setOutputView', view);
-
-      let code = '';
-      // extract code and run it
-      if (value.startsWith('_')) {
-        code = value.slice(1);
-      } else {
-        // id does not start with _, this means it is a data page ID
-        code = this.getCodeForDataIdPages(value);
-      }
-      await this.$store.dispatch('modernPages/updateProperties', {
-        pageId: originId,
-        properties: {
-          code,
-        },
-        sync: true,
-      });
-      await this.runCode(code, originId);
-    },
-    async handleDidClickConfirmationButton(obj) {
-      const { context, event, allSelectedBlocks } = obj;
-      if (!['DeleteMultipleBlocks'].includes(context)) return;
-
-      this.hideModal(1);
-
-      if (event === 'delete') {
-        await componentHandlers.deleteMultipleComponents(this, allSelectedBlocks);
-      }
-    },
-    async handleClickOnPlus({ idInModernEditor }) {
-      this.slashHelperContext = { id: idInModernEditor };
-      const newPageId = await embeds.markdown(this, 'text', true);
-      await helpers.sleep(200);
-      this.setBlockIdActive(newPageId, 'bottom');
-    },
-    async addNewDefaultComponentAfter(index) {
-      if (index == null) return null;
-      const codeSecondId = await this.createEmptyRichTextPage({ parentId: this.pageId });
-      const tempBlocks = cloneDeep(this.blocks);
-      const newIdx = index + 1;
-      tempBlocks.splice(newIdx, 0, codeSecondId);
-
-      this.$store.dispatch('modernPages/updateContains', { pageId: this.pageId, contains: tempBlocks });
-      await nextTick();
-      await helpers.sleep(50); // need a better to way to know when the component has finished rendering - so we can send a take focus event to it
-      this.setBlockIdActive(codeSecondId);
-      mouseHandlers.handleScroll(this, newIdx);
-      return codeSecondId;
-    },
-    async createEmptyRichTextPage({ pageId, parentId, ...other }) {
-      const content = [
-        {
-          type: 'paragraph',
-        },
-      ];
-      const embedProps = {
-        outputs: {
-          md: {
-            type: 'doc',
-            content,
-          },
-          keys: [],
-          textType: 'text', // text, h1, h2, h3, callout
-        },
+    getGridColumnStyle(columnIndex) {
+      return {
+        width: `${this.columnWidth}px`,
+        borderRight: columnIndex === this.gridCount - 1 ? null : `1px solid ${this.appTheme.border}`,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
       };
-      const result = await this.$store.dispatch('modernPages/createPage', { pageId, parentId, pageType: 'embed', pageSubtype: 'md', properties: { ...embedProps }, ...other });
+    },
+    getGridButtonStyle(rowIndex, columnIndex) {
+      const isTopLeftCorner = rowIndex === 0 && columnIndex === 0;
+      const isTopRightCorner = (rowIndex === 0 && columnIndex === this.gridCount - 1);
+      const isBottomLeftCorner = (rowIndex === this.gridCount - 1 && columnIndex === 0);
+      const isBottomRightCorner = (rowIndex === this.gridCount - 1 && columnIndex === this.gridCount - 1);
+      return {
+        padding: '0px',
+        height: '100%',
+        width: '100%',
+        borderRadius: '0px',
+        borderTopLeftRadius: isTopLeftCorner ? '6px' : '0px',
+        borderTopRightRadius: isTopRightCorner ? '6px' : '0px',
+        borderBottomLeftRadius: isBottomLeftCorner ? '6px' : '0px',
+        borderBottomRightRadius: isBottomRightCorner ? '6px' : '0px',
+      };
+    },
+    handleClickedGridCell(rowIndex, columnIndex) {
+      this.$emit('clicked-grid-cell', { rowIndex, columnIndex });
+      if (rowIndex === this.componentMenuPosition.gridX && columnIndex === this.componentMenuPosition.gridY) {
+        this.showComponentMenu = !this.showComponentMenu;
+      } else {
+        this.showComponentMenu = true;
+      }
+      this.componentMenuPosition.x = this.x;
+      this.componentMenuPosition.y = this.yWithScroll;
+      this.componentMenuPosition.gridX = rowIndex;
+      this.componentMenuPosition.gridY = columnIndex;
+      this.selectedBlockId = null;
+    },
+    yAxisStyle(columnIndex) {
+      const dist = this.columnWidth * columnIndex;
+      const result = {
+        // background: this.appTheme.border,
+        height: '100%',
+        transform: `translateX(${dist}px)`,
+        width: '0px',
+        border: `0.5px solid ${this.appTheme.border}`,
+        position: 'absolute',
+      };
+      if (columnIndex === 0) {
+        result.display = 'none';
+      }
       return result;
     },
-    async handleSlashCommand(request) {
-      const { command, fromId, isFromIdEmpty } = request;
-      await commandHandlers.dispatchCommands(this, command, fromId, isFromIdEmpty);
+    xAxisStyle(rowIndex) {
+      const dist = this.columnWidth * rowIndex;
+      const result = {
+        // background: this.appTheme.border,
+        width: '100%',
+        transform: `translateY(${dist}px)`,
+        height: '0px',
+        border: `0.5px solid ${this.appTheme.border}`,
+        position: 'absolute',
+      };
+      if (rowIndex === 0) {
+        result.display = 'none';
+      }
+      return result;
     },
-    async handleAddFullTable(request) {
-      await outputFunctions.addFullTable(this, request);
+    mouseLeaveEditor() {
+      this.showHoverBox = false;
     },
-    async handleUpdateTableWithNewData(request) {
-      await outputFunctions.updateTableWithNewData(this, request);
+    mouseOverEditor() {
+      this.showHoverBox = true;
     },
-  },
-  async created() {
-    this.emitter.on('remove-block-selection', this.handleRemoveBlockSelection);
-    this.emitter.on('add-data-query', this.addDataQueryEmbed);
-    this.emitter.on('delete-component', this.handleDeleteComponent);
-    this.emitter.on('run-cell', this.handleRunCell);
-    this.emitter.on('did-select-table-source', this.handleDidSelectTableSource);
-    this.emitter.on('did-click-confirmation-button', this.handleDidClickConfirmationButton);
-    this.emitter.on('slash-command', this.handleSlashCommand);
-    this.emitter.on('click-on-plus', this.handleClickOnPlus);
-    this.emitter.on('add-full-table', this.handleAddFullTable);
-    this.emitter.on('update-table-with-new-data', this.handleUpdateTableWithNewData);
-    this.emitter.on('pressed-keys', this.handlePressedKeys);
-    this.emitter.on('cursor-activity', this.handleCursorActivity);
-  },
-  async mounted() {
-    // await lifeCycleFunctions.mountEditor(this);
-    this.loadingContent = false;
-    this.codeChanged = false;
-    // this.$store.dispatch('editor/setCommentChanged', false);
-    // this.$store.dispatch('notifications/openedPage', this.pageId);
-
-    // if (this.hasRunId) return;
-
-    // lifeCycleFunctions.postMountWork(this);
-    console.log(this.pageId);
-  },
-  async beforeUnmount() {
-    this.$store.dispatch('editor/removeFocusState', { pageId: null, userId: this.userData.userId });
-    if (this.showingNotification) {
-      this.hideNotification();
-    }
-
-    if (this.hasRunId) {
-      this.$router.push({ path: `/apps/view/${this.pageId}` });
-    }
-
-    if (!this.hasRunId) {
-      await lifeCycleFunctions.beforeUnmountEditor(this);
-      this.$store.dispatch('codeEnv/setCodeEnv', []);
-    }
-
-    this.$store.dispatch('modernPages/popStickyMenu');
-
-    this.emitter.off('remove-block-selection', this.handleRemoveBlockSelection);
-    this.emitter.off('add-data-query', this.addDataQueryEmbed);
-    this.emitter.off('delete-component', this.handleDeleteComponent);
-    this.emitter.off('run-cell', this.handleRunCell);
-    this.emitter.off('did-select-table-source', this.handleDidSelectTableSource);
-    this.emitter.off('did-click-confirmation-button', this.handleDidClickConfirmationButton);
-    this.emitter.off('slash-command', this.handleSlashCommand);
-    this.emitter.off('click-on-plus', this.handleClickOnPlus);
-    this.emitter.off('add-full-table', this.handleAddFullTable);
-    this.emitter.off('update-table-with-new-data', this.handleUpdateTableWithNewData);
-    this.emitter.off('pressed-keys', this.handlePressedKeys);
-    this.emitter.off('cursor-activity', this.handleCursorActivity);
-  },
-  unmounted() {
+    setSelectedBlockId(id) {
+      this.selectedBlockId = id;
+    },
   },
 };
+
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
+.macIcon:hover {
+  transform: scale(1.2) translateY(-10px);
+}
+
+.macIcon {
+  transition: transform 200ms !important;
+}
+
 </style>

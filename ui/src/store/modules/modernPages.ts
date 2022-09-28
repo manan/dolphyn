@@ -54,17 +54,6 @@ export const state = {
   lastPageVisted: null,
   pullingDataForPage: {},
   pageMetaSchemas: {},
-  stickyMenus: [],
-  stickyMenusKnowledge: {
-    Environment: {
-      name: 'Environment',
-      displayName: 'Environment',
-    },
-    VariableExplorer: {
-      name: 'VariableExplorer',
-      displayName: 'Variable explorer',
-    },
-  },
 };
 
 export const getters = {
@@ -214,34 +203,6 @@ export const getters = {
   }),
   configObject: (statex) => ((id) => statex.allPages[id]?.properties?.config ?? {}),
   configArray: (statex, gettersx) => ((id) => {
-    if (commandWindow.seedBlockCommands.includes(id)) {
-      const idx = commandWindow.seedBlockCommands.indexOf(id);
-      let temp = [
-        {
-          key: {
-            name: 'Description',
-          },
-          value: commandWindow.seedBlockInfo[idx].description,
-        },
-      ];
-      let params = blocks.seedCodeBlocks[id].bookmarks.map((b) => ({
-        key: {
-          name: b.text,
-        },
-        value: b.info,
-        type: b.type,
-      }));
-      params = params.filter((x) => x.value != null);
-      const keyNames: string[] = [];
-      const uniqueParams: any[] = [];
-      params.forEach((p) => {
-        if (keyNames.includes(p.key.name)) return;
-        uniqueParams.push(p);
-        keyNames.push(p.key.name);
-      });
-      temp = [...temp, ...uniqueParams];
-      return temp;
-    }
     if (statex.allPages[id] == null) return [];
     return gettersx.configObject(id)?.props ?? pageConfigFunctions.PAGE_CONFIG_DEFAULT(statex.allPages[id].pageType);
   }),
@@ -312,7 +273,6 @@ export const getters = {
     if (val == null) return pageAccessFunctions.fullAccess;
     return pageAccessFunctions.permissionsObject(val);
   }),
-  stickyMenus: (statex) => statex.stickyMenus,
 };
 
 export const actions = {
@@ -1679,21 +1639,6 @@ export const actions = {
     annotations[annotationId].comments.splice(index, 1);
     dispatch('updateAnnotation', { pageId, annotationId, value: annotations[annotationId] });
     dispatch('setCommentChanged', true);
-  },
-  pushStickyMenu({ commit, state: statex }, menu) {
-    // if (statex.stickyMenus.filter((m) => m.name === menu.name).length > 0) return;
-    const value = [menu];
-    commit('UPDATE_PROPERTY', { name: 'stickyMenus', value });
-    window.localStorage.setItem('d_sticky_menus', statex.stickyMenus.map((x) => x.name));
-  },
-  popStickyMenu({ commit, state: statex }) {
-    commit('UPDATE_PROPERTY', { name: 'stickyMenus', value: [] });
-    window.localStorage.setItem('d_sticky_menus', statex.stickyMenus.map((x) => x.name));
-  },
-  setStickyMenus({ commit, state: statex }, menuNames) {
-    let menuList = menuNames.map((x) => statex.stickyMenusKnowledge[x]);
-    menuList = menuList.filter((x) => x != null);
-    commit('UPDATE_PROPERTY', { name: 'stickyMenus', value: [...menuList] });
   },
   async schedulePage({ rootState }, { pageId, schedule }) {
     await pagesAPI.schedulePage(pageId, schedule, rootState.user.userData);

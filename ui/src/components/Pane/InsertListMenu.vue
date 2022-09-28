@@ -163,6 +163,7 @@ export default {
     MenuVirtualList,
     // SQLForm,
   },
+  inject: ['layout'],
   props: {
     vProps: Object,
   },
@@ -398,7 +399,7 @@ export default {
     handleClickOnMenuButton(row) {
       if (this.vProps.hasConfig) return;
       row = cloneDeep(row);
-      this.$store.dispatch('modernPages/pushStickyMenu', {
+      this.layout.pushStickyMenu({
         name: 'InsertListMenu',
         displayName: row.title,
         context: {
@@ -461,7 +462,7 @@ export default {
         action: 'addNewColumnFromIteratorQuery',
       });
 
-      this.$store.dispatch('modernPages/popStickyMenu');
+      this.layout.popStickyMenu();
     },
     handleReadinessCheck() {
       let isReady = true;
@@ -535,12 +536,12 @@ export default {
             columnNames: columns ?? [],
             vProps: queryConfig,
           });
-          this.$store.dispatch('modernPages/popStickyMenu');
+          this.layout.popStickyMenu();
           return;
         }
 
         await mapToTable.addNewTable(this, { result, columnNames: columns ?? [], vProps: this.vProps, query: queryConfig, hasCompositeColumns: false });
-        this.$store.dispatch('modernPages/popStickyMenu');
+        this.layout.popStickyMenu();
         return;
       }
 
@@ -571,11 +572,11 @@ export default {
           vProps: queryConfig,
           hasCompositeColumns: true,
         });
-        this.$store.dispatch('modernPages/popStickyMenu');
+        this.layout.popStickyMenu();
         return;
       }
 
-      this.$store.dispatch('modernPages/pushStickyMenu', {
+      this.layout.pushStickyMenu({
         name: 'InsertSchemaMenu',
         displayName: 'Results from query',
         context: {
@@ -604,7 +605,7 @@ export default {
       });
     },
     exitMenu() {
-      this.$store.dispatch('modernPages/popStickyMenu');
+      this.layout.popStickyMenu();
     },
     setSelectedValue(data, row) {
       row.value = data.value;

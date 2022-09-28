@@ -34,6 +34,7 @@ export default {
       type: String,
     },
   },
+  inject: ['layout'],
   computed: {
     lineStyle() {
       let opacity = 0;
@@ -82,11 +83,11 @@ export default {
       }
     },
     updateWidths(evt) {
-      const minWidth = this.direction === 'left' ? 320 : 200;
-      const maxWidth = this.direction === 'left' ? 700 : 500;
+      const minWidth = this.direction === 'left' ? 320 : 320;
+      const maxWidth = this.direction === 'left' ? 600 : 600;
       const newWidth = Math.min(Math.max(minWidth, resize.computeNewWidths(evt, this.$parent.$el, null, this.direction).newLeftWidth), maxWidth);
       this.widthForLocalStorage = newWidth;
-      this.global.updateSidebarWidth(newWidth, this.sidebarName);
+      this.layout.updateSidebarWidth(newWidth, this.sidebarName);
     },
   },
 };

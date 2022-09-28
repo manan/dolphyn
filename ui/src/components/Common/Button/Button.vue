@@ -4,7 +4,8 @@
     @mouseover="mouseOver()"
     @mouseleave="mouseLeave()"
     @mousedown="mouseDown()"
-    @mouseup="mouseUp()"
+    @click="mouseUp()"
+    v-click-outside="mouseUp"
     role="button"
   >
     <slot name="left">
@@ -35,7 +36,7 @@
 
 <script>
 /* eslint-disable max-len */
-
+import * as directives from '@/helpers/directives';
 import Icon from '@/components/Common/Icon.vue';
 
 // isHarmful, isHelpful, isSmall, isLarge, isExtraLarge, isBlue, isSelected, isHovering (highlighting)
@@ -47,6 +48,9 @@ export default {
   name: 'Button',
   components: {
     Icon,
+  },
+  directives: {
+    'click-outside': directives.clickOutside,
   },
   props: {
     title: {
@@ -105,6 +109,7 @@ export default {
       defaultTextStyle: {
         display: 'flex',
         alignItems: 'center',
+        justifyContent: 'center',
         flex: '1 1 auto',
         whiteSpace: 'nowrap',
         minWidth: '0',
@@ -164,7 +169,7 @@ export default {
           color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          background: this.appTheme.mainBackground,
+          background: this.state === 'selected' ? this.appTheme.hoverBackground : this.appTheme.mainBackground,
           activeBackground: this.appTheme.activeBackground,
           hoverBackground: this.appTheme.hoverBackground,
           border: this.hasBorder ? `1px solid ${this.appTheme.border}` : null,

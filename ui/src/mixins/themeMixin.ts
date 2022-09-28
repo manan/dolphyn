@@ -3,7 +3,7 @@ import { defineComponent } from 'vue';
 
 import showdown from 'showdown';
 import theme from '@/global/theme';
-import global from '@/global/global';
+import layout from '@/global/layout';
 
 export default defineComponent({
   data() {
@@ -30,13 +30,8 @@ export default defineComponent({
       };
     },
     widthWithSidebar() {
-      if (global.state.sidebar.isClosed) {
-        return {
-          width: '100vw',
-        };
-      }
       return {
-        width: `calc(100vw - ${global.state.sidebar.width}px)`,
+        width: '100vw',
       };
     },
   },

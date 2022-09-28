@@ -9,7 +9,6 @@ import * as commandWindow from '@/utilities/commandWindow';
 
 // import { cursorRectInWindow } from '@/helpers/commonFunctions';
 // import * as outputFunctions from './outputFunctions';
-import * as codeBlockFunctions from './codeBlockFunctions';
 import * as embeds from './embeds';
 
 export const saveBlock = (context, block) => {

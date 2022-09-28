@@ -51,6 +51,7 @@ app.use(VueHighlightJS);
 app.config.globalProperties.emitter = emitter;
 app.config.globalProperties.global = global;
 app.config.globalProperties.jwtActions = jwtActions;
+app.config.globalProperties.window = window;
 
 app.config.performance = true;
 app.mixin(overlayMixin);

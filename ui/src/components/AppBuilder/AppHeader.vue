@@ -1,3 +1,4 @@
+<!-- eslint-disable max-len -->
 <template>
   <div :style="containerStyle">
     <div :style="topbarStyle">
@@ -5,17 +6,56 @@
         <div style="display: flex; align-items: center;">
           <div>
             <Button
-              :leftIcon="{
-                icon: pageFilledIcon,
-                iconSize: 18,
-              }"
+              :leftIcon="{ icon: pageFilledIcon, iconSize: 18 }"
               :title="currentName"
-              :style="{
-                height: '28px',
-              }"
+              :style="{ height: '28px' }"
               :hasBorder="true"
             />
           </div>
+        </div>
+        <div style="flex-grow: 1; flex-shrink: 1;" />
+        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+          <Button
+            :style="{ height: '28px' }"
+            :title="'Data'"
+            @click.stop="toggleStickyMenu('comment', 'left')"
+          />
+        </div>
+        <div style="flex-grow: 0.2; flex-shrink: 1;" />
+        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+          <Button
+            :style="{ height: '28px' }"
+            :leftIcon="{ icon: displayModeChoice.icon }"
+            :state="displayMode === displayModeChoice.mode ? 'selected' : ''"
+            @click.stop="$emit('selected-display-mode', displayModeChoice.mode)"
+            v-for="displayModeChoice in displayModeChoices"
+            :key="displayModeChoice.mode"
+          />
+        </div>
+        <div style="flex-grow: 0.2; flex-shrink: 1;" />
+        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+          <Button
+            :style="{ height: '28px' }"
+            :leftIcon="{ icon: densityChoice.icon }"
+            :state="density === densityChoice.mode ? 'selected' : ''"
+            @click.stop="$emit('selected-density', densityChoice.mode)"
+            v-for="densityChoice in densityChoices"
+            :key="densityChoice.mode"
+          />
+        </div>
+        <div style="flex-grow: 1; flex-shrink: 1;" />
+        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+          <Button
+            :style="{ height: '28px' }"
+            :leftIcon="{ icon: plusIcon }"
+            @click.stop="addBlock"
+          />
+          <Button
+            :style="{ height: '28px' }"
+            :leftIcon="{ icon: closeIcon }"
+            @click.stop="deleteBlock"
+            v-if="selectedBlockId != null"
+          />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div style="display: flex; align-items: stretch; flex-grow: 0; flex-shrink: 0; gap: 4px">
@@ -23,47 +63,30 @@
             title="Share"
             :tooltip="tooltips.share"
             @click="sharePage($event)"
-            :style="{
-              height: '28px',
-            }"
+            :style="{ height: '28px' }"
             v-if="showShareButton"
           />
           <Button
             title="Insert"
-            :leftIcon="{
-              icon: insertIcon,
-              iconSize: 18,
-            }"
-            :style="{
-              height: '28px',
-            }"
+            :leftIcon="{ icon: insertIcon, iconSize: 18 }"
+            :style="{ height: '28px' }"
             :tooltip="tooltips.insert"
             @click="toggleStickyMenu('insert')"
-            :isStickyActiveBackground="insertSticky && isStickyMenuShowing"
+            :isStickyActiveBackground="isInsertSticky('right') && isStickyMenuShowing('right')"
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{
-              icon: commentIcon,
-              iconSize: 18,
-            }"
-            :style="{
-              height: '28px',
-            }"
+            :leftIcon="{ icon: commentIcon, iconSize: 18 }"
+            :style="{ height: '28px' }"
             :tooltip="tooltips.comment"
             data-header-button="comment"
             @click="toggleStickyMenu('comment')"
-            :isStickyActiveBackground="commentSticky && isStickyMenuShowing"
+            :isStickyActiveBackground="isCommentSticky('right') && isStickyMenuShowing('right')"
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{
-              icon: moreIcon,
-              iconSize: 18,
-            }"
-            :style="{
-              height: '28px',
-            }"
+            :leftIcon="{ icon: moreIcon, iconSize: 18 }"
+            :style="{ height: '28px' }"
             :tooltip="tooltips.more"
             @click="moreMenu($event)"
           />
@@ -71,9 +94,7 @@
         <div v-if="!isLoggedIn" :style="publicDivStyle">
           <div :style="dividerStyle" />
           <Button
-            :style="{
-              height: '28px',
-            }"
+            :style="{ height: '28px' }"
             title="Log in"
             @click="navToLogin()"
           />
@@ -87,6 +108,10 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
 import { mapState, mapGetters } from 'vuex';
+import { inject } from 'vue';
+
+import { useBlockStore } from '@/store/blockStore';
+
 import * as logger from '@/utilities/logger';
 import * as helpers from '@/helpers/commonFunctions';
 import * as constants from '@/utilities/constants';
@@ -99,12 +124,24 @@ import pageFilledIcon from '@/assets/icons/icon-page-with-lines.svg';
 import commentIcon from '@/assets/icons/icon-comment.svg';
 import insertIcon from '@/assets/icons/icon-blocks.svg';
 import moreIcon from '@/assets/icons/icon-more.svg';
+import smartphoneIcon from '@/assets/icons/icon-smartphone.svg';
+import tabletIcon from '@/assets/icons/icon-tablet.svg';
+import laptopIcon from '@/assets/icons/icon-laptop.svg';
+import desktopIcon from '@/assets/icons/icon-desktop.svg';
+import sparseIcon from '@/assets/icons/icon-sparse-density.svg';
+import normalDensityIcon from '@/assets/icons/icon-normal-density.svg';
+import denseIcon from '@/assets/icons/icon-dense-density.svg';
+import plusIcon from '@/assets/icons/icon-plus.svg';
+import closeIcon from '@/assets/icons/icon-close.svg';
 
 import Button from '@/components/Common/Button/Button.vue';
 
 export default {
   setup() {
+    const blockStore = useBlockStore();
+    const selectedBlockId = inject('selectedBlockId');
     return {
+      blockStore,
       expandIcon,
       menuIcon,
       maximizeIcon,
@@ -112,17 +149,32 @@ export default {
       commentIcon,
       insertIcon,
       moreIcon,
+      smartphoneIcon,
+      tabletIcon,
+      laptopIcon,
+      desktopIcon,
+      plusIcon,
+      closeIcon,
+      selectedBlockId,
     };
   },
   props: {
     pageId: {
       type: String,
     },
+    displayMode: {
+      type: String,
+    },
+    density: {
+      type: String,
+      default: 'normal',
+    },
   },
   components: {
     Button,
   },
-  inject: ['jwtActions', 'global'],
+  inject: ['jwtActions', 'layout'],
+  emits: ['selected-display-mode', 'selected-density'],
   data() {
     return {
       containerStyle: {
@@ -140,16 +192,12 @@ export default {
         alignItems: 'center',
       },
       headerStyle: {
-        // position: 'absolute',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         overflow: 'hidden',
         height: '45px',
         padding: '0 12px',
-        // left: '0',
-        // right: '0',
-        // bottom: '0',
       },
       defaultAsPageContainerStyle: {
         display: 'flex',
@@ -216,6 +264,38 @@ export default {
           title: 'Insert blocks',
         },
       },
+      displayModeChoices: [
+        {
+          mode: 'mobile',
+          icon: smartphoneIcon,
+        },
+        {
+          mode: 'tablet',
+          icon: tabletIcon,
+        },
+        {
+          mode: 'laptop',
+          icon: laptopIcon,
+        },
+        {
+          mode: 'desktop',
+          icon: desktopIcon,
+        },
+      ],
+      densityChoices: [
+        {
+          mode: 'sparse',
+          icon: sparseIcon,
+        },
+        {
+          mode: 'normal',
+          icon: normalDensityIcon,
+        },
+        {
+          mode: 'dense',
+          icon: denseIcon,
+        },
+      ],
     };
   },
   computed: {
@@ -271,15 +351,6 @@ export default {
     canEdit() {
       return this.permissions.code?.edit;
     },
-    isStickyMenuShowing() {
-      return this.stickyMenus.length;
-    },
-    commentSticky() {
-      return this.stickyMenus.filter((m) => m.name === 'CommentHouse').length > 0;
-    },
-    insertSticky() {
-      return this.stickyMenus.filter((m) => m.name === 'InsertListMenu').length > 0;
-    },
     dividerStyle() {
       return {
         ...this.defaultDividerStyle,
@@ -287,7 +358,7 @@ export default {
       };
     },
     ...mapGetters('modernPages', ['currPage', 'currAnchor', 'pageType']),
-    ...mapGetters('modernPages', ['pageObject', 'stickyMenus', 'isScheduled']),
+    ...mapGetters('modernPages', ['pageObject', 'isScheduled']),
     ...mapGetters('editor', ['editorIsActive']),
     ...mapGetters('user', ['userData', 'allUsers']),
   },
@@ -324,33 +395,6 @@ export default {
 
       this.showPopup(component, rect, 240);
     },
-    navigateViaBreadcrumb(event, pageId) {
-      if (event.ctrlKey || event.metaKey) {
-        const link = pageId;
-        window.open(link, '_blank');
-        return;
-      }
-      if (this.editorIsActive) {
-        this.global.setOpenAsPageNextPath(`/${pageId}`);
-        this.global.setOpenAsPage(true);
-        document.querySelector('body').classList.remove('overflow-hidden');
-        if (this.inModal) {
-          this.hideModal(0);
-        } else {
-          this.$router.push({ path: `/apps/view/${pageId}` });
-        }
-      } else {
-        this.global.setOpenAsPage(false);
-        if (this.inModal) {
-          this.hideModal(0);
-        }
-        this.$router.push({ path: `/apps/view/${pageId}` });
-      }
-    },
-    showSidebar() {
-      this.global.setSidebarIsClosed(false);
-      this.sidebarIcon = this.menuIcon;
-    },
     sidebarIconHoverEnter() {
       this.sidebarIcon = this.maximizeIcon;
     },
@@ -370,36 +414,45 @@ export default {
     navToLogin() {
       window.location.href = '/login';
     },
-    toggleStickyMenu(name) {
-      if (this.isStickyMenuShowing) {
-        if (this.doesNameAndMenuMatch(name)) {
-          this.$store.dispatch('modernPages/popStickyMenu');
+    isStickyMenuShowing(side = 'right') {
+      return this.layout.isStickyMenuShowing(side);
+    },
+    isCommentSticky(side = 'right') {
+      return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'CommentHouse').length > 0;
+    },
+    isInsertSticky(side = 'right') {
+      return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'InsertListMenu').length > 0;
+    },
+    toggleStickyMenu(name, side = 'right') {
+      if (this.isStickyMenuShowing(side)) {
+        if (this.doesNameAndMenuMatch(name, side)) {
+          this.layout.popStickyMenu(side);
           return;
         }
-        this.overrideStickyMenu(name);
+        this.overrideStickyMenu(name, side);
         return;
       }
-      this.overrideStickyMenu(name);
+      this.overrideStickyMenu(name, side);
     },
-    doesNameAndMenuMatch(name) {
-      if (name === 'comment' && this.commentSticky) return true;
-      if (name === 'insert' && this.insertSticky) return true;
+    doesNameAndMenuMatch(name, side = 'right') {
+      if (name === 'comment' && this.isCommentSticky(side)) return true;
+      if (name === 'insert' && this.isInsertSticky(side)) return true;
       return false;
     },
-    overrideStickyMenu(name) {
+    overrideStickyMenu(name, side = 'right') {
       if (name === 'comment') {
-        this.$store.dispatch('modernPages/pushStickyMenu', {
+        this.layout.pushStickyMenu({
           name: 'CommentHouse',
           displayName: 'Comments',
           context: {
             hasCloseButton: true,
             includeNestedBlocks: true,
           },
-        });
+        }, side);
       }
       if (name === 'insert') {
         const row = insertMenu.root;
-        this.$store.dispatch('modernPages/pushStickyMenu', {
+        this.layout.pushStickyMenu({
           name: 'InsertListMenu',
           displayName: 'Insert',
           context: {
@@ -409,16 +462,35 @@ export default {
             hasCloseButton: true,
             pageId: this.pageId,
           },
-        });
+        }, side);
       }
     },
     handleOverrideStickyMenu(request) {
-      const { name, toggle } = request;
+      const { name, toggle, side = 'right' } = request;
       if (!toggle) {
-        this.overrideStickyMenu(name);
+        this.overrideStickyMenu(name, side);
         return;
       }
-      this.toggleStickyMenu(name);
+      this.toggleStickyMenu(name, side);
+    },
+    showLeftPane() {
+      this.layout.pushStickyMenu({
+        name: 'CommentHouse',
+        displayName: 'Comments',
+        context: {
+          hasCloseButton: true,
+          includeNestedBlocks: true,
+        },
+      }, 'left');
+    },
+    addBlock() {
+      const action = this.blockStore.createPage({ title: 'new block' });
+      action.then((id) => { this.selectedBlockId = id; });
+    },
+    deleteBlock() {
+      if (this.selectedBlockId == null) return;
+      this.blockStore.deletePage(this.selectedBlockId);
+      this.selectedBlockId = null;
     },
   },
   watch: {
