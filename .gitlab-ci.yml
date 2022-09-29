@@ -49,7 +49,9 @@ build_and_push_docker_image:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - api/**/*
         - api/*
+        - helm/**/*
         - helm/*
 
 build_and_push_docker_image_for_ui:
@@ -76,7 +78,9 @@ build_and_push_docker_image_for_ui:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - ui/**/*
         - ui/*
+        - helm_ui/**/*
         - helm_ui/*
 
 production_terraform_apply:
@@ -106,7 +110,9 @@ production_api_dryrun:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - api/**/*
         - api/*
+        - helm/**/*
         - helm/*
 
 production_api_deployment:
@@ -125,7 +131,9 @@ production_api_deployment:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - api/**/*
         - api/*
+        - helm/**/*
         - helm/*
 
 production_ui_dryrun:
@@ -146,7 +154,9 @@ production_ui_dryrun:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - ui/**/*
         - ui/*
+        - helm_ui/**/*
         - helm_ui/*
 
 production_ui_deployment:
@@ -165,5 +175,7 @@ production_ui_deployment:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       changes:
+        - ui/**/*
         - ui/*
+        - helm_ui/**/*
         - helm_ui/*
