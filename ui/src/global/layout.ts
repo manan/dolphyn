@@ -37,19 +37,23 @@ const state = reactive({
   deviceCategoryConfig: {
     mobile: {
       breakpoint: 550,
-      maxWidth: 500,
+      maxWidth: 440,
+      defaultHeight: 720,
     },
     tablet: {
       breakpoint: 1100,
       maxWidth: 900,
+      defaultHeight: 800,
     },
     laptop: {
       breakpoint: 1500,
       maxWidth: 1200,
+      defaultHeight: 1000,
     },
     desktop: {
       breakpoint: 1900,
       maxWidth: 1500,
+      defaultHeight: 1000,
     },
   },
   gridLevels: {

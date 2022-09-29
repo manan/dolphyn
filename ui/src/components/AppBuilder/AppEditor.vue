@@ -17,14 +17,12 @@
       >
         <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
         :style="yAxisStyle(columnIndex)"></div>
-        <div v-for="count, rowIndex in (new Array(gridCount))" :key="rowIndex"
+        <div v-for="count, rowIndex in (new Array(numRows))" :key="rowIndex"
         :style="xAxisStyle(rowIndex)"></div>
         <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
         <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
         <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
-        <!-- <div :style="bottomBoundingLine" v-if="isAnyBlockDragging"></div> -->
         <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
-        <!-- <div :style="rightBoundingLine" v-if="isAnyBlockDragging"></div> -->
         <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
         <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
       </div>
@@ -60,7 +58,7 @@
 import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide, toRefs } from 'vue';
 import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
 
-import { useWindowCategory, useMaxAppWidth, useGridSetting, usePointerWithinElement } from '@/composables/styles';
+import { useWindowCategory, useGridSetting, usePointerWithinElement } from '@/composables/styles';
 
 import * as directives from '@/helpers/directives';
 import * as commandWindow from '@/utilities/commandWindow';
@@ -80,35 +78,43 @@ export default {
     const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
 
     // grid calc logic
-    const { gridCount, columnWidth, maxWidth, category } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
+    const { gridCount, columnWidth, maxWidth, category, defaultHeight } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
+    const maxHeight = ref(defaultHeight.value);
+    maxHeight.value -= (maxHeight.value % columnWidth.value);
     const update = () => {
       const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
       maxWidth.value = gridSettingResult.maxWidth.value;
       gridCount.value = gridSettingResult.gridCount.value;
       columnWidth.value = gridSettingResult.columnWidth.value;
       category.value = gridSettingResult.category.value;
+      defaultHeight.value = gridSettingResult.defaultHeight.value;
+      maxHeight.value = defaultHeight.value;
+      maxHeight.value -= (maxHeight.value % columnWidth.value);
     };
 
     watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
+
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
     const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
+    const numRows = computed(() => Math.floor(maxHeight.value / columnWidth.value));
 
     // set up generic block for loop
     const blockStore = useBlockStore();
     const allBlocks = computed(() => blockStore.allBlocks);
     const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
     const isAnyBlockResizing = computed(() => blockStore.isAnyBlockResizing);
-    const currentDraggingElementPosition = computed(() => blockStore.currentDraggingElementPositionGetter);
-
+    const currentDraggingElementPosition = ref({ x: 0, y: 0 });
     // provide gridCount and columnWidth
     provide('gridCount', gridCount);
     provide('columnWidth', columnWidth);
     provide('maxWidth', maxWidth);
+    provide('maxHeight', maxHeight);
+    provide('currentDraggingElementPosition', currentDraggingElementPosition);
 
     const selectedBlockId = inject('selectedBlockId');
 
-    return { maxWidth, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
   },
   inject: ['layout'],
   props: {
@@ -163,7 +169,7 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
-        minHeight: `${this.maxWidth}px`,
+        minHeight: `${this.maxHeight}px`,
       };
     },
     gridContainterStyle() {
@@ -262,16 +268,6 @@ export default {
       };
       return result;
     },
-    bottomBoundingLine() {
-      const result = {
-        width: '100%',
-        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
-        height: '0px',
-        border: `0.5px dashed ${this.appTheme.colors.red}`,
-        position: 'absolute',
-      };
-      return result;
-    },
     leftBoundingLine() {
       const result = {
         height: '100%',
@@ -281,16 +277,6 @@ export default {
         position: 'absolute',
         transition: 'transform 100ms ease-in-out',
         willChange: 'transform',
-      };
-      return result;
-    },
-    rightBoundingLine() {
-      const result = {
-        width: '100%',
-        transform: `translateY(${this.currentDraggingElementPosition.y}px)`,
-        height: '0px',
-        border: `0.5px dashed ${this.appTheme.colors.red}`,
-        position: 'absolute',
       };
       return result;
     },
@@ -319,38 +305,6 @@ export default {
     },
   },
   methods: {
-    getGridRowStyle(rowIndex) {
-      return {
-        height: `${this.columnWidth}px`,
-        borderBottom: rowIndex === this.gridCount - 1 ? null : `1px solid ${this.appTheme.border}`,
-        display: 'flex',
-      };
-    },
-    getGridColumnStyle(columnIndex) {
-      return {
-        width: `${this.columnWidth}px`,
-        borderRight: columnIndex === this.gridCount - 1 ? null : `1px solid ${this.appTheme.border}`,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-      };
-    },
-    getGridButtonStyle(rowIndex, columnIndex) {
-      const isTopLeftCorner = rowIndex === 0 && columnIndex === 0;
-      const isTopRightCorner = (rowIndex === 0 && columnIndex === this.gridCount - 1);
-      const isBottomLeftCorner = (rowIndex === this.gridCount - 1 && columnIndex === 0);
-      const isBottomRightCorner = (rowIndex === this.gridCount - 1 && columnIndex === this.gridCount - 1);
-      return {
-        padding: '0px',
-        height: '100%',
-        width: '100%',
-        borderRadius: '0px',
-        borderTopLeftRadius: isTopLeftCorner ? '6px' : '0px',
-        borderTopRightRadius: isTopRightCorner ? '6px' : '0px',
-        borderBottomLeftRadius: isBottomLeftCorner ? '6px' : '0px',
-        borderBottomRightRadius: isBottomRightCorner ? '6px' : '0px',
-      };
-    },
     handleClickedGridCell(rowIndex, columnIndex) {
       this.$emit('clicked-grid-cell', { rowIndex, columnIndex });
       if (rowIndex === this.componentMenuPosition.gridX && columnIndex === this.componentMenuPosition.gridY) {
@@ -367,7 +321,6 @@ export default {
     yAxisStyle(columnIndex) {
       const dist = this.columnWidth * columnIndex;
       const result = {
-        // background: this.appTheme.border,
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
@@ -382,7 +335,6 @@ export default {
     xAxisStyle(rowIndex) {
       const dist = this.columnWidth * rowIndex;
       const result = {
-        // background: this.appTheme.border,
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',

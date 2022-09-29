@@ -1,10 +1,12 @@
 <template>
-  <div
-    ref="resizer"
-    :style="lineStyle"
-    @mouseenter="handleMouseEnterOnLine($event)"
-    @mouseleave="handleMouseLeaveOnLine($event)"
-  >
+  <div ref="resizer" :style="wrapperStyle">
+    <div :style="lineStyle"></div>
+    <div
+      :style="pillStyle"
+      @mouseenter="handleMouseEnterOnLine($event)"
+      @mouseleave="handleMouseLeaveOnLine($event)"
+      @mouseover.stop=""
+    ></div>
   </div>
 </template>
 
@@ -13,7 +15,7 @@
 /* eslint-disable max-len */
 /* eslint-disable prefer-destructuring */
 /* eslint-disable object-curly-newline */
-import { ref, computed, watch, onMounted, toRefs } from 'vue';
+import { ref, computed, watch, onMounted, toRefs, inject } from 'vue';
 import { mapGetters } from 'vuex';
 import resize from '@/global/resize';
 import { useBlockStore } from '@/store/blockStore';
@@ -44,6 +46,7 @@ export default {
     const gridCount = toRefs(props).gridCount;
     const columnWidth = toRefs(props).columnWidth;
     const direction = toRefs(props).direction;
+    const maxHeight = inject('maxHeight');
 
     // resizer
     const resizer = ref(null);
@@ -51,6 +54,7 @@ export default {
       preventDefault: true,
       gridCount,
       columnWidth,
+      maxHeight,
       direction,
       initialDim: initialDim.value,
       onStart,
@@ -127,18 +131,43 @@ export default {
       type: String,
       default: 'normal',
     },
+    blockSelected: {
+      type: Boolean,
+      default: false,
+    },
   },
   inject: ['layout'],
   computed: {
+    isHoveringOverResizer() {
+      return this.showLine && !this.isAnyBlockDragging && !this.isAnyBlockResizing;
+    },
+    wrapperStyle() {
+      if (this.direction === 'left' || this.direction === 'right') {
+        return {
+          position: 'absolute',
+          height: '100%',
+          [this.direction]: 0,
+          top: 0,
+          width: '10px',
+        };
+      }
+      return {
+        position: 'absolute',
+        width: '100%',
+        [this.direction]: 0,
+        left: 0,
+        height: '10px',
+      };
+    },
     lineStyle() {
       let opacity = 0;
-      if ((this.showLine && !this.isAnyBlockDragging && !this.isAnyBlockResizing) || this.isResizing) {
+      if (this.blockSelected) {
         opacity = 1;
       }
 
       if (this.direction === 'left' || this.direction === 'right') {
         return {
-          [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.primaryColor}`,
+          [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
           position: 'absolute',
           width: `${this.width * 3}px`,
           height: '100%',
@@ -148,11 +177,12 @@ export default {
           opacity,
           zIndex: 10,
           pointerEvents: 'auto',
+          borderRadius: this.appTheme.borderRadius.small,
         };
       }
 
       return {
-        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.primaryColor}`,
+        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
         position: 'absolute',
         height: `${this.width * 3}px`,
         width: '100%',
@@ -162,6 +192,51 @@ export default {
         opacity,
         zIndex: 10,
         pointerEvents: 'auto',
+        borderRadius: this.appTheme.borderRadius.small,
+      };
+    },
+    pillStyle() {
+      let opacity = 0;
+      if (this.blockSelected) {
+        opacity = 1;
+      }
+
+      if (this.direction === 'left' || this.direction === 'right') {
+        return {
+          position: 'absolute',
+          width: '8px',
+          height: '20px',
+          maxHeight: '80%',
+          minHeight: '8px',
+          cursor: opacity === 1 ? 'ew-resize' : 'auto',
+          [this.direction]: 0,
+          top: '50%',
+          opacity,
+          zIndex: 10,
+          pointerEvents: 'auto',
+          borderRadius: this.appTheme.borderRadius.large,
+          background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
+          border: `1px solid ${this.appTheme.primaryColor}`,
+          transform: 'translate(50%, -50%)',
+        };
+      }
+
+      return {
+        position: 'absolute',
+        height: '8px',
+        width: '20px',
+        maxWidth: '80%',
+        minWidth: '8px',
+        cursor: opacity === 1 ? 'ns-resize' : 'auto',
+        [this.direction]: 0,
+        left: '50%',
+        opacity,
+        zIndex: 10,
+        pointerEvents: 'auto',
+        borderRadius: this.appTheme.borderRadius.large,
+        background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
+        border: `1px solid ${this.appTheme.primaryColor}`,
+        transform: 'translate(-50%, 50%)',
       };
     },
   },
