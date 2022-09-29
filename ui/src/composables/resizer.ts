@@ -133,9 +133,11 @@ export interface UseDraggableOptions {
 
   columnWidth?: MaybeComputedRef<number>
 
-  initialDim?: MaybeComputedRef<number>,
+  initialDim?: MaybeComputedRef<number>
 
-  direction?: MaybeComputedRef<string>,
+  direction?: MaybeComputedRef<string>
+
+  maxHeight?: MaybeComputedRef<number>
 }
 
 /**
@@ -197,6 +199,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
     }
 
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
+    const totalHeight = resolveUnref(options.maxHeight) ?? 700;
 
     if (direction === 'right') {
       isAtBoundary.value = position.value.x + startRect.x - (document.getElementById('editor')?.getBoundingClientRect()?.left ?? 0) >= totalWidth;
@@ -215,8 +218,8 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
     }
 
     if (direction === 'bottom') {
-      isAtBoundary.value = position.value.y + startRect.y - (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0) >= totalWidth;
-      if (isAtBoundary.value) position.value.y = totalWidth - startRect.y + (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0);
+      isAtBoundary.value = position.value.y + startRect.y - (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0) >= totalHeight;
+      if (isAtBoundary.value) position.value.y = totalHeight - startRect.y + (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0);
       if (position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
         position.value.y = (1 - initialDim) * resolveUnref(options.columnWidth);
       }

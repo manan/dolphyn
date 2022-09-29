@@ -132,6 +132,8 @@ export interface UseDraggableOptions {
   gridCount?: MaybeComputedRef<number>
 
   columnWidth?: MaybeComputedRef<number>
+
+  maxHeight?: MaybeComputedRef<number>
 }
 
 /**
@@ -194,37 +196,32 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     }
 
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
-    let rect = resolveUnref(target)!.getBoundingClientRect();
+    const totalHeight = resolveUnref(options.maxHeight) ?? 700;
 
-    isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
-      || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalWidth;
+    const clampPosition = () => {
+      const rect = resolveUnref(target)!.getBoundingClientRect();
 
-    // if drag goes to left or top of the editor, clamp it
-    if (position.value.x <= 0) position.value.x = 0;
-    if (position.value.y <= 0) position.value.y = 0;
+      isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
+        || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalHeight;
 
-    // if drag goes to right or bottom of the editor, clamp it
-    if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
-    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.height;
+      // if drag goes to left or top of the editor, clamp it
+      if (position.value.x <= 0) position.value.x = 0;
+      if (position.value.y <= 0) position.value.y = 0;
+
+      // if drag goes to right or bottom of the editor, clamp it
+      if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
+      if (position.value.y + rect.height >= totalHeight) position.value.y = totalHeight - rect.height;
+    };
+
+    clampPosition();
 
     direction.value = position.value.y >= oldY.value ? 'down' : 'up';
     const onMoveResult: any = options.onMove?.(position.value, isAtBoundary.value, newStart.value, direction.value, e);
-    rect = resolveUnref(target)!.getBoundingClientRect();
-
     if (!isAtBoundary.value && !!onMoveResult) {
       position.value.y += onMoveResult;
     }
 
-    isAtBoundary.value = position.value.x <= 0 || position.value.y <= 0
-      || position.value.x + rect.width >= totalWidth || position.value.y + rect.height >= totalWidth;
-
-    // if drag goes to left or top of the editor, clamp it
-    if (position.value.x <= 0) position.value.x = 0;
-    if (position.value.y <= 0) position.value.y = 0;
-
-    // if drag goes to right or bottom of the editor, clamp it
-    if (position.value.x + rect.width >= totalWidth) position.value.x = totalWidth - rect.width;
-    if (position.value.y + rect.height >= totalWidth) position.value.y = totalWidth - rect.height;
+    clampPosition();
 
     newStart.value = false;
     oldY.value = position.value.y;

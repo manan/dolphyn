@@ -298,10 +298,10 @@ const spacing = {
 };
 
 const borderRadius = {
-  1: '2px',
-  2: '4px',
-  3: '8px',
-  4: '16px',
+  small: '2px',
+  medium: '4px',
+  large: '8px',
+  extraLarge: '16px',
 };
 
 const fontSize = {
