@@ -1,5 +1,11 @@
 export interface Setting {
   users: string[];
+  height: {
+    mobile: number;
+    tablet: number;
+    laptop: number;
+    desktop: number;
+  }
 }
 
 export interface Settings {
