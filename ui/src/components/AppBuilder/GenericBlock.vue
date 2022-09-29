@@ -161,7 +161,7 @@ export default {
         result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
       }
       if (this.isDragging || this.isResizing) {
-        result.cursor = 'move';
+        result.cursor = 'default';
         result.zIndex = 1;
       } else {
         result.cursor = 'revert';
