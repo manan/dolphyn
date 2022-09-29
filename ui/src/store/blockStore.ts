@@ -88,10 +88,6 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
       },
     } as BlockObjects,
-    currentDraggingElementPosition: {
-      x: 0,
-      y: 0,
-    },
     dragBlockId: null as string | null,
     resizeBlockId: null as string | null,
   }),
@@ -104,7 +100,6 @@ export const useBlockStore = defineStore('blockStore', {
     isAnyBlockDragging: (state) => state.dragBlockId != null,
     isAnyBlockResizing: (state) => state.resizeBlockId != null,
     isResizing: (state) => ((id) => state.resizeBlockId === id),
-    currentDraggingElementPositionGetter: (state) => state.currentDraggingElementPosition,
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -131,12 +126,6 @@ export const useBlockStore = defineStore('blockStore', {
     },
     setResizeBlockId(id: string) {
       this.resizeBlockId = id;
-    },
-    updateCurrentDraggingElementPosition(pos) {
-      this.currentDraggingElementPosition = {
-        ...this.currentDraggingElementPosition,
-        ...pos,
-      };
     },
     updateWidth(id, { units, display, density }) {
       const blockStorage = useBlockStore();

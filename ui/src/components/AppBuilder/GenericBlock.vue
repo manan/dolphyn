@@ -7,26 +7,28 @@
     @mouseover="hovering = true"
     @mouseleave="hovering = false"
   >
-    <div :style="grabContainerStyle" v-if="isActive">
-      <Button
-        :leftIcon="{ icon: grabIcon, isSecondary: true, iconSize: 12 }"
-        :title="title" :purpose="'primary'" :size="'small'"
-        :style="grabButtonStyle"
-      />
-    </div>
-    <div ref="target" :style="componentStyle">
-      {{ content }}
-      <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
+    <div ref="target" :style="{ width: '100%', height: '100%' }">
+      <div :style="grabContainerStyle" v-if="isActive">
+        <Button
+          :leftIcon="{ icon: grabIcon, isSecondary: true, iconSize: 12, vProps: { stroke: 'white' } }"
+          :title="title" :purpose="'primary'" :size="'small'"
+          :style="grabButtonStyle"
+        />
+      </div>
+      <div :style="componentStyle">
+        {{ content }}
+        <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
+      </div>
     </div>
     <GenericBlockResizer
       :pageId="pageId" :direction="'right'" :columnWidth="columnWidth" :gridCount="gridCount"
-      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected"
       @updated-dimension="handleUpdatedDimension($event, 'right')"
       @finished-resizing="saveDimension('right')"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'bottom'" :columnWidth="columnWidth" :gridCount="gridCount"
-      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected"
       @updated-dimension="handleUpdatedDimension($event, 'bottom')"
       @finished-resizing="saveDimension('bottom')"
     />
@@ -62,6 +64,7 @@ export default {
     const blockStore = useBlockStore();
     const gridCount = inject('gridCount');
     const columnWidth = inject('columnWidth');
+    const maxHeight = inject('maxHeight');
 
     const onMove = adjustScroll();
     const target = ref(null);
@@ -70,6 +73,7 @@ export default {
       preventDefault: true,
       gridCount,
       columnWidth,
+      maxHeight,
       onMove,
     });
 
@@ -88,7 +92,9 @@ export default {
       translateY.value = draggableResult.y.value;
     });
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, translateX, translateY };
+    const currentDraggingElementPosition = inject('currentDraggingElementPosition');
+
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, translateX, translateY, currentDraggingElementPosition };
   },
   props: {
     pageId: {
@@ -136,15 +142,15 @@ export default {
     },
     containerStyle() {
       const result = {
-        width: `${this.widthUnits * this.columnWidth}px`,
-        height: `${this.heightUnits * this.columnWidth}px`,
+        width: `${this.widthUnits * this.columnWidth - 1}px`,
+        height: `${this.heightUnits * this.columnWidth - 1}px`,
         position: 'absolute',
-        transform: `translate3d(${this.snappedX}px, ${this.snappedY}px, 0px)`,
+        transform: `translate3d(${this.snappedX + 1}px, ${this.snappedY + 1}px, 0px)`,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: 'transform 100ms ease-in-out',
-        borderRadius: '2px',
+        transition: 'transform 30ms ease-in-out',
+        borderRadius: this.appTheme.borderRadius.small,
         background: this.appTheme.mainBackground,
         willChange: 'transform',
       };
@@ -166,7 +172,7 @@ export default {
     grabContainerStyle() {
       return {
         position: 'absolute',
-        transform: 'translateY(-100%)',
+        transform: 'translateY(calc(-100% - 2px))',
         display: 'flex',
         gap: '1px',
         background: this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity),
@@ -176,10 +182,11 @@ export default {
         left: '-1px',
         alignItems: 'center',
         cursor: 'move',
+        borderRadius: this.appTheme.borderRadius.small,
       };
     },
     grabButtonStyle() {
-      return { height: '20px', padding: '0px 4px 0px 0px', borderRadius: 0, gap: '2px', cursor: 'move' };
+      return { height: '18px', padding: '0px 4px 0px 0px', borderRadius: this.appTheme.borderRadius.small, gap: '2px', cursor: 'move' };
     },
     componentStyle() {
       return {
@@ -215,13 +222,15 @@ export default {
   watch: {
     isDragging() {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
+      this.currentDraggingElementPosition.x = this.snappedX;
+      this.currentDraggingElementPosition.y = this.snappedY;
       if (!this.isDragging) this.blockStore.updateTranslateValues(this.pageId, { x: this.translateX, y: this.translateY });
     },
     snappedY() {
-      this.blockStore.updateCurrentDraggingElementPosition({ y: this.snappedY });
+      this.currentDraggingElementPosition.y = this.snappedY;
     },
     snappedX() {
-      this.blockStore.updateCurrentDraggingElementPosition({ x: this.snappedX });
+      this.currentDraggingElementPosition.x = this.snappedX;
     },
     storedWidth: {
       deep: true,

@@ -22,7 +22,7 @@ export const getCategoryByWidth = (value) => {
 };
 
 export const getMaxWidthByCategory = (value) => layout.state.deviceCategoryConfig[value]?.maxWidth ?? 1200;
-
+export const getDefaultHeightByCategory = (value) => layout.state.deviceCategoryConfig[value]?.defaultHeight ?? 700;
 export const getBreakpointByCategory = (value) => layout.state.deviceCategoryConfig[value]?.breakpoint ?? 1500;
 
 interface gridSetting {
@@ -54,16 +54,18 @@ export const useWindowCategory = (options: gridSetting) => {
 export const useMaxAppWidth = (options: gridSetting) => {
   const { category, width } = useWindowCategory({ displayMode: options.displayMode });
   const maxWidth = ref(0);
+  const defaultHeight = ref(500);
   const update = () => {
     maxWidth.value = Math.min(getMaxWidthByCategory(category.value), width.value);
     if (maxWidth.value === width.value && category.value !== 'mobile') {
       maxWidth.value = width.value - 2 * resolveUnref(options.margin);
     }
+    defaultHeight.value = getDefaultHeightByCategory(category.value);
   };
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { maxWidth, category, width };
+  return { maxWidth, category, width, defaultHeight };
 };
 
 export const useGridSetting = (options: gridSetting) => {
@@ -75,7 +77,7 @@ export const useGridSetting = (options: gridSetting) => {
   const columnWidth = ref(0);
 
   const settings = layout.state.gridLevels[density];
-  const { category, maxWidth } = useMaxAppWidth({ margin, displayMode: options.displayMode });
+  const { category, maxWidth, defaultHeight } = useMaxAppWidth({ margin, displayMode: options.displayMode });
 
   const update = () => {
     gridCount.value = settings[category.value];
@@ -85,7 +87,7 @@ export const useGridSetting = (options: gridSetting) => {
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { gridCount, columnWidth, maxWidth, category };
+  return { gridCount, columnWidth, maxWidth, category, defaultHeight };
 };
 
 export const usePointerWithinElement = (el) => {
