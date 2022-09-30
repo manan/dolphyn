@@ -22,9 +22,18 @@ import { useBlockStore } from '@/store/blockStore';
 import { useResizerInGrid } from '@/composables/resizer';
 
 export default {
-  emits: ['updated-dimension', 'finished-resizing'],
+  emits: ['updated-position', 'updated-translate', 'finished-resizing'],
   setup(props, context) {
     const blockStore = useBlockStore();
+
+    const elPosRight = ref(0);
+
+    onMounted(() => {
+      const el = document.querySelector(`*[data-block-id="${props.pageId}"]`);
+      if (el == null) return;
+      const elPos = el.getBoundingClientRect();
+      elPosRight.value = elPos.right;
+    });
 
     const getDimUnits = () => {
       if (props.direction === 'left' || props.direction === 'right') return props.widthUnits;
@@ -77,11 +86,42 @@ export default {
     const snappedDimension = computed(() => roundToNearest(getResizedValue(), props.columnWidth));
 
     watch(snappedDimension, () => {
-      if (props.direction === 'right' || props.direction === 'bottom') {
-        context.emit('updated-dimension', { units: initialDim.value + Math.floor(snappedDimension.value / props.columnWidth), display: props.display, density: props.density });
+      if (props.direction === 'right') {
+        context.emit('updated-position', { width: { units: initialDim.value + Math.floor(snappedDimension.value / props.columnWidth), display: props.display, density: props.density } });
       }
-      if (props.direction === 'left' || props.direction === 'top') {
-        context.emit('updated-dimension', { units: initialDim.value - Math.floor(snappedDimension.value / props.columnWidth), display: props.display, density: props.density });
+      if (props.direction === 'bottom') {
+        context.emit('updated-position', { height: { units: initialDim.value + Math.floor(snappedDimension.value / props.columnWidth), display: props.display, density: props.density } });
+      }
+      if (props.direction === 'left') {
+        const newUnitValue = initialDim.value - Math.floor(snappedDimension.value / props.columnWidth);
+        // block rect right value never changes
+        // block rect right - new width - editor rect left = new translate x
+        // block rect bottom - new height - editor rect top = new translate y
+        const el = document.querySelector(`*[data-block-id="${props.pageId}"]`);
+        if (el == null) return;
+        const elPos = el.getBoundingClientRect();
+        const editor = document.getElementById('editor');
+        if (editor == null) return;
+        const editorPos = editor.getBoundingClientRect();
+        let newTranslateValue = Math.max(elPos.right - newUnitValue * props.columnWidth - editorPos.left, 0);
+        newTranslateValue = roundToNearest(newTranslateValue, props.columnWidth);
+        // console.log({ newUnitValue, elPosRight: elPos.right, elPosRightValue: elPosRight.value, editorPosLeft: editorPos.left, newTranslateValue });
+        context.emit('updated-position', { width: { units: newUnitValue, display: props.display, density: props.density }, x: newTranslateValue });
+      }
+      if (props.direction === 'top') {
+        const newUnitValue = initialDim.value - Math.floor(snappedDimension.value / props.columnWidth);
+        // block rect bottom value never changes
+        // block rect bottom - new width - editor rect top = new translate y
+        const el = document.querySelector(`*[data-block-id="${props.pageId}"]`);
+        if (el == null) return;
+        const elPos = el.getBoundingClientRect();
+        const editor = document.getElementById('editor');
+        if (editor == null) return;
+        const editorPos = editor.getBoundingClientRect();
+        let newTranslateValue = Math.max(elPos.bottom - newUnitValue * props.columnWidth - editorPos.top, 0);
+        newTranslateValue = roundToNearest(newTranslateValue, props.columnWidth);
+        // console.log({ newUnitValue, elPosRight: elPos.right, elPosRightValue: elPosRight.value, editorPosLeft: editorPos.left, newTranslateValue });
+        context.emit('updated-position', { height: { units: newUnitValue, display: props.display, density: props.density }, y: newTranslateValue });
       }
     });
 
@@ -109,7 +149,7 @@ export default {
       type: String,
     },
     direction: {
-      type: String, // right, left, top, down
+      type: String, // right, left, top, bottom
     },
     columnWidth: {
       type: Number,
@@ -135,11 +175,21 @@ export default {
       type: Boolean,
       default: false,
     },
+    isDragging: {
+      type: Boolean,
+      default: false,
+    },
   },
   inject: ['layout'],
   computed: {
     isHoveringOverResizer() {
       return this.showLine && !this.isAnyBlockDragging && !this.isAnyBlockResizing;
+    },
+    opacity() {
+      return this.blockSelected ? 1 : 0;
+    },
+    showResizerCursor() {
+      return this.opacity === 1 && !this.isResizing && !this.isAnyBlockResizing && !this.isDragging;
     },
     wrapperStyle() {
       if (this.direction === 'left' || this.direction === 'right') {
@@ -148,7 +198,7 @@ export default {
           height: '100%',
           [this.direction]: 0,
           top: 0,
-          width: '10px',
+          width: '5px',
         };
       }
       return {
@@ -156,25 +206,20 @@ export default {
         width: '100%',
         [this.direction]: 0,
         left: 0,
-        height: '10px',
+        height: '5px',
       };
     },
     lineStyle() {
-      let opacity = 0;
-      if (this.blockSelected) {
-        opacity = 1;
-      }
-
       if (this.direction === 'left' || this.direction === 'right') {
         return {
           [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
           position: 'absolute',
-          width: `${this.width * 3}px`,
+          width: '5px',
           height: '100%',
-          cursor: opacity === 1 && !this.isResizing ? 'ew-resize' : 'auto',
+          cursor: this.showResizerCursor ? 'ew-resize' : 'auto',
           [this.direction]: 0,
           top: 0,
-          opacity,
+          opacity: this.opacity,
           zIndex: 10,
           pointerEvents: 'auto',
           borderRadius: this.appTheme.borderRadius.small,
@@ -184,12 +229,12 @@ export default {
       return {
         [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
         position: 'absolute',
-        height: `${this.width * 3}px`,
+        height: '5px',
         width: '100%',
-        cursor: opacity === 1 && !this.isResizing ? 'ns-resize' : 'auto',
+        cursor: this.showResizerCursor ? 'ns-resize' : 'auto',
         [this.direction]: 0,
         left: 0,
-        opacity,
+        opacity: this.opacity,
         zIndex: 10,
         pointerEvents: 'auto',
         borderRadius: this.appTheme.borderRadius.small,
@@ -202,41 +247,43 @@ export default {
       }
 
       if (this.direction === 'left' || this.direction === 'right') {
+        const horizontalTranslate = this.direction === 'right' ? 50 : -50;
         return {
           position: 'absolute',
           width: '8px',
           height: '20px',
           maxHeight: '80%',
           minHeight: '8px',
-          cursor: opacity === 1 && !this.isResizing ? 'ew-resize' : 'auto',
+          cursor: this.showResizerCursor ? 'ew-resize' : 'auto',
           [this.direction]: 0,
           top: '50%',
-          opacity,
+          opacity: this.opacity,
           zIndex: 10,
           pointerEvents: 'auto',
           borderRadius: this.appTheme.borderRadius.large,
           background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
           border: `1px solid ${this.appTheme.primaryColor}`,
-          transform: 'translate(50%, -50%)',
+          transform: `translate(${horizontalTranslate}%, -50%)`,
         };
       }
 
+      const verticalTranslate = this.direction === 'bottom' ? 50 : -50;
       return {
         position: 'absolute',
         height: '8px',
         width: '20px',
         maxWidth: '80%',
         minWidth: '8px',
-        cursor: opacity === 1 && !this.isResizing ? 'ns-resize' : 'auto',
+        cursor: this.showResizerCursor ? 'ns-resize' : 'auto',
         [this.direction]: 0,
         left: '50%',
-        opacity,
+        opacity: this.opacity,
         zIndex: 10,
         pointerEvents: 'auto',
         borderRadius: this.appTheme.borderRadius.large,
         background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
         border: `1px solid ${this.appTheme.primaryColor}`,
-        transform: 'translate(-50%, 50%)',
+        transform: `translate(-50%, ${verticalTranslate}%)`,
       };
     },
   },

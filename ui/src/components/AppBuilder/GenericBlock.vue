@@ -22,15 +22,27 @@
     </div>
     <GenericBlockResizer
       :pageId="pageId" :direction="'right'" :columnWidth="columnWidth" :gridCount="gridCount"
-      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected"
-      @updated-dimension="handleUpdatedDimension($event, 'right')"
-      @finished-resizing="saveDimension('right')"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
+      @updated-position="handleUpdatedPosition($event, 'right')"
+      @finished-resizing="savePosition('right')"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'bottom'" :columnWidth="columnWidth" :gridCount="gridCount"
-      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected"
-      @updated-dimension="handleUpdatedDimension($event, 'bottom')"
-      @finished-resizing="saveDimension('bottom')"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
+      @updated-position="handleUpdatedPosition($event, 'bottom')"
+      @finished-resizing="savePosition('bottom')"
+    />
+    <GenericBlockResizer
+      :pageId="pageId" :direction="'left'" :columnWidth="columnWidth" :gridCount="gridCount"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
+      @updated-position="handleUpdatedPosition($event, 'left')"
+      @finished-resizing="savePosition('left')"
+    />
+    <GenericBlockResizer
+      :pageId="pageId" :direction="'top'" :columnWidth="columnWidth" :gridCount="gridCount"
+      :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
+      @updated-position="handleUpdatedPosition($event, 'top')"
+      @finished-resizing="savePosition('top')"
     />
   </div>
 </template>
@@ -66,17 +78,6 @@ export default {
     const columnWidth = inject('columnWidth');
     const maxHeight = inject('maxHeight');
 
-    const onMove = adjustScroll();
-    const target = ref(null);
-    const draggableResult = useDraggableInGrid(target, {
-      initialValue: blockStore.translate(props.pageId),
-      preventDefault: true,
-      gridCount,
-      columnWidth,
-      maxHeight,
-      onMove,
-    });
-
     const title = computed(() => blockStore.title(props.pageId));
     const content = computed(() => blockStore.title(props.pageId));
     const storedWidth = computed(() => blockStore.width(props.pageId));
@@ -84,17 +85,36 @@ export default {
     const storedX = computed(() => blockStore.translate(props.pageId).x);
     const storedY = computed(() => blockStore.translate(props.pageId).y);
 
-    const translateX = ref(storedX.value);
-    const translateY = ref(storedY.value);
+    const positionObject = ref({
+      width: { ...(storedWidth.value) },
+      height: { ...(storedHeight.value) },
+      x: storedX.value,
+      y: storedY.value,
+    });
+
+    const onMove = adjustScroll();
+    const target = ref(null);
+    const draggableResult = useDraggableInGrid(target, {
+      // initialValue: { x: positionObject.value.x, y: positionObject.value.y },
+      initialValue: positionObject,
+      preventDefault: true,
+      gridCount,
+      columnWidth,
+      maxHeight,
+      onMove,
+    });
 
     watch(() => [draggableResult.x.value, draggableResult.y.value], () => {
-      translateX.value = draggableResult.x.value;
-      translateY.value = draggableResult.y.value;
+      const tempDict = { x: draggableResult.x.value, y: draggableResult.y.value };
+      positionObject.value = {
+        ...positionObject.value,
+        ...tempDict,
+      };
     });
 
     const currentDraggingElementPosition = inject('currentDraggingElementPosition');
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, translateX, translateY, currentDraggingElementPosition };
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject };
   },
   props: {
     pageId: {
@@ -127,18 +147,19 @@ export default {
   },
   computed: {
     widthUnits() {
-      const width = this.width;
+      const width = this.positionObject.width;
       return useUnitsConversionForComponent(width.units, { from: width, to: { density: this.density, display: this.category } }).convertedUnits;
     },
     heightUnits() {
-      const height = this.height;
-      return useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category } }).convertedUnits;
+      const height = this.positionObject.height;
+      const result = useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category } }).convertedUnits;
+      return result;
     },
     snappedX() {
-      return this.translateX - (this.translateX % this.columnWidth);
+      return this.positionObject.x - (this.positionObject.x % this.columnWidth);
     },
     snappedY() {
-      return this.translateY - (this.translateY % this.columnWidth);
+      return this.positionObject.y - (this.positionObject.y % this.columnWidth);
     },
     containerStyle() {
       const result = {
@@ -149,7 +170,7 @@ export default {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: 'transform 30ms ease-in-out',
+        transition: 'transform 30ms ease-in-out, width 30ms ease-in-out, height 30ms ease-in-out',
         borderRadius: this.appTheme.borderRadius.small,
         background: this.appTheme.mainBackground,
         willChange: 'transform',
@@ -224,7 +245,7 @@ export default {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
       this.currentDraggingElementPosition.x = this.snappedX;
       this.currentDraggingElementPosition.y = this.snappedY;
-      if (!this.isDragging) this.blockStore.updateTranslateValues(this.pageId, { x: this.translateX, y: this.translateY });
+      if (!this.isDragging) this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
     },
     snappedY() {
       this.currentDraggingElementPosition.y = this.snappedY;
@@ -237,7 +258,7 @@ export default {
       handler(newVal, oldVal) {
         if (isEqual(newVal, oldVal)) return;
         if (isEqual(newVal, this.width)) return;
-        this.width = { ...newVal };
+        this.positionObject.width = { ...newVal };
       },
     },
     storedHeight: {
@@ -245,35 +266,41 @@ export default {
       handler(newVal, oldVal) {
         if (isEqual(newVal, oldVal)) return;
         if (isEqual(newVal, this.height)) return;
-        this.height = { ...newVal };
+        this.positionObject.height = { ...newVal };
       },
     },
     storedX(newVal, oldVal) {
       if (newVal === oldVal) return;
-      if (newVal === this.translateX) return;
-      this.translateX = newVal;
+      if (newVal === this.positionObject.x) return;
+      this.positionObject.x = newVal;
     },
     storedY(newVal, oldVal) {
       if (newVal === oldVal) return;
-      if (newVal === this.translateY) return;
-      this.translateY = newVal;
+      if (newVal === this.positionObject.y) return;
+      this.positionObject.y = newVal;
     },
   },
   methods: {
-    handleUpdatedDimension(dimensionObject, direction) {
-      if (direction === 'right' || direction === 'left') {
-        this.width = { ...dimensionObject };
-      }
-      if (direction === 'top' || direction === 'bottom') {
-        this.height = { ...dimensionObject };
-      }
+    handleUpdatedPosition(posObject, direction) {
+      this.positionObject = {
+        ...this.positionObject,
+        ...posObject,
+      };
     },
-    saveDimension(direction) {
-      if (direction === 'right' || direction === 'left') {
-        this.blockStore.updateWidth(this.pageId, { ...this.width });
+    savePosition(direction) {
+      if (direction === 'right') {
+        this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
       }
-      if (direction === 'top' || direction === 'bottom') {
-        this.blockStore.updateHeight(this.pageId, { ...this.height });
+      if (direction === 'bottom') {
+        this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
+      }
+      if (direction === 'left') {
+        this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
+        this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
+      }
+      if (direction === 'top') {
+        this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
+        this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
       }
     },
   },
