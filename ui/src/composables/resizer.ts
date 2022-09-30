@@ -1,3 +1,4 @@
+/* eslint-disable object-curly-newline */
 /* eslint-disable arrow-body-style */
 /* eslint-disable @typescript-eslint/ban-types */
 /* eslint-disable no-unused-vars */
@@ -201,35 +202,37 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
     const totalHeight = resolveUnref(options.maxHeight) ?? 700;
 
+    const editorPos = document.getElementById('editor')?.getBoundingClientRect();
+
     if (direction === 'right') {
-      isAtBoundary.value = position.value.x + startRect.x - (document.getElementById('editor')?.getBoundingClientRect()?.left ?? 0) >= totalWidth;
-      if (isAtBoundary.value) position.value.x = totalWidth - startRect.x + (document.getElementById('editor')?.getBoundingClientRect()?.left ?? 0);
+      isAtBoundary.value = position.value.x + startRect.x - (editorPos?.left ?? 0) >= totalWidth;
+      if (isAtBoundary.value) position.value.x = totalWidth - startRect.x + (editorPos?.left ?? 0);
       if (position.value.x + initialDim * resolveUnref(options.columnWidth) <= 3 * resolveUnref(options.columnWidth)) {
         position.value.x = (3 - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
     if (direction === 'left') {
-      isAtBoundary.value = position.value.x + startRect.x - (document.getElementById('editor')?.getBoundingClientRect()?.left ?? 0) <= 0;
-      if (isAtBoundary.value) position.value.x = 0 - startRect.x + (document.getElementById('editor')?.getBoundingClientRect()?.left ?? 0);
-      if (position.value.x + initialDim * resolveUnref(options.columnWidth) <= 3 * resolveUnref(options.columnWidth)) {
-        position.value.x = (3 - initialDim) * resolveUnref(options.columnWidth);
+      isAtBoundary.value = position.value.x + startRect.x - (editorPos?.left ?? 0) <= 0;
+      if (isAtBoundary.value) position.value.x = 0 - startRect.x + (editorPos?.left ?? 0);
+      if (-1 * position.value.x + initialDim * resolveUnref(options.columnWidth) <= 3 * resolveUnref(options.columnWidth)) {
+        position.value.x = -1 * (3 - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
     if (direction === 'bottom') {
-      isAtBoundary.value = position.value.y + startRect.y - (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0) >= totalHeight;
-      if (isAtBoundary.value) position.value.y = totalHeight - startRect.y + (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0);
+      isAtBoundary.value = position.value.y + startRect.y - (editorPos?.top ?? 0) >= totalHeight;
+      if (isAtBoundary.value) position.value.y = totalHeight - startRect.y + (editorPos?.top ?? 0);
       if (position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
         position.value.y = (1 - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
     if (direction === 'top') {
-      isAtBoundary.value = position.value.y + startRect.y - (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0) <= 0;
-      if (isAtBoundary.value) position.value.y = 0 - startRect.y + (document.getElementById('editor')?.getBoundingClientRect()?.top ?? 0);
-      if (position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
-        position.value.y = (1 - initialDim) * resolveUnref(options.columnWidth);
+      isAtBoundary.value = position.value.y + startRect.y - (editorPos?.top ?? 0) <= 0;
+      if (isAtBoundary.value) position.value.y = 0 - startRect.y + (editorPos?.top ?? 0);
+      if (-1 * position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
+        position.value.y = -1 * (1 - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
@@ -253,7 +256,5 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
     ...toRefs(position),
     position,
     isResizing: computed(() => !!pressedDelta.value),
-    isResizingAtBoundary: computed(() => !!pressedDelta.value && isAtBoundary.value),
-    style: computed(() => `left:${position.value.x}px;top:${position.value.y}px;`),
   };
 }
