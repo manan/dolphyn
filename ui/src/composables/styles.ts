@@ -166,18 +166,18 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if width is relatively large, maintain the ratio
   if (isWidthRelativelyLarge) {
-    convertedUnits = Math.floor((units / fromGridCount) * toGridCount);
+    convertedUnits = Math.max(Math.floor((units / fromGridCount) * toGridCount), 1);
     return { convertedUnits };
   }
 
   // if areBothDisplaysBig, maintain width
   if (areBothDisplaysBig) {
-    convertedUnits = Math.floor((fromColumnWidth * units) / toColumnWidth);
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
     return { convertedUnits };
   }
 
   // maintain width?
-  convertedUnits = Math.floor((fromColumnWidth * units) / toColumnWidth);
+  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
 
   return { convertedUnits };
 };

@@ -51,6 +51,8 @@ export const defaultLocation = /* #__PURE__ */ isClient ? window.location : unde
 export interface Position {
   x: number
   y: number
+  width?: any
+  height?: any
 }
 
 export interface RenderableComponent {
@@ -174,6 +176,7 @@ export function useDraggableInGrid(target: MaybeComputedRef<HTMLElement | SVGEle
     if (resolveUnref(options.exact) && e.target !== resolveUnref(target))
       return
 
+    initialValue = resolveUnref(options.initialValue);
     const rect = resolveUnref(target)!.getBoundingClientRect();
     startRect.x = rect.left;
     startRect.y = rect.top;
