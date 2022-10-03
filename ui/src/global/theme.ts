@@ -200,7 +200,6 @@ const darkTheme = {
 
 const lightTheme = {
   orgIconBackground: '#AEAEAE',
-  // sidebarBackground: 'rgb(248, 246, 247)',
   sidebarBackground: 'rgb(255, 255, 255)',
   accentBackground: 'rgb(249, 247, 246)',
   mainBackground: 'rgb(255, 255, 255)',
@@ -289,12 +288,13 @@ const toggleDarkMode = (isDark) => {
 };
 
 const spacing = {
-  1: '4px',
-  2: '8px',
-  3: '16px',
-  4: '24px',
-  5: '32px',
-  6: '48px',
+  s1: '4px',
+  s2: '8px',
+  s3: '12px',
+  s4: '16px',
+  s5: '24px',
+  s6: '32px',
+  s7: '48px',
 };
 
 const borderRadius = {
@@ -305,14 +305,14 @@ const borderRadius = {
 };
 
 const fontSize = {
-  1: '0.5rem',
-  2: '0.625rem',
-  3: '0.75rem',
-  4: '0.875rem',
-  5: '1rem',
-  6: '1.25rem',
-  7: '1.5rem',
-  8: '2rem',
+  f1: '0.5rem',
+  f2: '0.625rem',
+  f3: '0.75rem',
+  f4: '0.875rem',
+  f5: '1rem',
+  f6: '1.25rem',
+  f7: '1.5rem',
+  f8: '2rem',
 };
 
 const opacity = {
