@@ -139,6 +139,8 @@ export interface UseDraggableOptions {
   direction?: MaybeComputedRef<string>
 
   maxHeight?: MaybeComputedRef<number>
+
+  minUnits?: MaybeComputedRef<{ width: number; height: number }>
 }
 
 /**
@@ -157,6 +159,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
   const startRect = { x: 0, y: 0 };
   let initialDim = resolveUnref(options.initialDim);
   const direction = resolveUnref(options.direction);
+  let minUnits = resolveUnref(options.minUnits) ?? { width: 3, height: 1 };
 
   const filterEvent = (e: PointerEvent) => {
     if (options.pointerTypes)
@@ -187,9 +190,11 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
 
     const res: any = options.onStart?.(pos, e);
     initialDim = res;
+    minUnits = resolveUnref(options.minUnits) ?? { width: 3, height: 1 };
     pressedDelta.value = pos;
     handleEvent(e)
   }
+
   const move = (e: PointerEvent) => {
     if (!filterEvent(e)) return
     if (!pressedDelta.value) return
@@ -208,7 +213,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
       isAtBoundary.value = position.value.x + startRect.x - (editorPos?.left ?? 0) >= totalWidth;
       if (isAtBoundary.value) position.value.x = totalWidth - startRect.x + (editorPos?.left ?? 0);
       if (position.value.x + initialDim * resolveUnref(options.columnWidth) <= 3 * resolveUnref(options.columnWidth)) {
-        position.value.x = (3 - initialDim) * resolveUnref(options.columnWidth);
+        position.value.x = (minUnits.width - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
@@ -216,7 +221,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
       isAtBoundary.value = position.value.x + startRect.x - (editorPos?.left ?? 0) <= 0;
       if (isAtBoundary.value) position.value.x = 0 - startRect.x + (editorPos?.left ?? 0);
       if (-1 * position.value.x + initialDim * resolveUnref(options.columnWidth) <= 3 * resolveUnref(options.columnWidth)) {
-        position.value.x = -1 * (3 - initialDim) * resolveUnref(options.columnWidth);
+        position.value.x = -1 * (minUnits.width - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
@@ -224,7 +229,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
       isAtBoundary.value = position.value.y + startRect.y - (editorPos?.top ?? 0) >= totalHeight;
       if (isAtBoundary.value) position.value.y = totalHeight - startRect.y + (editorPos?.top ?? 0);
       if (position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
-        position.value.y = (1 - initialDim) * resolveUnref(options.columnWidth);
+        position.value.y = (minUnits.height - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
@@ -232,12 +237,13 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
       isAtBoundary.value = position.value.y + startRect.y - (editorPos?.top ?? 0) <= 0;
       if (isAtBoundary.value) position.value.y = 0 - startRect.y + (editorPos?.top ?? 0);
       if (-1 * position.value.y + initialDim * resolveUnref(options.columnWidth) <= 1 * resolveUnref(options.columnWidth)) {
-        position.value.y = -1 * (1 - initialDim) * resolveUnref(options.columnWidth);
+        position.value.y = -1 * (minUnits.height - initialDim) * resolveUnref(options.columnWidth);
       }
     }
 
     handleEvent(e)
   }
+
   const end = (e: PointerEvent) => {
     if (!filterEvent(e)) return;
     if (!pressedDelta.value) return;

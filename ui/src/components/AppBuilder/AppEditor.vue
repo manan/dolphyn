@@ -97,7 +97,7 @@ export default {
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
     const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
-    const numRows = computed(() => Math.floor(maxHeight.value / columnWidth.value));
+    const numRows = computed(() => Math.ceil(maxHeight.value / columnWidth.value));
 
     // set up generic block for loop
     const blockStore = useBlockStore();

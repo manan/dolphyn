@@ -20,6 +20,7 @@ import { mapGetters } from 'vuex';
 import resize from '@/global/resize';
 import { useBlockStore } from '@/store/blockStore';
 import { useResizerInGrid } from '@/composables/resizer';
+import layout from '@/global/layout';
 
 export default {
   emits: ['updated-position', 'updated-translate', 'finished-resizing'],
@@ -55,7 +56,11 @@ export default {
     const gridCount = toRefs(props).gridCount;
     const columnWidth = toRefs(props).columnWidth;
     const direction = toRefs(props).direction;
+    const display = toRefs(props).display;
+    const density = toRefs(props).density;
     const maxHeight = inject('maxHeight');
+
+    const minUnits = computed(() => layout.getMinUnits(display.value, density.value));
 
     // resizer
     const resizer = ref(null);
@@ -68,6 +73,7 @@ export default {
       initialDim: initialDim.value,
       onStart,
       onEnd,
+      minUnits,
     });
 
     const roundToNearest = (val, unit) => {
@@ -106,7 +112,7 @@ export default {
         let newTranslateValue = Math.max(elPos.right - newUnitValue * props.columnWidth - editorPos.left, 0);
         newTranslateValue = roundToNearest(newTranslateValue, props.columnWidth);
         // console.log({ newUnitValue, elPosRight: elPos.right, elPosRightValue: elPosRight.value, editorPosLeft: editorPos.left, newTranslateValue });
-        context.emit('updated-position', { width: { units: newUnitValue, display: props.display, density: props.density }, x: newTranslateValue });
+        context.emit('updated-position', { width: { units: newUnitValue, display: props.display, density: props.density }, x: { units: Math.floor(newTranslateValue / columnWidth.value), display: props.display, density: props.density } });
       }
       if (props.direction === 'top') {
         const newUnitValue = initialDim.value - Math.floor(snappedDimension.value / props.columnWidth);
@@ -121,7 +127,7 @@ export default {
         let newTranslateValue = Math.max(elPos.bottom - newUnitValue * props.columnWidth - editorPos.top, 0);
         newTranslateValue = roundToNearest(newTranslateValue, props.columnWidth);
         // console.log({ newUnitValue, elPosRight: elPos.right, elPosRightValue: elPosRight.value, editorPosLeft: editorPos.left, newTranslateValue });
-        context.emit('updated-position', { height: { units: newUnitValue, display: props.display, density: props.density }, y: newTranslateValue });
+        context.emit('updated-position', { height: { units: newUnitValue, display: props.display, density: props.density }, y: { units: Math.floor(newTranslateValue / columnWidth.value), display: props.display, density: props.density } });
       }
     });
 
@@ -136,7 +142,7 @@ export default {
     const isAnyBlockDragging = computed(() => blockStore.isAnyBlockDragging);
     const isAnyBlockResizing = computed(() => blockStore.isAnyBlockResizing);
 
-    return { blockStore, snappedDimension, resizer, resizerResult, isResizing, isAnyBlockDragging, isAnyBlockResizing };
+    return { blockStore, snappedDimension, resizer, resizerResult, isResizing, isAnyBlockDragging, isAnyBlockResizing, minUnits };
   },
   data() {
     return {
