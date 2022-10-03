@@ -62,7 +62,8 @@ export default {
   },
   computed: {
     page() {
-      return this.pageObject(this.pageId, this.runId);
+      // return this.pageObject(this.pageId);
+      return {};
     },
     lookupKey() {
       if (this.pageType === 'embed') return this.pageSubtype;
@@ -125,10 +126,10 @@ export default {
   },
   methods: {
     componentFor(key) {
-      if (this.isActionButton) return ActionButtonEmbed;
-      if (this.isRichText) return RichTextEmbed;
-      if (this.isInputParameter) return InputParameterEmbed;
-      if (this.isTable) return Table;
+      // if (this.isActionButton) return ActionButtonEmbed;
+      // if (this.isRichText) return RichTextEmbed;
+      // if (this.isInputParameter) return InputParameterEmbed;
+      // if (this.isTable) return Table;
       return ActionButtonEmbed;
     },
     propsForComponent(key) {
