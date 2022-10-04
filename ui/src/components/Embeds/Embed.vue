@@ -122,9 +122,10 @@ export default {
         iconObject: {
           icon: 'icon-plus',
           slot: 'start',
-          vProps: { fill: 'white', stroke: 'white' },
+          // vProps: { fill: 'white', stroke: 'white' },
         },
         title: 'ok',
+        fill: 'outline',
       };
       return propsDict;
     },
