@@ -1,43 +1,37 @@
 <template>
-  <div
-    :style="buttonStyle"
-    @mouseover="mouseOver()"
-    @mouseleave="mouseLeave()"
-    @mousedown="mouseDown()"
-    @click="mouseUp()"
-    v-click-outside="mouseUp"
-    role="button"
+  <IonButton
+    expand="block"
+    fill="solid"
+    size="large"
+    color="primary"
   >
-    <slot name="left">
-      <Icon
-        v-if="leftIcon.icon"
-        :src="leftIcon.icon"
-        :isSecondary="leftIcon.isSecondary"
-        :height='leftIcon.iconSize ?? 14'
-        :width='leftIcon.iconSize ?? 14'
-        :style="iconStyleLeft"
-        :vProps="leftIcon.vProps"
-      />
-    </slot>
-    <div :style="textStyle" v-if="title">{{ title }}</div>
-    <slot name="right">
-      <Icon
-        v-if="rightIcon.icon"
-        :src="rightIcon.icon"
-        :isSecondary="rightIcon.isSecondary"
-        :height='rightIcon.iconSize ?? 14'
-        :width='rightIcon.iconSize ?? 14'
-        :style="iconStyleRight"
-        :vProps="rightIcon.vProps"
-      />
-    </slot>
-  </div>
+    <!-- <Icon
+      v-if="leftIcon.icon"
+      :src="leftIcon.icon"
+      :isSecondary="leftIcon.isSecondary"
+      :height='leftIcon.iconSize ?? 14'
+      :width='leftIcon.iconSize ?? 14'
+      :style="iconStyleLeft"
+      :vProps="leftIcon.vProps"
+    /> -->
+    {{ title }}
+    <!-- <Icon
+      v-if="rightIcon.icon"
+      :src="rightIcon.icon"
+      :isSecondary="rightIcon.isSecondary"
+      :height='rightIcon.iconSize ?? 14'
+      :width='rightIcon.iconSize ?? 14'
+      :style="iconStyleRight"
+      :vProps="rightIcon.vProps"
+    /> -->
+  </IonButton>
 </template>
 
 <script>
 /* eslint-disable max-len */
 import * as directives from '@/helpers/directives';
-import Icon from '@/components/Common/Icon.vue';
+// import Icon from '@/components/Common/Icon.vue';
+import { IonButton } from '@ionic/vue';
 
 // isHarmful, isHelpful, isSmall, isLarge, isExtraLarge, isBlue, isSelected, isHovering (highlighting)
 // purpose - harmful, helpful, primary, secondary
@@ -47,7 +41,8 @@ import Icon from '@/components/Common/Icon.vue';
 export default {
   name: 'ActionButton',
   components: {
-    Icon,
+    // Icon,
+    IonButton,
   },
   directives: {
     'click-outside': directives.clickOutside,
@@ -55,7 +50,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: '',
+      default: 'new button',
     },
     isSubtitle: {
       type: Boolean,
@@ -75,7 +70,7 @@ export default {
     },
     purpose: {
       type: String,
-      default: 'normal',
+      default: 'primary',
     },
     size: {
       type: String,
@@ -300,3 +295,28 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+  ion-button {
+    --background: v-bind(normalBackground);
+    --background-hover: v-bind(hoverBackground);
+    --background-activated: v-bind(activeBackground);
+    --background-focused: v-bind(activeBackground);
+
+    --color: v-bind(normalColor);
+    --color-hover: v-bind(hoverColor);
+    --color-activated: v-bind(activeColor);
+
+    /* --border-radius: 0;
+    --border-color: #000;
+    --border-style: solid;
+    --border-width: 1px;
+
+    --box-shadow: 0 2px 6px 0 rgb(0, 0, 0, 0.25);
+
+    --ripple-color: deeppink;
+
+    --padding-top: 10px;
+    --padding-bottom: 10px; */
+  }
+</style>

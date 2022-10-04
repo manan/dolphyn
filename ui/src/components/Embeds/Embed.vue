@@ -3,9 +3,9 @@
     :style="containerStyle"
     ref="embed"
   >
-    <div :style="outputParentStyle">
-      <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
-    </div>
+    <!-- <div :style="outputParentStyle">
+    </div> -->
+    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
   </div>
 </template>
 

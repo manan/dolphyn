@@ -16,8 +16,9 @@
         />
       </div>
       <div :style="componentStyle">
-        {{ content }}
+        <!-- {{ content }} -->
         <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
+        <Embed :pageId="pageId" />
       </div>
     </div>
     <GenericBlockResizer
@@ -68,6 +69,7 @@ import { adjustScroll } from '@/helpers/scrollFunctions';
 
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
+import Embed from '@/components/Embeds/Embed.vue';
 
 import GenericBlockResizer from './GenericBlockResizer.vue';
 
@@ -162,6 +164,7 @@ export default {
   components: {
     Button,
     GenericBlockResizer,
+    Embed,
   },
   computed: {
     widthUnits() {

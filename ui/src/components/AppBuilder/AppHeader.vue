@@ -42,8 +42,9 @@
             v-for="densityChoice in densityChoices"
             :key="densityChoice.mode"
           />
-          <ion-button>Default</ion-button>
-          <ion-button :disabled="true">Disabled</ion-button>
+          <ion-button mode="ios">Default</ion-button>
+          <ion-button size="large" mode="md">Default</ion-button>
+          <ion-button color="primary" mode="md">Default</ion-button>
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
