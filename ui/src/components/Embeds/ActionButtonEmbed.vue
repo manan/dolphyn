@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/no-deprecated-slot-attribute -->
 <template>
   <IonButton
     expand="block"
@@ -13,6 +14,14 @@
       :style="iconStyleLeft"
       :vProps="leftIcon.vProps"
     /> -->
+    <Icon
+      :src="plusIcon"
+      :height="18"
+      :width="18"
+      :style="iconStyleLeft"
+      :vProps="{ fill: 'white', stroke: 'white' }"
+      slot="start"
+    />
     {{ title }}
     <!-- <Icon
       v-if="rightIcon.icon"
@@ -29,8 +38,9 @@
 <script>
 /* eslint-disable max-len */
 import * as directives from '@/helpers/directives';
-// import Icon from '@/components/Common/Icon.vue';
+import Icon from '@/components/Common/Icon.vue';
 import { IonButton } from '@ionic/vue';
+import plusIcon from '@/assets/icons/icon-plus.svg';
 
 // isHarmful, isHelpful, isSmall, isLarge, isExtraLarge, isBlue, isSelected, isHovering (highlighting)
 // purpose - harmful, helpful, primary, secondary
@@ -40,7 +50,7 @@ import { IonButton } from '@ionic/vue';
 export default {
   name: 'ActionButton',
   components: {
-    // Icon,
+    Icon,
     IonButton,
   },
   directives: {
@@ -118,6 +128,7 @@ export default {
         justifyContent: 'center',
         flexShrink: '0',
       },
+      plusIcon,
     };
   },
   computed: {
@@ -268,7 +279,7 @@ export default {
     iconStyleLeft() {
       return {
         ...this.iconStyle,
-        marginRight: '0px',
+        marginRight: '4px',
       };
     },
     iconStyleRight() {

@@ -46,7 +46,7 @@ export const useBlockStore = defineStore('blockStore', {
       abc: {
         id: 'abc',
         width: {
-          units: 4,
+          units: 6,
           display: 'desktop',
           density: 'normal',
         },
@@ -98,7 +98,7 @@ export const useBlockStore = defineStore('blockStore', {
       ghi: {
         id: 'ghi',
         width: {
-          units: 40,
+          units: 6,
           display: 'desktop',
           density: 'normal',
         },
