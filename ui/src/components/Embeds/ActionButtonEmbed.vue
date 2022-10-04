@@ -2,8 +2,7 @@
   <IonButton
     expand="block"
     fill="solid"
-    size="large"
-    color="primary"
+    mode="ios"
   >
     <!-- <Icon
       v-if="leftIcon.icon"
@@ -50,7 +49,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: 'new button',
+      default: 'new',
     },
     isSubtitle: {
       type: Boolean,
@@ -278,6 +277,9 @@ export default {
         marginLeft: '0px',
       };
     },
+    borderRadiusToUse() {
+      return this.appTheme.borderRadius.extraLarge;
+    },
   },
   methods: {
     mouseOver() {
@@ -306,6 +308,8 @@ export default {
     --color: v-bind(normalColor);
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
+
+    /* --border-radius: v-bind(borderRadiusToUse); */
 
     /* --border-radius: 0;
     --border-color: #000;

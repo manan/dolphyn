@@ -42,9 +42,6 @@
             v-for="densityChoice in densityChoices"
             :key="densityChoice.mode"
           />
-          <ion-button mode="ios">Default</ion-button>
-          <ion-button size="large" mode="md">Default</ion-button>
-          <ion-button color="primary" mode="md">Default</ion-button>
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
@@ -115,8 +112,6 @@ import { inject } from 'vue';
 
 import { useBlockStore } from '@/store/blockStore';
 
-import { IonButton } from '@ionic/vue';
-
 import * as logger from '@/utilities/logger';
 import * as helpers from '@/helpers/commonFunctions';
 import * as constants from '@/utilities/constants';
@@ -177,7 +172,6 @@ export default {
   },
   components: {
     Button,
-    IonButton,
   },
   inject: ['jwtActions', 'layout'],
   emits: ['selected-display-mode', 'selected-density'],

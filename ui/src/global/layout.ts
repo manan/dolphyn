@@ -58,19 +58,19 @@ const state = reactive({
   },
   gridLevels: {
     sparse: {
-      mobile: 6,
+      mobile: 3,
       tablet: 9,
       laptop: 32,
       desktop: 40,
     },
     normal: {
-      mobile: 9,
+      mobile: 6,
       tablet: 15,
       laptop: 48,
       desktop: 60,
     },
     dense: {
-      mobile: 15,
+      mobile: 9,
       tablet: 21,
       laptop: 60,
       desktop: 75,
