@@ -3,8 +3,6 @@
     :style="containerStyle"
     ref="embed"
   >
-    <!-- <div :style="outputParentStyle">
-    </div> -->
     <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
   </div>
 </template>
@@ -69,9 +67,6 @@ export default {
       if (this.pageType === 'embed') return this.pageSubtype;
       return this.pageType;
     },
-    outputs() {
-      return this.page?.properties?.outputs ?? {};
-    },
     timestamps() {
       return this.page?.timestamps ?? {};
     },
@@ -108,20 +103,6 @@ export default {
       }
       return tempStyle;
     },
-    outputParentStyle() {
-      // let background = this.appTheme.accentBackground;
-      let background = null;
-
-      if (this.isRichText) {
-        // background = this.appTheme.tags.blue;
-        background = null;
-      }
-
-      return {
-        ...this.defaultOutputParentStyle,
-        background,
-      };
-    },
     ...mapGetters('modernPages', ['pageObject']),
   },
   methods: {
@@ -138,7 +119,12 @@ export default {
       };
       propsDict = {
         ...propsDict,
-        ...this.outputs,
+        iconObject: {
+          icon: 'icon-plus',
+          slot: 'start',
+          vProps: { fill: 'white', stroke: 'white' },
+        },
+        title: 'ok',
       };
       return propsDict;
     },

@@ -2,43 +2,21 @@
 <template>
   <IonButton
     expand="block"
-    fill="solid"
-    mode="ios"
+    :fill="fill"
+    :mode="mode"
+    :shape="shape"
   >
-    <!-- <Icon
-      v-if="leftIcon.icon"
-      :src="leftIcon.icon"
-      :isSecondary="leftIcon.isSecondary"
-      :height='leftIcon.iconSize ?? 14'
-      :width='leftIcon.iconSize ?? 14'
-      :style="iconStyleLeft"
-      :vProps="leftIcon.vProps"
-    /> -->
     <Icon
-      :src="plusIcon"
-      :height="18"
-      :width="18"
-      :style="iconStyleLeft"
-      :vProps="{ fill: 'white', stroke: 'white' }"
-      slot="start"
+      v-if="iconObject.icon"
+      :isSecondary="iconObject.isSecondary"
+      :src="`/src/assets/icons/${iconObject.icon}.svg`"
+      :height='iconObject.iconSize ?? 18'
+      :width='iconObject.iconSize ?? 18'
+      :style="iconStyleToUse"
+      :vProps="iconObject.vProps"
+      :slot="iconObject.slot"
     />
-    {{ title }}
-    <!-- <Icon
-      :src="plusIcon"
-      :height="18"
-      :width="18"
-      :vProps="{ fill: 'white', stroke: 'white' }"
-      slot="icon-only"
-    /> -->
-    <!-- <Icon
-      v-if="rightIcon.icon"
-      :src="rightIcon.icon"
-      :isSecondary="rightIcon.isSecondary"
-      :height='rightIcon.iconSize ?? 14'
-      :width='rightIcon.iconSize ?? 14'
-      :style="iconStyleRight"
-      :vProps="rightIcon.vProps"
-    /> -->
+    <span v-if="title && iconObject.slot !== 'icon-only'">{{ title }}</span>
   </IonButton>
 </template>
 
@@ -72,13 +50,7 @@ export default {
       type: Boolean,
       default: false,
     },
-    leftIcon: {
-      type: Object,
-      default() {
-        return {};
-      },
-    },
-    rightIcon: {
+    iconObject: {
       type: Object,
       default() {
         return {};
@@ -92,13 +64,17 @@ export default {
       type: String,
       default: 'normal',
     },
-    state: {
+    fill: {
       type: String,
-      default: 'normal',
+      default: 'default', // clear, default, outline, solid, undefined
     },
-    hasBorder: {
-      type: Boolean,
-      default: false,
+    mode: {
+      type: String,
+      default: 'md', // ios, md
+    },
+    shape: {
+      type: String,
+      default: undefined,
     },
   },
   data() {
@@ -148,7 +124,6 @@ export default {
           background: this.appTheme.mainBackground,
           activeBackground: this.appTheme.selectedActiveBackground,
           hoverBackground: this.appTheme.selectedBackground,
-          border: this.hasBorder ? `0.5px solid ${this.appTheme.blueBackground}` : null,
         },
         harmful: {
           color: 'rgba(238, 82, 83, 1.0)',
@@ -157,7 +132,6 @@ export default {
           background: this.appTheme.mainBackground,
           activeBackground: 'rgba(238, 82, 83, 0.2)',
           hoverBackground: 'rgba(238, 82, 83, 0.2)',
-          border: this.hasBorder ? '0.5px solid rgba(238, 82, 83, 0.5)' : null,
         },
         primary: {
           color: this.appTheme.blueText,
@@ -166,7 +140,6 @@ export default {
           background: this.appTheme.primaryColor,
           activeBackground: this.appTheme.primaryColorActive,
           hoverBackground: this.appTheme.primaryColorHover,
-          border: null,
         },
         secondary: {
           color: this.appTheme.blueTextPure,
@@ -175,16 +148,14 @@ export default {
           background: this.appTheme.mainBackground,
           activeBackground: this.appTheme.activeBackground,
           hoverBackground: this.appTheme.hoverBackground,
-          border: null,
         },
         normal: {
           color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          background: this.state === 'selected' ? this.appTheme.hoverBackground : this.appTheme.mainBackground,
+          background: this.appTheme.mainBackground,
           activeBackground: this.appTheme.activeBackground,
           hoverBackground: this.appTheme.hoverBackground,
-          border: this.hasBorder ? `1px solid ${this.appTheme.border}` : null,
         },
       };
     },
@@ -211,24 +182,6 @@ export default {
     normalColor() {
       return this.purposeMap[this.purposeToUse]?.color;
     },
-    normalBorder() {
-      return this.purposeMap[this.purposeToUse]?.border;
-    },
-    hasNoTitle() {
-      return this.title.length === 0;
-    },
-    hasLeftIcon() {
-      return this.leftIcon?.icon != null;
-    },
-    hasRightIcon() {
-      return this.rightIcon?.icon != null;
-    },
-    hasOnlyOneIcon() {
-      return (this.hasLeftIcon && !this.hasRightIcon) || (this.hasRightIcon && !this.hasLeftIcon);
-    },
-    isIconButton() {
-      return this.hasNoTitle && this.hasOnlyOneIcon;
-    },
     paddingToUse() {
       if (this.size === 'small') return '0 6px';
       if (this.size === 'large') return '0 12px';
@@ -245,55 +198,10 @@ export default {
       if (this.isSubtitle || this.size === 'small') return '0.75rem';
       return '0.875rem';
     },
-    buttonStyle() {
-      if (this.active) {
-        return {
-          ...this.defaultStyle,
-          background: this.activeBackground,
-          color: this.activeColor,
-          border: this.normalBorder,
-          padding: this.paddingToUse,
-          height: this.heightToUse,
-        };
-      }
-
-      if (this.hovering) {
-        return {
-          ...this.defaultStyle,
-          background: this.hoverBackground,
-          color: this.hoverColor,
-          border: this.normalBorder,
-          padding: this.paddingToUse,
-          height: this.heightToUse,
-        };
-      }
-
-      return {
-        ...this.defaultStyle,
-        background: this.normalBackground,
-        color: this.normalColor,
-        border: this.normalBorder,
-        padding: this.paddingToUse,
-        height: this.heightToUse,
-      };
-    },
-    textStyle() {
-      return {
-        ...this.defaultTextStyle,
-        fontSize: this.fontSizeToUse,
-      };
-    },
-    iconStyleLeft() {
-      return {
-        ...this.iconStyle,
-        marginRight: '4px',
-      };
-    },
-    iconStyleRight() {
-      return {
-        ...this.iconStyle,
-        marginLeft: '0px',
-      };
+    iconStyleToUse() {
+      if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s1 };
+      if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s1 };
+      return { ...this.iconStyle };
     },
     borderRadiusToUse() {
       return this.appTheme.borderRadius.extraLarge;
@@ -326,19 +234,5 @@ export default {
     --color: v-bind(normalColor);
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
-
-    /* --border-radius: v-bind(borderRadiusToUse); */
-
-    /* --border-radius: 0;
-    --border-color: #000;
-    --border-style: solid;
-    --border-width: 1px;
-
-    --box-shadow: 0 2px 6px 0 rgb(0, 0, 0, 0.25);
-
-    --ripple-color: deeppink;
-
-    --padding-top: 10px;
-    --padding-bottom: 10px; */
   }
 </style>
