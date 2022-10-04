@@ -24,6 +24,13 @@
     />
     {{ title }}
     <!-- <Icon
+      :src="plusIcon"
+      :height="18"
+      :width="18"
+      :vProps="{ fill: 'white', stroke: 'white' }"
+      slot="icon-only"
+    /> -->
+    <!-- <Icon
       v-if="rightIcon.icon"
       :src="rightIcon.icon"
       :isSecondary="rightIcon.isSecondary"
