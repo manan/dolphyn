@@ -38,7 +38,7 @@ const state = reactive({
     mobile: {
       breakpoint: 550,
       maxWidth: 390,
-      defaultHeight: 820,
+      defaultHeight: 844,
     },
     tablet: {
       breakpoint: 1100,
