@@ -1,3 +1,4 @@
+<!-- eslint-disable max-len -->
 <!-- eslint-disable vue/no-deprecated-slot-attribute -->
 <template>
   <IonButton
@@ -5,6 +6,7 @@
     :fill="fill"
     :mode="mode"
     :shape="shape"
+    :style="wrapperStyle"
   >
     <Icon
       v-if="iconObject.icon"
@@ -18,7 +20,7 @@
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"
-      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5' }"
     >
       {{ title }}
     </span>
@@ -28,6 +30,7 @@
 <script>
 /* eslint-disable max-len */
 import * as directives from '@/helpers/directives';
+import { inject } from 'vue';
 import Icon from '@/components/Common/Icon.vue';
 import { IonButton } from '@ionic/vue';
 
@@ -80,7 +83,9 @@ export default {
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
     const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
-    return { assetUrl };
+
+    const displayMode = inject('displayMode');
+    return { assetUrl, displayMode };
   },
   data() {
     return {
@@ -95,6 +100,9 @@ export default {
   computed: {
     mode() {
       return 'ios'; // to be inferred from a central store TODO
+    },
+    isDesktopOrLaptop() {
+      return this.displayMode === 'laptop' || this.displayMode === 'desktop';
     },
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
@@ -137,8 +145,8 @@ export default {
     },
     iconStyleToUse() {
       if (this.title.length === 0) return { ...this.iconStyle };
-      if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s1 };
-      if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s1 };
+      if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s2 };
+      if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s2 };
       return { ...this.iconStyle };
     },
     iconVProps() {
@@ -146,6 +154,10 @@ export default {
     },
     borderRadiusToUse() {
       return this.appTheme.borderRadius.extraLarge;
+    },
+    wrapperStyle() {
+      if (this.isDesktopOrLaptop) return { height: '32px' };
+      return {};
     },
   },
   methods: {
@@ -164,6 +176,9 @@ export default {
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
     --color-focused: v-bind(activeColor);
+
+    --border-width: 1px;
+
     --smooth-corners: 4;
     mask-image: paint(smooth-corners);
   }
