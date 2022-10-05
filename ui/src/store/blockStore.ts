@@ -72,7 +72,7 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
         config: {
           // iconObject: {
-          //   icon: 'icon-plus',
+          //   icon: 'icon-plus.svg',
           //   slot: 'icon-only',
           // },
           title: 'Dolphyn',
@@ -108,7 +108,7 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
         config: {
           // iconObject: {
-          //   icon: 'icon-plus',
+          //   icon: 'icon-plus.svg',
           //   slot: 'icon-only',
           // },
           title: 'Barrel Through',
@@ -143,10 +143,10 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          // iconObject: {
-          //   icon: 'icon-plus',
-          //   slot: 'icon-only',
-          // },
+          iconObject: {
+            icon: 'icon-plus.svg',
+            slot: 'start',
+          },
           title: 'Faces',
           fill: 'clear',
         },
