@@ -71,10 +71,10 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          // iconObject: {
-          //   icon: 'icon-plus.svg',
-          //   slot: 'icon-only',
-          // },
+          iconObject: {
+            icon: 'icon-moon.svg',
+            slot: 'start',
+          },
           title: 'Dolphyn',
           fill: 'solid',
         },
