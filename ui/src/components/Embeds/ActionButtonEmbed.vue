@@ -159,5 +159,7 @@ export default {
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
     --color-focused: v-bind(activeColor);
+    --smooth-corners: 4;
+    mask-image: paint(smooth-corners);
   }
 </style>
