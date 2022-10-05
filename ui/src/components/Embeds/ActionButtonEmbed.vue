@@ -16,7 +16,12 @@
       :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot"
     />
-    <span v-if="title && iconObject.slot !== 'icon-only'">{{ title }}</span>
+    <span
+      v-if="title && iconObject.slot !== 'icon-only'"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}"
+    >
+      {{ title }}
+    </span>
   </IonButton>
 </template>
 
@@ -42,7 +47,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: 'new',
+      default: 'new option is just fine?',
     },
     iconObject: {
       type: Object,
