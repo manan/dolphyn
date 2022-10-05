@@ -124,7 +124,7 @@ export default {
           slot: 'start',
         },
         title: 'ok',
-        fill: 'clear',
+        fill: 'solid',
       };
       return propsDict;
     },
