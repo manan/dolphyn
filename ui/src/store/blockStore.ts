@@ -45,6 +45,7 @@ export const useBlockStore = defineStore('blockStore', {
     blockData: {
       abc: {
         id: 'abc',
+        pageType: 'button',
         width: {
           units: 6,
           display: 'desktop',
@@ -71,6 +72,7 @@ export const useBlockStore = defineStore('blockStore', {
       },
       def: {
         id: 'def',
+        pageType: 'button',
         width: {
           units: 6,
           display: 'desktop',
@@ -97,6 +99,7 @@ export const useBlockStore = defineStore('blockStore', {
       },
       ghi: {
         id: 'ghi',
+        pageType: 'button',
         width: {
           units: 6,
           display: 'desktop',
@@ -135,6 +138,7 @@ export const useBlockStore = defineStore('blockStore', {
     isAnyBlockDragging: (state) => state.dragBlockId != null,
     isAnyBlockResizing: (state) => state.resizeBlockId != null,
     isResizing: (state) => ((id) => state.resizeBlockId === id),
+    pageType: (state) => ((id) => state.blockData[id]?.pageType),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {

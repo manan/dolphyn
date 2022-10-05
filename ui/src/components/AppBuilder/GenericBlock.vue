@@ -32,6 +32,7 @@
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'bottom')"
       @finished-resizing="savePosition('bottom')"
+      v-if="showVerticalResizer"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'left'" :columnWidth="columnWidth" :gridCount="gridCount"
@@ -44,6 +45,7 @@
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'top')"
       @finished-resizing="savePosition('top')"
+      v-if="showVerticalResizer"
     />
   </div>
 </template>
@@ -271,6 +273,9 @@ export default {
     },
     areOtherBlocksBeingChanged() {
       return (this.isAnyBlockDragging || this.isAnyBlockResizing) && !this.isActive;
+    },
+    showVerticalResizer() {
+      return this.blockStore.pageType(this.pageId) !== 'button';
     },
   },
   watch: {
