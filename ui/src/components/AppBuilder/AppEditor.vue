@@ -159,7 +159,7 @@ export default {
         border: `1px solid ${this.appTheme.border}`,
         borderRadius: '6px',
         width: '100%',
-        maxWidth: `${this.maxWidth}px`,
+        maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
       };
     },
