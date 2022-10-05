@@ -25,6 +25,7 @@ export interface BlockObject {
   isDeleted?: boolean;
   pageType?: string;
   pageSubtype?: string | null;
+  config?: any;
 }
 
 export interface BlockObjects {

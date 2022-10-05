@@ -64,7 +64,10 @@ export default defineComponent({
     },
     getHoverColorFromBaseDict(colorDict) {
       const { type, level } = colorDict;
-      const newLevel = Math.min(level + 100, 900);
+      if (level === 0 || level === 50) return { type: 'primary', level: 100 };
+      let newLevel = level;
+      if (level === 0) newLevel = 50;
+      else newLevel = Math.min(level + 100, 900);
       return this.appTheme.palette[type][newLevel];
     },
     getActiveColorFromBaseDict(colorDict) {

@@ -68,6 +68,7 @@ import { useUnitsConversionForComponent, useTranslateUnits } from '@/composables
 
 import { useBlockStore } from '@/store/blockStore';
 import { adjustScroll } from '@/helpers/scrollFunctions';
+import * as definitions from '@/logic/definitions/components';
 
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
@@ -275,8 +276,11 @@ export default {
     areOtherBlocksBeingChanged() {
       return (this.isAnyBlockDragging || this.isAnyBlockResizing) && !this.isActive;
     },
+    isActionButton() {
+      return definitions.isActionButton(this.blockStore.page(this.pageId));
+    },
     showVerticalResizer() {
-      return this.blockStore.pageType(this.pageId) !== 'button';
+      return !this.isActionButton;
     },
   },
   watch: {
