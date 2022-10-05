@@ -45,7 +45,8 @@ export const useBlockStore = defineStore('blockStore', {
     blockData: {
       abc: {
         id: 'abc',
-        pageType: 'button',
+        pageType: 'embed',
+        pageSubtype: 'actionButton',
         width: {
           units: 6,
           display: 'desktop',
@@ -69,10 +70,19 @@ export const useBlockStore = defineStore('blockStore', {
         title: 'Dolphyn',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
+        config: {
+          // iconObject: {
+          //   icon: 'icon-plus',
+          //   slot: 'icon-only',
+          // },
+          title: 'Dolphyn',
+          fill: 'solid',
+        },
       },
       def: {
         id: 'def',
-        pageType: 'button',
+        pageType: 'embed',
+        pageSubtype: 'actionButton',
         width: {
           units: 6,
           display: 'desktop',
@@ -96,10 +106,19 @@ export const useBlockStore = defineStore('blockStore', {
         title: 'Barrel Through',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
+        config: {
+          // iconObject: {
+          //   icon: 'icon-plus',
+          //   slot: 'icon-only',
+          // },
+          title: 'Barrel Through',
+          fill: 'outline',
+        },
       },
       ghi: {
         id: 'ghi',
-        pageType: 'button',
+        pageType: 'embed',
+        pageSubtype: 'actionButton',
         width: {
           units: 6,
           display: 'desktop',
@@ -123,6 +142,14 @@ export const useBlockStore = defineStore('blockStore', {
         title: 'Faces',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
+        config: {
+          // iconObject: {
+          //   icon: 'icon-plus',
+          //   slot: 'icon-only',
+          // },
+          title: 'Faces',
+          fill: 'clear',
+        },
       },
     } as BlockObjects,
     dragBlockId: null as string | null,
@@ -138,7 +165,10 @@ export const useBlockStore = defineStore('blockStore', {
     isAnyBlockDragging: (state) => state.dragBlockId != null,
     isAnyBlockResizing: (state) => state.resizeBlockId != null,
     isResizing: (state) => ((id) => state.resizeBlockId === id),
+    page: (state) => ((id) => state.blockData[id] ?? {}),
     pageType: (state) => ((id) => state.blockData[id]?.pageType),
+    pageSubtype: (state) => ((id) => state.blockData[id]?.pageSubtype),
+    config: (state) => ((id) => state.blockData[id]?.config),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
