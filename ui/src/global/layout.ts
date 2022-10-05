@@ -42,8 +42,8 @@ const state = reactive({
     },
     tablet: {
       breakpoint: 1100,
-      maxWidth: 1000,
-      defaultHeight: 780,
+      maxWidth: 1024,
+      defaultHeight: 768,
     },
     laptop: {
       breakpoint: 1500,
@@ -65,13 +65,13 @@ const state = reactive({
     },
     normal: {
       mobile: 6,
-      tablet: 15,
+      tablet: 17,
       laptop: 48,
       desktop: 60,
     },
     dense: {
       mobile: 12,
-      tablet: 21,
+      tablet: 34,
       laptop: 96,
       desktop: 120,
     },
