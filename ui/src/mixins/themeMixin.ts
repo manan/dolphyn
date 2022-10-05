@@ -47,9 +47,11 @@ export default defineComponent({
       return new showdown.Converter().makeHtml(str);
     },
     rgbWithOpacity(rgb, opacity) {
-      return rgb.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+      if (rgb.includes('rgb')) return rgb.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+      if (rgb.includes('hsl')) return rgb.replace(')', `, ${opacity})`).replace('hsl', 'hsla');
+      return rgb;
     },
-    rgbaTorgb(rgba) {
+    removeOpacity(rgba) {
       return `${rgba.replace('rgba', 'rgb').split(', ').slice(0, 3).join(', ')})`;
     },
     softenColors(colorDict) {
