@@ -82,7 +82,6 @@ export const useGridSetting = (options: gridSetting) => {
   const update = () => {
     gridCount.value = settings[category.value];
     columnWidth.value = maxWidth.value / gridCount.value;
-    // console.log(`gridCount is ${gridCount.value}, category is ${category.value}, displayMode is ${resolveUnref(options.displayMode)}`);
   };
 
   update();
@@ -169,37 +168,42 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   // if dimension is height, maintain the length
   if (dimension === 'height') {
     convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // if from mobile, maintain the length
   if (fromMobile) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // if width is relatively large, maintain the ratio
   if (isWidthRelativelyLarge && !areBothDisplaysBig) {
     convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // if areBothDisplaysBig, maintain width
   if (areBothDisplaysBig) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // maintain width?
   // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
   convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
-
+  convertedUnits = Math.min(convertedUnits, toGridCount);
   return { convertedUnits };
 };
 
