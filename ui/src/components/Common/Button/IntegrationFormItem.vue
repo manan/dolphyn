@@ -125,7 +125,7 @@ export default {
         ...this.defaultHelpStyle,
         '-webkit-box-orient': 'vertical',
         '-webkit-line-clamp': 10, // max lines for help text
-        color: this.appTheme.redText,
+        color: this.appTheme.colors.red,
       };
     },
     optionalStyle() {

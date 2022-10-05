@@ -261,7 +261,7 @@ export default {
       return this.appTheme.subtitleText;
     },
     placeholderSoftColor() {
-      return this.appTheme.subtitleSoftText;
+      return this.rgbWithOpacity(this.appTheme.subtitleText, 0.4);
     },
     borderColor() {
       return this.appTheme.border;
@@ -552,7 +552,7 @@ export default {
           this.editor.chain().focus().unsetColor().run();
           return;
         }
-        this.editor.chain().focus().setColor(this.appTheme.redText).run();
+        this.editor.chain().focus().setColor(this.appTheme.colors.red).run();
         return;
       }
       if (name === 'link') {
