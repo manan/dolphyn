@@ -9,7 +9,7 @@
     <Icon
       v-if="iconObject.icon"
       :isSecondary="iconObject.isSecondary"
-      :src="`/src/assets/icons/${iconObject.icon}.svg`"
+      :src="assetUrl(iconObject.icon)"
       :height='iconObject.iconSize ?? 18'
       :width='iconObject.iconSize ?? 18'
       :style="iconStyleToUse"
@@ -76,6 +76,11 @@ export default {
       type: String,
       default: undefined, // round, undefined
     },
+  },
+  setup() {
+    const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+    return { assetUrl };
   },
   data() {
     return {

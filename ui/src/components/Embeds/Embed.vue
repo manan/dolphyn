@@ -20,6 +20,7 @@ import helpIcon from '@/assets/icons/icon-help.svg';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 import * as definitions from '@/logic/definitions/components';
+import { useBlockStore } from '@/store/blockStore';
 
 import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
@@ -35,6 +36,10 @@ export default {
     pageId: {
       type: String,
     },
+  },
+  setup(props) {
+    const blockStore = useBlockStore();
+    return { blockStore };
   },
   data() {
     return {
@@ -59,22 +64,17 @@ export default {
     };
   },
   computed: {
-    page() {
-      // return this.pageObject(this.pageId);
-      return {};
-    },
     lookupKey() {
-      if (this.pageType === 'embed') return this.pageSubtype;
       return this.pageType;
     },
-    timestamps() {
-      return this.page?.timestamps ?? {};
+    page() {
+      return this.blockStore.page(this.pageId) ?? {};
     },
     pageType() {
-      return this.page?.pageType ?? '';
+      return this.blockStore.pageType(this.pageId);
     },
-    pageSubtype() {
-      return this.page?.pageSubtype ?? '';
+    config() {
+      return this.blockStore.config(this.pageId);
     },
     hasEditPermissions() {
       return this.permissions.embeds.edit;
@@ -103,7 +103,6 @@ export default {
       }
       return tempStyle;
     },
-    ...mapGetters('modernPages', ['pageObject']),
   },
   methods: {
     componentFor(key) {
@@ -119,12 +118,7 @@ export default {
       };
       propsDict = {
         ...propsDict,
-        iconObject: {
-          icon: 'icon-plus',
-          slot: 'icon-only',
-        },
-        title: '',
-        fill: 'solid',
+        ...this.config,
       };
       return propsDict;
     },
