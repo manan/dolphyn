@@ -60,7 +60,7 @@ const state = reactive({
     sparse: {
       mobile: 6,
       tablet: 9,
-      laptop: 36,
+      laptop: 24,
       desktop: 30,
     },
     normal: {
@@ -72,7 +72,7 @@ const state = reactive({
     dense: {
       mobile: 12,
       tablet: 21,
-      laptop: 60,
+      laptop: 96,
       desktop: 120,
     },
   },
