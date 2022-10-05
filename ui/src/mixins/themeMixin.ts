@@ -63,6 +63,20 @@ export default defineComponent({
 
       return tempDict;
     },
+    getHoverColorFromBaseDict(colorDict) {
+      const { type, level } = colorDict;
+      const newLevel = Math.min(level + 100, 900);
+      return this.appTheme.palette[type][newLevel];
+    },
+    getActiveColorFromBaseDict(colorDict) {
+      const { type, level } = colorDict;
+      const newLevel = Math.min(level + 200, 900);
+      return this.appTheme.palette[type][newLevel];
+    },
+    getColorFromDict(colorDict) {
+      const { type, level } = colorDict;
+      return this.appTheme.palette[type][level];
+    },
     // given rgb1 and rgb2 and fraction
     // rgb1 and rgb2 are of form rgb(1, 2, 3)
     // calcualte a new rgb value that is `fraction` distance between rgb1 and rgb2

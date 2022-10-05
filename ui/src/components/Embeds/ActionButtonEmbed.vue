@@ -13,7 +13,7 @@
       :height='iconObject.iconSize ?? 18'
       :width='iconObject.iconSize ?? 18'
       :style="iconStyleToUse"
-      :vProps="iconObject.vProps"
+      :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot"
     />
     <span v-if="title && iconObject.slot !== 'icon-only'">{{ title }}</span>
@@ -54,6 +54,15 @@ export default {
         return {};
       },
     },
+    colorDict: {
+      type: Object,
+      default() {
+        return {
+          type: 'primary',
+          level: 500,
+        };
+      },
+    },
     size: {
       type: String,
       default: 'normal',
@@ -82,70 +91,38 @@ export default {
     };
   },
   computed: {
-    purposeMap() {
-      return {
-        helpful: {
-          color: this.appTheme.primaryColor,
-          activeColor: this.appTheme.primaryColor,
-          hoverColor: this.appTheme.primaryColor,
-          background: this.appTheme.mainBackground,
-          activeBackground: this.appTheme.selectedActiveBackground,
-          hoverBackground: this.appTheme.selectedBackground,
-        },
-        harmful: {
-          color: 'rgba(238, 82, 83, 1.0)',
-          activeColor: 'rgba(238, 82, 83, 1.0)',
-          hoverColor: 'rgba(238, 82, 83, 1.0)',
-          background: this.appTheme.mainBackground,
-          activeBackground: 'rgba(238, 82, 83, 0.2)',
-          hoverBackground: 'rgba(238, 82, 83, 0.2)',
-        },
-        primary: {
-          color: this.appTheme.blueText,
-          activeColor: this.appTheme.blueText,
-          hoverColor: this.appTheme.blueText,
-          background: this.appTheme.primaryColor,
-          activeBackground: this.appTheme.primaryColorActive,
-          hoverBackground: this.appTheme.primaryColorHover,
-        },
-        secondary: {
-          color: this.appTheme.blueTextPure,
-          activeColor: this.appTheme.blueTextPure,
-          hoverColor: this.appTheme.blueTextPure,
-          background: this.appTheme.mainBackground,
-          activeBackground: this.appTheme.activeBackground,
-          hoverBackground: this.appTheme.hoverBackground,
-        },
-        normal: {
-          color: this.appTheme.headingText,
-          activeColor: this.appTheme.headingText,
-          hoverColor: this.appTheme.headingText,
-          background: this.appTheme.mainBackground,
-          activeBackground: this.appTheme.activeBackground,
-          hoverBackground: this.appTheme.hoverBackground,
-        },
-      };
-    },
-    purposeToUse() {
-      return 'normal';
-    },
-    activeBackground() {
-      return this.purposeMap[this.purposeToUse]?.activeBackground;
-    },
-    activeColor() {
-      return this.purposeMap[this.purposeToUse]?.color;
-    },
-    hoverBackground() {
-      return this.purposeMap[this.purposeToUse]?.hoverBackground;
-    },
-    hoverColor() {
-      return this.purposeMap[this.purposeToUse]?.color;
+    normalBackgroundColorDict() {
+      if (this.fill === 'default') return this.colorDict;
+      if (this.fill === 'solid') return this.colorDict;
+      if (this.fill === 'clear') return { type: 'gray', level: 0 };
+      if (this.fill === 'outline') return { type: 'gray', level: 0 };
+      return { type: 'gray', level: 0 };
     },
     normalBackground() {
-      return this.purposeMap[this.purposeToUse]?.background;
+      return this.getColorFromDict(this.normalBackgroundColorDict);
+    },
+    hoverBackground() {
+      return this.getHoverColorFromBaseDict(this.normalBackgroundColorDict);
+    },
+    activeBackground() {
+      return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
+    },
+    normalTextColorDict() {
+      if (this.fill === 'default') return { type: 'gray', level: 0 };
+      if (this.fill === 'solid') return { type: 'gray', level: 0 };
+      if (this.fill === 'clear') return this.colorDict;
+      if (this.fill === 'outline') return this.colorDict;
+      return this.colorDict;
     },
     normalColor() {
-      return this.purposeMap[this.purposeToUse]?.color;
+      return this.getColorFromDict(this.normalTextColorDict);
+    },
+    hoverColor() {
+      if (this.normalTextColorDict.type === 'gray' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
+      return this.getHoverColorFromBaseDict(this.normalTextColorDict);
+    },
+    activeColor() {
+      return this.getActiveColorFromBaseDict(this.normalTextColorDict);
     },
     paddingToUse() {
       if (this.size === 'small') return '0 6px';
@@ -153,16 +130,13 @@ export default {
       if (this.size === 'extraLarge') return '0 12px';
       return '0 10px';
     },
-    heightToUse() {
-      if (this.size === 'small') return '24px';
-      if (this.size === 'large') return '28px';
-      if (this.size === 'extraLarge') return '36px';
-      return '26px';
-    },
     iconStyleToUse() {
       if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s1 };
       if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s1 };
       return { ...this.iconStyle };
+    },
+    iconVProps() {
+      return { fill: this.normalColor, stroke: this.normalColor };
     },
     borderRadiusToUse() {
       return this.appTheme.borderRadius.extraLarge;
@@ -183,5 +157,6 @@ export default {
     --color: v-bind(normalColor);
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
+    --color-focused: v-bind(activeColor);
   }
 </style>
