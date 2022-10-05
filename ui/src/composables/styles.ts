@@ -133,11 +133,13 @@ export interface UnitsConversionOptions {
     display: string;
     units?: number;
   },
+  dimension: string;
 }
 
 export const useUnitsConversionForComponent = (units: number, options: UnitsConversionOptions) => {
   const from = unref(options.from);
   const to = unref(options.to);
+  const dimension = unref(options.dimension);
 
   let convertedUnits = units;
 
@@ -160,10 +162,14 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   const bigScreens = ['desktop', 'laptop'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isWidthRelativelySmall = (units / fromGridCount) < 0.1;
   const isWidthRelativelyLarge = (units / fromGridCount) >= 0.1;
-  const isWidthRelativelyMedium = !isWidthRelativelyLarge && !isWidthRelativelySmall;
   const isOnTheSameDisplay = from.display === to.display;
+
+  // if dimension is height, maintain the length
+  if (dimension === 'height') {
+    convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
+    return { convertedUnits };
+  }
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {

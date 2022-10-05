@@ -172,11 +172,11 @@ export default {
   computed: {
     widthUnits() {
       const width = this.positionObject.width;
-      return useUnitsConversionForComponent(width.units, { from: width, to: { density: this.density, display: this.category } }).convertedUnits;
+      return useUnitsConversionForComponent(width.units, { from: width, to: { density: this.density, display: this.category }, dimension: 'width' }).convertedUnits;
     },
     heightUnits() {
       const height = this.positionObject.height;
-      const result = useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category } }).convertedUnits;
+      const result = useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category }, dimension: 'height' }).convertedUnits;
       return result;
     },
     xUnits() {
