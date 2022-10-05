@@ -164,6 +164,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
   const isWidthRelativelyLarge = (units / fromGridCount) >= 0.1;
   const isOnTheSameDisplay = from.display === to.display;
+  const fromMobile = from.display === 'mobile';
 
   // if dimension is height, maintain the length
   if (dimension === 'height') {
@@ -173,6 +174,12 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    return { convertedUnits };
+  }
+
+  // if from mobile, maintain the length
+  if (fromMobile) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
     return { convertedUnits };
   }
