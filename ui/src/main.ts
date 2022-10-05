@@ -1,3 +1,4 @@
+/* eslint-disable newline-per-chained-call */
 /* eslint-disable import/namespace */
 /* eslint-disable import/default */
 /* eslint-disable no-unused-vars */
@@ -23,13 +24,14 @@ import docsMixin from './mixins/docsMixin';
 
 import global from '@/global/global';
 import jwtActions from '@/global/magicAuth';
+import { IonicVue } from '@ionic/vue';
 
 const emitter = mitt();
 
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
 
-const app = createApp(App).use(store).use(router).use(pinia);
+const app = createApp(App).use(store).use(IonicVue).use(router).use(pinia);
 
 // Sentry.init({
 //   app,

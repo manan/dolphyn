@@ -15,4 +15,8 @@ declare global {
   interface Window {
     analytics: any;
   }
+
+  interface CSS {
+    paintWorklet: any;
+  }
 }

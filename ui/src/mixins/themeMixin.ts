@@ -36,9 +36,6 @@ export default defineComponent({
     },
   },
   methods: {
-    mapFromValueToIdForTag(value) {
-      return theme.mapFromValueToIdForTag(value);
-    },
     imgSrcPath(iconName) {
       if (theme.state.isDarkMode) {
         return `../icons/${iconName}-dark.svg`;
@@ -50,9 +47,11 @@ export default defineComponent({
       return new showdown.Converter().makeHtml(str);
     },
     rgbWithOpacity(rgb, opacity) {
-      return rgb.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+      if (rgb.includes('rgb')) return rgb.replace(')', `, ${opacity})`).replace('rgb', 'rgba');
+      if (rgb.includes('hsl')) return rgb.replace(')', `, ${opacity})`).replace('hsl', 'hsla');
+      return rgb;
     },
-    rgbaTorgb(rgba) {
+    removeOpacity(rgba) {
       return `${rgba.replace('rgba', 'rgb').split(', ').slice(0, 3).join(', ')})`;
     },
     softenColors(colorDict) {
@@ -62,6 +61,20 @@ export default defineComponent({
       });
 
       return tempDict;
+    },
+    getHoverColorFromBaseDict(colorDict) {
+      const { type, level } = colorDict;
+      const newLevel = Math.min(level + 100, 900);
+      return this.appTheme.palette[type][newLevel];
+    },
+    getActiveColorFromBaseDict(colorDict) {
+      const { type, level } = colorDict;
+      const newLevel = Math.min(level + 200, 900);
+      return this.appTheme.palette[type][newLevel];
+    },
+    getColorFromDict(colorDict) {
+      const { type, level } = colorDict;
+      return this.appTheme.palette[type][level];
     },
     // given rgb1 and rgb2 and fraction
     // rgb1 and rgb2 are of form rgb(1, 2, 3)

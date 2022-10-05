@@ -1,22 +1,165 @@
+<!-- eslint-disable vue/no-deprecated-slot-attribute -->
 <template>
-  <Button
-    :title="'Action'"
-    :size="'large'"
-    :purpose="'primary'"
-  />
+  <IonButton
+    expand="block"
+    :fill="fill"
+    :mode="mode"
+    :shape="shape"
+  >
+    <Icon
+      v-if="iconObject.icon"
+      :isSecondary="iconObject.isSecondary"
+      :src="`/src/assets/icons/${iconObject.icon}.svg`"
+      :height='iconObject.iconSize ?? 18'
+      :width='iconObject.iconSize ?? 18'
+      :style="iconStyleToUse"
+      :vProps="iconObject.vProps ?? iconVProps"
+      :slot="iconObject.slot"
+    />
+    <span
+      v-if="title && iconObject.slot !== 'icon-only'"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}"
+    >
+      {{ title }}
+    </span>
+  </IonButton>
 </template>
 
 <script>
-import Button from '@/components/Common/Button/Button.vue';
+/* eslint-disable max-len */
+import * as directives from '@/helpers/directives';
+import Icon from '@/components/Common/Icon.vue';
+import { IonButton } from '@ionic/vue';
+
+// accept hue and fill
+// based on that we know what to do
+// allow corner radius?
 
 export default {
-  name: 'ActionButtonEmbed',
+  name: 'ActionButton',
   components: {
-    Button,
+    Icon,
+    IonButton,
+  },
+  directives: {
+    'click-outside': directives.clickOutside,
+  },
+  props: {
+    title: {
+      type: String,
+      default: 'Build Faces!',
+    },
+    iconObject: {
+      type: Object,
+      default() {
+        return {};
+      },
+    },
+    colorDict: {
+      type: Object,
+      default() {
+        return {
+          type: 'primary',
+          level: 500,
+        };
+      },
+    },
+    size: {
+      type: String,
+      default: 'normal',
+    },
+    fill: {
+      type: String,
+      default: 'default', // clear, default, outline, solid, undefined
+    },
+    shape: {
+      type: String,
+      default: undefined, // round, undefined
+    },
+  },
+  data() {
+    return {
+      iconStyle: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: '0',
+      },
+    };
+  },
+  computed: {
+    mode() {
+      return 'ios'; // to be inferred from a central store TODO
+    },
+    normalBackgroundColorDict() {
+      if (this.fill === 'default') return this.colorDict;
+      if (this.fill === 'solid') return this.colorDict;
+      if (this.fill === 'clear') return { type: 'gray', level: 0 };
+      if (this.fill === 'outline') return { type: 'gray', level: 0 };
+      return { type: 'gray', level: 0 };
+    },
+    normalBackground() {
+      return this.getColorFromDict(this.normalBackgroundColorDict);
+    },
+    hoverBackground() {
+      return this.getHoverColorFromBaseDict(this.normalBackgroundColorDict);
+    },
+    activeBackground() {
+      return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
+    },
+    normalTextColorDict() {
+      if (this.fill === 'default') return { type: 'gray', level: 0 };
+      if (this.fill === 'solid') return { type: 'gray', level: 0 };
+      if (this.fill === 'clear') return this.colorDict;
+      if (this.fill === 'outline') return this.colorDict;
+      return this.colorDict;
+    },
+    normalColor() {
+      return this.getColorFromDict(this.normalTextColorDict);
+    },
+    hoverColor() {
+      if (this.normalTextColorDict.type === 'gray' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
+      return this.getHoverColorFromBaseDict(this.normalTextColorDict);
+    },
+    activeColor() {
+      return this.getActiveColorFromBaseDict(this.normalTextColorDict);
+    },
+    paddingToUse() {
+      if (this.size === 'small') return '0 6px';
+      if (this.size === 'large') return '0 12px';
+      if (this.size === 'extraLarge') return '0 12px';
+      return '0 10px';
+    },
+    iconStyleToUse() {
+      if (this.title.length === 0) return { ...this.iconStyle };
+      if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s1 };
+      if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s1 };
+      return { ...this.iconStyle };
+    },
+    iconVProps() {
+      return { fill: this.normalColor, stroke: this.normalColor };
+    },
+    borderRadiusToUse() {
+      return this.appTheme.borderRadius.extraLarge;
+    },
+  },
+  methods: {
   },
 };
 </script>
 
-<style>
+<style scoped>
+  ion-button {
+    --background: v-bind(normalBackground);
+    --background-hover: v-bind(hoverBackground);
+    --background-activated: v-bind(activeBackground);
+    --background-focused: v-bind(activeBackground);
 
+    --color: v-bind(normalColor);
+    --color-hover: v-bind(hoverColor);
+    --color-activated: v-bind(activeColor);
+    --color-focused: v-bind(activeColor);
+    --smooth-corners: 4;
+    mask-image: paint(smooth-corners);
+  }
 </style>

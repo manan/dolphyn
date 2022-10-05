@@ -294,7 +294,7 @@ export default {
     cellContainerStyle() {
       return {
         ...this.defaultCellContainerStyle,
-        background: this.appTheme.outputBackground,
+        background: this.appTheme.mainBackground,
         color: this.appTheme.headingText,
       };
     },

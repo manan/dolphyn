@@ -97,7 +97,7 @@ export default {
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
     const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
     const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
-    const numRows = computed(() => Math.floor(maxHeight.value / columnWidth.value));
+    const numRows = computed(() => Math.ceil(maxHeight.value / columnWidth.value));
 
     // set up generic block for loop
     const blockStore = useBlockStore();
@@ -159,7 +159,7 @@ export default {
         border: `1px solid ${this.appTheme.border}`,
         borderRadius: '6px',
         width: '100%',
-        maxWidth: `${this.maxWidth}px`,
+        maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
       };
     },

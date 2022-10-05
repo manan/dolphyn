@@ -1,9 +1,5 @@
 export interface BlockObject {
   id: string;
-  translate: {
-    x: number;
-    y: number;
-  };
   width: {
     units: number;
     display: string;
@@ -14,6 +10,16 @@ export interface BlockObject {
     display: string;
     density: string;
   };
+  x: {
+    units: number;
+    display: string;
+    density: string;
+  },
+  y: {
+    units: number;
+    display: string;
+    density: string;
+  },
   title?: string;
   parentId: string | null;
   isDeleted?: boolean;
