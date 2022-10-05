@@ -212,6 +212,7 @@ export default {
       };
       if (this.isActive) {
         result.outline = `1px solid ${this.appTheme.primaryColor}`;
+        result.zIndex = 1;
       }
       if (this.areOtherBlocksBeingChanged) {
         result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
