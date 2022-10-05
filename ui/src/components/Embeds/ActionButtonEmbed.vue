@@ -44,10 +44,6 @@ export default {
       type: String,
       default: 'new',
     },
-    isSubtitle: {
-      type: Boolean,
-      default: false,
-    },
     iconObject: {
       type: Object,
       default() {
@@ -77,7 +73,7 @@ export default {
     },
     shape: {
       type: String,
-      default: undefined,
+      default: undefined, // round, undefined
     },
   },
   data() {
