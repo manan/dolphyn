@@ -121,9 +121,9 @@ export default {
         ...propsDict,
         iconObject: {
           icon: 'icon-plus',
-          slot: 'start',
+          slot: 'icon-only',
         },
-        title: 'many faces of dolphyn',
+        title: '',
         fill: 'solid',
       };
       return propsDict;

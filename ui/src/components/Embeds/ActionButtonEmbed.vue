@@ -47,7 +47,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: 'new option is just fine?',
+      default: 'Build Faces!',
     },
     iconObject: {
       type: Object,
@@ -131,6 +131,7 @@ export default {
       return '0 10px';
     },
     iconStyleToUse() {
+      if (this.title.length === 0) return { ...this.iconStyle };
       if (this.iconObject.slot === 'start') return { ...this.iconStyle, marginRight: this.appTheme.spacing.s1 };
       if (this.iconObject.slot === 'end') return { ...this.iconStyle, marginLeft: this.appTheme.spacing.s1 };
       return { ...this.iconStyle };
