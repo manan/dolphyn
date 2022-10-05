@@ -158,14 +158,14 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const fromColumnWidth = fromMaxWidth / fromGridCount;
   const toColumnWidth = toMaxWidth / toGridCount;
 
-  const bigScreens = ['desktop', 'tablet'];
+  const bigScreens = ['desktop', 'laptop'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
   const isWidthRelativelySmall = (units / fromGridCount) < 0.1;
   const isWidthRelativelyLarge = (units / fromGridCount) >= 0.1;
   const isWidthRelativelyMedium = !isWidthRelativelyLarge && !isWidthRelativelySmall;
 
   // if width is relatively large, maintain the ratio
-  if (isWidthRelativelyLarge) {
+  if (isWidthRelativelyLarge && !areBothDisplaysBig) {
     convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
     return { convertedUnits };
   }
