@@ -97,18 +97,6 @@ const tagsDarkTheme = {
   ...darkColors,
 };
 
-// using the fucntion to override the hard coded values of colors for tags that we had set in 2021
-const mapFromValueToIdForTag = (value) => {
-  if (value.startsWith('rgba(18, 137, 167,')) return 'blue';
-  if (value.startsWith('rgba(238, 90, 36,')) return 'orange';
-  if (value.startsWith('rgba(255, 195, 18,')) return 'yellow';
-  if (value.startsWith('rgba(16, 172, 132,')) return 'green';
-  if (value.startsWith('rgba(237, 76, 103,')) return 'red';
-  if (value.startsWith('rgba(149, 165, 166,')) return 'gray';
-  if (value.startsWith('rgba(87, 88, 187,')) return 'purple';
-  return 'blue';
-};
-
 const tablesLightTheme = {
   ...lightColors,
 };
@@ -438,5 +426,4 @@ export default {
   appTheme,
   initializeTheme,
   toggleDarkMode,
-  mapFromValueToIdForTag,
 };

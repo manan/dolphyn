@@ -36,9 +36,6 @@ export default defineComponent({
     },
   },
   methods: {
-    mapFromValueToIdForTag(value) {
-      return theme.mapFromValueToIdForTag(value);
-    },
     imgSrcPath(iconName) {
       if (theme.state.isDarkMode) {
         return `../icons/${iconName}-dark.svg`;
