@@ -123,7 +123,7 @@ export default {
           icon: 'icon-plus',
           slot: 'start',
         },
-        title: 'ok myname is omkar',
+        title: 'many faces of dolphyn',
         fill: 'solid',
       };
       return propsDict;

@@ -72,10 +72,6 @@ export default {
       type: String,
       default: 'default', // clear, default, outline, solid, undefined
     },
-    mode: {
-      type: String,
-      default: 'md', // ios, md
-    },
     shape: {
       type: String,
       default: undefined, // round, undefined
@@ -92,6 +88,9 @@ export default {
     };
   },
   computed: {
+    mode() {
+      return 'ios'; // to be inferred from a central store TODO
+    },
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
