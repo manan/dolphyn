@@ -61,7 +61,7 @@ const state = reactive({
       mobile: 6,
       tablet: 9,
       laptop: 36,
-      desktop: 45,
+      desktop: 30,
     },
     normal: {
       mobile: 6,
@@ -70,10 +70,10 @@ const state = reactive({
       desktop: 60,
     },
     dense: {
-      mobile: 6,
+      mobile: 12,
       tablet: 21,
       laptop: 60,
-      desktop: 75,
+      desktop: 120,
     },
   },
   minUnits: {
