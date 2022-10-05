@@ -160,13 +160,13 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   const bigScreens = ['desktop', 'tablet'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isWidthRelativelySmall = (units / fromGridCount) <= 0.25;
-  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.5;
+  const isWidthRelativelySmall = (units / fromGridCount) < 0.1;
+  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.1;
   const isWidthRelativelyMedium = !isWidthRelativelyLarge && !isWidthRelativelySmall;
 
   // if width is relatively large, maintain the ratio
   if (isWidthRelativelyLarge) {
-    convertedUnits = Math.max(Math.floor((units / fromGridCount) * toGridCount), 1);
+    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
     return { convertedUnits };
   }
 
@@ -177,7 +177,57 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   }
 
   // maintain width?
-  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+  // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+  convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
+
+  return { convertedUnits };
+};
+
+export const useTranslateUnits = (units: number, options: UnitsConversionOptions) => {
+  const from = unref(options.from);
+  const to = unref(options.to);
+
+  let convertedUnits = units;
+
+  if (from.density === to.density && from.display === to.display) {
+    convertedUnits = units;
+    return { convertedUnits };
+  }
+
+  const fromDensity = layout.state.gridLevels[from.density];
+  const toDensity = layout.state.gridLevels[to.density];
+
+  const fromGridCount = fromDensity[from.display];
+  const toGridCount = toDensity[to.display];
+
+  const fromMaxWidth = layout?.state?.deviceCategoryConfig[from.display]?.maxWidth;
+  const toMaxWidth = layout?.state?.deviceCategoryConfig[to.display]?.maxWidth;
+
+  const fromColumnWidth = fromMaxWidth / fromGridCount;
+  const toColumnWidth = toMaxWidth / toGridCount;
+
+  const bigScreens = ['desktop', 'tablet'];
+  const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
+  const isRelativelySmall = (units / fromGridCount) < 0.1;
+  const isRelativelyLarge = (units / fromGridCount) >= 0.1;
+  const isWidthRelativelyMedium = !isRelativelyLarge && !isRelativelySmall;
+
+  // if is relatively large, maintain the ratio
+  if (isRelativelyLarge) {
+    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
+    return { convertedUnits };
+  }
+
+  // if areBothDisplaysBig, maintain length
+  if (areBothDisplaysBig) {
+    // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
+    return { convertedUnits };
+  }
+
+  // maintain length
+  // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+  convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
 
   return { convertedUnits };
 };

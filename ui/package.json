@@ -19,6 +19,8 @@
     "@codemirror/language": "^6.2.1",
     "@codemirror/state": "^6.1.0",
     "@codemirror/view": "^6.2.2",
+    "@ionic/vue": "^6.2.9",
+    "@ionic/vue-router": "^6.2.9",
     "@lezer/common": "^1.0.1",
     "@lezer/highlight": "^1.0.0",
     "@magic-ext/oauth": "^3.0.0",

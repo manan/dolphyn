@@ -37,13 +37,13 @@ const state = reactive({
   deviceCategoryConfig: {
     mobile: {
       breakpoint: 550,
-      maxWidth: 440,
-      defaultHeight: 720,
+      maxWidth: 390,
+      defaultHeight: 820,
     },
     tablet: {
       breakpoint: 1100,
-      maxWidth: 900,
-      defaultHeight: 800,
+      maxWidth: 1000,
+      defaultHeight: 780,
     },
     laptop: {
       breakpoint: 1500,
@@ -57,26 +57,50 @@ const state = reactive({
     },
   },
   gridLevels: {
-    dense: {
-      mobile: 15,
-      tablet: 21,
-      laptop: 60,
-      desktop: 75,
-    },
-    normal: {
-      mobile: 9,
-      tablet: 15,
-      laptop: 48,
-      desktop: 60,
-    },
     sparse: {
-      mobile: 6,
+      mobile: 3,
       tablet: 9,
       laptop: 32,
       desktop: 40,
     },
+    normal: {
+      mobile: 6,
+      tablet: 15,
+      laptop: 48,
+      desktop: 60,
+    },
+    dense: {
+      mobile: 9,
+      tablet: 21,
+      laptop: 60,
+      desktop: 75,
+    },
+  },
+  minUnits: {
+    mobile: {
+      sparse: { width: 1, height: 1 },
+      normal: { width: 2, height: 1 },
+      dense: { width: 2, height: 1 },
+    },
+    tablet: {
+      sparse: { width: 1, height: 1 },
+      normal: { width: 2, height: 1 },
+      dense: { width: 2, height: 1 },
+    },
+    laptop: {
+      sparse: { width: 2, height: 1 },
+      normal: { width: 2, height: 2 },
+      dense: { width: 3, height: 2 },
+    },
+    desktop: {
+      sparse: { width: 2, height: 1 },
+      normal: { width: 3, height: 2 },
+      dense: { width: 3, height: 2 },
+    },
   },
 });
+
+const getMinUnits = (display, density) => state.minUnits[display][density];
 
 const getStickyMenuKeyName = (side = 'right') => {
   let stickyMenuName = 'stickyMenu';
@@ -155,4 +179,5 @@ export default {
   getTotalStickyMenuWidth,
   getStickyMenuWidth,
   getStickyMenuKeyName,
+  getMinUnits,
 };

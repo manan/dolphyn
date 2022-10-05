@@ -16,8 +16,9 @@
         />
       </div>
       <div :style="componentStyle">
-        {{ content }}
+        <!-- {{ content }} -->
         <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
+        <Embed :pageId="pageId" />
       </div>
     </div>
     <GenericBlockResizer
@@ -31,6 +32,7 @@
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'bottom')"
       @finished-resizing="savePosition('bottom')"
+      v-if="showVerticalResizer"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'left'" :columnWidth="columnWidth" :gridCount="gridCount"
@@ -43,6 +45,7 @@
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'top')"
       @finished-resizing="savePosition('top')"
+      v-if="showVerticalResizer"
     />
   </div>
 </template>
@@ -61,13 +64,14 @@ import { throttle, isEqual } from 'lodash';
 import * as helpers from '@/helpers/commonFunctions';
 
 import { useDraggableInGrid } from '@/composables/draggable';
-import { useUnitsConversionForComponent } from '@/composables/styles';
+import { useUnitsConversionForComponent, useTranslateUnits } from '@/composables/styles';
 
 import { useBlockStore } from '@/store/blockStore';
 import { adjustScroll } from '@/helpers/scrollFunctions';
 
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
+import Embed from '@/components/Embeds/Embed.vue';
 
 import GenericBlockResizer from './GenericBlockResizer.vue';
 
@@ -82,21 +86,30 @@ export default {
     const content = computed(() => blockStore.title(props.pageId));
     const storedWidth = computed(() => blockStore.width(props.pageId));
     const storedHeight = computed(() => blockStore.height(props.pageId));
-    const storedX = computed(() => blockStore.translate(props.pageId).x);
-    const storedY = computed(() => blockStore.translate(props.pageId).y);
+    const storedX = computed(() => blockStore.x(props.pageId));
+    const storedY = computed(() => blockStore.y(props.pageId));
 
     const positionObject = ref({
       width: { ...(storedWidth.value) },
       height: { ...(storedHeight.value) },
-      x: storedX.value,
-      y: storedY.value,
+      x: { ...(storedX.value) },
+      y: { ...(storedY.value) },
+    });
+
+    const positionObjectNormalized = computed(() => {
+      return {
+        width: positionObject.value.width,
+        height: positionObject.value.height,
+        x: useTranslateUnits(positionObject.value.x.units, { from: positionObject.value.x, to: { density: props.density, display: props.category } }).convertedUnits * columnWidth.value,
+        y: useTranslateUnits(positionObject.value.y.units, { from: positionObject.value.y, to: { density: props.density, display: props.category } }).convertedUnits * columnWidth.value,
+      };
     });
 
     const onMove = adjustScroll();
     const target = ref(null);
     const draggableResult = useDraggableInGrid(target, {
       // initialValue: { x: positionObject.value.x, y: positionObject.value.y },
-      initialValue: positionObject,
+      initialValue: positionObjectNormalized,
       preventDefault: true,
       gridCount,
       columnWidth,
@@ -104,8 +117,19 @@ export default {
       onMove,
     });
 
+    const roundToNearest = (val, unit) => {
+      let result = val - (val % unit);
+      if ((val % unit) / unit > 0.5) {
+        result += unit;
+      }
+      return result;
+    };
+
     watch(() => [draggableResult.x.value, draggableResult.y.value], () => {
-      const tempDict = { x: draggableResult.x.value, y: draggableResult.y.value };
+      const tempDict = {
+        x: { units: roundToNearest(parseFloat(draggableResult.x.value), columnWidth.value) / columnWidth.value, density: props.density, display: props.category },
+        y: { units: roundToNearest(parseFloat(draggableResult.y.value), columnWidth.value) / columnWidth.value, density: props.density, display: props.category },
+      };
       positionObject.value = {
         ...positionObject.value,
         ...tempDict,
@@ -137,13 +161,12 @@ export default {
     return {
       hovering: false,
       grabIcon,
-      width: { ...this.storedWidth },
-      height: { ...this.storedHeight },
     };
   },
   components: {
     Button,
     GenericBlockResizer,
+    Embed,
   },
   computed: {
     widthUnits() {
@@ -155,11 +178,23 @@ export default {
       const result = useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category } }).convertedUnits;
       return result;
     },
+    xUnits() {
+      const x = this.positionObject.x;
+      // return x.units; // TODO - add transformer function here
+      const result = useTranslateUnits(x.units, { from: x, to: { density: this.density, display: this.category } }).convertedUnits;
+      return result;
+    },
+    yUnits() {
+      const y = this.positionObject.y;
+      // return y.units; // TODO - add transformer function here
+      const result = useTranslateUnits(y.units, { from: y, to: { density: this.density, display: this.category } }).convertedUnits;
+      return result;
+    },
     snappedX() {
-      return this.positionObject.x - (this.positionObject.x % this.columnWidth);
+      return this.xUnits * this.columnWidth;
     },
     snappedY() {
-      return this.positionObject.y - (this.positionObject.y % this.columnWidth);
+      return this.yUnits * this.columnWidth;
     },
     containerStyle() {
       const result = {
@@ -177,6 +212,7 @@ export default {
       };
       if (this.isActive) {
         result.outline = `1px solid ${this.appTheme.primaryColor}`;
+        result.zIndex = 1;
       }
       if (this.areOtherBlocksBeingChanged) {
         result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
@@ -239,6 +275,9 @@ export default {
     areOtherBlocksBeingChanged() {
       return (this.isAnyBlockDragging || this.isAnyBlockResizing) && !this.isActive;
     },
+    showVerticalResizer() {
+      return this.blockStore.pageType(this.pageId) !== 'button';
+    },
   },
   watch: {
     isDragging() {
@@ -257,7 +296,7 @@ export default {
       deep: true,
       handler(newVal, oldVal) {
         if (isEqual(newVal, oldVal)) return;
-        if (isEqual(newVal, this.width)) return;
+        if (isEqual(newVal, this.positionObject.width)) return;
         this.positionObject.width = { ...newVal };
       },
     },
@@ -265,19 +304,19 @@ export default {
       deep: true,
       handler(newVal, oldVal) {
         if (isEqual(newVal, oldVal)) return;
-        if (isEqual(newVal, this.height)) return;
+        if (isEqual(newVal, this.positionObject.height)) return;
         this.positionObject.height = { ...newVal };
       },
     },
     storedX(newVal, oldVal) {
       if (newVal === oldVal) return;
-      if (newVal === this.positionObject.x) return;
-      this.positionObject.x = newVal;
+      if (isEqual(newVal, this.positionObject.x)) return;
+      this.positionObject.x = { ...newVal };
     },
     storedY(newVal, oldVal) {
       if (newVal === oldVal) return;
-      if (newVal === this.positionObject.y) return;
-      this.positionObject.y = newVal;
+      if (isEqual(newVal, this.positionObject.y)) return;
+      this.positionObject.y = { ...newVal };
     },
   },
   methods: {
