@@ -321,6 +321,16 @@ export default {
   },
   methods: {
     calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
+      const areDisplaysTheSame = prevDensityDisplay.display === currentDensityDisplay.display;
+      const positionByDisplay = this.blockStore.positionByDisplay(this.pageId, currentDensityDisplay.display);
+      if (positionByDisplay.setByUser) {
+        // use these settings
+        // are we changing density? (it means we are already on this display)
+        // are changing display? (it means we are on on some other display - and shouldnt use the regular conversion method)
+        if (!areDisplaysTheSame) {
+          return { width: positionByDisplay.width, height: positionByDisplay.height, x: positionByDisplay.x, y: positionByDisplay.y };
+        }
+      }
       const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
       const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
       const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x' }).convertedUnits;
