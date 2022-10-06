@@ -98,6 +98,18 @@ const state = reactive({
       dense: { width: 3, height: 2 },
     },
   },
+  mobile: {
+    deviceConfig: {
+      breakpoint: 0,
+      maxWith: 0,
+      defaultHeight: 0,
+    },
+    gridConfig: {
+      sparse: 0,
+      normal: 0,
+      dense: 0,
+    },
+  },
 });
 
 const getMinUnits = (display, density) => state.minUnits[display][density];
