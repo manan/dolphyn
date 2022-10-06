@@ -64,6 +64,7 @@ const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'de
     x,
     y,
     density,
+    setByUser: true,
   };
 
   return result;
@@ -118,7 +119,7 @@ export const useBlockStore = defineStore('blockStore', {
             x: 2,
             y: 5,
             density: 'normal',
-            setByUser: false,
+            setByUser: true,
           },
         },
       },
@@ -164,7 +165,7 @@ export const useBlockStore = defineStore('blockStore', {
             x: 10,
             y: 15,
             density: 'normal',
-            setByUser: false,
+            setByUser: true,
           },
         },
       },
@@ -214,7 +215,7 @@ export const useBlockStore = defineStore('blockStore', {
             x: 20,
             y: 15,
             density: 'normal',
-            setByUser: false,
+            setByUser: true,
           },
         },
       },

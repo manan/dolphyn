@@ -166,13 +166,13 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const fromMobile = from.display === 'mobile';
 
   // if dimension is height, maintain the length
+  console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
+
   if (dimension === 'height') {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
-
-  console.log({ fromColumnWidth, toColumnWidth, isWidthRelativelyLarge });
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
@@ -189,7 +189,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   }
 
   // maintain length
-  convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
+  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
   convertedUnits = Math.min(convertedUnits, toGridCount);
   return { convertedUnits };
 };
@@ -226,7 +226,7 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+    convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 0);
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }

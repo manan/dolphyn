@@ -296,8 +296,12 @@ export default {
       this.currentDraggingElementPosition.x = this.snappedX;
     },
     category(newVal, oldVal) {
-      this.prevDensityDisplay.display = oldVal;
-      // console.log(`changing category, position is ${JSON.stringify(this.positionObject)}`);
+      this.prevDensityDisplay = {
+        ...this.prevDensityDisplay,
+        display: oldVal,
+        density: this.density,
+      };
+      // console.log(`changing category, position is ${JSON.stringify(this.positionObject)}, ${JSON.stringify(this.prevDensityDisplay)} `);
       const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
@@ -306,8 +310,12 @@ export default {
       // console.log(`M3 new position object is ${JSON.stringify(this.positionObject)}`);
     },
     density(newVal, oldVal) {
-      this.prevDensityDisplay.density = oldVal;
-      // console.log(`changing density, position is ${JSON.stringify(this.positionObject)}`);
+      this.prevDensityDisplay = {
+        ...this.prevDensityDisplay,
+        display: this.category,
+        density: oldVal,
+      };
+      // console.log(`changing density, position is ${JSON.stringify(this.positionObject)}, ${JSON.stringify(this.prevDensityDisplay)}`);
       const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
