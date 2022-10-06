@@ -332,7 +332,7 @@ export default {
       const areDisplaysTheSame = prevDensityDisplay.display === currentDensityDisplay.display;
       const positionByDisplay = this.blockStore.positionByDisplay(this.pageId, currentDensityDisplay.display);
       if (positionByDisplay.setByUser) {
-        console.log(`set by user ${JSON.stringify(positionByDisplay)}`);
+        // console.log(`set by user ${JSON.stringify(positionByDisplay)}`);
         // use these settings
         // are we changing density? (it means we are already on this display)
         // are changing display? (it means we are on on some other display - and shouldnt use the regular conversion method)
@@ -344,15 +344,15 @@ export default {
           const from = { display: currentDensityDisplay.display, density: positionByDisplay.density };
           const newWidth = useUnitsConversionForComponent(positionByDisplay.width, { from, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
           const newHeight = useUnitsConversionForComponent(positionByDisplay.height, { from, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
-          const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x' }).convertedUnits;
-          const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y' }).convertedUnits;
+          const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
+          const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
           return { width: newWidth, height: newHeight, x: newX, y: newY };
         }
       }
       const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
       const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
-      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x' }).convertedUnits;
-      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y' }).convertedUnits;
+      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
+      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
       return { width: newWidth, height: newHeight, x: newX, y: newY };
     },
     handleUpdatedPosition(posObject, direction) {

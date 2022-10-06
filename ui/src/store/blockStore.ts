@@ -129,7 +129,7 @@ export const useBlockStore = defineStore('blockStore', {
         pageSubtype: 'actionButton',
         title: 'Barrel Through',
         parentId: '95b8886187154b89a0829830a86f4ac0',
-        isDeleted: true,
+        isDeleted: false,
         config: {
           title: 'Barrel Through',
           fill: 'outline',
@@ -175,7 +175,7 @@ export const useBlockStore = defineStore('blockStore', {
         pageSubtype: 'actionButton',
         title: 'Faces',
         parentId: '95b8886187154b89a0829830a86f4ac0',
-        isDeleted: true,
+        isDeleted: false,
         config: {
           iconObject: {
             icon: 'icon-plus.svg',
@@ -225,6 +225,7 @@ export const useBlockStore = defineStore('blockStore', {
   }),
   getters: {
     allBlocks: (state) => Object.keys(state.blockData).filter((k) => !state.blockData[k]?.isDeleted),
+    allBlockPages: (state) => Object.values(state.blockData).filter((k) => !k?.isDeleted),
     title: (state) => ((id) => state.blockData[id]?.title ?? ''),
     isAnyBlockDragging: (state) => state.dragBlockId != null,
     isAnyBlockResizing: (state) => state.resizeBlockId != null,

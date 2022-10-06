@@ -9,6 +9,7 @@ import { ref, type Ref, watch, watchEffect, unref } from 'vue';
 import type { MaybeComputedRef } from '@vueuse/shared';
 
 import layout from '@/global/layout';
+import * as layoutFunctions from '@/logic/layout/components';
 
 const resolveUnref = (r) => {
   return typeof r === 'function' ? r() : unref(r);
@@ -134,6 +135,8 @@ export interface UnitsConversionOptions {
   },
   dimension: string;
   componentType?: string;
+  blocks?: any[];
+  id?: string;
 }
 
 export const useUnitsConversionForComponent = (units: number, options: UnitsConversionOptions) => {
@@ -165,7 +168,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const fromMobile = from.display === 'mobile';
   const toMobile = to.display === 'mobile';
 
-  console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
+  // console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
 
   const advancedHeightCalc = () => {
     let result = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
@@ -213,10 +216,72 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   return { convertedUnits };
 };
 
+export const useAutoLayout = (id, options: UnitsConversionOptions) => {
+  const from = unref(options.from);
+  const to = unref(options.to);
+  const blocks = unref(options.blocks);
+  const orderedBlocks = layoutFunctions.orderComponents(blocks, { display: from.display });
+
+  const fromDensity = layout.state.gridLevels[from.density];
+  const toDensity = layout.state.gridLevels[to.density];
+
+  const fromGridCount = fromDensity[from.display];
+  const toGridCount = toDensity[to.display];
+
+  const fromMaxWidth = layout?.state?.deviceCategoryConfig[from.display]?.maxWidth;
+  const toMaxWidth = layout?.state?.deviceCategoryConfig[to.display]?.maxWidth;
+
+  const fromColumnWidth = fromMaxWidth / fromGridCount;
+  const toColumnWidth = toMaxWidth / toGridCount;
+
+  const newWidths: number[] = [];
+  const newHeights: number[] = [];
+
+  const newX: number[] = [];
+  const newY: number[] = [];
+
+  let yFilledSoFar = 0;
+  let xRemainingOnCurrentLine = toGridCount;
+  let nextYJump = 1;
+
+  for (let i = 0; i < orderedBlocks.length; i += 1) {
+    const widthUnit = orderedBlocks[i].position[from.display].width;
+    const newWidthUnit = useUnitsConversionForComponent(widthUnit, { from: options.from, to: options.to, dimension: 'width' }).convertedUnits;
+    newWidths.push(newWidthUnit);
+    const heightUnit = orderedBlocks[i].position[from.display].height;
+    const newHeightUnit = useUnitsConversionForComponent(heightUnit, { from: options.from, to: options.to, dimension: 'height' }).convertedUnits;
+    newHeights.push(newHeightUnit);
+
+    const xUnit = orderedBlocks[i].position[from.display].x;
+    let newXUnit = xUnit;
+    let newYUnit = 0;
+
+    // can fit in current line
+    if (xRemainingOnCurrentLine >= newWidthUnit) {
+      newXUnit = toGridCount - xRemainingOnCurrentLine;
+      newYUnit = yFilledSoFar;
+      xRemainingOnCurrentLine -= newWidthUnit;
+      nextYJump = Math.max(nextYJump, newHeightUnit);
+    } else {
+      newXUnit = 0;
+      yFilledSoFar += nextYJump;
+      newYUnit = yFilledSoFar;
+      xRemainingOnCurrentLine = toGridCount;
+    }
+
+    newX.push(newXUnit);
+    newY.push(newYUnit);
+  }
+
+  const indexInOrderedBlocks = orderedBlocks.map((b) => b.id).indexOf(id);
+  return { x: newX[indexInOrderedBlocks], y: newY[indexInOrderedBlocks] };
+};
+
 export const useTranslateUnits = (units: number, options: UnitsConversionOptions) => {
   const from = unref(options.from);
   const to = unref(options.to);
   const dimension = unref(options.dimension);
+  const id = unref(options.id);
 
   let convertedUnits = units;
 
@@ -239,6 +304,8 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
 
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
+  const toMobile = to.display === 'mobile';
+  const toTablet = to.display === 'tablet';
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
@@ -251,6 +318,13 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
   if (fromMobile) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
     convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
+
+  if (toMobile || toTablet) {
+    const { x, y } = useAutoLayout(id, options);
+    if (dimension === 'x') convertedUnits = x;
+    else convertedUnits = y;
     return { convertedUnits };
   }
 
