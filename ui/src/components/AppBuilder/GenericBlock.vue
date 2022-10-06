@@ -173,7 +173,6 @@ export default {
     widthUnits() {
       const width = this.positionObject.width;
       const result = useUnitsConversionForComponent(width.units, { from: width, to: { density: this.density, display: this.category }, dimension: 'width' }).convertedUnits;
-      // if (this.pageId === 'def') console.log(width.units, result);
       return result;
     },
     heightUnits() {
@@ -198,7 +197,6 @@ export default {
       return this.yUnits * this.columnWidth;
     },
     containerStyle() {
-      // if (this.pageId === 'def') console.log(`width units are ${this.widthUnits}`);
       const result = {
         width: `${this.widthUnits * this.columnWidth - 1}px`,
         height: `${this.heightUnits * this.columnWidth - 1}px`,
