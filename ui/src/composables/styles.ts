@@ -160,14 +160,11 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const toColumnWidth = toMaxWidth / toGridCount;
 
   const bigScreens = ['desktop', 'laptop'];
-  const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.4;
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
 
+  // console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
   // if dimension is height, maintain the length
-  console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
-
   if (dimension === 'height') {
     convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
     convertedUnits = Math.min(convertedUnits, toGridCount);
@@ -219,8 +216,6 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
   const toColumnWidth = toMaxWidth / toGridCount;
 
   const bigScreens = ['desktop', 'laptop'];
-  const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isRelativelyLarge = (units / fromGridCount) >= 0.1;
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
 
