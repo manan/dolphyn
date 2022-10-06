@@ -161,7 +161,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   const bigScreens = ['desktop', 'laptop'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.1;
+  const isWidthRelativelyLarge = (units / fromGridCount) >= 0.4;
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
 
@@ -171,6 +171,8 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
+
+  console.log({ fromColumnWidth, toColumnWidth, isWidthRelativelyLarge });
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
@@ -186,23 +188,8 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
     return { convertedUnits };
   }
 
-  // if width is relatively large, maintain the ratio
-  if (isWidthRelativelyLarge && !areBothDisplaysBig) {
-    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
-    convertedUnits = Math.min(convertedUnits, toGridCount);
-    return { convertedUnits };
-  }
-
-  // if areBothDisplaysBig, maintain width
-  if (areBothDisplaysBig) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
-    convertedUnits = Math.min(convertedUnits, toGridCount);
-    return { convertedUnits };
-  }
-
-  // maintain width?
-  // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
-  convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 1);
+  // maintain length
+  convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
   convertedUnits = Math.min(convertedUnits, toGridCount);
   return { convertedUnits };
 };
@@ -251,22 +238,8 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
     return { convertedUnits };
   }
 
-  // if is relatively large, maintain the ratio
-  if (isRelativelyLarge) {
-    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
-    return { convertedUnits };
-  }
-
-  // if areBothDisplaysBig, maintain length
-  if (areBothDisplaysBig) {
-    // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
-    convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
-    return { convertedUnits };
-  }
-
-  // maintain length
-  // convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
-  convertedUnits = Math.max(Math.floor(((units * fromColumnWidth) / fromMaxWidth) * (toMaxWidth / toColumnWidth)), 0);
+  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+  convertedUnits = Math.min(convertedUnits, toGridCount);
 
   return { convertedUnits };
 };
