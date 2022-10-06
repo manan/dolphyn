@@ -298,11 +298,7 @@ export default {
     category(newVal, oldVal) {
       this.prevDensityDisplay.display = oldVal;
       console.log(`changing category, position is ${JSON.stringify(this.positionObject)}`);
-      const newWidth = useUnitsConversionForComponent(this.positionObject.width, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'width' }).convertedUnits;
-      const newHeight = useUnitsConversionForComponent(this.positionObject.height, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'height' }).convertedUnits;
-      const newX = useTranslateUnits(this.positionObject.x, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'x' }).convertedUnits;
-      const newY = useTranslateUnits(this.positionObject.y, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'y' }).convertedUnits;
-      const obj = { width: newWidth, height: newHeight, x: newX, y: newY };
+      const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
         ...obj,
@@ -312,11 +308,7 @@ export default {
     density(newVal, oldVal) {
       this.prevDensityDisplay.density = oldVal;
       console.log(`changing density, position is ${JSON.stringify(this.positionObject)}`);
-      const newWidth = useUnitsConversionForComponent(this.positionObject.width, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'width' }).convertedUnits;
-      const newHeight = useUnitsConversionForComponent(this.positionObject.height, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'height' }).convertedUnits;
-      const newX = useTranslateUnits(this.positionObject.x, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'x' }).convertedUnits;
-      const newY = useTranslateUnits(this.positionObject.y, { from: this.prevDensityDisplay, to: { density: this.density, display: this.category }, dimension: 'y' }).convertedUnits;
-      const obj = { width: newWidth, height: newHeight, x: newX, y: newY };
+      const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
         ...obj,
@@ -328,6 +320,13 @@ export default {
     },
   },
   methods: {
+    calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
+      const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
+      const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
+      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x' }).convertedUnits;
+      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y' }).convertedUnits;
+      return { width: newWidth, height: newHeight, x: newX, y: newY };
+    },
     handleUpdatedPosition(posObject, direction) {
       const newDict = {};
       if ('width' in posObject) {
