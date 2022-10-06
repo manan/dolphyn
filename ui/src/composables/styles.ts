@@ -167,7 +167,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if dimension is height, maintain the length
   if (dimension === 'height') {
-    convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
@@ -239,14 +239,14 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
   // if from mobile, maintain the length
   if (fromMobile) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
