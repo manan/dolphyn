@@ -161,9 +161,9 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const fromColumnWidth = fromMaxWidth / fromGridCount;
   const toColumnWidth = toMaxWidth / toGridCount;
 
-  const bigScreens = ['desktop', 'laptop'];
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
+  const toMobile = to.display === 'mobile';
 
   console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
 
@@ -192,6 +192,18 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   if (fromMobile) {
     convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
     convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
+
+  // if going to Mobile, we only really allow 1 or 0.5 * gridCount or gridCount as the new length
+  if (toMobile) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    if (convertedUnits <= 1) return { convertedUnits };
+    if (convertedUnits <= 0.5 * toGridCount) {
+      convertedUnits = Math.floor(0.5 * toGridCount);
+    } else {
+      convertedUnits = toGridCount;
+    }
     return { convertedUnits };
   }
 
@@ -225,7 +237,6 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
   const fromColumnWidth = fromMaxWidth / fromGridCount;
   const toColumnWidth = toMaxWidth / toGridCount;
 
-  const bigScreens = ['desktop', 'laptop'];
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
 
