@@ -228,12 +228,6 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   const fromGridCount = fromDensity[from.display];
   const toGridCount = toDensity[to.display];
 
-  const fromMaxWidth = layout?.state?.deviceCategoryConfig[from.display]?.maxWidth;
-  const toMaxWidth = layout?.state?.deviceCategoryConfig[to.display]?.maxWidth;
-
-  const fromColumnWidth = fromMaxWidth / fromGridCount;
-  const toColumnWidth = toMaxWidth / toGridCount;
-
   const newWidths: number[] = [];
   const newHeights: number[] = [];
 

@@ -142,7 +142,6 @@ export default {
         ...positionObject.value,
         ...tempDict,
       };
-      // console.log(`M5 new position object is ${JSON.stringify(positionObject.value)}`);
     });
 
     const currentDraggingElementPosition = inject('currentDraggingElementPosition');
@@ -301,13 +300,11 @@ export default {
         display: oldVal,
         density: this.density,
       };
-      // console.log(`changing category, position is ${JSON.stringify(this.positionObject)}, ${JSON.stringify(this.prevDensityDisplay)} `);
       const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
         ...obj,
       };
-      // console.log(`M3 new position object is ${JSON.stringify(this.positionObject)}`);
     },
     density(newVal, oldVal) {
       this.prevDensityDisplay = {
@@ -315,17 +312,12 @@ export default {
         display: this.category,
         density: oldVal,
       };
-      // console.log(`changing density, position is ${JSON.stringify(this.positionObject)}, ${JSON.stringify(this.prevDensityDisplay)}`);
       const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
       this.positionObject = {
         ...this.positionObject,
         ...obj,
       };
-      // console.log(`M2 new position object is ${JSON.stringify(this.positionObject)}`);
     },
-    // widthUnits(newVal, oldVal) {
-    //   console.log(`*** widthunits changed from ${oldVal} to ${newVal}`);
-    // },
   },
   methods: {
     calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
@@ -373,7 +365,6 @@ export default {
         ...this.positionObject,
         ...newDict,
       };
-      // console.log(`M1 - ${direction}, ${JSON.stringify(posObject)} new position object is ${JSON.stringify(this.positionObject)}`);
     },
     savePosition(direction) {
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
