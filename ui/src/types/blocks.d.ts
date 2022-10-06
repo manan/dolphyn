@@ -26,6 +26,7 @@ export interface BlockObject {
   pageType?: string;
   pageSubtype?: string | null;
   config?: any;
+  position?: any;
 }
 
 export interface BlockObjects {

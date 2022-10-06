@@ -183,13 +183,11 @@ export default {
     },
     xUnits() {
       const x = this.positionObject.x;
-      // return x.units; // TODO - add transformer function here
       const result = useTranslateUnits(x.units, { from: x, to: { density: this.density, display: this.category } }).convertedUnits;
       return result;
     },
     yUnits() {
       const y = this.positionObject.y;
-      // return y.units; // TODO - add transformer function here
       const result = useTranslateUnits(y.units, { from: y, to: { density: this.density, display: this.category } }).convertedUnits;
       return result;
     },

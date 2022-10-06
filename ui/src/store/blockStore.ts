@@ -78,6 +78,40 @@ export const useBlockStore = defineStore('blockStore', {
           title: 'Dolphyn',
           fill: 'solid',
         },
+        position: {
+          mobile: {
+            width: 2,
+            height: 2,
+            x: 2,
+            y: 2,
+            density: 'normal',
+            setByUser: false,
+          },
+          tablet: {
+            width: 2,
+            height: 2,
+            x: 2,
+            y: 2,
+            density: 'normal',
+            setByUser: false,
+          },
+          laptop: {
+            width: 2,
+            height: 2,
+            x: 2,
+            y: 2,
+            density: 'normal',
+            setByUser: false,
+          },
+          desktop: {
+            width: 6,
+            height: 2,
+            x: 2,
+            y: 5,
+            density: 'normal',
+            setByUser: false,
+          },
+        },
       },
       def: {
         id: 'def',
@@ -105,7 +139,7 @@ export const useBlockStore = defineStore('blockStore', {
         },
         title: 'Barrel Through',
         parentId: '95b8886187154b89a0829830a86f4ac0',
-        isDeleted: false,
+        isDeleted: true,
         config: {
           // iconObject: {
           //   icon: 'icon-plus.svg',
@@ -141,7 +175,7 @@ export const useBlockStore = defineStore('blockStore', {
         },
         title: 'Faces',
         parentId: '95b8886187154b89a0829830a86f4ac0',
-        isDeleted: false,
+        isDeleted: true,
         config: {
           iconObject: {
             icon: 'icon-plus.svg',
@@ -169,6 +203,7 @@ export const useBlockStore = defineStore('blockStore', {
     pageType: (state) => ((id) => state.blockData[id]?.pageType),
     pageSubtype: (state) => ((id) => state.blockData[id]?.pageSubtype),
     config: (state) => ((id) => state.blockData[id]?.config),
+    position: (state) => ((id) => state.blockData[id]?.position),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
