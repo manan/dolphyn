@@ -257,9 +257,9 @@ export const useBlockStore = defineStore('blockStore', {
     setResizeBlockId(id: string) {
       this.resizeBlockId = id;
     },
-    updatePosition(id, { positionObject, display, density }) {
+    updatePosition(id, { positionObject, display, density, setByUser = true }) {
       const blockStorage = useBlockStore();
-      const value = { ...positionObject, density };
+      const value = { ...positionObject, density, setByUser };
       blockStorage.updateProps(id, { keyPath: ['position', display], value });
     },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
