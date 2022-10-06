@@ -1,21 +1,21 @@
 export interface BlockObject {
   id: string;
-  width: {
+  width?: {
     units: number;
     display: string;
     density: string;
   };
-  height: {
+  height?: {
     units: number;
     display: string;
     density: string;
   };
-  x: {
+  x?: {
     units: number;
     display: string;
     density: string;
   },
-  y: {
+  y?: {
     units: number;
     display: string;
     density: string;
@@ -23,7 +23,7 @@ export interface BlockObject {
   title?: string;
   parentId: string | null;
   isDeleted?: boolean;
-  pageType?: string;
+  pageType?: string | null;
   pageSubtype?: string | null;
   config?: any;
   position?: any;

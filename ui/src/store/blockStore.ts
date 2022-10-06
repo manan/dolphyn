@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable arrow-body-style */
 /* eslint-disable no-param-reassign */
 /* eslint-disable object-curly-newline */
@@ -40,6 +41,34 @@ const getDefaultY = () => {
   };
 };
 
+const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
+  const defaultDict = {
+    width: 0,
+    height: 0,
+    x: 0,
+    y: 0,
+    density: 'normal',
+    setByUser: false,
+  };
+
+  const result = {
+    mobile: { ...defaultDict },
+    tablet: { ...defaultDict },
+    laptop: { ...defaultDict },
+    desktop: { ...defaultDict },
+  };
+
+  result[display] = {
+    width,
+    height,
+    x,
+    y,
+    density,
+  };
+
+  return result;
+};
+
 export const useBlockStore = defineStore('blockStore', {
   state: () => ({
     blockData: {
@@ -80,26 +109,26 @@ export const useBlockStore = defineStore('blockStore', {
         },
         position: {
           mobile: {
-            width: 2,
-            height: 2,
-            x: 2,
-            y: 2,
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
             density: 'normal',
             setByUser: false,
           },
           tablet: {
-            width: 2,
-            height: 2,
-            x: 2,
-            y: 2,
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
             density: 'normal',
             setByUser: false,
           },
           laptop: {
-            width: 2,
-            height: 2,
-            x: 2,
-            y: 2,
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
             density: 'normal',
             setByUser: false,
           },
@@ -141,10 +170,6 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: true,
         config: {
-          // iconObject: {
-          //   icon: 'icon-plus.svg',
-          //   slot: 'icon-only',
-          // },
           title: 'Barrel Through',
           fill: 'outline',
         },
@@ -204,6 +229,7 @@ export const useBlockStore = defineStore('blockStore', {
     pageSubtype: (state) => ((id) => state.blockData[id]?.pageSubtype),
     config: (state) => ((id) => state.blockData[id]?.config),
     position: (state) => ((id) => state.blockData[id]?.position),
+    positionByDisplay: (state) => ((id, display) => state.blockData[id]?.position[display]),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -240,17 +266,14 @@ export const useBlockStore = defineStore('blockStore', {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['height'], value: { units, display, density } });
     },
-    updateX(id, value) {
+    updatePosition(id, { positionObject, display, density }) {
       const blockStorage = useBlockStore();
-      blockStorage.updateProps(id, { keyPath: ['x'], value });
+      const value = { ...positionObject, density };
+      blockStorage.updateProps(id, { keyPath: ['position', display], value });
     },
-    updateY(id, value) {
-      const blockStorage = useBlockStore();
-      blockStorage.updateProps(id, { keyPath: ['y'], value });
-    },
-    async createPage({ id = null, parentId, pageType, pageSubtype = null, title = '' }: { id: string | null, parentId: string | null, pageType: string, pageSubtype: string | null, title: string }) {
+    async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
       if (id == null) id = helpers.guid();
-      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, x: getDefaultX(), y: getDefaultY(), width: getDefaultWidth(), height: getDefaultHeight() };
+      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}) };
       this.blockData[id] = { ...object };
       await helpers.sleep(100);
       return id;

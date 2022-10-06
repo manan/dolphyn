@@ -90,8 +90,10 @@ export default {
     };
 
     const snappedDimension = computed(() => roundToNearest(getResizedValue(), props.columnWidth));
+    const isResizing = computed(() => resizerResult.isResizing.value);
 
     watch(snappedDimension, () => {
+      if (!isResizing.value) return;
       if (props.direction === 'right') {
         context.emit('updated-position', { width: { units: initialDim.value + Math.floor(snappedDimension.value / props.columnWidth), display: props.display, density: props.density } });
       }
@@ -131,7 +133,6 @@ export default {
       }
     });
 
-    const isResizing = computed(() => resizerResult.isResizing.value);
     watch(isResizing, () => {
       blockStore.setResizeBlockId(isResizing.value ? props.pageId : null);
       if (!isResizing.value) {

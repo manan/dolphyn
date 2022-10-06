@@ -210,6 +210,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 export const useTranslateUnits = (units: number, options: UnitsConversionOptions) => {
   const from = unref(options.from);
   const to = unref(options.to);
+  const dimension = unref(options.dimension);
 
   let convertedUnits = units;
 
@@ -230,11 +231,25 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
   const fromColumnWidth = fromMaxWidth / fromGridCount;
   const toColumnWidth = toMaxWidth / toGridCount;
 
-  const bigScreens = ['desktop', 'tablet'];
+  const bigScreens = ['desktop', 'laptop'];
   const areBothDisplaysBig = bigScreens.includes(from.display) && bigScreens.includes(to.display);
-  const isRelativelySmall = (units / fromGridCount) < 0.1;
   const isRelativelyLarge = (units / fromGridCount) >= 0.1;
-  const isWidthRelativelyMedium = !isRelativelyLarge && !isRelativelySmall;
+  const isOnTheSameDisplay = from.display === to.display;
+  const fromMobile = from.display === 'mobile';
+
+  // if on the same display, maintain the length
+  if (isOnTheSameDisplay) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
+
+  // if from mobile, maintain the length
+  if (fromMobile) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
 
   // if is relatively large, maintain the ratio
   if (isRelativelyLarge) {
