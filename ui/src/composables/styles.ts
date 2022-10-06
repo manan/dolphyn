@@ -133,12 +133,14 @@ export interface UnitsConversionOptions {
     units?: number;
   },
   dimension: string;
+  componentType?: string;
 }
 
 export const useUnitsConversionForComponent = (units: number, options: UnitsConversionOptions) => {
   const from = unref(options.from);
   const to = unref(options.to);
   const dimension = unref(options.dimension);
+  const componentType = unref(options.componentType) ?? 'actionButton';
 
   let convertedUnits = units;
 
@@ -163,10 +165,18 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
 
-  // console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
+  console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
+
+  const advancedHeightCalc = () => {
+    let result = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    if (result * toColumnWidth > 46 && componentType === 'actionButton') return result;
+    result += 1;
+    return result;
+  };
+
   // if dimension is height, maintain the length
   if (dimension === 'height') {
-    convertedUnits = Math.max(Math.ceil((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = advancedHeightCalc();
     convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
