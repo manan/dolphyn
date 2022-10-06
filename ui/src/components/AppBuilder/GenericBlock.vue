@@ -287,7 +287,6 @@ export default {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
       this.currentDraggingElementPosition.x = this.snappedX;
       this.currentDraggingElementPosition.y = this.snappedY;
-      // if (!this.isDragging) this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
       if (!this.isDragging) this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
     snappedY() {
@@ -296,32 +295,6 @@ export default {
     snappedX() {
       this.currentDraggingElementPosition.x = this.snappedX;
     },
-    // storedWidth: {
-    //   deep: true,
-    //   handler(newVal, oldVal) {
-    //     if (isEqual(newVal, oldVal)) return;
-    //     if (isEqual(newVal, this.positionObject.width)) return;
-    //     this.positionObject.width = { ...newVal };
-    //   },
-    // },
-    // storedHeight: {
-    //   deep: true,
-    //   handler(newVal, oldVal) {
-    //     if (isEqual(newVal, oldVal)) return;
-    //     if (isEqual(newVal, this.positionObject.height)) return;
-    //     this.positionObject.height = { ...newVal };
-    //   },
-    // },
-    // storedX(newVal, oldVal) {
-    //   if (newVal === oldVal) return;
-    //   if (isEqual(newVal, this.positionObject.x)) return;
-    //   this.positionObject.x = { ...newVal };
-    // },
-    // storedY(newVal, oldVal) {
-    //   if (newVal === oldVal) return;
-    //   if (isEqual(newVal, this.positionObject.y)) return;
-    //   this.positionObject.y = { ...newVal };
-    // },
     category(newVal, oldVal) {
       this.prevDensityDisplay.display = oldVal;
       console.log(`changing category, position is ${JSON.stringify(this.positionObject)}`);
@@ -376,20 +349,6 @@ export default {
       console.log(`M1 - ${direction}, ${JSON.stringify(posObject)} new position object is ${JSON.stringify(this.positionObject)}`);
     },
     savePosition(direction) {
-      // if (direction === 'right') {
-      //   this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
-      // }
-      // if (direction === 'bottom') {
-      //   this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
-      // }
-      // if (direction === 'left') {
-      //   this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
-      //   this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
-      // }
-      // if (direction === 'top') {
-      //   this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
-      //   this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
-      // }
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
   },

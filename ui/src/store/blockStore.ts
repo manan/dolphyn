@@ -76,26 +76,6 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'abc',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        width: {
-          units: 6,
-          display: 'desktop',
-          density: 'normal',
-        },
-        height: {
-          units: 2,
-          display: 'desktop',
-          density: 'normal',
-        },
-        x: {
-          units: 2,
-          display: 'desktop',
-          density: 'normal',
-        },
-        y: {
-          units: 5,
-          display: 'desktop',
-          density: 'normal',
-        },
         title: 'Dolphyn',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
@@ -146,26 +126,6 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'def',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        width: {
-          units: 6,
-          display: 'desktop',
-          density: 'normal',
-        },
-        height: {
-          units: 2,
-          display: 'desktop',
-          density: 'normal',
-        },
-        x: {
-          units: 5,
-          display: 'desktop',
-          density: 'normal',
-        },
-        y: {
-          units: 10,
-          display: 'desktop',
-          density: 'normal',
-        },
         title: 'Barrel Through',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: true,
@@ -173,31 +133,45 @@ export const useBlockStore = defineStore('blockStore', {
           title: 'Barrel Through',
           fill: 'outline',
         },
+        position: {
+          mobile: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          tablet: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          laptop: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          desktop: {
+            width: 6,
+            height: 2,
+            x: 10,
+            y: 15,
+            density: 'normal',
+            setByUser: false,
+          },
+        },
       },
       ghi: {
         id: 'ghi',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        width: {
-          units: 6,
-          display: 'desktop',
-          density: 'normal',
-        },
-        height: {
-          units: 2,
-          display: 'desktop',
-          density: 'normal',
-        },
-        x: {
-          units: 10,
-          display: 'desktop',
-          density: 'normal',
-        },
-        y: {
-          units: 0,
-          display: 'desktop',
-          density: 'normal',
-        },
         title: 'Faces',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: true,
@@ -209,16 +183,46 @@ export const useBlockStore = defineStore('blockStore', {
           title: 'Faces',
           fill: 'clear',
         },
+        position: {
+          mobile: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          tablet: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          laptop: {
+            width: 0,
+            height: 0,
+            x: 0,
+            y: 0,
+            density: 'normal',
+            setByUser: false,
+          },
+          desktop: {
+            width: 6,
+            height: 2,
+            x: 20,
+            y: 15,
+            density: 'normal',
+            setByUser: false,
+          },
+        },
       },
     } as BlockObjects,
     dragBlockId: null as string | null,
     resizeBlockId: null as string | null,
   }),
   getters: {
-    x: (state) => ((id) => state.blockData[id]?.x),
-    y: (state) => ((id) => state.blockData[id]?.y),
-    width: (state) => ((id) => state.blockData[id]?.width),
-    height: (state) => ((id) => state.blockData[id]?.height),
     allBlocks: (state) => Object.keys(state.blockData).filter((k) => !state.blockData[k]?.isDeleted),
     title: (state) => ((id) => state.blockData[id]?.title ?? ''),
     isAnyBlockDragging: (state) => state.dragBlockId != null,
@@ -247,24 +251,11 @@ export const useBlockStore = defineStore('blockStore', {
         console.error(`${e}\nkeyPath = ${keyPath}`);
       }
     },
-    updateTranslateValues(id: string, { x, y }) {
-      const blockStorage = useBlockStore();
-      blockStorage.updateProps(id, { keyPath: ['x'], value: x });
-      blockStorage.updateProps(id, { keyPath: ['y'], value: y });
-    },
     setDragBlockId(id: string) {
       this.dragBlockId = id;
     },
     setResizeBlockId(id: string) {
       this.resizeBlockId = id;
-    },
-    updateWidth(id, { units, display, density }) {
-      const blockStorage = useBlockStore();
-      blockStorage.updateProps(id, { keyPath: ['width'], value: { units, display, density } });
-    },
-    updateHeight(id, { units, display, density }) {
-      const blockStorage = useBlockStore();
-      blockStorage.updateProps(id, { keyPath: ['height'], value: { units, display, density } });
     },
     updatePosition(id, { positionObject, display, density }) {
       const blockStorage = useBlockStore();
