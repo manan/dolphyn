@@ -209,18 +209,16 @@ export default {
       };
       if (this.isActive) {
         result.outline = `1px solid ${this.appTheme.primaryColor}`;
-        result.zIndex = 1;
       }
       if (this.areOtherBlocksBeingChanged) {
         result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
       }
       if (this.isDragging || this.isResizing) {
         result.cursor = 'default';
-        result.zIndex = 1;
       } else {
         result.cursor = 'revert';
-        result.zIndex = 'revert';
       }
+      result.zIndex = this.isActive || this.isDragging || this.isResizing ? 1 : 'revert';
       return result;
     },
     grabContainerStyle() {
