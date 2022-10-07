@@ -192,7 +192,7 @@ export default {
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
-        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+        result.paddingRight = `${this.columnWidth / 2 - 1}px`;
       }
       return result;
     },
@@ -207,7 +207,7 @@ export default {
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
-        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+        result.paddingRight = `${this.columnWidth / 2 - 1}px`;
       }
       return result;
     },
