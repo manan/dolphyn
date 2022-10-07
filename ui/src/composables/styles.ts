@@ -182,7 +182,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   const advancedHeightCalc = () => {
     let result = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
-    if (result * toColumnWidth > 49 && componentType === 'actionButton') return result;
+    if (result * toColumnWidth > 46 && componentType === 'actionButton') return result;
     result += 1;
     return result;
   };
