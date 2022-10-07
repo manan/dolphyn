@@ -255,7 +255,7 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   const getNewUnit = (i, dimension) => {
     const orderedPosition = orderedBlocks[i].position[from.display];
     const unit = orderedPosition[dimension];
-    if (unit === 0) {
+    if (unit === 0 || orderedPosition.density !== from.density) {
       const desktopPosition = orderedBlocks[i].position.desktop;
       return useUnitsConversionForComponent(desktopPosition[dimension], { from: { display: 'desktop', density: desktopPosition.density }, to: options.to, dimension }).convertedUnits;
     }
