@@ -283,10 +283,10 @@ export default {
         },
       ],
       densityChoices: [
-        {
-          mode: 'sparse',
-          icon: sparseIcon,
-        },
+        // {
+        //   mode: 'sparse',
+        //   icon: sparseIcon,
+        // },
         {
           mode: 'normal',
           icon: normalDensityIcon,

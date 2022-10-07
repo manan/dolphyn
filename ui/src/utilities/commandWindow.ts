@@ -149,17 +149,17 @@ export const basics = {
         description: 'Add some text.',
       },
     },
-    {
-      icon: tableIcon,
-      title: 'Table',
-      subtitle: 'Explore a dataframe',
-      eventName: 'table',
-      highlighted: false,
-      tooltip: {
-        image: 'command-table',
-        description: 'Create a table from a dataframe or csv.',
-      },
-    },
+    // {
+    //   icon: tableIcon,
+    //   title: 'Table',
+    //   subtitle: 'Explore a dataframe',
+    //   eventName: 'table',
+    //   highlighted: false,
+    //   tooltip: {
+    //     image: 'command-table',
+    //     description: 'Create a table from a dataframe or csv.',
+    //   },
+    // },
     // {
     //   icon: 'icon-command-sql',
     //   title: 'SQL',

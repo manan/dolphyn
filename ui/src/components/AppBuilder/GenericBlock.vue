@@ -16,8 +16,6 @@
         />
       </div>
       <div :style="componentStyle">
-        <!-- {{ content }} -->
-        <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
         <Embed :pageId="pageId" />
       </div>
     </div>
@@ -85,31 +83,38 @@ export default {
 
     const title = computed(() => blockStore.title(props.pageId));
     const content = computed(() => blockStore.title(props.pageId));
-    const storedWidth = computed(() => blockStore.width(props.pageId));
-    const storedHeight = computed(() => blockStore.height(props.pageId));
-    const storedX = computed(() => blockStore.x(props.pageId));
-    const storedY = computed(() => blockStore.y(props.pageId));
+
+    const positionByDisplay = computed(() => blockStore.positionByDisplay(props.pageId, props.category));
+
+    const storedWidth = computed(() => useUnitsConversionForComponent(positionByDisplay.value.width, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'width' }).convertedUnits);
+    const storedHeight = computed(() => useUnitsConversionForComponent(positionByDisplay.value.height, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'height' }).convertedUnits);
+    const storedX = computed(() => positionByDisplay.value.x);
+    const storedY = computed(() => positionByDisplay.value.y);
 
     const positionObject = ref({
-      width: { ...(storedWidth.value) },
-      height: { ...(storedHeight.value) },
-      x: { ...(storedX.value) },
-      y: { ...(storedY.value) },
+      width: storedWidth.value,
+      height: storedHeight.value,
+      x: storedX.value,
+      y: storedY.value,
+    });
+
+    const prevDensityDisplay = ref({
+      density: props.density,
+      display: props.category,
     });
 
     const positionObjectNormalized = computed(() => {
       return {
         width: positionObject.value.width,
         height: positionObject.value.height,
-        x: useTranslateUnits(positionObject.value.x.units, { from: positionObject.value.x, to: { density: props.density, display: props.category } }).convertedUnits * columnWidth.value,
-        y: useTranslateUnits(positionObject.value.y.units, { from: positionObject.value.y, to: { density: props.density, display: props.category } }).convertedUnits * columnWidth.value,
+        x: positionObject.value.x * columnWidth.value,
+        y: positionObject.value.y * columnWidth.value,
       };
     });
 
     const onMove = adjustScroll();
     const target = ref(null);
     const draggableResult = useDraggableInGrid(target, {
-      // initialValue: { x: positionObject.value.x, y: positionObject.value.y },
       initialValue: positionObjectNormalized,
       preventDefault: true,
       gridCount,
@@ -128,8 +133,8 @@ export default {
 
     watch(() => [draggableResult.x.value, draggableResult.y.value], () => {
       const tempDict = {
-        x: { units: roundToNearest(parseFloat(draggableResult.x.value), columnWidth.value) / columnWidth.value, density: props.density, display: props.category },
-        y: { units: roundToNearest(parseFloat(draggableResult.y.value), columnWidth.value) / columnWidth.value, density: props.density, display: props.category },
+        x: roundToNearest(parseFloat(draggableResult.x.value), columnWidth.value) / columnWidth.value,
+        y: roundToNearest(parseFloat(draggableResult.y.value), columnWidth.value) / columnWidth.value,
       };
       positionObject.value = {
         ...positionObject.value,
@@ -139,7 +144,7 @@ export default {
 
     const currentDraggingElementPosition = inject('currentDraggingElementPosition');
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject };
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay };
   },
   props: {
     pageId: {
@@ -171,25 +176,16 @@ export default {
   },
   computed: {
     widthUnits() {
-      const width = this.positionObject.width;
-      return useUnitsConversionForComponent(width.units, { from: width, to: { density: this.density, display: this.category } }).convertedUnits;
+      return this.positionObject.width;
     },
     heightUnits() {
-      const height = this.positionObject.height;
-      const result = useUnitsConversionForComponent(height.units, { from: height, to: { density: this.density, display: this.category } }).convertedUnits;
-      return result;
+      return this.positionObject.height;
     },
     xUnits() {
-      const x = this.positionObject.x;
-      // return x.units; // TODO - add transformer function here
-      const result = useTranslateUnits(x.units, { from: x, to: { density: this.density, display: this.category } }).convertedUnits;
-      return result;
+      return this.positionObject.x;
     },
     yUnits() {
-      const y = this.positionObject.y;
-      // return y.units; // TODO - add transformer function here
-      const result = useTranslateUnits(y.units, { from: y, to: { density: this.density, display: this.category } }).convertedUnits;
-      return result;
+      return this.positionObject.y;
     },
     snappedX() {
       return this.xUnits * this.columnWidth;
@@ -213,18 +209,16 @@ export default {
       };
       if (this.isActive) {
         result.outline = `1px solid ${this.appTheme.primaryColor}`;
-        result.zIndex = 1;
       }
       if (this.areOtherBlocksBeingChanged) {
         result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
       }
       if (this.isDragging || this.isResizing) {
         result.cursor = 'default';
-        result.zIndex = 1;
       } else {
         result.cursor = 'revert';
-        result.zIndex = 'revert';
       }
+      result.zIndex = this.isActive || this.isDragging || this.isResizing ? 1 : 'revert';
       return result;
     },
     grabContainerStyle() {
@@ -288,7 +282,7 @@ export default {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
       this.currentDraggingElementPosition.x = this.snappedX;
       this.currentDraggingElementPosition.y = this.snappedY;
-      if (!this.isDragging) this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
+      if (!this.isDragging) this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
     snappedY() {
       this.currentDraggingElementPosition.y = this.snappedY;
@@ -296,55 +290,80 @@ export default {
     snappedX() {
       this.currentDraggingElementPosition.x = this.snappedX;
     },
-    storedWidth: {
-      deep: true,
-      handler(newVal, oldVal) {
-        if (isEqual(newVal, oldVal)) return;
-        if (isEqual(newVal, this.positionObject.width)) return;
-        this.positionObject.width = { ...newVal };
-      },
+    category(newVal, oldVal) {
+      this.prevDensityDisplay = {
+        ...this.prevDensityDisplay,
+        display: oldVal,
+        density: this.density,
+      };
+      const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
+      this.positionObject = {
+        ...this.positionObject,
+        ...obj,
+      };
     },
-    storedHeight: {
-      deep: true,
-      handler(newVal, oldVal) {
-        if (isEqual(newVal, oldVal)) return;
-        if (isEqual(newVal, this.positionObject.height)) return;
-        this.positionObject.height = { ...newVal };
-      },
-    },
-    storedX(newVal, oldVal) {
-      if (newVal === oldVal) return;
-      if (isEqual(newVal, this.positionObject.x)) return;
-      this.positionObject.x = { ...newVal };
-    },
-    storedY(newVal, oldVal) {
-      if (newVal === oldVal) return;
-      if (isEqual(newVal, this.positionObject.y)) return;
-      this.positionObject.y = { ...newVal };
+    density(newVal, oldVal) {
+      this.prevDensityDisplay = {
+        ...this.prevDensityDisplay,
+        display: this.category,
+        density: oldVal,
+      };
+      const obj = this.calculateNewPosition(this.positionObject, { prevDensityDisplay: this.prevDensityDisplay, currentDensityDisplay: { density: this.density, display: this.category } });
+      this.positionObject = {
+        ...this.positionObject,
+        ...obj,
+      };
     },
   },
   methods: {
+    calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
+      const areDisplaysTheSame = prevDensityDisplay.display === currentDensityDisplay.display;
+      const positionByDisplay = this.blockStore.positionByDisplay(this.pageId, currentDensityDisplay.display);
+      if (positionByDisplay.setByUser) {
+        // console.log(`set by user ${JSON.stringify(positionByDisplay)}`);
+        // use these settings
+        // are we changing density? (it means we are already on this display)
+        // are changing display? (it means we are on on some other display - and shouldnt use the regular conversion method)
+        const isStoredDensityTheSame = positionByDisplay.density === currentDensityDisplay.density;
+        if (!areDisplaysTheSame && isStoredDensityTheSame) {
+          return { width: positionByDisplay.width, height: positionByDisplay.height, x: positionByDisplay.x, y: positionByDisplay.y };
+        }
+        if (!areDisplaysTheSame && !isStoredDensityTheSame) {
+          const from = { display: currentDensityDisplay.display, density: positionByDisplay.density };
+          const newWidth = useUnitsConversionForComponent(positionByDisplay.width, { from, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
+          const newHeight = useUnitsConversionForComponent(positionByDisplay.height, { from, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
+          const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+          const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+          return { width: newWidth, height: newHeight, x: newX, y: newY };
+        }
+      }
+      const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
+      const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
+      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+      return { width: newWidth, height: newHeight, x: newX, y: newY };
+    },
     handleUpdatedPosition(posObject, direction) {
+      const newDict = {};
+      if ('width' in posObject) {
+        newDict.width = posObject.width.units;
+      }
+      if ('x' in posObject) {
+        newDict.x = posObject.x.units;
+      }
+      if ('height' in posObject) {
+        newDict.height = posObject.height.units;
+      }
+      if ('y' in posObject) {
+        newDict.y = posObject.y.units;
+      }
       this.positionObject = {
         ...this.positionObject,
-        ...posObject,
+        ...newDict,
       };
     },
     savePosition(direction) {
-      if (direction === 'right') {
-        this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
-      }
-      if (direction === 'bottom') {
-        this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
-      }
-      if (direction === 'left') {
-        this.blockStore.updateWidth(this.pageId, { ...(this.positionObject.width) });
-        this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
-      }
-      if (direction === 'top') {
-        this.blockStore.updateHeight(this.pageId, { ...(this.positionObject.height) });
-        this.blockStore.updateTranslateValues(this.pageId, { x: this.positionObject.x, y: this.positionObject.y });
-      }
+      this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
   },
 };

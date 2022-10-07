@@ -38,12 +38,12 @@ const state = reactive({
     mobile: {
       breakpoint: 550,
       maxWidth: 390,
-      defaultHeight: 820,
+      defaultHeight: 844,
     },
     tablet: {
       breakpoint: 1100,
-      maxWidth: 1000,
-      defaultHeight: 780,
+      maxWidth: 1024,
+      defaultHeight: 768,
     },
     laptop: {
       breakpoint: 1500,
@@ -65,15 +65,15 @@ const state = reactive({
     },
     normal: {
       mobile: 6,
-      tablet: 15,
-      laptop: 36,
-      desktop: 45,
-    },
-    dense: {
-      mobile: 6,
-      tablet: 21,
+      tablet: 17,
       laptop: 48,
       desktop: 60,
+    },
+    dense: {
+      mobile: 12,
+      tablet: 34,
+      laptop: 96,
+      desktop: 120,
     },
   },
   minUnits: {
@@ -96,6 +96,18 @@ const state = reactive({
       sparse: { width: 2, height: 1 },
       normal: { width: 3, height: 2 },
       dense: { width: 3, height: 2 },
+    },
+  },
+  mobile: {
+    deviceConfig: {
+      breakpoint: 0,
+      maxWith: 0,
+      defaultHeight: 0,
+    },
+    gridConfig: {
+      sparse: 0,
+      normal: 0,
+      dense: 0,
     },
   },
 });
