@@ -41,6 +41,15 @@ const routes = [
     path: '/home',
     redirect: { path: '/home/apps' },
   },
+  {
+    path: '/table',
+    name: 'AppTable',
+    component: AppBuilder,
+    props: true,
+    meta: {
+      protected: true,
+    },
+  },
   // {
   //   path: '/home/apps',
   //   component: ListPage,

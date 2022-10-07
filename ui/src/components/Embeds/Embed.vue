@@ -25,7 +25,6 @@ import { useBlockStore } from '@/store/blockStore';
 import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
 import ActionButtonEmbed from './ActionButtonEmbed.vue';
-import Table from './Table/Table.vue';
 
 export default {
   name: 'Embed',
@@ -109,7 +108,6 @@ export default {
       // if (this.isActionButton) return ActionButtonEmbed;
       // if (this.isRichText) return RichTextEmbed;
       // if (this.isInputParameter) return InputParameterEmbed;
-      // if (this.isTable) return Table;
       return ActionButtonEmbed;
     },
     propsForComponent(key) {

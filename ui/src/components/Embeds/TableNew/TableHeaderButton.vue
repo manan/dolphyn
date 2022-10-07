@@ -36,7 +36,7 @@
 
 <script>
 import Icon from '@/components/Common/Icon.vue';
-import TableHeaderResizer from '@/components/Embeds/Table/TableHeaderResizer.vue';
+import TableHeaderResizer from '@/components/Embeds/TableNew/TableHeaderResizer.vue';
 import buttonMixin from '@/mixins/buttonMixin';
 
 import githubLogo from '@/assets/logos/github.svg';
