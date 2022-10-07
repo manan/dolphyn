@@ -235,13 +235,21 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   let xRemainingOnCurrentLine = toGridCount;
   let nextYJump = 1;
 
+  const getNewUnit = (i, dimension) => {
+    const orderedPosition = orderedBlocks[i].position[from.display];
+    const unit = orderedPosition[dimension];
+    if (unit === 0) {
+      const desktopPosition = orderedBlocks[i].position.desktop;
+      return useUnitsConversionForComponent(desktopPosition[dimension], { from: { display: 'desktop', density: desktopPosition.density }, to: options.to, dimension }).convertedUnits;
+    }
+    return useUnitsConversionForComponent(unit, { from: options.from, to: options.to, dimension }).convertedUnits;
+  };
+
   for (let i = 0; i < orderedBlocks.length; i += 1) {
     const orderedPosition = orderedBlocks[i].position[from.display];
-    const widthUnit = orderedPosition.width;
-    const newWidthUnit = useUnitsConversionForComponent(widthUnit, { from: options.from, to: options.to, dimension: 'width' }).convertedUnits;
+    const newWidthUnit = getNewUnit(i, 'width');
     newWidths.push(newWidthUnit);
-    const heightUnit = orderedPosition.height;
-    const newHeightUnit = useUnitsConversionForComponent(heightUnit, { from: options.from, to: options.to, dimension: 'height' }).convertedUnits;
+    const newHeightUnit = getNewUnit(i, 'height');
     newHeights.push(newHeightUnit);
 
     let newXUnit = 0;
