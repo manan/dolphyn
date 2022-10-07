@@ -125,7 +125,7 @@ export default {
         maxWidth: '360px',
         height: '100%',
         maxHeight: '100%',
-        padding: '4px 0px',
+        padding: `${this.appTheme.spacing.s1} 0px`,
       };
     },
     scrollerStyle() {

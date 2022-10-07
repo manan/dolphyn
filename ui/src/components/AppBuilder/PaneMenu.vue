@@ -6,9 +6,10 @@
       :backButtonId="menu?.context?.backButtonId"
       @clicked-back-button="handleClickedBackButton(menu?.context?.backButtonId)"
       @clicked-close-button="handleClickedCloseButton()"
+      v-if="showPaneHeader"
     />
     <div :style="innerContainerStyle">
-      <div :style="nameContainerStyle">
+      <div :style="nameContainerStyle" v-if="showPaneHeader">
         <div :style="nameStyle">{{ menu.displayName }}</div>
         <div :style="subNameStyle" v-if="menu?.context?.subtitle">
           {{ menu?.context?.subtitle }}
@@ -304,6 +305,9 @@ export default {
     },
     bigQueryAPIConnections() {
       return this.allData.filter((x) => x.pageSubtype === 'bigQuery');
+    },
+    showPaneHeader() {
+      return this.menu.name !== 'ConfigPane';
     },
     ...mapGetters('modernPages', ['pageObject']),
     ...mapGetters('modernPages', ['allComponents', 'configObject']),
