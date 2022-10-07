@@ -137,6 +137,8 @@ export interface UnitsConversionOptions {
   componentType?: string;
   blocks?: any[];
   id?: string;
+  newWidth?: number;
+  newHeight?: number;
 }
 
 export const useUnitsConversionForComponent = (units: number, options: UnitsConversionOptions) => {
@@ -350,7 +352,15 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
 
   // if from desktop to laptop, make sure we dont exceed the edges for x
   if (fromDesktop && toLaptop) {
-    //
+    if (dimension === 'x') {
+      const newWidth = unref(options.newWidth) ?? 1;
+      convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+      if (convertedUnits + newWidth >= toGridCount) {
+        convertedUnits = toGridCount - newWidth;
+      }
+      convertedUnits = Math.min(convertedUnits, toGridCount);
+      return { convertedUnits };
+    }
   }
 
   // all other cases, maintain the length

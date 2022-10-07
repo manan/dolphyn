@@ -334,15 +334,15 @@ export default {
           const from = { display: currentDensityDisplay.display, density: positionByDisplay.density };
           const newWidth = useUnitsConversionForComponent(positionByDisplay.width, { from, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
           const newHeight = useUnitsConversionForComponent(positionByDisplay.height, { from, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
-          const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
-          const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
+          const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+          const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
           return { width: newWidth, height: newHeight, x: newX, y: newY };
         }
       }
       const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
       const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
-      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
-      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId }).convertedUnits;
+      const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
+      const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
       return { width: newWidth, height: newHeight, x: newX, y: newY };
     },
     handleUpdatedPosition(posObject, direction) {
