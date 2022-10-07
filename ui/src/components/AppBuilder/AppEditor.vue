@@ -110,6 +110,7 @@ export default {
     provide('columnWidth', columnWidth);
     provide('maxWidth', maxWidth);
     provide('maxHeight', maxHeight);
+    provide('displayMode', displayMode);
     provide('currentDraggingElementPosition', currentDraggingElementPosition);
 
     const selectedBlockId = inject('selectedBlockId');

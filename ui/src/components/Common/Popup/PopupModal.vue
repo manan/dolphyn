@@ -33,48 +33,12 @@
 import { mapGetters } from 'vuex';
 
 import SelectOptions from '@/components/Common/Select/SelectOptions.vue';
-// import EmbedContextMenu from '@/components/Editor/Embed/EmbedContextMenu.vue';
-// import EditParameter from '@/components/Editor/Parameter/EditParameter.vue';
-// import PageItemContextMenu from '@/components/Common/Page/PageItemContextMenu.vue';
-// import ChartDatasets from '@/components/Common/Chart/ChartDatasets.vue';
-// import ChartMoreMenu from '@/components/Common/Chart/ChartMoreMenu.vue';
-// import ChartDatasetMoreMenu from '@/components/Common/Chart/ChartDatasetMoreMenu.vue';
-// import EditTag from '@/components/Common/Tag/EditTag.vue';
-// import Permissions from '@/components/Permissions/Permissions.vue';
-// import CommentMenu from '@/components/Comments/CommentMenu.vue';
-// import NewOrEditComment from '@/components/Comments/NewOrEditComment.vue';
-// import InlineCommentHouse from '@/components/Comments/InlineCommentHouse.vue';
-
-import ColumnToggle from '@/components/Embeds/Table/ColumnToggle.vue';
-import TableMoreMenu from '@/components/Embeds/Table/TableMoreMenu.vue';
-import Transform from '@/components/Embeds/Table/Transform/Transform.vue';
-import TablePagination from '@/components/Embeds/Table/TablePagination.vue';
-import ColumnMenu from '@/components/Embeds/Table/ColumnMenu.vue';
-import AddEditView from '@/components/Embeds/Table/Views/AddEditView.vue';
-import Views from '@/components/Embeds/Table/Views/Views.vue';
-import SaveView from '@/components/Embeds/Table/Views/SaveView.vue';
-import SaveViewOptions from '@/components/Embeds/Table/Views/SaveViewOptions.vue';
-import Group from '@/components/Embeds/Table/Group/Group.vue';
-import SortFilter from '@/components/Embeds/Table/SortFilter/SortFilter.vue';
-import TableCell from '@/components/Embeds/Table/TableCell.vue';
-
-// import Updates from '@/components/Updates/Updates.vue';
-
-// import TheNewPageMenu from '@/components/Sidebar/TheNewPageMenu.vue';
-// import Scheduler from '@/components/Common/Page/Scheduler/Scheduler.vue';
-// import GetInput from '@/components/Editor/Embed/Types/GetInput.vue';
-// import ColorMenu from '@/components/Editor/Embed/Types/ColorMenu.vue';
-
 import InputDropdownSettings from '@/components/Embeds/Input/InputDropdownSettings.vue';
 import InputSliderSettings from '@/components/Embeds/Input/InputSliderSettings.vue';
 
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertMapMenu from '@/components/Pane/InsertMapMenu.vue';
-
-// import ShareComponent from './Common/Share/ShareComponent.vue';
-// import MoreMenu from './Common/MoreMenu.vue';
-// import HelpMenu from './Common/HelpMenu.vue';
 
 export default {
   name: 'PopupModal',
@@ -135,20 +99,8 @@ export default {
     loadedComponent() {
       const components = {
         SelectOptions,
-        ColumnToggle,
-        TableMoreMenu,
-        Transform,
-        SortFilter,
-        TablePagination,
-        ColumnMenu,
-        AddEditView,
-        Views,
-        SaveView,
-        SaveViewOptions,
-        Group,
         InputDropdownSettings,
         InputSliderSettings,
-        TableCell,
         InsertSchemaMenu,
         InsertListMenu,
         InsertMapMenu,
