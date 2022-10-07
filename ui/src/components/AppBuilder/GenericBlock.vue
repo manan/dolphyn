@@ -16,8 +16,6 @@
         />
       </div>
       <div :style="componentStyle">
-        <!-- {{ content }} -->
-        <!-- <component :is="loadedComponent" v-bind="propsForComponent" /> -->
         <Embed :pageId="pageId" />
       </div>
     </div>

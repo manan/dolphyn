@@ -306,7 +306,12 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
   const toMobile = to.display === 'mobile';
+  const fromTablet = from.display === 'tablet';
   const toTablet = to.display === 'tablet';
+  const fromLaptop = from.display === 'laptop';
+  const toLaptop = to.display === 'laptop';
+  const fromDesktop = from.display === 'desktop';
+  const toDesktop = to.display === 'desktop';
 
   // if on the same display, maintain the length
   if (isOnTheSameDisplay) {
@@ -329,6 +334,26 @@ export const useTranslateUnits = (units: number, options: UnitsConversionOptions
     return { convertedUnits };
   }
 
+  // if from tablet to laptop or to desktop, maintain the length
+  if (fromTablet && (toLaptop || toDesktop)) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
+
+  // if from laptop to desktop, maintain the length
+  if (fromLaptop && toDesktop) {
+    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
+    return { convertedUnits };
+  }
+
+  // if from desktop to laptop, make sure we dont exceed the edges for x
+  if (fromDesktop && toLaptop) {
+    //
+  }
+
+  // all other cases, maintain the length
   convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 0);
   convertedUnits = Math.min(convertedUnits, toGridCount);
 
