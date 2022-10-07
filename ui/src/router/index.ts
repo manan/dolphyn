@@ -7,6 +7,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 const AppBuilder = () => import('../views/AppBuilder.vue');
 const NotFound = () => import('../views/NotFound.vue');
+const Table = () => import('../components/Embeds/Table/Table.vue');
 
 const routes = [
   {
@@ -44,7 +45,7 @@ const routes = [
   {
     path: '/table',
     name: 'AppTable',
-    component: AppBuilder,
+    component: Table,
     props: true,
     meta: {
       protected: true,
