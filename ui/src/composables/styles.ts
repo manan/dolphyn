@@ -169,6 +169,14 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   const isOnTheSameDisplay = from.display === to.display;
   const fromMobile = from.display === 'mobile';
   const toMobile = to.display === 'mobile';
+  const fromTablet = from.display === 'tablet';
+  const toTablet = to.display === 'tablet';
+  const fromLaptop = from.display === 'laptop';
+  const toLaptop = to.display === 'laptop';
+  const fromDesktop = from.display === 'desktop';
+  const toDesktop = to.display === 'desktop';
+
+  const isLargeDimension = units / fromGridCount >= 0.25;
 
   // console.log({ fromColumnWidth, toColumnWidth, dimension, from: JSON.stringify(from), to: JSON.stringify(to) });
 
@@ -209,6 +217,13 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
     } else {
       convertedUnits = toGridCount;
     }
+    return { convertedUnits };
+  }
+
+  // if going from desktop to laptop, and width is very large, scale it
+  if (fromDesktop && toLaptop && isLargeDimension) {
+    convertedUnits = Math.max(Math.floor(((units * toGridCount) / fromGridCount)), 1);
+    convertedUnits = Math.min(convertedUnits, toGridCount);
     return { convertedUnits };
   }
 
