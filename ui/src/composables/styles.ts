@@ -222,10 +222,7 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   const blocks = unref(options.blocks);
   const orderedBlocks = layoutFunctions.orderComponents(blocks, { display: from.display });
 
-  const fromDensity = layout.state.gridLevels[from.density];
   const toDensity = layout.state.gridLevels[to.density];
-
-  const fromGridCount = fromDensity[from.display];
   const toGridCount = toDensity[to.display];
 
   const newWidths: number[] = [];
@@ -239,19 +236,20 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   let nextYJump = 1;
 
   for (let i = 0; i < orderedBlocks.length; i += 1) {
-    const widthUnit = orderedBlocks[i].position[from.display].width;
+    const orderedPosition = orderedBlocks[i].position[from.display];
+    const widthUnit = orderedPosition.width;
     const newWidthUnit = useUnitsConversionForComponent(widthUnit, { from: options.from, to: options.to, dimension: 'width' }).convertedUnits;
     newWidths.push(newWidthUnit);
-    const heightUnit = orderedBlocks[i].position[from.display].height;
+    const heightUnit = orderedPosition.height;
     const newHeightUnit = useUnitsConversionForComponent(heightUnit, { from: options.from, to: options.to, dimension: 'height' }).convertedUnits;
     newHeights.push(newHeightUnit);
 
-    const xUnit = orderedBlocks[i].position[from.display].x;
-    let newXUnit = xUnit;
+    let newXUnit = 0;
     let newYUnit = 0;
 
+    const isCurrentElementBelowPreviousOne = i > 0 && orderedPosition.y > orderedBlocks[i - 1].position[from.display].y;
     // can fit in current line
-    if (xRemainingOnCurrentLine >= newWidthUnit) {
+    if (xRemainingOnCurrentLine >= newWidthUnit && !isCurrentElementBelowPreviousOne) {
       newXUnit = toGridCount - xRemainingOnCurrentLine;
       newYUnit = yFilledSoFar;
       xRemainingOnCurrentLine -= newWidthUnit;
@@ -260,7 +258,8 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
       newXUnit = 0;
       yFilledSoFar += nextYJump;
       newYUnit = yFilledSoFar;
-      xRemainingOnCurrentLine = toGridCount;
+      xRemainingOnCurrentLine = toGridCount - newWidthUnit;
+      nextYJump = Math.max(nextYJump, newHeightUnit);
     }
 
     newX.push(newXUnit);
