@@ -222,7 +222,7 @@ const lightPalette = {
     800: 'hsl(44, 92%, 63%)',
     900: 'hsl(15, 86%, 30%)',
   },
-  gray: {
+  neutral: {
     0: 'hsl(216, 0%, 100%)',
     50: 'hsl(216, 33%, 97%)',
     100: 'hsl(214, 15%, 91%)',
@@ -242,12 +242,12 @@ const darkPalette = {
 };
 
 const darkTheme = {
-  sidebarBackground: darkPalette.gray[900],
-  mainBackground: darkPalette.gray[900],
-  codeSnippetBackground: darkPalette.gray[800],
+  sidebarBackground: darkPalette.neutral[900],
+  mainBackground: darkPalette.neutral[900],
+  codeSnippetBackground: darkPalette.neutral[800],
   codeInlineBackground: darkPalette.primary[100],
   codeInlineBorder: darkPalette.primary[200],
-  hoverBackground: darkPalette.gray[800],
+  hoverBackground: darkPalette.neutral[800],
   activeBackground: 'rgb(63, 68, 71)',
   popupBackground: 'hsl(0, 0%, 22%)',
   modalBackground: 'rgba(15, 15, 15, 0.6)',
@@ -294,12 +294,12 @@ const darkTheme = {
 };
 
 const lightTheme = {
-  sidebarBackground: lightPalette.gray[0],
-  mainBackground: lightPalette.gray[0],
-  codeSnippetBackground: lightPalette.gray[800],
+  sidebarBackground: lightPalette.neutral[0],
+  mainBackground: lightPalette.neutral[0],
+  codeSnippetBackground: lightPalette.neutral[800],
   codeInlineBackground: lightPalette.primary[100],
   codeInlineBorder: lightPalette.primary[200],
-  hoverBackground: lightPalette.gray[100],
+  hoverBackground: lightPalette.neutral[100],
   activeBackground: 'rgb(240, 240, 242)',
   popupBackground: 'white',
   modalBackground: 'rgba(0, 0, 0, 0.4)',

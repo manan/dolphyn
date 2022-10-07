@@ -32,6 +32,10 @@ const state = reactive({
       name: 'InsertSchemaMenu',
       displayName: 'InsertSchemaMenu',
     },
+    ConfigPane: {
+      name: 'ConfigPane',
+      displayName: '',
+    },
   },
   isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
   deviceCategoryConfig: {

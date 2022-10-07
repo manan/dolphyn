@@ -107,9 +107,9 @@ export default {
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
-      if (this.fill === 'clear') return { type: 'gray', level: 0 };
-      if (this.fill === 'outline') return { type: 'gray', level: 0 };
-      return { type: 'gray', level: 0 };
+      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
+      if (this.fill === 'outline') return { type: 'neutral', level: 0 };
+      return { type: 'neutral', level: 0 };
     },
     normalBackground() {
       return this.getColorFromDict(this.normalBackgroundColorDict);
@@ -121,8 +121,8 @@ export default {
       return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
     },
     normalTextColorDict() {
-      if (this.fill === 'default') return { type: 'gray', level: 0 };
-      if (this.fill === 'solid') return { type: 'gray', level: 0 };
+      if (this.fill === 'default') return { type: 'neutral', level: 0 };
+      if (this.fill === 'solid') return { type: 'neutral', level: 0 };
       if (this.fill === 'clear') return this.colorDict;
       if (this.fill === 'outline') return this.colorDict;
       return this.colorDict;
@@ -131,7 +131,7 @@ export default {
       return this.getColorFromDict(this.normalTextColorDict);
     },
     hoverColor() {
-      if (this.normalTextColorDict.type === 'gray' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
+      if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
       return this.getHoverColorFromBaseDict(this.normalTextColorDict);
     },
     activeColor() {

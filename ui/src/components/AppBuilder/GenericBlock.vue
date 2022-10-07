@@ -6,6 +6,7 @@
     :style="containerStyle" :data-block-id="pageId"
     @mouseover="hovering = true"
     @mouseleave="hovering = false"
+    @click="showConfig"
   >
     <div ref="target" :style="{ width: '100%', height: '100%' }">
       <div :style="grabContainerStyle" v-if="isActive">
@@ -146,6 +147,7 @@ export default {
 
     return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay };
   },
+  inject: ['layout'],
   props: {
     pageId: {
       type: String,
@@ -364,6 +366,16 @@ export default {
     },
     savePosition(direction) {
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+    },
+    showConfig() {
+      this.layout.pushStickyMenu({
+        name: 'ConfigPane',
+        displayName: 'Config',
+        context: {
+          hasCloseButton: true,
+          includeNestedBlocks: true,
+        },
+      }, 'right');
     },
   },
 };

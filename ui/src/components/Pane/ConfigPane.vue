@@ -1,0 +1,187 @@
+<template>
+  <div :style="containerStyle">
+    <div :style="scrollerStyle">
+      <div :style="sectionZeroStyle">
+        <div :style="inputContainerstyle">
+          <Input
+            :focused="focusIndex === -1"
+            :placeholder="'Search items'"
+            v-model="title"
+            :hasCloseButton="true"
+            :clearInputOnEscape="true"
+            @keydown.esc.stop="exitMenu"
+            @keydown.down.prevent="shuffleDown"
+            @keydown.up.prevent
+            @click="focusIndex = -1"
+            tabindex="-1"
+          />
+        </div>
+      </div>
+      <div
+        :style="sectionStyle"
+        v-for="section in sections"
+        :key="section"
+      >
+        <label :style="sectionTitleStyle">
+          {{ section.title }}
+        </label>
+        <div
+          v-for="item in section.items"
+          :key="item"
+          :style="{ color: 'black' }"
+        >
+          {{ item.value }}
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import Input from '@/components/Common/Input.vue';
+
+export default {
+  setup() {
+    return {};
+  },
+  data() {
+    return {
+      focusIndex: -1,
+      title: 'simple',
+      sections: [
+        {
+          title: 'Basic',
+          items: [
+            {
+              value: 'ok',
+            },
+            {
+              value: 'not ok',
+            },
+          ],
+        },
+        {
+          title: 'Icon',
+          items: [
+            {
+              value: 'ok',
+            },
+            {
+              value: 'not ok',
+            },
+          ],
+        },
+        {
+          title: 'Border Radius',
+          items: [
+            {
+              value: 'ok',
+            },
+            {
+              value: 'not ok',
+            },
+          ],
+        },
+        {
+          title: 'Display',
+          items: [
+            {
+              value: 'ok',
+            },
+            {
+              value: 'not ok',
+            },
+          ],
+        },
+        {
+          title: 'Action',
+          items: [
+            {
+              value: 'ok',
+            },
+            {
+              value: 'not ok',
+            },
+          ],
+        },
+      ],
+    };
+  },
+  components: {
+    Input,
+  },
+  computed: {
+    containerStyle() {
+      return {
+        width: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        flexGrow: '1',
+        flexShrink: '1',
+        minWidth: '180px',
+        maxWidth: '360px',
+        height: '100%',
+        maxHeight: '100%',
+        padding: '4px 0px',
+      };
+    },
+    scrollerStyle() {
+      return {
+        flexGrow: '1',
+        // overflow: 'hidden auto',
+        display: 'flex',
+        flexDirection: 'column',
+        maxHeight: '100%',
+      };
+    },
+    sectionZeroStyle() {
+      return {
+        padding: '6px 0',
+      };
+    },
+    inputContainerstyle() {
+      return {
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.2',
+        width: 'calc(100% - 28px)',
+        userSelect: 'none',
+        minHeight: '28px',
+        fontSize: '0.875rem',
+        margin: '0 14px',
+        flex: '1 1 auto',
+      };
+    },
+    sectionStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        alignItems: 'stretch',
+        gap: this.appTheme.spacing.s2,
+      };
+    },
+    sectionTitleStyle() {
+      return {
+        alignSelf: 'flex-start',
+        textTransform: 'uppercase',
+        color: this.appTheme.palette.neutral[900],
+      };
+    },
+  },
+  methods: {
+    exitMenu() {
+
+    },
+    shuffleDown() {
+
+    },
+  },
+};
+</script>
+
+<style scoped>
+
+</style>

@@ -51,6 +51,7 @@ import { mapGetters } from 'vuex';
 // import CommentHouse from '@/components/Comments/CommentHouse.vue';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
+import ConfigPane from '@/components/Pane/ConfigPane.vue';
 
 import * as insertMenu from '@/utilities/insertMenu';
 import * as customAPIForm from '@/logic/paneMenu/customAPIForm';
@@ -315,6 +316,7 @@ export default {
         // CommentHouse,
         InsertListMenu,
         InsertSchemaMenu,
+        ConfigPane,
       };
 
       return components[menu.name];
