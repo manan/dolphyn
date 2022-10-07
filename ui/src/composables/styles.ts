@@ -255,10 +255,14 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   const getNewUnit = (i, dimension) => {
     const orderedPosition = orderedBlocks[i].position[from.display];
     const unit = orderedPosition[dimension];
+
+    // if unit is 0 or stored density for the from display is different from the from.density, use desktop density and desktop units to convert
     if (unit === 0 || orderedPosition.density !== from.density) {
       const desktopPosition = orderedBlocks[i].position.desktop;
       return useUnitsConversionForComponent(desktopPosition[dimension], { from: { display: 'desktop', density: desktopPosition.density }, to: options.to, dimension }).convertedUnits;
     }
+
+    // use standard from and to values to convert
     return useUnitsConversionForComponent(unit, { from: options.from, to: options.to, dimension }).convertedUnits;
   };
 
@@ -273,7 +277,8 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
     let newYUnit = 0;
 
     const isCurrentElementBelowPreviousOne = i > 0 && orderedPosition.y > orderedBlocks[i - 1].position[from.display].y;
-    // can fit in current line
+
+    // can fit in current line -> has x remaining that can accommodate the width and current element was not below previous one in the previous layout
     if (xRemainingOnCurrentLine >= newWidthUnit && !isCurrentElementBelowPreviousOne) {
       newXUnit = toGridCount - xRemainingOnCurrentLine;
       newYUnit = yFilledSoFar;
