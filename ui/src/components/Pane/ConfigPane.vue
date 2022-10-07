@@ -17,20 +17,21 @@
           />
         </div>
       </div>
-      <div
-        :style="sectionStyle"
-        v-for="section in sections"
-        :key="section"
-      >
-        <label :style="sectionTitleStyle">
-          {{ section.title }}
-        </label>
+      <div :style="sectionContainerStyle">
         <div
-          v-for="item in section.items"
-          :key="item"
-          :style="{ color: 'black' }"
+          :style="sectionStyle"
+          v-for="section in sections"
+          :key="section"
         >
-          {{ item.value }}
+          <label :style="sectionTitleStyle">
+            {{ section.title }}
+          </label>
+          <div
+            v-for="item in section.items"
+            :key="item"
+          >
+            {{ item.value }}
+          </div>
         </div>
       </div>
     </div>
@@ -138,7 +139,11 @@ export default {
     },
     sectionZeroStyle() {
       return {
-        padding: '6px 0',
+        paddingLeft: this.appTheme.spacing.s3,
+        paddingRight: this.appTheme.spacing.s3,
+        paddingTop: this.appTheme.spacing.s3,
+        paddingBottom: this.appTheme.spacing.s3,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },
     inputContainerstyle() {
@@ -150,7 +155,6 @@ export default {
         userSelect: 'none',
         minHeight: '28px',
         fontSize: '0.875rem',
-        margin: '0 14px',
         flex: '1 1 auto',
       };
     },
@@ -161,13 +165,24 @@ export default {
         justifyContent: 'flex-start',
         alignItems: 'stretch',
         gap: this.appTheme.spacing.s2,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
+        paddingLeft: this.appTheme.spacing.s3,
+        paddingRight: this.appTheme.spacing.s3,
+        paddingTop: this.appTheme.spacing.s3,
+        paddingBottom: this.appTheme.spacing.s3,
       };
     },
     sectionTitleStyle() {
       return {
         alignSelf: 'flex-start',
         textTransform: 'uppercase',
-        color: this.appTheme.palette.neutral[900],
+        color: this.appTheme.palette.neutral[300],
+        fontWeight: 500,
+        fontSize: this.appTheme.fontSize.f3,
+      };
+    },
+    sectionContainerStyle() {
+      return {
       };
     },
   },
