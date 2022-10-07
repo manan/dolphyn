@@ -182,7 +182,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   const advancedHeightCalc = () => {
     let result = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
-    if (result * toColumnWidth > 46 && componentType === 'actionButton') return result;
+    if (result * toColumnWidth > 49 && componentType === 'actionButton') return result;
     result += 1;
     return result;
   };
@@ -210,7 +210,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if going to Mobile, we only really allow 1 or 0.5 * gridCount or gridCount as the new length
   if (toMobile) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.round((fromColumnWidth * units) / toColumnWidth), 1);
     if (convertedUnits <= 1) return { convertedUnits };
     if (convertedUnits <= 0.5 * toGridCount) {
       convertedUnits = Math.floor(0.5 * toGridCount);
@@ -228,7 +228,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   }
 
   // maintain length
-  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+  convertedUnits = Math.max(Math.round((fromColumnWidth * units) / toColumnWidth), 1);
   convertedUnits = Math.min(convertedUnits, toGridCount);
   return { convertedUnits };
 };
