@@ -52,7 +52,7 @@ const state = reactive({
     laptop: {
       breakpoint: 1500,
       maxWidth: 1200,
-      defaultHeight: 1000,
+      defaultHeight: 900,
     },
     desktop: {
       breakpoint: 1900,
