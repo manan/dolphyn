@@ -130,9 +130,9 @@ export default {
     purposeMap() {
       return {
         helpful: {
-          color: this.appTheme.primaryColor,
-          activeColor: this.appTheme.primaryColor,
-          hoverColor: this.appTheme.primaryColor,
+          color: this.appTheme.palette.primary[500],
+          activeColor: this.appTheme.palette.primary[500],
+          hoverColor: this.appTheme.palette.primary[500],
           background: this.appTheme.mainBackground,
           activeBackground: this.appTheme.selectedActiveBackground,
           hoverBackground: this.appTheme.selectedBackground,
@@ -151,7 +151,7 @@ export default {
           color: this.appTheme.blueText,
           activeColor: this.appTheme.blueText,
           hoverColor: this.appTheme.blueText,
-          background: this.appTheme.primaryColor,
+          background: this.appTheme.palette.primary[500],
           activeBackground: this.appTheme.primaryColorActive,
           hoverBackground: this.appTheme.primaryColorHover,
           border: null,

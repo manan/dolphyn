@@ -104,13 +104,13 @@ export default defineComponent({
       return import.meta.env.DEV;
     },
     cssProps() {
-      const selectionBg = this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity);
+      const selectionBg = this.rgbWithOpacity(this.appTheme.palette.primary[500], this.softOpacity);
       return {
         '--selection-bg': selectionBg,
       };
     },
     blueColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     ...mapGetters('user', ['userData', 'isDolphynUser']),
     // ...mapState(useUserStore, ['userData', 'isDolphynUser']),
