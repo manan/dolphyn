@@ -165,6 +165,8 @@ export default {
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
         overflow: 'hidden auto',
+        // scrollbarColor: 'rebeccapurple green',
+        scrollbarWidth: 'thin',
       };
     },
     innerContainerStyle() {
