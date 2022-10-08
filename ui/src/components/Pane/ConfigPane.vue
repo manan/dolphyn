@@ -55,7 +55,7 @@
                   :placeholder="'Approve'"
                 />
               </div>
-              <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'borderRadius'">
+              <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <div
                   v-for="option in item.options"
                   :key="option.id"
@@ -66,7 +66,7 @@
                   <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
                 </div>
               </div>
-              <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'buttonStates'">
+              <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
                 <div
                   v-for="option in item.options"
                   :key="option.id"
