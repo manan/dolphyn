@@ -55,17 +55,14 @@
                 v-if="item.type === 'keyValue'"
               />
               <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'borderRadius'">
-                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
-                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '4px', marginBottom: '4px' }"></div>
-                  <span>Friendly</span>
-                </div>
-                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
-                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '8px', marginBottom: '4px' }"></div>
-                  <span>Playful</span>
-                </div>
-                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
-                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '50%', marginBottom: '4px' }"></div>
-                  <span>Bubble</span>
+                <div
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }"
+                  @click.stop="item.selectedId = option.id"
+                >
+                  <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
+                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
                 </div>
               </div>
             </div>
@@ -120,8 +117,26 @@ export default {
           items: [
             {
               type: 'borderRadius',
-              key: 'Text',
-              value: 'ok',
+              key: 'borderRadius',
+              value: null,
+              selectedId: 'friendly',
+              options: [
+                {
+                  id: 'friendly',
+                  label: 'Friendly',
+                  value: '4px',
+                },
+                {
+                  id: 'playful',
+                  label: 'Playful',
+                  value: '8px',
+                },
+                {
+                  id: 'bubble',
+                  label: 'Bubble',
+                  value: '50%',
+                },
+              ],
             },
           ],
         },
