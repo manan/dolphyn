@@ -35,7 +35,7 @@
             <div
               v-for="item in section.items"
               :key="item"
-              :style="{ display: 'flex' }"
+              :style="innerRowStyle"
             >
               <label>{{ item.key }}</label>
               <div :style="{ marginLeft: 'auto' }">{{ item.value }}</div>
@@ -217,6 +217,9 @@ export default {
         gap: this.appTheme.spacing.s2,
         alignItems: 'stretch',
       };
+    },
+    innerRowStyle() {
+      return { display: 'flex', color: this.appTheme.palette.neutral[900], fontSize: this.appTheme.fontSize.f4 };
     },
   },
   methods: {
