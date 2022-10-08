@@ -268,8 +268,8 @@ export default {
           zIndex: 10,
           pointerEvents: 'auto',
           borderRadius: this.appTheme.borderRadius.large,
-          background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
-          border: `1px solid ${this.appTheme.primaryColor}`,
+          background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.mainBackground,
+          border: `1px solid ${this.appTheme.palette.primary[500]}`,
           transform: `translate(${horizontalTranslate}%, -50%)`,
         };
       }
@@ -288,8 +288,8 @@ export default {
         zIndex: 10,
         pointerEvents: 'auto',
         borderRadius: this.appTheme.borderRadius.large,
-        background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.primaryColor : this.appTheme.mainBackground,
-        border: `1px solid ${this.appTheme.primaryColor}`,
+        background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.mainBackground,
+        border: `1px solid ${this.appTheme.palette.primary[500]}`,
         transform: `translate(-50%, ${verticalTranslate}%)`,
       };
     },

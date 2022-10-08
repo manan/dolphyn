@@ -168,6 +168,7 @@ const opacity = {
 
 const lightPalette = {
   primary: {
+    50: 'hsl(202, 100%, 95%)',
     100: 'hsl(204, 100%, 86%)',
     200: 'hsl(206, 93%, 73%)',
     300: 'hsl(208, 88%, 62%)',

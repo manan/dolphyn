@@ -26,7 +26,7 @@
         <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
         <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
       </div>
-      <transition name="slide">
+      <!-- <transition name="slide">
         <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
           <Button
             :leftIcon="{
@@ -38,7 +38,7 @@
             v-for="command in commands" :key="command">
           </Button>
         </div>
-      </transition>
+      </transition> -->
 
       <GenericBlock
         v-for="id in allBlocks"
@@ -138,7 +138,7 @@ export default {
     },
   },
   components: {
-    Button,
+    // Button,
     GenericBlock,
   },
   emits: ['clicked-grid-cell'],
@@ -186,10 +186,10 @@ export default {
       const result = {
         position: 'absolute',
         transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
-        border: `1px solid ${this.appTheme.primaryColor}`,
+        border: `1px solid ${this.appTheme.palette.primary[500]}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
@@ -201,10 +201,10 @@ export default {
       const result = {
         position: 'absolute',
         transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
-        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 1 : this.softOpacity)}`,
+        border: `1px solid ${this.rgbWithOpacity(this.appTheme.palette.primary[500], this.showMouseDownBox ? 1 : this.softOpacity)}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 0.5 : this.softOpacity),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.showMouseDownBox ? 0.5 : this.softOpacity),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
@@ -237,7 +237,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        borderLeft: `1px dashed ${this.appTheme.primaryColor}`,
+        borderLeft: `1px dashed ${this.appTheme.palette.primary[500]}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -251,7 +251,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px dashed ${this.appTheme.primaryColor}`,
+        border: `0.5px dashed ${this.appTheme.palette.primary[500]}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -282,11 +282,8 @@ export default {
       };
       return result;
     },
-    primaryColor() {
-      return this.appTheme.primaryColor;
-    },
     menuButtonStyle() {
-      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
+      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
     },
     menuButtonWrapperConfig() {
       const height = 48;

@@ -210,10 +210,10 @@ export default {
         willChange: 'transform',
       };
       if (this.isActive) {
-        result.outline = `1px solid ${this.appTheme.primaryColor}`;
+        result.outline = `1px solid ${this.appTheme.palette.primary[500]}`;
       }
       if (this.areOtherBlocksBeingChanged) {
-        result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
+        result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5)}`;
       }
       if (this.isDragging || this.isResizing) {
         result.cursor = 'default';
@@ -229,7 +229,7 @@ export default {
         transform: 'translateY(calc(-100% - 2px))',
         display: 'flex',
         gap: '1px',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.softOpacity),
         fontSize: '0.5rem',
         color: this.appTheme.headingText,
         top: '0px',
