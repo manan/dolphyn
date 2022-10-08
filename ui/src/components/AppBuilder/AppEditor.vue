@@ -158,11 +158,12 @@ export default {
       return {
         display: 'flex',
         border: `1px solid ${this.appTheme.palette.primary[50]}`,
-        borderRadius: '6px',
+        borderRadius: this.appTheme.borderRadius.giant,
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
         transition: 'width 400ms ease-in-out',
+        outline: `4px solid ${this.appTheme.palette.primary[700]}`,
       };
     },
     innerContainerStyle() {

@@ -144,6 +144,7 @@ const borderRadius = {
   medium: '4px',
   large: '8px',
   extraLarge: '16px',
+  giant: '32px',
 };
 
 const fontSize = {
