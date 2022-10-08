@@ -157,7 +157,7 @@ export default {
     containerStyle() {
       return {
         display: 'flex',
-        border: `1px solid ${this.appTheme.border}`,
+        border: `1px solid ${this.appTheme.palette.primary[100]}`,
         borderRadius: '6px',
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
@@ -325,7 +325,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.primary[100]}`,
         position: 'absolute',
       };
       if (columnIndex === 0) {
@@ -339,7 +339,7 @@ export default {
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.primary[100]}`,
         position: 'absolute',
       };
       if (rowIndex === 0) {
