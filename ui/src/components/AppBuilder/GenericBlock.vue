@@ -316,6 +316,11 @@ export default {
         ...obj,
       };
     },
+    blockSelected() {
+      if (!this.blockSelected) {
+        this.hideConfig();
+      }
+    },
   },
   methods: {
     calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
@@ -376,6 +381,9 @@ export default {
           includeNestedBlocks: true,
         },
       }, 'right');
+    },
+    hideConfig() {
+      this.layout.popStickyMenu('right');
     },
   },
 };
