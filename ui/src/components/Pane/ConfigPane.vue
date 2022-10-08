@@ -1,3 +1,4 @@
+<!-- eslint-disable max-len -->
 <template>
   <div :style="containerStyle">
     <div :style="scrollerStyle">
@@ -53,6 +54,20 @@
                 :placeholder="'Approve'"
                 v-if="item.type === 'keyValue'"
               />
+              <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'borderRadius'">
+                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
+                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '4px', marginBottom: '4px' }"></div>
+                  <span>Friendly</span>
+                </div>
+                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
+                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '8px', marginBottom: '4px' }"></div>
+                  <span>Playful</span>
+                </div>
+                <div :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: appTheme.palette.neutral[100], display: 'flex', flexDirection: 'column', alignItems: 'center' }">
+                  <div :style="{ width: '24px', height: '24px', borderLeft: '2px solid black', borderTop: '2px solid black', borderTopLeftRadius: '50%', marginBottom: '4px' }"></div>
+                  <span>Bubble</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -104,12 +119,9 @@ export default {
           title: 'Border Radius',
           items: [
             {
+              type: 'borderRadius',
               key: 'Text',
               value: 'ok',
-            },
-            {
-              key: 'Background',
-              value: 'not ok',
             },
           ],
         },
