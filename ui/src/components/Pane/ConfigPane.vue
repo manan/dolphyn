@@ -14,6 +14,11 @@
             @keydown.up.prevent
             @click="focusIndex = -1"
             tabindex="-1"
+            :style="{ height: '28px' }"
+          />
+          <Button
+            :leftIcon="{ icon: moreIcon, iconSize: '14px' }"
+            :style="{ width: '28px', height: '28px' }"
           />
         </div>
       </div>
@@ -40,6 +45,8 @@
 
 <script>
 import Input from '@/components/Common/Input.vue';
+import Button from '@/components/Common/Button/Button.vue';
+import moreIcon from '@/assets/icons/icon-more.svg';
 
 export default {
   setup() {
@@ -106,10 +113,12 @@ export default {
           ],
         },
       ],
+      moreIcon,
     };
   },
   components: {
     Input,
+    Button,
   },
   computed: {
     containerStyle() {
@@ -139,10 +148,10 @@ export default {
     },
     sectionZeroStyle() {
       return {
-        paddingLeft: this.appTheme.spacing.s3,
-        paddingRight: this.appTheme.spacing.s3,
-        paddingTop: this.appTheme.spacing.s3,
-        paddingBottom: this.appTheme.spacing.s3,
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },
@@ -151,11 +160,12 @@ export default {
         display: 'flex',
         alignItems: 'center',
         lineHeight: '1.2',
-        width: 'calc(100% - 28px)',
+        width: 'calc(100%)',
         userSelect: 'none',
         minHeight: '28px',
         fontSize: '0.875rem',
         flex: '1 1 auto',
+        gap: this.appTheme.spacing.s4,
       };
     },
     sectionStyle() {
@@ -166,10 +176,10 @@ export default {
         alignItems: 'stretch',
         gap: this.appTheme.spacing.s2,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
-        paddingLeft: this.appTheme.spacing.s3,
-        paddingRight: this.appTheme.spacing.s3,
-        paddingTop: this.appTheme.spacing.s3,
-        paddingBottom: this.appTheme.spacing.s3,
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
       };
     },
     sectionTitleStyle() {

@@ -8,8 +8,8 @@
       @clicked-close-button="handleClickedCloseButton()"
       v-if="showPaneHeader"
     />
-    <div :style="innerContainerStyle">
-      <div :style="nameContainerStyle" v-if="showPaneHeader">
+    <div :style="innerContainerStyle" v-if="showPaneHeader">
+      <div :style="nameContainerStyle">
         <div :style="nameStyle">{{ menu.displayName }}</div>
         <div :style="subNameStyle" v-if="menu?.context?.subtitle">
           {{ menu?.context?.subtitle }}
