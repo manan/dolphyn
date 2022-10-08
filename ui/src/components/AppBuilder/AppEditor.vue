@@ -162,6 +162,7 @@ export default {
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
+        transition: 'width 400ms ease-in-out',
       };
     },
     innerContainerStyle() {
