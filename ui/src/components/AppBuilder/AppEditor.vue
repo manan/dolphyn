@@ -158,13 +158,13 @@ export default {
       return {
         display: 'flex',
         border: `1px solid ${this.appTheme.palette.primary[50]}`,
-        borderRadius: this.appTheme.borderRadius.giant,
+        borderRadius: this.isLargeScreen ? this.appTheme.borderRadius.large : this.appTheme.borderRadius.giant,
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
-        // overflow: 'hidden',
+        overflow: 'hidden auto',
       };
     },
     innerContainerStyle() {
@@ -303,6 +303,9 @@ export default {
         ...commandWindow.textBlocks.subcommands,
         ...commandWindow.inputBlocks.subcommands,
       ];
+    },
+    isLargeScreen() {
+      return this.category === 'desktop' || this.category === 'laptop';
     },
   },
   methods: {
