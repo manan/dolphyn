@@ -48,12 +48,13 @@
                 :placeholder="'Select an action'"
                 v-if="item.type === 'action'"
               />
-              <label v-if="item.type === 'keyValue'">{{ item.key }}</label>
-              <Input
-                :style="{ height: '36px', width: '240px', marginLeft: 'auto' }"
-                :placeholder="'Approve'"
-                v-if="item.type === 'keyValue'"
-              />
+              <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
+                <label >{{ item.key }}</label>
+                <Input
+                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                  :placeholder="'Approve'"
+                />
+              </div>
               <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'borderRadius'">
                 <div
                   v-for="option in item.options"
