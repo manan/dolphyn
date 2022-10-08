@@ -343,7 +343,7 @@ export default {
     dfStyle() {
       return {
         ...this.defaultDfStyle,
-        color: this.appTheme.primaryColor,
+        color: this.appTheme.palette.primary[500],
         background: this.appTheme.codeInlineBackground,
         border: `1px solid ${this.appTheme.codeInlineBorder}`,
       };

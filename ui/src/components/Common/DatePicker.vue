@@ -57,7 +57,7 @@ export default {
       return this.appTheme.popupBoxShadow;
     },
     blueColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
   },
   watch: {

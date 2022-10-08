@@ -36,7 +36,7 @@ export default {
       return {
         width: `${this.size}px`,
         height: `${this.size}px`,
-        border: `${this.stroke}px solid ${this.appTheme.primaryColor}`,
+        border: `${this.stroke}px solid ${this.appTheme.palette.primary[500]}`,
         borderTopColor: this.borderTopColor ?? this.appTheme.mainBackground,
         // margin: '20px auto',
       };

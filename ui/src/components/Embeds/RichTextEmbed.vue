@@ -243,7 +243,7 @@ export default {
       return this.appTheme.selectedBackground;
     },
     blueColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     codeBackground() {
       return this.appTheme.codeSnippetBackground;
@@ -252,7 +252,7 @@ export default {
       return this.appTheme.codeInlineBackground;
     },
     mentionColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     linkUnderlineColor() {
       return this.appTheme.newPropertyText;

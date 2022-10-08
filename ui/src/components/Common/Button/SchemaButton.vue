@@ -241,14 +241,14 @@ export default {
       if (this.active) {
         return {
           ...style,
-          background: this.rgbWithOpacity(this.appTheme.primaryColor, this.activeOpacity),
-          border: `1px solid ${this.appTheme.primaryColor}`,
+          background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.activeOpacity),
+          border: `1px solid ${this.appTheme.palette.primary[500]}`,
         };
       } if (this.hovering) {
         return {
           ...style,
-          background: this.rgbWithOpacity(this.appTheme.primaryColor, this.hoverOpacity),
-          border: `1px solid ${this.appTheme.primaryColor}`,
+          background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.hoverOpacity),
+          border: `1px solid ${this.appTheme.palette.primary[500]}`,
         };
       }
       return style;
