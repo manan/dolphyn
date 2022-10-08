@@ -164,6 +164,7 @@ export default {
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
+        // overflow: 'hidden',
       };
     },
     innerContainerStyle() {
