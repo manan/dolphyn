@@ -37,13 +37,22 @@
               :key="item"
               :style="innerRowStyle"
             >
-              <label>{{ item.key }}</label>
-              <div :style="{ marginLeft: 'auto' }">
-                <Input
-                  :style="{ height: '36px', width: '240px' }"
-                  :placeholder="'Approve'"
-                />
-              </div>
+              <Input
+                :style="{ height: '36px', width: '100%' }"
+                :placeholder="'Select an icon'"
+                v-if="item.type === 'icon'"
+              />
+              <Input
+                :style="{ height: '36px', width: '100%' }"
+                :placeholder="'Select an action'"
+                v-if="item.type === 'action'"
+              />
+              <label v-if="item.type === 'keyValue'">{{ item.key }}</label>
+              <Input
+                :style="{ height: '36px', width: '240px', marginLeft: 'auto' }"
+                :placeholder="'Approve'"
+                v-if="item.type === 'keyValue'"
+              />
             </div>
           </div>
         </div>
@@ -70,10 +79,12 @@ export default {
           title: 'Basic',
           items: [
             {
+              type: 'keyValue',
               key: 'Text',
               value: 'ok',
             },
             {
+              type: 'keyValue',
               key: 'Background',
               value: 'not ok',
             },
@@ -83,12 +94,9 @@ export default {
           title: 'Icon',
           items: [
             {
+              type: 'icon',
               key: 'Text',
               value: 'ok',
-            },
-            {
-              key: 'Background',
-              value: 'not ok',
             },
           ],
         },
@@ -122,12 +130,9 @@ export default {
           title: 'Action',
           items: [
             {
+              type: 'action',
               key: 'Text',
-              value: 'ok',
-            },
-            {
-              key: 'Background',
-              value: 'not ok',
+              value: 'Confetti',
             },
           ],
         },
