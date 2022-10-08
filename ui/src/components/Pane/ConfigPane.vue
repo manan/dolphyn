@@ -31,11 +31,15 @@
           <label :style="sectionTitleStyle">
             {{ section.title }}
           </label>
-          <div
-            v-for="item in section.items"
-            :key="item"
-          >
-            {{ item.value }}
+          <div :style="sectionInnerStyle">
+            <div
+              v-for="item in section.items"
+              :key="item"
+              :style="{ display: 'flex' }"
+            >
+              <label>{{ item.key }}</label>
+              <div :style="{ marginLeft: 'auto' }">{{ item.value }}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -61,9 +65,11 @@ export default {
           title: 'Basic',
           items: [
             {
+              key: 'Text',
               value: 'ok',
             },
             {
+              key: 'Background',
               value: 'not ok',
             },
           ],
@@ -72,9 +78,11 @@ export default {
           title: 'Icon',
           items: [
             {
+              key: 'Text',
               value: 'ok',
             },
             {
+              key: 'Background',
               value: 'not ok',
             },
           ],
@@ -83,9 +91,11 @@ export default {
           title: 'Border Radius',
           items: [
             {
+              key: 'Text',
               value: 'ok',
             },
             {
+              key: 'Background',
               value: 'not ok',
             },
           ],
@@ -94,9 +104,11 @@ export default {
           title: 'Display',
           items: [
             {
+              key: 'Text',
               value: 'ok',
             },
             {
+              key: 'Background',
               value: 'not ok',
             },
           ],
@@ -105,9 +117,11 @@ export default {
           title: 'Action',
           items: [
             {
+              key: 'Text',
               value: 'ok',
             },
             {
+              key: 'Background',
               value: 'not ok',
             },
           ],
@@ -174,7 +188,7 @@ export default {
         flexDirection: 'column',
         justifyContent: 'flex-start',
         alignItems: 'stretch',
-        gap: this.appTheme.spacing.s2,
+        // gap: this.appTheme.spacing.s2,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
         paddingLeft: this.appTheme.spacing.s4,
         paddingRight: this.appTheme.spacing.s4,
@@ -189,10 +203,19 @@ export default {
         color: this.appTheme.palette.neutral[300],
         fontWeight: 500,
         fontSize: this.appTheme.fontSize.f3,
+        marginBottom: this.appTheme.spacing.s4,
       };
     },
     sectionContainerStyle() {
       return {
+      };
+    },
+    sectionInnerStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: this.appTheme.spacing.s2,
+        alignItems: 'stretch',
       };
     },
   },
