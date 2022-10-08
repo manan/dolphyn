@@ -4,7 +4,7 @@
     :style="containerStyle"
     ref="el"
     id="editor"
-    v-click-outside="() => { showComponentMenu = false; selectedBlockId = null; } "
+    v-click-outside="() => { showComponentMenu = false; } "
     @mouseleave="mouseLeaveEditor"
     @mouseover="mouseOverEditor"
   >

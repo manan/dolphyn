@@ -38,7 +38,12 @@
               :style="innerRowStyle"
             >
               <label>{{ item.key }}</label>
-              <div :style="{ marginLeft: 'auto' }">{{ item.value }}</div>
+              <div :style="{ marginLeft: 'auto' }">
+                <Input
+                  :style="{ height: '36px', width: '240px' }"
+                  :placeholder="'Approve'"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -219,7 +224,12 @@ export default {
       };
     },
     innerRowStyle() {
-      return { display: 'flex', color: this.appTheme.palette.neutral[900], fontSize: this.appTheme.fontSize.f4 };
+      return {
+        display: 'flex',
+        color: this.appTheme.palette.neutral[900],
+        fontSize: this.appTheme.fontSize.f3,
+        alignItems: 'center',
+      };
     },
   },
   methods: {
