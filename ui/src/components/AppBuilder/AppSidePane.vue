@@ -30,6 +30,7 @@
     <SidebarResizer
       :sidebarName="sidebarName"
       :direction="direction"
+      v-if="side === 'left'"
     />
   </div>
 </template>
