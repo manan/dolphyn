@@ -65,6 +65,17 @@
                   <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
                 </div>
               </div>
+              <div :style="{ display: 'flex', gap: '4px' }" v-if="item.type === 'buttonStates'">
+                <div
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }"
+                  @click.stop="item.selectedId = option.id"
+                >
+                  <ActionButtonEmbed :fill="option.value" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px', fontSize: appTheme.fontSize.f4  }" />
+                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -76,6 +87,7 @@
 <script>
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
+import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 export default {
@@ -144,12 +156,27 @@ export default {
           title: 'Display',
           items: [
             {
-              key: 'Text',
-              value: 'ok',
-            },
-            {
-              key: 'Background',
-              value: 'not ok',
+              type: 'buttonStates',
+              key: 'buttonStates',
+              value: null,
+              selectedId: 'filled',
+              options: [
+                {
+                  id: 'filled',
+                  label: 'Filled',
+                  value: 'solid',
+                },
+                {
+                  id: 'bordered',
+                  label: 'Bordered',
+                  value: 'outline',
+                },
+                {
+                  id: 'clear',
+                  label: 'Clear',
+                  value: 'clear',
+                },
+              ],
             },
           ],
         },
@@ -170,6 +197,7 @@ export default {
   components: {
     Input,
     Button,
+    ActionButtonEmbed,
   },
   computed: {
     containerStyle() {
