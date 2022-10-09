@@ -10,8 +10,6 @@ const baseThemeObject = {
   },
   '&.cm-focused': {
     outline: 'none !important',
-    // border: `1px solid ${theme.appTheme().activeBorder}`,
-    // borderRadius: '4px',
   },
   '.cm-content': {
     fontFamily: 'SF Mono, SFMono-Regular, ui-monospace, Consolas, monospace',
