@@ -154,6 +154,7 @@ export default {
     return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay, snapSound };
   },
   inject: ['layout'],
+  emits: ['show-confetti'],
   props: {
     pageId: {
       type: String,
@@ -399,6 +400,7 @@ export default {
           includeNestedBlocks: true,
         },
       }, 'right');
+      this.$emit('show-confetti', { transform: `translate3d(${this.snappedX}px, ${this.snappedY / 2}px, 0px)` });
     },
     hideConfig() {
       this.layout.popStickyMenu('right');

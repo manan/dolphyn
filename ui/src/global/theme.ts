@@ -165,7 +165,14 @@ const lightPalette = {
     800: 'hsl(209, 20%, 25%)',
     900: 'hsl(210, 24%, 16%)',
   },
+  success: {},
+  danger: {},
+  warning: {},
 };
+
+lightPalette.success = { ...lightPalette.accent1 };
+lightPalette.danger = { ...lightPalette.danger };
+lightPalette.warning = { ...lightPalette.warning };
 
 const darkPalette = {
   ...lightPalette,

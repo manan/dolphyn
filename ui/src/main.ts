@@ -26,12 +26,14 @@ import global from '@/global/global';
 import jwtActions from '@/global/magicAuth';
 import { IonicVue } from '@ionic/vue';
 
+import Particles from 'vue3-particles';
+
 const emitter = mitt();
 
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
 
-const app = createApp(App).use(store).use(IonicVue).use(router).use(pinia);
+const app = createApp(App).use(Particles).use(store).use(IonicVue).use(router).use(pinia);
 
 // Sentry.init({
 //   app,

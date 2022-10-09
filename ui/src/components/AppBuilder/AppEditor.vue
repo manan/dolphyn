@@ -44,6 +44,14 @@
         v-for="id in allBlocks"
         :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
+        @show-confetti="handleShowConfetti($event)"
+      />
+      <Particles
+        id="tsparticles"
+        :particlesInit="particlesInit"
+        :options="{ preset: 'confetti' }"
+        :style="confettiBlockPosition"
+        v-if="showConfetti"
       />
     </div>
   </div>
@@ -67,6 +75,9 @@ import { useBlockStore } from '@/store/blockStore';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
+
+import { loadFull } from 'tsparticles';
+import { loadConfettiPreset } from 'tsparticles-preset-confetti';
 
 import GenericBlock from './GenericBlock.vue';
 
@@ -115,7 +126,15 @@ export default {
 
     const selectedBlockId = inject('selectedBlockId');
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
+    // confetti
+    const particlesInit = async (engine) => {
+      await loadConfettiPreset(engine);
+    };
+
+    const confettiBlockPosition = ref({});
+    const showConfetti = ref(false);
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti };
   },
   inject: ['layout'],
   props: {
@@ -360,6 +379,13 @@ export default {
     },
     setSelectedBlockId(id) {
       this.selectedBlockId = id;
+    },
+    handleShowConfetti(style) {
+      this.confettiBlockPosition = { ...style, position: 'absolute', width: '300px', height: '300px' };
+      this.showConfetti = true;
+      setTimeout(() => {
+        this.showConfetti = false;
+      }, 1000);
     },
   },
 };
