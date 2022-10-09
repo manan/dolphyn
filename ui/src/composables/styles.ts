@@ -91,13 +91,13 @@ export const useGridSetting = (options: gridSetting) => {
 };
 
 export const usePointerWithinElement = (el) => {
-  const elementResult = useElementBounding(el);
   const pointerResult = usePointer();
   const scrollResult = useScroll(el);
   const x = ref(0);
   const y = ref(0);
 
   const update = () => {
+    const elementResult = useElementBounding(el);
     x.value = pointerResult.x.value - elementResult.x.value + scrollResult.x.value;
     y.value = pointerResult.y.value - elementResult.y.value + scrollResult.y.value;
   };

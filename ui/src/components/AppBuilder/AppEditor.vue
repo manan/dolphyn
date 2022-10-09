@@ -74,12 +74,6 @@ export default {
   setup(props) {
     const el = ref(null);
     const { x, y } = usePointerWithinElement(el);
-    watch(() => [props.totalStickyMenuWidth], () => {
-      console.log('updaitng x and y');
-      const pointerResult = usePointerWithinElement(el);
-      x.value = pointerResult.x.value;
-      y.value = pointerResult.y.value;
-    });
 
     const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
 
