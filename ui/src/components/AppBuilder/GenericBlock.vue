@@ -175,6 +175,7 @@ export default {
     return {
       hovering: false,
       grabIcon,
+      startPositionForDrag: {},
     };
   },
   components: {
@@ -290,7 +291,16 @@ export default {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
       this.currentDraggingElementPosition.x = this.snappedX;
       this.currentDraggingElementPosition.y = this.snappedY;
-      if (!this.isDragging) this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+      if (this.isDragging) {
+        this.startPositionForDrag = JSON.parse(JSON.stringify(this.positionObject));
+      }
+      if (!this.isDragging) {
+        // if block has actually moved, play sound
+        if (!isEqual(this.startPositionForDrag, this.positionObject)) {
+          this.snapSound.play();
+        }
+        this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+      }
     },
     snappedY() {
       this.currentDraggingElementPosition.y = this.snappedY;
