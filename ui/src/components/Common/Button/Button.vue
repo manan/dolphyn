@@ -172,7 +172,7 @@ export default {
           background: this.state === 'selected' ? this.appTheme.hoverBackground : this.appTheme.mainBackground,
           activeBackground: this.appTheme.activeBackground,
           hoverBackground: this.appTheme.hoverBackground,
-          border: this.hasBorder ? `1px solid ${this.appTheme.border}` : null,
+          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[100]}` : null,
         },
       };
     },

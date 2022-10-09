@@ -174,7 +174,7 @@ export default defineComponent({
       const result = {
         flexGrow: '0',
         flexShrink: '0',
-        borderLeft: `1px solid ${this.appTheme.border}`,
+        borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
         height: '100%',
         width: `${this.layout.getStickyMenuWidth('right')}px`,
         position: 'relative',
@@ -190,7 +190,7 @@ export default defineComponent({
       const result = {
         flexGrow: '0',
         flexShrink: '0',
-        borderRight: `1px solid ${this.appTheme.border}`,
+        borderRight: `1px solid ${this.appTheme.palette.neutral[100]}`,
         height: '100%',
         width: `${this.layout.getStickyMenuWidth('left')}px`,
         position: 'relative',

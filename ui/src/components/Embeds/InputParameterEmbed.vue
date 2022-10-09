@@ -284,7 +284,7 @@ export default {
       return {
         // background: this.appTheme.mainBackground,
         position: 'relative',
-        // border: `1px solid ${this.appTheme.border}`,
+        // border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
         maxWidth: '100%',
         width: this.isWideScreen ? 'calc(100%)' : '708px',
@@ -322,7 +322,7 @@ export default {
     progressBarContainerStyle() {
       const height = '0px';
       return {
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.neutral[100]}`,
         height,
         width: '100%',
       };
@@ -378,7 +378,7 @@ export default {
       return {
         display: 'flex',
         color: this.appTheme.headingText,
-        border: `1px solid ${this.appTheme.border}`,
+        border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
         padding: '2px',
       };

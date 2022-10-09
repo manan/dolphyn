@@ -169,7 +169,7 @@ export default {
       if (this.index > 0) {
         return {
           ...style,
-          // borderTop: `1px solid ${this.appTheme.border}`,
+          // borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
         };
       }
 

@@ -354,7 +354,7 @@ export default {
     dividerStyle() {
       return {
         ...this.defaultDividerStyle,
-        background: this.appTheme.border,
+        background: this.appTheme.palette.neutral[100],
       };
     },
     ...mapGetters('modernPages', ['currPage', 'currAnchor', 'pageType']),

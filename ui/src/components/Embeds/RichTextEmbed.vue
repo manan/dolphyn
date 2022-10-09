@@ -264,14 +264,14 @@ export default {
       return this.rgbWithOpacity(this.appTheme.subtitleText, 0.4);
     },
     borderColor() {
-      return this.appTheme.border;
+      return this.appTheme.palette.neutral[100];
     },
     containerStyle() {
       if (this.textType === 'callout') {
         return {
           ...this.defaultContainerStyle,
           color: this.appTheme.headingText,
-          // borderLeft: `1px solid ${this.appTheme.border}`,
+          // borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
           padding: '32px',
           background: this.bgColor,
           border: `1px solid ${this.bgColor}`,

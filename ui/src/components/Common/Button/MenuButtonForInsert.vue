@@ -171,7 +171,7 @@ export default {
     logoStyle() {
       return {
         ...this.defaultLogoStyle,
-        border: `1px solid ${this.appTheme.border}`,
+        border: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },
   },

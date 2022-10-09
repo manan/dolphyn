@@ -202,7 +202,7 @@ export default {
       let padding = '4px 8px 4px 6px';
       let marginTop = '4px';
       let marginBottom = '4px';
-      let border = `1px solid ${this.appTheme.border}`;
+      let border = `1px solid ${this.appTheme.palette.neutral[100]}`;
       if (this.isSmall) {
         minHeight = '32px';
         padding = '4px 8px 4px 6px';
@@ -330,7 +330,7 @@ export default {
       return {
         height,
         width: '1px',
-        borderLeft: `1px solid ${this.appTheme.border}`,
+        borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
         margin: '0px 6px 0px 8px',
       };
     },
