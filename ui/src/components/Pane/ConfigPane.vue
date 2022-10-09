@@ -54,7 +54,7 @@
                 <div
                   v-for="option in item.options"
                   :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
                   @click.stop="item.selectedId = option.id"
                 >
                   <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
@@ -65,7 +65,7 @@
                 <div
                   v-for="option in item.options"
                   :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
                   @click.stop="item.selectedId = option.id"
                 >
                   <ActionButtonEmbed :fill="option.value" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px', fontSize: appTheme.fontSize.f4  }" />
@@ -74,11 +74,19 @@
               </div>
               <div v-if="item.type === 'action'" :style="{ width: '100%' }">
                 <Combobox v-model="selectedAction" as="div" :style="{ height: '36px', width: '100%' }">
-                  <ComboboxInput
-                    @change="actionQuery = $event.target.value"
-                    :displayValue="(action) => action.name"
-                    :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
-                  />
+                  <div :style="{ position: 'relative', width: '100%'}">
+                    <ComboboxInput
+                      @change="actionQuery = $event.target.value"
+                      :displayValue="(action) => action.name"
+                      :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
+                    />
+                    <ComboboxButton
+                      :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'pointer' }"
+                    >
+                      >
+                    </ComboboxButton>
+                  </div>
+                  <!-- <Button :leftIcon="{ icon: downIcon }" /> -->
                   <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}` }">
                     <ComboboxOption
                       v-for="action in filteredActions"
@@ -111,12 +119,14 @@ import {
   ComboboxInput,
   ComboboxOptions,
   ComboboxOption,
+  ComboboxButton,
 } from '@headlessui/vue';
 
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
+import downIcon from '@/assets/icons/icon-chevron-down.svg';
 
 export default {
   setup() {
@@ -236,6 +246,7 @@ export default {
         },
       ],
       moreIcon,
+      downIcon,
     };
   },
   components: {
@@ -246,6 +257,7 @@ export default {
     ComboboxInput,
     ComboboxOptions,
     ComboboxOption,
+    ComboboxButton,
   },
   computed: {
     containerStyle() {
