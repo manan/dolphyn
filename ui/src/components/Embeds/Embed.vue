@@ -3,7 +3,8 @@
     :style="containerStyle"
     ref="embed"
   >
-    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
+    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)"
+      @click="$emit('show-confetti')" />
   </div>
 </template>
 
@@ -36,6 +37,7 @@ export default {
       type: String,
     },
   },
+  emits: ['show-confetti'],
   setup(props) {
     const blockStore = useBlockStore();
     return { blockStore };

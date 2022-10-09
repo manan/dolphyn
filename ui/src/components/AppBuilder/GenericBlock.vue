@@ -17,7 +17,7 @@
         />
       </div>
       <div :style="componentStyle">
-        <Embed :pageId="pageId" />
+        <Embed :pageId="pageId" @show-confetti="showConfetti"/>
       </div>
     </div>
     <GenericBlockResizer
@@ -400,6 +400,8 @@ export default {
           includeNestedBlocks: true,
         },
       }, 'right');
+    },
+    showConfetti() {
       this.$emit('show-confetti', { transform: `translate3d(${this.snappedX}px, ${this.snappedY / 2}px, 0px)` });
     },
     hideConfig() {
