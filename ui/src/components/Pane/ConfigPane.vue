@@ -81,7 +81,7 @@
                       :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
                     />
                     <ComboboxButton
-                      :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'pointer' }"
+                      :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'default' }"
                     >
                       <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
                     </ComboboxButton>
