@@ -62,7 +62,11 @@ export default defineComponent({
 
     const selectedBlockId = ref(null);
     provide('selectedBlockId', selectedBlockId);
-    return { x, y, scroller, selectedBlockId };
+
+    const displayMode = ref('desktop');
+    provide('displayMode', displayMode);
+
+    return { x, y, scroller, selectedBlockId, displayMode };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],
@@ -75,7 +79,7 @@ export default defineComponent({
   },
   data() {
     return {
-      displayMode: 'desktop',
+      // displayMode: 'desktop',
       density: 'normal',
       pageObj: null,
       vObj: null,
