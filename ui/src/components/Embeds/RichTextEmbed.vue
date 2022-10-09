@@ -295,7 +295,7 @@ export default {
         lineHeight: '1.2',
         borderRadius: '4px',
         background: this.appTheme.popupBackground,
-        boxShadow: this.appTheme.selectionMenuBoxShadow,
+        boxShadow: 'var(--shadow-elevation-medium)',
         width: '100%',
         // width: '378px',
         maxWidth: '1000px', // a bit hacky
@@ -306,7 +306,7 @@ export default {
     },
     rowButtonStyle() {
       return {
-        boxShadow: this.appTheme.contextButtonBoxShadow,
+        boxShadow: 'var(--shadow-elevation-medium)',
         marginRight: '1px',
       };
     },
