@@ -170,6 +170,7 @@ export default {
       showHoverBox: false,
       showMouseDownBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
+      confettiId: null,
     };
   },
   computed: {
@@ -382,8 +383,10 @@ export default {
     },
     handleShowConfetti(style) {
       this.confettiBlockPosition = { ...style, position: 'absolute', width: '300px', height: '300px' };
+      // clearTimeout(this.confettiId);
+      this.showConfetti = false;
       this.showConfetti = true;
-      setTimeout(() => {
+      this.confettiId = setTimeout(() => {
         this.showConfetti = false;
       }, 2000);
     },

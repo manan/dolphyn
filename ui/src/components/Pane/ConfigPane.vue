@@ -86,7 +86,6 @@
                       <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
                     </ComboboxButton>
                   </div>
-                  <!-- <Button :leftIcon="{ icon: downIcon }" /> -->
                   <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}` }">
                     <ComboboxOption
                       v-for="action in filteredActions"
