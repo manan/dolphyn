@@ -95,7 +95,7 @@ export default {
     buttonStyle() {
       const style = {
         ...this.defaultStyle,
-        color: this.appTheme.newPropertyText,
+        color: this.appTheme.palette.neutral[500],
       };
 
       if (this.large) {

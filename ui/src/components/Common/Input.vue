@@ -152,7 +152,7 @@ export default {
     closeButtonStyle() {
       return {
         ...this.defaultCloseButtonStyle,
-        fill: this.appTheme.svgButtonBackground,
+        fill: this.appTheme.palette.neutral[400],
         '--fillActive': this.appTheme.svgButtonActiveBackground,
       };
     },

@@ -255,7 +255,7 @@ export default {
       return this.appTheme.palette.primary[500];
     },
     linkUnderlineColor() {
-      return this.appTheme.newPropertyText;
+      return this.appTheme.palette.neutral[500];
     },
     placeholderColor() {
       return this.appTheme.subtitleText;
