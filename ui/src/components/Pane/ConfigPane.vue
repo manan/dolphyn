@@ -43,11 +43,6 @@
                 :placeholder="'Select an icon'"
                 v-if="item.type === 'icon'"
               />
-              <Input
-                :style="{ height: '36px', width: '100%' }"
-                :placeholder="'Select an action'"
-                v-if="item.type === 'action'"
-              />
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
                 <label >{{ item.key }}</label>
                 <Input
@@ -77,6 +72,24 @@
                   <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
                 </div>
               </div>
+              <div v-if="item.type === 'action'" :style="{ width: '100%' }">
+                <Combobox v-model="selectedAction" as="div" :style="{ height: '36px', width: '100%' }">
+                  <ComboboxInput
+                    @change="actionQuery = $event.target.value"
+                    :displayValue="(action) => action.name"
+                    :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, paddingLeft: '8px' }"
+                  />
+                  <ComboboxOptions>
+                    <ComboboxOption
+                      v-for="action in filteredActions"
+                      :key="action.id"
+                      :value="action"
+                    >
+                      {{ action.name }}
+                    </ComboboxOption>
+                  </ComboboxOptions>
+                </Combobox>
+              </div>
             </div>
           </div>
         </div>
@@ -86,6 +99,16 @@
 </template>
 
 <script>
+/* eslint-disable max-len */
+
+import { ref, computed } from 'vue';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOptions,
+  ComboboxOption,
+} from '@headlessui/vue';
+
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
@@ -93,7 +116,23 @@ import moreIcon from '@/assets/icons/icon-more.svg';
 
 export default {
   setup() {
-    return {};
+    const actions = [
+      {
+        id: 'confetti',
+        name: 'Confetti',
+      },
+      {
+        id: 'more confetti',
+        name: 'More Confetti',
+      },
+    ];
+    const selectedAction = ref(actions[0]);
+    const actionQuery = ref('');
+    const filteredActions = computed(() => {
+      if (actionQuery.value === '') return actions;
+      return actions.filter((action) => action.name.toLowerCase().includes(actionQuery.value.toLowerCase()));
+    });
+    return { actionQuery, filteredActions, selectedAction };
   },
   data() {
     return {
@@ -199,6 +238,10 @@ export default {
     Input,
     Button,
     ActionButtonEmbed,
+    Combobox,
+    ComboboxInput,
+    ComboboxOptions,
+    ComboboxOption,
   },
   computed: {
     containerStyle() {
