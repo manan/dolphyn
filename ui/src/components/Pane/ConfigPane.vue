@@ -83,7 +83,7 @@
                     <ComboboxButton
                       :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'pointer' }"
                     >
-                      >
+                      <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
                     </ComboboxButton>
                   </div>
                   <!-- <Button :leftIcon="{ icon: downIcon }" /> -->
@@ -125,6 +125,7 @@ import {
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
+import Icon from '@/components/common/Icon.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 import downIcon from '@/assets/icons/icon-chevron-down.svg';
 
@@ -252,6 +253,7 @@ export default {
   components: {
     Input,
     Button,
+    Icon,
     ActionButtonEmbed,
     Combobox,
     ComboboxInput,
