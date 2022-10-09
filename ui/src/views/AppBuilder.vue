@@ -33,6 +33,7 @@
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
 /* eslint-disable object-curly-newline */
+/* eslint-disable prefer-destructuring */
 
 import { mapGetters } from 'vuex';
 import { defineAsyncComponent, defineComponent, ref, provide } from 'vue';
@@ -170,7 +171,7 @@ export default defineComponent({
       };
     },
     stickyStyleRight() {
-      return {
+      const result = {
         flexGrow: '0',
         flexShrink: '0',
         borderLeft: `1px solid ${this.appTheme.border}`,
@@ -178,9 +179,15 @@ export default defineComponent({
         width: `${this.layout.getStickyMenuWidth('right')}px`,
         position: 'relative',
       };
+      if (!this.layout.state.floatingPanes) return result;
+      result.position = 'absolute';
+      result.top = 0;
+      result.right = 0;
+      result.background = this.appTheme.palette.neutral[0];
+      return result;
     },
     stickyStyleLeft() {
-      return {
+      const result = {
         flexGrow: '0',
         flexShrink: '0',
         borderRight: `1px solid ${this.appTheme.border}`,
@@ -188,6 +195,12 @@ export default defineComponent({
         width: `${this.layout.getStickyMenuWidth('left')}px`,
         position: 'relative',
       };
+      if (!this.layout.state.floatingPanes) return result;
+      result.position = 'absolute';
+      result.top = 0;
+      result.left = 0;
+      result.background = this.appTheme.palette.neutral[0];
+      return result;
     },
     containerStyle() {
       return {
@@ -199,6 +212,7 @@ export default defineComponent({
       return {
         ...this.innerContainerStyleDefault,
         width: '100%',
+        position: 'relative',
       };
     },
     scrollerStyle() {

@@ -12,6 +12,7 @@ const state = reactive({
     items: [],
     width: (localStorage.getItem('d_stickyMenu_width') ?? '385') === 'null' ? '385' : (localStorage.getItem('d_stickyMenu_width') ?? '385'),
   },
+  floatingPanes: true,
   rightSidePaneWidth: 290,
   stickyMenusKnowledge: {
     Environment: {
@@ -141,6 +142,7 @@ const getStickyMenuWidth = (side = 'right') => {
 };
 
 const getTotalStickyMenuWidth = () => {
+  if (state.floatingPanes) return 0;
   return getStickyMenuWidth('left') + getStickyMenuWidth('right');
 };
 
