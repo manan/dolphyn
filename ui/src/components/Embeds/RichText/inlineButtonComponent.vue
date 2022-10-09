@@ -34,7 +34,7 @@ export default {
   props: nodeViewProps,
   computed: {
     tagColor() {
-      return this.appTheme.tags.blue;
+      return this.appTheme.colors.blue;
     },
     propsForSchema() {
       return this.node.attrs.propsForSchema;

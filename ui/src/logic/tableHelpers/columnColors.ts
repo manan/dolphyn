@@ -4,7 +4,7 @@ import type { colorConfig } from './tables';
 
 export const monoColors = (context) => {
   const colors: colorConfig[] = [];
-  Object.entries(context.appTheme.tables).forEach(([k, v]) => {
+  Object.entries(context.appThenme.colors).forEach(([k, v]) => {
     if (k !== 'gray' && k !== 'purple') {
       colors.push({
         name: k,
@@ -28,17 +28,17 @@ export const twoTones = (context) => {
   const result = [
     {
       name: 'Blue & orange',
-      colors: [context.appTheme.tables.blue, context.appTheme.tables.orange],
+      colors: [context.appThenme.colors.blue, context.appThenme.colors.orange],
       id: '2_blue_orange',
     },
     {
       name: 'Green & yellow',
-      colors: [context.appTheme.tables.green, context.appTheme.tables.yellow],
+      colors: [context.appThenme.colors.green, context.appThenme.colors.yellow],
       id: '2_green_yellow',
     },
     {
       name: 'Green & red',
-      colors: [context.appTheme.tables.green, context.appTheme.tables.red],
+      colors: [context.appThenme.colors.green, context.appThenme.colors.red],
       id: '2_green_red',
     },
   ];
@@ -54,12 +54,12 @@ export const threeTones = (context) => {
   return [
     {
       name: 'Green, yellow & red',
-      colors: [context.appTheme.tables.green, context.appTheme.tables.yellow, context.appTheme.tables.red],
+      colors: [context.appThenme.colors.green, context.appThenme.colors.yellow, context.appThenme.colors.red],
       id: '3_green_yellow_red',
     },
     {
       name: `Blue, ${neutralColor} & red`,
-      colors: [context.appTheme.tables.blue, context.appTheme.mainBackground, context.appTheme.tables.red],
+      colors: [context.appThenme.colors.blue, context.appTheme.mainBackground, context.appThenme.colors.red],
       id: '3_blue_neutral_red',
     },
   ];

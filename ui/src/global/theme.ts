@@ -6,54 +6,6 @@ const state = reactive({
   isDarkMode: false,
 });
 
-const editorLightTheme = {
-  '--background': '#FFF',
-  '--selection-background': '#C0E6F4',
-  '--cursor-color': '#333',
-  '--default-color': '#A6A6A6',
-  '--line-number-color': '#A6A6A6',
-  '--comment-color': '#A6A6A6',
-  '--keyword-builtin-color': '#1289A7',
-  '--def-color': '#ED4C67',
-  '--operator-color': '#F79F1F',
-  '--number-color': '#833471',
-  '--string-color': '#009432',
-  '--var-property-color': '#333',
-  '--meta-color': 'rgb(149, 149, 149)',
-  '--placeholder-color': '#A6A6A6',
-  '--page-link-line-color': 'rgba(55, 53, 47, 0.16)',
-  '--page-link-color': 'rgba(55, 53, 47, 0.16)',
-  '--dolphyn-model-color': 'rgba(86, 186, 223, 0.8)',
-  '--dolphyn-model-hover-color': 'rgba(86, 186, 223, 1.0)',
-  '--page-link-hover-color': '#A6A6A6',
-  '--block-param-background': 'rgba(18, 203, 196, 0.4)',
-  '--block-param-color': '#333',
-};
-
-const editorDarkTheme = {
-  '--background': 'rgb(48, 52, 55)',
-  '--selection-background': '#2F5768',
-  '--cursor-color': 'rgba(255, 255, 255, 0.9)',
-  '--default-color': 'rgba(255, 255, 255, 0.6)',
-  '--line-number-color': 'rgba(255, 255, 255, 0.6)',
-  '--comment-color': 'rgba(255, 255, 255, 0.6)',
-  '--keyword-builtin-color': '#FDA7DF',
-  '--def-color': '#ED4C67',
-  '--operator-color': '#FFC312',
-  '--number-color': '#FDA7DF',
-  '--string-color': '#C4E538',
-  '--var-property-color': 'rgba(255, 255, 255, 0.9)',
-  '--meta-color': '#8395a7',
-  '--placeholder-color': 'rgba(255, 255, 255, 0.6)',
-  '--page-link-line-color': 'rgba(255, 255, 255, 0.24)',
-  '--page-link-color': 'rgba(255, 255, 255, 0.6)',
-  '--page-link-hover-color': 'rgba(255, 255, 255, 0.9)',
-  '--dolphyn-model-color': 'rgba(86, 186, 223, 0.8)',
-  '--dolphyn-model-hover-color': 'rgba(86, 186, 223, 1.0)',
-  '--block-param-background': 'rgba(66, 69, 72, 1.0)',
-  '--block-param-color': 'rgba(255, 255, 255, 0.6)',
-};
-
 // Using Apple's MacOS Vibrant system colors from their Human interface guidelines
 // https://developer.apple.com/design/human-interface-guidelines/foundations/color
 
@@ -87,30 +39,6 @@ const darkColors = {
   indigo: 'rgb(99, 97, 242)',
   pink: 'rgb(255, 65, 105)',
   brown: 'rgb(182, 152, 114)',
-};
-
-const tagsLightTheme = {
-  ...lightColors,
-};
-
-const tagsDarkTheme = {
-  ...darkColors,
-};
-
-const tablesLightTheme = {
-  ...lightColors,
-};
-
-const tablesDarkTheme = {
-  ...darkColors,
-};
-
-const chartsLightTheme = {
-  ...lightColors,
-};
-
-const chartsDarkTheme = {
-  ...darkColors,
 };
 
 const initializeTheme = () => {
@@ -351,11 +279,7 @@ const appTheme = () => {
   if (state.isDarkMode) {
     return readonly({
       ...darkTheme,
-      editor: editorDarkTheme,
       colors: darkColors,
-      tags: tagsDarkTheme,
-      tables: tablesDarkTheme,
-      charts: chartsDarkTheme,
       spacing,
       borderRadius,
       fontSize,
@@ -367,11 +291,7 @@ const appTheme = () => {
 
   return readonly({
     ...lightTheme,
-    editor: editorLightTheme,
     colors: lightColors,
-    tags: tagsLightTheme,
-    tables: tablesLightTheme,
-    charts: chartsLightTheme,
     spacing,
     borderRadius,
     fontSize,
