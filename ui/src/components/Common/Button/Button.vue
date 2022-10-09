@@ -134,9 +134,9 @@ export default {
           activeColor: this.appTheme.palette.primary[500],
           hoverColor: this.appTheme.palette.primary[500],
           background: this.appTheme.mainBackground,
-          activeBackground: this.appTheme.selectedActiveBackground,
-          hoverBackground: this.appTheme.selectedBackground,
-          border: this.hasBorder ? `0.5px solid ${this.appTheme.blueBackground}` : null,
+          activeBackground: this.appTheme.palette.primary[700],
+          hoverBackground: this.appTheme.palette.primary[600],
+          border: this.hasBorder ? `0.5px solid ${this.appTheme.palette.primary[500]}` : null,
         },
         harmful: {
           color: 'rgba(238, 82, 83, 1.0)',

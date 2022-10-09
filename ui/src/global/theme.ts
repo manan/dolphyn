@@ -198,11 +198,7 @@ const darkTheme = {
   tooltipSubtitleText: 'rgba(47, 52, 55, 0.6)',
   blueText: 'white', // what looks good against a teal background - white is actually low constrast
   blueTextPure: 'rgb(20, 142, 255)',
-  border: 'rgba(255, 255, 255, 0.14)',
-  sidebarBoxShadow: 'rgba(255, 255, 255, 0.14) -1px 0 0 0 inset',
-  sidebarSectionBoxShadow: 'rgba(255, 255, 255, 0.07) 0px 1px 0px',
   buttonBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px, rgba(150, 150, 150, 0.2) 0px 2px 4px',
-  blueButtonBoxShadow: 'rgba(15, 15, 15, 0.2) 0px 0px 0px 1px inset, rgba(15, 15, 15, 0.1) 0px 1px 2px',
   inputBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
   modalBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
@@ -210,11 +206,6 @@ const darkTheme = {
   selectionMenuBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
   notificationBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
   svgButtonActiveBackground: 'rgb(63, 68, 71)',
-  selectedBackground: 'rgba(10, 189, 227, 0.3)',
-  selectedActiveBackground: 'rgba(10, 189, 227, 0.4)',
-  blueBackground: 'hsl(191, 98%, 35%)', // slightly more accessible than teal
-  blueHoverBackground: 'hsla(193, 94%, 30%, 1)', // slightly more accessible than teal
-  blueActiveBackground: 'hsla(193, 94%, 25%, 1)', // slightly more accessible than teal
   primaryIconStroke: 'rgba(255, 255, 255, 0.9)',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: 'rgba(255, 255, 255, 0.6)',
@@ -243,11 +234,7 @@ const lightTheme = {
   tooltipSubtitleText: 'rgba(255, 255, 255, 0.6)',
   blueText: 'white',
   blueTextPure: 'rgb(0, 112, 245)',
-  border: '#EDEDEC',
-  sidebarBoxShadow: '#EDEDEC -1px 0 0 0 inset',
-  sidebarSectionBoxShadow: 'rgba(55, 53, 47, 0.09) 0px 1px 0px',
   buttonBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px',
-  blueButtonBoxShadow: 'rgba(15, 15, 15, 0.2) 0px 0px 0px 1px inset, rgba(15, 15, 15, 0.1) 0px 1px 2px',
   inputBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
   modalBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
@@ -255,11 +242,6 @@ const lightTheme = {
   selectionMenuBoxShadow: 'rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 3px 6px, rgba(15, 15, 15, 0.2) 0px 9px 24px',
   notificationBoxShadow: 'rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 5px 10px, rgba(15, 15, 15, 0.2) 0px 15px 40px',
   svgButtonActiveBackground: 'rgba(55, 53, 47, 0.5)',
-  selectedBackground: 'hsla(230, 62%, 47%, 0.3)',
-  selectedActiveBackground: 'hsla(230, 62%, 47%, 0.4)',
-  blueBackground: 'hsl(230, 62%, 47%)', // purple
-  blueHoverBackground: 'hsl(230, 71%, 35%)', // purple
-  blueActiveBackground: 'hsl(230, 71%, 28%)', // purple
   primaryIconStroke: '#1F1F1E',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: '#AEAEAE',

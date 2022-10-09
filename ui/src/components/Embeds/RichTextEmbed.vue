@@ -240,7 +240,7 @@ export default {
       return this.page?.properties.outputs.md ?? {};
     },
     blueBackground() {
-      return this.appTheme.selectedBackground;
+      return this.appTheme.palette.primary[600];
     },
     blueColor() {
       return this.appTheme.palette.primary[500];

@@ -329,7 +329,7 @@ export default {
     },
     progressBarStyle() {
       return {
-        background: this.appTheme.blueBackground,
+        background: this.appTheme.palette.primary[500],
         width: '0%',
         height: '2px',
       };
