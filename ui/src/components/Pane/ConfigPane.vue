@@ -77,13 +77,15 @@
                   <ComboboxInput
                     @change="actionQuery = $event.target.value"
                     :displayValue="(action) => action.name"
-                    :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, paddingLeft: '8px' }"
+                    :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
                   />
-                  <ComboboxOptions>
+                  <ComboboxOptions as="div" :style="{ background: appTheme.palette.primary[50], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1 }">
                     <ComboboxOption
                       v-for="action in filteredActions"
                       :key="action.id"
                       :value="action"
+                      as="div"
+                      :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4 }"
                     >
                       {{ action.name }}
                     </ComboboxOption>
