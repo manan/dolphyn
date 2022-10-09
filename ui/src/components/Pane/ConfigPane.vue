@@ -10,8 +10,6 @@
             v-model="title"
             :hasCloseButton="true"
             :clearInputOnEscape="true"
-            @keydown.esc.stop="exitMenu"
-            @keydown.down.prevent="shuffleDown"
             @keydown.up.prevent
             @click="focusIndex = -1"
             tabindex="-1"
@@ -353,14 +351,7 @@ export default {
       };
     },
   },
-  methods: {
-    exitMenu() {
-
-    },
-    shuffleDown() {
-
-    },
-  },
+  methods: {},
 };
 </script>
 
