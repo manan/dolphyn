@@ -73,6 +73,9 @@ import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
 import Embed from '@/components/Embeds/Embed.vue';
 
+import { useSound } from '@vueuse/sound';
+import snapFingers from '@/assets/sounds/snap-fingers-2.mp3';
+
 import GenericBlockResizer from './GenericBlockResizer.vue';
 
 export default {
@@ -145,7 +148,10 @@ export default {
 
     const currentDraggingElementPosition = inject('currentDraggingElementPosition');
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay };
+    // play snap or lock sound
+    const snapSound = useSound(snapFingers, { volume: 0.25 });
+
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay, snapSound };
   },
   inject: ['layout'],
   props: {
@@ -370,6 +376,8 @@ export default {
       };
     },
     savePosition(direction) {
+      // play sound
+      this.snapSound.play();
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
     showConfig() {
