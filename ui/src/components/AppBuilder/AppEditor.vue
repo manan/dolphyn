@@ -385,7 +385,7 @@ export default {
       this.showConfetti = true;
       setTimeout(() => {
         this.showConfetti = false;
-      }, 1000);
+      }, 2000);
     },
   },
 };
