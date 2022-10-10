@@ -233,14 +233,12 @@ export default {
               label: 'Text',
               id: 'content',
               value: 'ok',
-              valueType: 'string',
             },
             {
               type: 'keyValue',
               label: 'Background',
               id: 'background',
               value: null,
-              valueType: 'colors',
               selectedId: 'primary 500',
               options: [],
             },
@@ -303,7 +301,11 @@ export default {
       result.forEach((section) => {
         section.items.forEach((item, index) => {
           if (item.id in storedConfig) {
-            section.items[index] = { ...item, ...storedConfig[item.id], options: cloneDeep(this.blockConfig.state.options[item.id] ?? []) };
+            let options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
+            if (item.id === 'background') {
+              options = Object.keys((this.appTheme).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` }));
+            }
+            section.items[index] = { ...item, ...storedConfig[item.id], options };
           }
         });
       });
