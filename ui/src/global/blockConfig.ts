@@ -4,10 +4,12 @@
 import { reactive, readonly } from 'vue';
 import theme from './theme';
 
+const appTheme = theme.appTheme();
+
 const state = reactive({
   options: {
-    colors: Object.keys((theme.appTheme as any).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
-    background: Object.keys((theme.appTheme as any).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    colors: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    background: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
     icons: [
       {
         id: 'plus',

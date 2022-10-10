@@ -306,10 +306,7 @@ export default {
       result.forEach((section) => {
         section.items.forEach((item, index) => {
           if (item.id in storedConfig) {
-            let options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
-            if (item.id === 'background') {
-              options = Object.keys((this.appTheme).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` }));
-            }
+            const options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             section.items[index] = { ...item, ...storedConfig[item.id], options };
           }
         });
@@ -321,8 +318,6 @@ export default {
       this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
     },
     updateConfigFromDropdown(event, item) {
-      console.log(event);
-      console.log(item);
       item.selectedId = event;
       this.updateConfig(['config', item.id, 'selectedId'], event);
     },
