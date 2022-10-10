@@ -71,33 +71,6 @@
                 </div>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <!-- <Combobox v-model="selectedAction" as="div" :style="{ height: '36px', width: '100%' }">
-                  <div :style="{ position: 'relative', width: '100%'}">
-                    <ComboboxInput
-                      @change="actionQuery = $event.target.value"
-                      :displayValue="(action) => action.name"
-                      :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
-                    />
-                    <ComboboxButton
-                      :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'default' }"
-                    >
-                      <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
-                    </ComboboxButton>
-                  </div>
-                  <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}` }">
-                    <ComboboxOption
-                      v-for="action in filteredActions"
-                      :key="action.id"
-                      :value="action"
-                      as="template"
-                      v-slot="{ active }"
-                    >
-                      <div :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'default' }">
-                        {{ action.name }}
-                      </div>
-                    </ComboboxOption>
-                  </ComboboxOptions>
-                </Combobox> -->
                 <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
             </div>
@@ -112,42 +85,17 @@
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
 import { ref, computed } from 'vue';
-import {
-  Combobox,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-  ComboboxButton,
-} from '@headlessui/vue';
 
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
-import Icon from '@/components/common/Icon.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
-import downIcon from '@/assets/icons/icon-chevron-down.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 
 export default {
   setup() {
-    const actions = [
-      {
-        id: 'confetti',
-        name: 'Confetti',
-      },
-      {
-        id: 'more confetti',
-        name: 'More Confetti',
-      },
-    ];
-    const selectedAction = ref(actions[0]);
-    const actionQuery = ref('');
-    const filteredActions = computed(() => {
-      if (actionQuery.value === '') return actions;
-      return actions.filter((action) => action.name.toLowerCase().includes(actionQuery.value.toLowerCase()));
-    });
-    return { actionQuery, filteredActions, selectedAction };
+    return {};
   },
   data() {
     return {
@@ -258,19 +206,12 @@ export default {
         },
       ],
       moreIcon,
-      downIcon,
     };
   },
   components: {
     Input,
     Button,
-    // Icon,
     ActionButtonEmbed,
-    // Combobox,
-    // ComboboxInput,
-    // ComboboxOptions,
-    // ComboboxOption,
-    // ComboboxButton,
     StyledComboBox,
   },
   computed: {
