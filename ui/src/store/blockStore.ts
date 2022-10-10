@@ -43,7 +43,7 @@ const getDefaultConfig = (): BlockConfig => {
     background: {
       id: 'background',
       value: '',
-      selectedId: '',
+      selectedId: 'neutral 500',
     },
     content: {
       id: 'content',
@@ -85,12 +85,7 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          iconObject: {
-            icon: 'icon-moon.svg',
-            slot: 'start',
-          },
-          title: 'Dolphyn',
-          fill: 'solid',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
         },
         position: {
           mobile: {
@@ -135,8 +130,7 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          title: 'Barrel Through',
-          fill: 'outline',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
         },
         position: {
           mobile: {
@@ -181,12 +175,7 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          iconObject: {
-            icon: 'icon-plus.svg',
-            slot: 'start',
-          },
-          title: 'Faces',
-          fill: 'clear',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
         },
         position: {
           mobile: {
@@ -270,7 +259,7 @@ export const useBlockStore = defineStore('blockStore', {
     },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
       if (id == null) id = helpers.guid();
-      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}) };
+      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}), config: JSON.parse(JSON.stringify(getDefaultConfig())) };
       this.blockData[id] = { ...object };
       await helpers.sleep(100);
       return id;

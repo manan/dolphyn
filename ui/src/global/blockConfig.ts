@@ -36,7 +36,7 @@ const state = reactive({
         value: '50%',
       },
     ],
-    buttoStates: [
+    buttonStates: [
       {
         id: 'filled',
         label: 'Filled',
@@ -55,20 +55,12 @@ const state = reactive({
     ],
     actions: [
       {
-        type: 'actions',
-        id: 'actions',
-        value: null,
-        selectedId: 'confetti',
-        options: [
-          {
-            id: 'confetti',
-            name: 'Confetti',
-          },
-          {
-            id: 'more confetti',
-            name: 'More Confetti',
-          },
-        ],
+        id: 'confetti',
+        name: 'Confetti',
+      },
+      {
+        id: 'more confetti',
+        name: 'More Confetti',
       },
     ],
   },

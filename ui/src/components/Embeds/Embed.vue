@@ -123,23 +123,23 @@ export default {
         result.title = config.content.value;
       }
       if ('icons' in config) {
-        const index = this.blockConfig.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
+        const index = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
         if (index >= 0) {
           result.iconObject = {
-            icon: this.blockConfig.options.icons[index].value,
+            icon: this.blockConfig.state.options.icons[index].value,
           };
         }
       }
       if ('borderRadius' in config) {
-        const index = this.blockConfig.options.borderRadius.map((option) => option.id).indexOf(config.borderRadius.selectedId);
+        const index = this.blockConfig.state.options.borderRadius.map((option) => option.id).indexOf(config.borderRadius.selectedId);
         if (index >= 0) {
-          result.borderRadius = this.blockConfig.options.borderRadius[index].value;
+          result.borderRadius = this.blockConfig.state.options.borderRadius[index].value;
         }
       }
       if ('buttonStates' in config) {
-        const index = this.blockConfig.options.buttonStates.map((option) => option.id).indexOf(config.buttonStates.selectedId);
+        const index = this.blockConfig.state.options.buttonStates.map((option) => option.id).indexOf(config.buttonStates.selectedId);
         if (index >= 0) {
-          result.fill = this.blockConfig.options.buttonStates[index].value;
+          result.fill = this.blockConfig.state.options.buttonStates[index].value;
         }
       }
       return result;
