@@ -131,8 +131,18 @@ export default {
       if (this.fill === 'outline') return this.colorDict;
       return this.colorDict;
     },
+    borderColorDict() {
+      if (this.fill === 'default') return this.colorDict;
+      if (this.fill === 'solid') return this.colorDict;
+      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
+      if (this.fill === 'outline') return this.colorDict;
+      return this.colorDict;
+    },
     normalColor() {
       return this.getColorFromDict(this.normalTextColorDict);
+    },
+    borderColor() {
+      return this.getColorFromDict(this.borderColorDict);
     },
     hoverColor() {
       if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
@@ -180,6 +190,8 @@ export default {
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
     --color-focused: v-bind(activeColor);
+
+    --border-color: v-bind(borderColor);
 
     --border-radius: v-bind(borderRadius);
 
