@@ -44,7 +44,7 @@ const getDefaultConfig = (): BlockConfig => {
     background: {
       id: 'background',
       value: '',
-      selectedId: 'neutral 500',
+      selectedId: 'primary 500',
     },
     content: {
       id: 'content',

@@ -304,6 +304,9 @@ export default {
             let options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             if (item.id === 'background') {
               options = Object.keys((this.appTheme).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` }));
+              console.log(options);
+              console.log(item.selectedId);
+              console.log(options.map((option) => option.id).indexOf(item.selectedId));
             }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
           }
