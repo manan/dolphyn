@@ -40,14 +40,16 @@
                 <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
-                <label >{{ item.key }}</label>
+                <label >{{ item.label }}</label>
                 <Input
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
                   :placeholder="'Approve'"
                   v-model="item.value"
                   v-if="item.valueType === 'string'"
                 />
-                <StyledComboBox v-if="item.valueType === 'colors'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
+                <StyledComboBox
+                :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                v-if="item.valueType === 'colors'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <div
@@ -210,13 +212,15 @@ export default {
           items: [
             {
               type: 'keyValue',
-              key: 'Text',
+              label: 'Text',
+              id: 'content',
               value: 'ok',
               valueType: 'string',
             },
             {
               type: 'keyValue',
-              key: 'Background',
+              label: 'Background',
+              id: 'background',
               value: null,
               valueType: 'colors',
               selectedId: '500',
@@ -229,7 +233,7 @@ export default {
           items: [
             {
               type: 'icons',
-              key: 'icons',
+              id: 'icons',
               value: null,
               selectedId: '',
               options: [
@@ -252,7 +256,7 @@ export default {
           items: [
             {
               type: 'borderRadius',
-              key: 'borderRadius',
+              id: 'borderRadius',
               value: null,
               selectedId: 'friendly',
               options: [
@@ -280,7 +284,7 @@ export default {
           items: [
             {
               type: 'buttonStates',
-              key: 'buttonStates',
+              id: 'buttonStates',
               value: null,
               selectedId: 'filled',
               options: [
@@ -308,7 +312,7 @@ export default {
           items: [
             {
               type: 'actions',
-              key: 'actions',
+              id: 'actions',
               value: null,
               selectedId: 'confetti',
               options: [
