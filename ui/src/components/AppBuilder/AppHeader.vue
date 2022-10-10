@@ -68,7 +68,7 @@
           />
           <Button
             title="Insert"
-            :leftIcon="{ icon: insertIcon, iconSize: 18 }"
+            :leftIcon="{ icon: insertIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.insert"
             @click="toggleStickyMenu('insert')"
@@ -76,7 +76,7 @@
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{ icon: commentIcon, iconSize: 18 }"
+            :leftIcon="{ icon: commentIcon, iconSize: 18,  vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.comment"
             data-header-button="comment"
@@ -85,7 +85,7 @@
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{ icon: moreIcon, iconSize: 18 }"
+            :leftIcon="{ icon: moreIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.more"
             @click="moreMenu($event)"

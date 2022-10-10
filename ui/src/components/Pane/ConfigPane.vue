@@ -16,7 +16,7 @@
             :style="{ height: '28px' }"
           />
           <Button
-            :leftIcon="{ icon: moreIcon, iconSize: '14px' }"
+            :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ width: '28px', height: '28px' }"
           />
         </div>
