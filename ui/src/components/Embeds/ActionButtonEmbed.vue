@@ -79,6 +79,10 @@ export default {
       type: String,
       default: undefined, // round, undefined
     },
+    borderRadius: {
+      type: String,
+      default: '4px',
+    },
   },
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
@@ -176,6 +180,8 @@ export default {
     --color-hover: v-bind(hoverColor);
     --color-activated: v-bind(activeColor);
     --color-focused: v-bind(activeColor);
+
+    --border-radius: v-bind(borderRadius);
 
     --border-width: 1px;
 

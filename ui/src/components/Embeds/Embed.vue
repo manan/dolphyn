@@ -126,6 +126,9 @@ export default {
           icon: 'icon-plus.svg',
         };
       }
+      if ('borderRadius' in config) {
+        result.borderRadius = '4px';
+      }
       return result;
     },
     propsForComponent(key) {
