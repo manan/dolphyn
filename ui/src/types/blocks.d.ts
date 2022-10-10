@@ -11,6 +11,25 @@ export interface Position {
   [key: string]: PositionForDisplay;
 }
 
+export interface BlockConfig {
+  background: {
+    id: string;
+    value: string | undefined;
+    valueType: string;
+    selectedId: string | undefined,
+  };
+  content: {
+    id: string,
+    value: string | undefined,
+    valueType: string,
+  };
+  icons: {
+    id: string,
+    value: string | undefined,
+    selectedId: string | undefined,
+  };
+}
+
 export interface BlockObject {
   id: string;
   title?: string;
