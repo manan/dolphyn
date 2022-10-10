@@ -1,10 +1,10 @@
 <!-- eslint-disable max-len -->
 <template>
-  <Combobox v-model="selectedItem" as="div" :style="{ height: '36px', width: '100%' }">
+  <Combobox v-model="selectedItem" as="div" :style="{ height: '36px', width: '100%' }" nullable>
     <div :style="{ position: 'relative', width: '100%'}">
       <ComboboxInput
         @change="query = $event.target.value"
-        :displayValue="(item) => item.name"
+        :displayValue="(item) => item?.name"
         :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
       />
       <ComboboxButton
@@ -16,13 +16,13 @@
     <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}` }">
       <ComboboxOption
         v-for="item in filteredItems"
-        :key="item.id"
+        :key="item?.id"
         :value="item"
         as="template"
         v-slot="{ active, selected }"
       >
         <div :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'default', select: 'none', position: 'relative' }">
-          <span>{{ item.name }}</span>
+          <span>{{ item?.name }}</span>
           <Icon v-if="selected" :src="checkIcon" :vProps="{ height: 18, width: 18 }" :style="{ position: 'absolute', right: appTheme.spacing.s2, top: appTheme.spacing.s2 }" />
         </div>
       </ComboboxOption>
@@ -52,7 +52,7 @@ export default {
     // selected item
     const selectedIndex = Math.max(items.value.map((item) => item.id).indexOf(selectedId), 0);
     const selectedItem = ref(items.value[selectedIndex]);
-    const selectedItemId = computed(() => selectedItem.value.id);
+    const selectedItemId = computed(() => selectedItem.value?.id);
     watch(() => selectedItemId, () => {
       context.emit('selected-item-id', selectedItemId.value);
     });
