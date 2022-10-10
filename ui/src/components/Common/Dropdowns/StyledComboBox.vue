@@ -19,10 +19,11 @@
         :key="item.id"
         :value="item"
         as="template"
-        v-slot="{ active }"
+        v-slot="{ active, selected }"
       >
-        <div :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'default' }">
-          {{ item.name }}
+        <div :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'default', select: 'none', position: 'relative' }">
+          <span>{{ item.name }}</span>
+          <Icon v-if="selected" :src="checkIcon" :vProps="{ height: 18, width: 18 }" :style="{ position: 'absolute', right: appTheme.spacing.s2, top: appTheme.spacing.s2 }" />
         </div>
       </ComboboxOption>
     </ComboboxOptions>
@@ -42,6 +43,7 @@ import {
 } from '@headlessui/vue';
 import Icon from '@/components/common/Icon.vue';
 import downIcon from '@/assets/icons/icon-chevron-down.svg';
+import checkIcon from '@/assets/icons/icon-check.svg';
 
 export default {
   setup(props, context) {
@@ -62,7 +64,7 @@ export default {
       return props.items.filter((item) => item.name.toLowerCase().includes(query.value.toLowerCase()));
     });
 
-    return { query, filteredItems, selectedItem, downIcon };
+    return { query, filteredItems, selectedItem, downIcon, checkIcon };
   },
   emits: ['selected-item-id'],
   components: {
