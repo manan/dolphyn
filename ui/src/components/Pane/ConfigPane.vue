@@ -24,7 +24,7 @@
       <div :style="sectionContainerStyle">
         <div
           :style="sectionStyle"
-          v-for="section in sections"
+          v-for="section in configRows"
           :key="section"
         >
           <label :style="sectionTitleStyle">
@@ -44,7 +44,10 @@
                 <Input
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
                   :placeholder="'Approve'"
+                  v-model="item.value"
+                  v-if="item.valueType === 'string'"
                 />
+                <StyledComboBox v-if="item.valueType === 'colors'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <div
@@ -99,7 +102,109 @@ export default {
     return {
       focusIndex: -1,
       title: 'simple',
-      sections: [
+      moreIcon,
+    };
+  },
+  components: {
+    Input,
+    Button,
+    ActionButtonEmbed,
+    StyledComboBox,
+  },
+  computed: {
+    containerStyle() {
+      return {
+        width: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        flexGrow: '1',
+        flexShrink: '1',
+        minWidth: '180px',
+        maxWidth: '360px',
+        height: '100%',
+        maxHeight: '100%',
+        padding: `${this.appTheme.spacing.s1} 0px`,
+      };
+    },
+    scrollerStyle() {
+      return {
+        flexGrow: '1',
+        // overflow: 'hidden auto',
+        display: 'flex',
+        flexDirection: 'column',
+        maxHeight: '100%',
+      };
+    },
+    sectionZeroStyle() {
+      return {
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
+      };
+    },
+    inputContainerstyle() {
+      return {
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.2',
+        width: 'calc(100%)',
+        userSelect: 'none',
+        minHeight: '28px',
+        fontSize: '0.875rem',
+        flex: '1 1 auto',
+        gap: this.appTheme.spacing.s4,
+      };
+    },
+    sectionStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        alignItems: 'stretch',
+        // gap: this.appTheme.spacing.s2,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
+      };
+    },
+    sectionTitleStyle() {
+      return {
+        alignSelf: 'flex-start',
+        textTransform: 'uppercase',
+        color: this.appTheme.palette.neutral[300],
+        fontWeight: 500,
+        fontSize: this.appTheme.fontSize.f3,
+        marginBottom: this.appTheme.spacing.s4,
+      };
+    },
+    sectionContainerStyle() {
+      return {
+      };
+    },
+    sectionInnerStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: this.appTheme.spacing.s2,
+        alignItems: 'stretch',
+      };
+    },
+    innerRowStyle() {
+      return {
+        display: 'flex',
+        color: this.appTheme.palette.neutral[900],
+        fontSize: this.appTheme.fontSize.f3,
+        alignItems: 'center',
+      };
+    },
+    configRows() {
+      return [
         {
           title: 'Basic',
           items: [
@@ -107,11 +212,15 @@ export default {
               type: 'keyValue',
               key: 'Text',
               value: 'ok',
+              valueType: 'string',
             },
             {
               type: 'keyValue',
               key: 'Background',
-              value: 'not ok',
+              value: null,
+              valueType: 'colors',
+              selectedId: '500',
+              options: Object.keys(this.appTheme.palette.primary).map((id) => ({ id, name: `Primary ${id}` })),
             },
           ],
         },
@@ -215,107 +324,7 @@ export default {
             },
           ],
         },
-      ],
-      moreIcon,
-    };
-  },
-  components: {
-    Input,
-    Button,
-    ActionButtonEmbed,
-    StyledComboBox,
-  },
-  computed: {
-    containerStyle() {
-      return {
-        width: '100%',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        flexGrow: '1',
-        flexShrink: '1',
-        minWidth: '180px',
-        maxWidth: '360px',
-        height: '100%',
-        maxHeight: '100%',
-        padding: `${this.appTheme.spacing.s1} 0px`,
-      };
-    },
-    scrollerStyle() {
-      return {
-        flexGrow: '1',
-        // overflow: 'hidden auto',
-        display: 'flex',
-        flexDirection: 'column',
-        maxHeight: '100%',
-      };
-    },
-    sectionZeroStyle() {
-      return {
-        paddingLeft: this.appTheme.spacing.s4,
-        paddingRight: this.appTheme.spacing.s4,
-        paddingTop: this.appTheme.spacing.s4,
-        paddingBottom: this.appTheme.spacing.s4,
-        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
-      };
-    },
-    inputContainerstyle() {
-      return {
-        display: 'flex',
-        alignItems: 'center',
-        lineHeight: '1.2',
-        width: 'calc(100%)',
-        userSelect: 'none',
-        minHeight: '28px',
-        fontSize: '0.875rem',
-        flex: '1 1 auto',
-        gap: this.appTheme.spacing.s4,
-      };
-    },
-    sectionStyle() {
-      return {
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-start',
-        alignItems: 'stretch',
-        // gap: this.appTheme.spacing.s2,
-        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
-        paddingLeft: this.appTheme.spacing.s4,
-        paddingRight: this.appTheme.spacing.s4,
-        paddingTop: this.appTheme.spacing.s4,
-        paddingBottom: this.appTheme.spacing.s4,
-      };
-    },
-    sectionTitleStyle() {
-      return {
-        alignSelf: 'flex-start',
-        textTransform: 'uppercase',
-        color: this.appTheme.palette.neutral[300],
-        fontWeight: 500,
-        fontSize: this.appTheme.fontSize.f3,
-        marginBottom: this.appTheme.spacing.s4,
-      };
-    },
-    sectionContainerStyle() {
-      return {
-      };
-    },
-    sectionInnerStyle() {
-      return {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: this.appTheme.spacing.s2,
-        alignItems: 'stretch',
-      };
-    },
-    innerRowStyle() {
-      return {
-        display: 'flex',
-        color: this.appTheme.palette.neutral[900],
-        fontSize: this.appTheme.fontSize.f3,
-        alignItems: 'center',
-      };
+      ];
     },
   },
   methods: {},
