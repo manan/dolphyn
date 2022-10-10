@@ -36,11 +36,9 @@
               :key="item"
               :style="innerRowStyle"
             >
-              <Input
-                :style="{ height: '36px', width: '100%' }"
-                :placeholder="'Select an icon'"
-                v-if="item.type === 'icon'"
-              />
+              <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
+                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
+              </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
                 <label >{{ item.key }}</label>
                 <Input
@@ -121,9 +119,22 @@ export default {
           title: 'Icon',
           items: [
             {
-              type: 'icon',
-              key: 'Text',
-              value: 'ok',
+              type: 'icons',
+              key: 'icons',
+              value: null,
+              selectedId: '',
+              options: [
+                {
+                  id: 'plus',
+                  name: 'Plus',
+                  value: 'icon-plus.svg',
+                },
+                {
+                  id: 'check',
+                  name: 'Check',
+                  value: 'icon-check.svg',
+                },
+              ],
             },
           ],
         },
