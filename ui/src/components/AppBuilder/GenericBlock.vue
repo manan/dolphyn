@@ -398,6 +398,7 @@ export default {
         context: {
           hasCloseButton: true,
           includeNestedBlocks: true,
+          blockId: this.pageId,
         },
       }, 'right');
     },

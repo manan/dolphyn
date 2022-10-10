@@ -58,17 +58,17 @@ const getDefaultConfig = (): BlockConfig => {
     borderRadius: {
       id: 'borderRadius',
       value: null,
-      selectedId: '',
+      selectedId: 'friendly',
     },
     buttonStates: {
       id: 'buttonStates',
       value: null,
-      selectedId: '',
+      selectedId: 'filled',
     },
     actions: {
       id: 'actions',
       value: null,
-      selectedId: '',
+      selectedId: 'confetti',
     },
   };
 

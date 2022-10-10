@@ -45,11 +45,11 @@
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
                   :placeholder="'Approve'"
                   v-model="item.value"
-                  v-if="item.valueType === 'string'"
+                  v-if="!('selectedId' in item)"
                 />
                 <StyledComboBox
                 :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                v-if="item.valueType === 'colors'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
+                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <div
@@ -87,7 +87,10 @@
 <script>
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
+/* eslint-disable no-param-reassign */
+
 import { ref, computed } from 'vue';
+import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
 
@@ -111,8 +114,7 @@ export default {
     return { blockStore };
   },
   props: {
-    pageId: String,
-    blockId: String,
+    vProps: Object,
   },
   inject: ['blockConfig'],
   data() {
@@ -120,6 +122,7 @@ export default {
       focusIndex: -1,
       title: 'simple',
       moreIcon,
+      configRows: [],
     };
   },
   components: {
@@ -220,7 +223,7 @@ export default {
         alignItems: 'center',
       };
     },
-    configRows() {
+    configRowsCore() {
       return [
         {
           title: 'Basic',
@@ -239,7 +242,7 @@ export default {
               value: null,
               valueType: 'colors',
               selectedId: 'primary 500',
-              options: Object.keys(this.appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+              options: [],
             },
           ],
         },
@@ -251,18 +254,7 @@ export default {
               id: 'icons',
               value: null,
               selectedId: '',
-              options: [
-                {
-                  id: 'plus',
-                  name: 'Plus',
-                  value: 'icon-plus.svg',
-                },
-                {
-                  id: 'check',
-                  name: 'Check',
-                  value: 'icon-check.svg',
-                },
-              ],
+              options: [],
             },
           ],
         },
@@ -274,23 +266,7 @@ export default {
               id: 'borderRadius',
               value: null,
               selectedId: 'friendly',
-              options: [
-                {
-                  id: 'friendly',
-                  label: 'Friendly',
-                  value: '4px',
-                },
-                {
-                  id: 'playful',
-                  label: 'Playful',
-                  value: '8px',
-                },
-                {
-                  id: 'bubble',
-                  label: 'Bubble',
-                  value: '50%',
-                },
-              ],
+              options: [],
             },
           ],
         },
@@ -302,23 +278,7 @@ export default {
               id: 'buttonStates',
               value: null,
               selectedId: 'filled',
-              options: [
-                {
-                  id: 'filled',
-                  label: 'Filled',
-                  value: 'solid',
-                },
-                {
-                  id: 'bordered',
-                  label: 'Bordered',
-                  value: 'outline',
-                },
-                {
-                  id: 'clear',
-                  label: 'Clear',
-                  value: 'clear',
-                },
-              ],
+              options: [],
             },
           ],
         },
@@ -330,23 +290,32 @@ export default {
               id: 'actions',
               value: null,
               selectedId: 'confetti',
-              options: [
-                {
-                  id: 'confetti',
-                  name: 'Confetti',
-                },
-                {
-                  id: 'more confetti',
-                  name: 'More Confetti',
-                },
-              ],
+              options: [],
             },
           ],
         },
       ];
     },
   },
-  methods: {},
+  methods: {
+    constructConfigRows(storedConfig) {
+      const result = cloneDeep(this.configRowsCore);
+      result.forEach((section) => {
+        section.items.forEach((item, index) => {
+          if (item.id in storedConfig) {
+            section.items[index] = { ...item, ...storedConfig[item.id], options: cloneDeep(this.blockConfig.state.options[item.id] ?? []) };
+          }
+        });
+      });
+      return result;
+    },
+  },
+  mounted() {
+    const storedConfig = this.blockStore.config(this.vProps.blockId);
+    console.log(storedConfig);
+    console.log(this.vProps.blockId);
+    this.configRows = this.constructConfigRows(storedConfig);
+  },
 };
 </script>
 

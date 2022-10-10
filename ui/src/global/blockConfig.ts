@@ -7,6 +7,7 @@ import theme from './theme';
 const state = reactive({
   options: {
     colors: Object.keys((theme.appTheme as any).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    background: Object.keys((theme.appTheme as any).palette?.primary ?? {}).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
     icons: [
       {
         id: 'plus',
