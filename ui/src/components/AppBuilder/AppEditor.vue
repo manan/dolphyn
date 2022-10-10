@@ -382,7 +382,7 @@ export default {
       this.selectedBlockId = id;
     },
     handleShowConfetti(style) {
-      this.confettiBlockPosition = { ...style, position: 'absolute', width: '300px', height: '300px' };
+      this.confettiBlockPosition = { ...style, position: 'absolute', width: '500px', height: '500px' };
       // clearTimeout(this.confettiId);
       this.showConfetti = false;
       this.showConfetti = true;
