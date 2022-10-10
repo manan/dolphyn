@@ -21,6 +21,7 @@ import { mapGetters } from 'vuex';
 
 import global from '@/global/global';
 import layout from '@/global/layout';
+import blockConfig from '@/global/blockConfig';
 import socketEditor from '@/global/socketEditor';
 import jwtActions from '@/global/magicAuth';
 
@@ -45,6 +46,7 @@ export default defineComponent({
     jwtActions,
     theme,
     layout,
+    blockConfig,
   },
   components: {
     TheOverlayContainer,

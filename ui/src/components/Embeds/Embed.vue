@@ -37,6 +37,7 @@ export default {
       type: String,
     },
   },
+  inject: ['blockConfig'],
   emits: ['show-confetti'],
   setup(props) {
     const blockStore = useBlockStore();
@@ -122,12 +123,24 @@ export default {
         result.title = config.content.value;
       }
       if ('icons' in config) {
-        result.iconObject = {
-          icon: 'icon-plus.svg',
-        };
+        const index = this.blockConfig.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
+        if (index >= 0) {
+          result.iconObject = {
+            icon: this.blockConfig.options.icons[index].value,
+          };
+        }
       }
       if ('borderRadius' in config) {
-        result.borderRadius = '4px';
+        const index = this.blockConfig.options.borderRadius.map((option) => option.id).indexOf(config.borderRadius.selectedId);
+        if (index >= 0) {
+          result.borderRadius = this.blockConfig.options.borderRadius[index].value;
+        }
+      }
+      if ('buttonStates' in config) {
+        const index = this.blockConfig.options.buttonStates.map((option) => option.id).indexOf(config.buttonStates.selectedId);
+        if (index >= 0) {
+          result.fill = this.blockConfig.options.buttonStates[index].value;
+        }
       }
       return result;
     },

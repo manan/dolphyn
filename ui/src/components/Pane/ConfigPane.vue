@@ -110,6 +110,7 @@ export default {
   props: {
     pageId: String,
   },
+  inject: ['blockConfig'],
   data() {
     return {
       focusIndex: -1,
