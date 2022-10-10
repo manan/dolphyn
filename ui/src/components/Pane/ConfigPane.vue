@@ -43,8 +43,9 @@
                 <label >{{ item.label }}</label>
                 <Input
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                  :placeholder="'Approve'"
-                  v-model="item.value"
+                  :placeholder="'Add block content'"
+                  :modelValue="item.value"
+                  @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item)"
                 />
                 <StyledComboBox
@@ -93,6 +94,7 @@ import { ref, computed } from 'vue';
 import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
+import * as helpers from '@/helpers/commonFunctions';
 
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
@@ -313,6 +315,10 @@ export default {
     },
     handleConfigChange() {
 
+    },
+    // TODO - deboucne this function
+    updateConfig(keyPath, value) {
+      this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);
