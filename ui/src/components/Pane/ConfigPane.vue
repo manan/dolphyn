@@ -96,6 +96,13 @@ import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 
+// when defining the schema for component config
+// decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
+// in fact, the schema shouldn't even have sections - it should be more granular - at the level of individual config row
+// do not store options in the schema - options are likely to change
+// basically, any thing that's likely to change or is purely a ui concern - should not be stored
+// config schema shoul really be about the necessary things we need to store with this component - to be able to render it and re render it on page load
+
 export default {
   setup() {
     return {};
