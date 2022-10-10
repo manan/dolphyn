@@ -39,7 +39,7 @@
               <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
                 <StyledComboBox
                   :items="item.options" :selectedId="item.selectedId"
-                  @selected-item-id="() => { item.selectedId = $event; updateConfig(['config', item.id, 'selectedId'], $event); }"
+                  @selected-item-id="updateConfigFromDropdown($event, item)"
                 />
               </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
@@ -53,7 +53,7 @@
                 />
                 <StyledComboBox
                 :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="() => { item.selectedId = $event; updateConfig(['config', item.id, 'selectedId'], $event); }" />
+                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <div
@@ -78,7 +78,7 @@
                 </div>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="() => { item.selectedId = $event; updateConfig(['config', item.id, 'selectedId'], $event); }" />
+                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
               </div>
             </div>
           </div>
@@ -319,6 +319,10 @@ export default {
     // TODO - debounce this function
     updateConfig(keyPath, value) {
       this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
+    },
+    updateConfigFromDropdown(event, item) {
+      item.selectedId = event;
+      this.updateConfig(['config', item.id, 'selectedId'], event);
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);

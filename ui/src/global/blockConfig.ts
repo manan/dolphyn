@@ -34,7 +34,7 @@ const state = reactive({
       {
         id: 'bubble',
         label: 'Bubble',
-        value: '50%',
+        value: '16px',
       },
     ],
     buttonStates: [
