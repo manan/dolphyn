@@ -263,6 +263,10 @@ export const useBlockStore = defineStore('blockStore', {
       const value = { ...positionObject, density, setByUser };
       blockStorage.updateProps(id, { keyPath: ['position', display], value });
     },
+    updateTitle(id, title) {
+      const blockStorage = useBlockStore();
+      blockStorage.updateProps(id, { keyPath: ['title'], value: title });
+    },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
       if (id == null) id = helpers.guid();
       const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}), config: JSON.parse(JSON.stringify(getDefaultConfig())) };

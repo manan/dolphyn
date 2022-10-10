@@ -311,6 +311,17 @@ export default {
       });
       return result;
     },
+    handleConfigChange() {
+
+    },
+    updateTitle() {
+      this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+  },
+  watch: {
+    title() {
+      this.updateTitle();
+    },
   },
   mounted() {
     this.title = this.blockStore.title(this.vProps.blockId);
