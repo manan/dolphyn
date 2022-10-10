@@ -13,7 +13,7 @@
         <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
       </ComboboxButton>
     </div>
-    <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, position: 'relative', zIndex: open ? 1 : 0 }">
+    <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, position: 'relative', zIndex: open ? 1 : 0 }" v-if="open">
       <ComboboxOption
         v-for="item in filteredItems"
         :key="item?.id"
