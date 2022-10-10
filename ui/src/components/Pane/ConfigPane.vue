@@ -6,7 +6,7 @@
         <div :style="inputContainerstyle">
           <Input
             :focused="focusIndex === -1"
-            :placeholder="'Search items'"
+            :placeholder="'Add block title'"
             v-model="title"
             :hasCloseButton="true"
             :clearInputOnEscape="true"
@@ -120,7 +120,7 @@ export default {
   data() {
     return {
       focusIndex: -1,
-      title: 'simple',
+      title: '',
       moreIcon,
       configRows: [],
     };
@@ -313,9 +313,8 @@ export default {
     },
   },
   mounted() {
+    this.title = this.blockStore.title(this.vProps.blockId);
     const storedConfig = this.blockStore.config(this.vProps.blockId);
-    console.log(storedConfig);
-    console.log(this.vProps.blockId);
     this.configRows = this.constructConfigRows(storedConfig);
   },
 };

@@ -47,12 +47,12 @@
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
-            :leftIcon="{ icon: plusIcon }"
+            :leftIcon="{ icon: plusIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="addBlock"
           />
           <Button
             :style="{ height: '28px' }"
-            :leftIcon="{ icon: closeIcon }"
+            :leftIcon="{ icon: closeIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="deleteBlock"
             v-if="selectedBlockId != null"
           />
