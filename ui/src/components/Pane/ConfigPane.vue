@@ -70,8 +70,8 @@
                   <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
                 </div>
               </div>
-              <div v-if="item.type === 'action'" :style="{ width: '100%' }">
-                <Combobox v-model="selectedAction" as="div" :style="{ height: '36px', width: '100%' }">
+              <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
+                <!-- <Combobox v-model="selectedAction" as="div" :style="{ height: '36px', width: '100%' }">
                   <div :style="{ position: 'relative', width: '100%'}">
                     <ComboboxInput
                       @change="actionQuery = $event.target.value"
@@ -97,7 +97,8 @@
                       </div>
                     </ComboboxOption>
                   </ComboboxOptions>
-                </Combobox>
+                </Combobox> -->
+                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="item.selectedId = $event" />
               </div>
             </div>
           </div>
@@ -109,7 +110,7 @@
 
 <script>
 /* eslint-disable max-len */
-
+/* eslint-disable no-unused-vars */
 import { ref, computed } from 'vue';
 import {
   Combobox,
@@ -125,6 +126,8 @@ import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import Icon from '@/components/common/Icon.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 import downIcon from '@/assets/icons/icon-chevron-down.svg';
+
+import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 
 export default {
   setup() {
@@ -236,9 +239,20 @@ export default {
           title: 'Action',
           items: [
             {
-              type: 'action',
-              key: 'Text',
-              value: 'Confetti',
+              type: 'actions',
+              key: 'actions',
+              value: null,
+              selectedId: 'confetti',
+              options: [
+                {
+                  id: 'confetti',
+                  name: 'Confetti',
+                },
+                {
+                  id: 'more confetti',
+                  name: 'More Confetti',
+                },
+              ],
             },
           ],
         },
@@ -250,13 +264,14 @@ export default {
   components: {
     Input,
     Button,
-    Icon,
+    // Icon,
     ActionButtonEmbed,
-    Combobox,
-    ComboboxInput,
-    ComboboxOptions,
-    ComboboxOption,
-    ComboboxButton,
+    // Combobox,
+    // ComboboxInput,
+    // ComboboxOptions,
+    // ComboboxOption,
+    // ComboboxButton,
+    StyledComboBox,
   },
   computed: {
     containerStyle() {
