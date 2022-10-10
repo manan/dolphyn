@@ -127,6 +127,7 @@ export default {
         if (index >= 0) {
           result.iconObject = {
             icon: this.blockConfig.state.options.icons[index].value,
+            slot: 'start',
           };
         }
       }

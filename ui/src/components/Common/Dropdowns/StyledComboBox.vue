@@ -53,7 +53,7 @@ export default {
     const selectedIndex = Math.max(items.value.map((item) => item.id).indexOf(selectedId.value), -1);
     const selectedItem = ref(items.value[selectedIndex]);
     const selectedItemId = computed(() => selectedItem?.value?.id);
-    watch(() => selectedItemId, () => {
+    watch(() => selectedItemId.value, () => {
       context.emit('selected-item-id', selectedItemId.value);
     });
 

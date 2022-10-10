@@ -154,7 +154,7 @@ export default {
       return { ...this.iconStyle };
     },
     iconVProps() {
-      return { fill: this.normalColor, stroke: this.normalColor };
+      return { stroke: this.normalColor };
     },
     borderRadiusToUse() {
       return this.appTheme.borderRadius.extraLarge;

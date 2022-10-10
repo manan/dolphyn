@@ -321,6 +321,8 @@ export default {
       this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
     },
     updateConfigFromDropdown(event, item) {
+      console.log(event);
+      console.log(item);
       item.selectedId = event;
       this.updateConfig(['config', item.id, 'selectedId'], event);
     },
