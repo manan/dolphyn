@@ -50,9 +50,9 @@ export default {
     const { selectedId, items } = toRefs(props);
 
     // selected item
-    const selectedIndex = Math.max(items.value.map((item) => item.id).indexOf(selectedId), 0);
+    const selectedIndex = Math.max(items.value.map((item) => item.id).indexOf(selectedId), -1);
     const selectedItem = ref(items.value[selectedIndex]);
-    const selectedItemId = computed(() => selectedItem.value?.id);
+    const selectedItemId = computed(() => selectedItem?.value?.id);
     watch(() => selectedItemId, () => {
       context.emit('selected-item-id', selectedItemId.value);
     });
