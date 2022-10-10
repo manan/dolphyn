@@ -9,38 +9,6 @@ import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
 import type { BlockObject, BlockObjects } from '@/types/blocks';
 
-const getDefaultWidth = () => {
-  return {
-    units: 2,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultHeight = () => {
-  return {
-    units: 2,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultX = () => {
-  return {
-    units: 0,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultY = () => {
-  return {
-    units: 0,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
 const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
   const defaultDict = {
     width: 0,
@@ -235,7 +203,7 @@ export const useBlockStore = defineStore('blockStore', {
     pageSubtype: (state) => ((id) => state.blockData[id]?.pageSubtype),
     config: (state) => ((id) => state.blockData[id]?.config),
     position: (state) => ((id) => state.blockData[id]?.position),
-    positionByDisplay: (state) => ((id, display) => state.blockData[id]?.position[display]),
+    positionByDisplay: (state) => ((id, display) => (state.blockData[id]?.position ?? {})[display] ?? {}),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
