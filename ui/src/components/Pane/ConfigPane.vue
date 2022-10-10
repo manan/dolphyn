@@ -89,6 +89,8 @@
 /* eslint-disable no-unused-vars */
 import { ref, computed } from 'vue';
 
+import { useBlockStore } from '@/store/blockStore';
+
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
@@ -105,10 +107,12 @@ import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 
 export default {
   setup() {
-    return {};
+    const blockStore = useBlockStore();
+    return { blockStore };
   },
   props: {
     pageId: String,
+    blockId: String,
   },
   inject: ['blockConfig'],
   data() {

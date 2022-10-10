@@ -5,6 +5,7 @@
 /* eslint-disable max-len */
 /* eslint-disable prefer-object-spread */
 /* eslint-disable import/prefer-default-export */
+
 import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
 import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
@@ -86,6 +87,9 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
         config: {
           ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'my block' },
+          borderRadius: { id: 'borderRadius', selectedId: 'playful' },
+          buttonStates: { id: 'buttonStates', selectedId: 'filled' },
         },
         position: {
           mobile: {
@@ -131,6 +135,7 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
         config: {
           ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'your block' },
         },
         position: {
           mobile: {
@@ -176,6 +181,7 @@ export const useBlockStore = defineStore('blockStore', {
         isDeleted: false,
         config: {
           ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'whose block' },
         },
         position: {
           mobile: {
