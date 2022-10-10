@@ -107,10 +107,26 @@ export default {
   },
   methods: {
     componentFor(key) {
-      // if (this.isActionButton) return ActionButtonEmbed;
-      // if (this.isRichText) return RichTextEmbed;
-      // if (this.isInputParameter) return InputParameterEmbed;
+      if (this.isActionButton) return ActionButtonEmbed;
       return ActionButtonEmbed;
+    },
+    transformConfig(config) {
+      const result = {};
+      if ('background' in config) {
+        result.colorDict = {
+          type: config.background.selectedId.split(' ')[0],
+          level: parseInt(config.background.selectedId.split(' ')[1], 10),
+        };
+      }
+      if ('content' in config) {
+        result.title = config.content.value;
+      }
+      if ('icons' in config) {
+        result.iconObject = {
+          icon: 'icon-plus.svg',
+        };
+      }
+      return result;
     },
     propsForComponent(key) {
       let propsDict = {
@@ -118,7 +134,7 @@ export default {
       };
       propsDict = {
         ...propsDict,
-        ...this.config,
+        ...this.transformConfig(this.config),
       };
       return propsDict;
     },

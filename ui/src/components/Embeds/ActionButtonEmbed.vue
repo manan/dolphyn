@@ -16,7 +16,7 @@
       :width='iconObject.iconSize ?? 18'
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
-      :slot="iconObject.slot"
+      :slot="iconObject.slot ?? 'start'"
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"

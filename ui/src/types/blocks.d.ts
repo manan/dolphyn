@@ -14,19 +14,32 @@ export interface Position {
 export interface BlockConfig {
   background: {
     id: string;
-    value: string | undefined;
-    valueType: string;
-    selectedId: string | undefined,
+    value: string | null | undefined;
+    selectedId: string | null | undefined,
   };
   content: {
     id: string,
-    value: string | undefined,
-    valueType: string,
+    value: string | null | undefined,
   };
   icons: {
     id: string,
-    value: string | undefined,
-    selectedId: string | undefined,
+    value: string | null | undefined,
+    selectedId: string | null | undefined,
+  };
+  borderRadius: {
+    id: string,
+    value: string | null | undefined,
+    selectedId: string | null | undefined,
+  };
+  buttonStates: {
+    id: string,
+    value: string | null | undefined,
+    selectedId: string | null | undefined,
+  };
+  actions: {
+    id: string,
+    value: string | null | undefined,
+    selectedId: string | null |undefined,
   };
 }
 

@@ -7,7 +7,7 @@
 /* eslint-disable import/prefer-default-export */
 import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
-import type { BlockObject, BlockObjects } from '@/types/blocks';
+import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
 
 const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
   const defaultDict = {
@@ -33,6 +33,42 @@ const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'de
     y,
     density,
     setByUser: true,
+  };
+
+  return result;
+};
+
+const getDefaultConfig = (): BlockConfig => {
+  const result = {
+    background: {
+      id: 'background',
+      value: '',
+      selectedId: '',
+    },
+    content: {
+      id: 'content',
+      value: 'Build Faces!',
+    },
+    icons: {
+      id: 'icons',
+      value: null,
+      selectedId: '',
+    },
+    borderRadius: {
+      id: 'borderRadius',
+      value: null,
+      selectedId: '',
+    },
+    buttonStates: {
+      id: 'buttonStates',
+      value: null,
+      selectedId: '',
+    },
+    actions: {
+      id: 'actions',
+      value: null,
+      selectedId: '',
+    },
   };
 
   return result;

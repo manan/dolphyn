@@ -107,6 +107,9 @@ export default {
   setup() {
     return {};
   },
+  props: {
+    pageId: String,
+  },
   data() {
     return {
       focusIndex: -1,
@@ -230,8 +233,8 @@ export default {
               id: 'background',
               value: null,
               valueType: 'colors',
-              selectedId: '500',
-              options: Object.keys(this.appTheme.palette.primary).map((id) => ({ id, name: `Primary ${id}` })),
+              selectedId: 'primary 500',
+              options: Object.keys(this.appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
             },
           ],
         },
