@@ -89,6 +89,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    alignment: {
+      type: String,
+      default: 'center',
+    },
   },
   data() {
     return {
@@ -152,27 +156,27 @@ export default {
           activeColor: this.appTheme.blueText,
           hoverColor: this.appTheme.blueText,
           background: this.appTheme.palette.primary[500],
-          activeBackground: this.appTheme.primaryColorActive,
-          hoverBackground: this.appTheme.primaryColorHover,
+          activeBackground: this.appTheme.palette.primary[700],
+          hoverBackground: this.appTheme.palette.primary[600],
           border: null,
         },
         secondary: {
           color: this.appTheme.blueTextPure,
           activeColor: this.appTheme.blueTextPure,
           hoverColor: this.appTheme.blueTextPure,
-          background: this.appTheme.mainBackground,
-          activeBackground: this.appTheme.activeBackground,
-          hoverBackground: this.appTheme.hoverBackground,
+          background: this.appTheme.palette.neutral[0],
+          activeBackground: this.appTheme.palette.neutral[100],
+          hoverBackground: this.appTheme.palette.neutral[50],
           border: null,
         },
         normal: {
           color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
           hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          background: this.state === 'selected' ? this.appTheme.hoverBackground : this.appTheme.mainBackground,
-          activeBackground: this.appTheme.activeBackground,
-          hoverBackground: this.appTheme.hoverBackground,
-          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[100]}` : null,
+          background: this.state === 'selected' ? this.appTheme.palette.neutral[50] : this.appTheme.palette.neutral[0],
+          activeBackground: this.appTheme.palette.neutral[100],
+          hoverBackground: this.appTheme.palette.neutral[50],
+          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[50]}` : null,
         },
       };
     },
@@ -237,6 +241,7 @@ export default {
       if (this.active) {
         return {
           ...this.defaultStyle,
+          justifyContent: this.alignment,
           background: this.activeBackground,
           color: this.activeColor,
           border: this.normalBorder,
@@ -248,6 +253,7 @@ export default {
       if (this.hovering) {
         return {
           ...this.defaultStyle,
+          justifyContent: this.alignment,
           background: this.hoverBackground,
           color: this.hoverColor,
           border: this.normalBorder,
@@ -258,6 +264,7 @@ export default {
 
       return {
         ...this.defaultStyle,
+        justifyContent: this.alignment,
         background: this.normalBackground,
         color: this.normalColor,
         border: this.normalBorder,
@@ -268,6 +275,7 @@ export default {
     textStyle() {
       return {
         ...this.defaultTextStyle,
+        justifyContent: this.alignment,
         fontSize: this.fontSizeToUse,
       };
     },

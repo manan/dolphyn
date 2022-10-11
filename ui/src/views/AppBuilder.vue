@@ -9,6 +9,7 @@
           :density="density"
           @selected-display-mode="changeDisplayMode($event)"
           @selected-density="changeDensity($event)"
+          :style="{ borderBottom: `1px solid ${appTheme.palette.neutral[100]}`}"
         />
         <div :style="innerContainerStyle">
           <transition name="slide">
@@ -181,7 +182,7 @@ export default defineComponent({
       };
       if (!this.layout.state.floatingPanes) return result;
       result.position = 'absolute';
-      result.top = '16px';
+      result.top = '0px';
       result.right = 0;
       result.background = this.appTheme.palette.neutral[0];
       return result;
@@ -197,7 +198,7 @@ export default defineComponent({
       };
       if (!this.layout.state.floatingPanes) return result;
       result.position = 'absolute';
-      result.top = '16px';
+      result.top = '0px';
       result.left = 0;
       result.background = this.appTheme.palette.neutral[0];
       return result;

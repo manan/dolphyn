@@ -22,8 +22,6 @@ const getColorConfig = () => {
 
 const state = reactive({
   options: {
-    // colors: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
-    // background: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
     colors: getColorConfig(),
     background: getColorConfig(),
     icons: [
@@ -75,11 +73,13 @@ const state = reactive({
     actions: [
       {
         id: 'confetti',
-        name: 'Confetti',
+        name: '🎊 Confetti',
+        icon: 'icon-zap.svg',
       },
       {
         id: 'more confetti',
-        name: 'More Confetti',
+        name: '🎊 More Confetti',
+        icon: 'icon-zap.svg',
       },
     ],
   },
