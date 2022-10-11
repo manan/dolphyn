@@ -3,7 +3,7 @@
     v-if="isFromLibrary"
     :is="iconComponent"
     :style="{ height: vProps?.height ?? '18px', width: vProps.width ?? '18px',
-      color: vProps?.fill ?? 'black' }"
+      color: vProps?.fill ?? vProps?.stroke ?? 'stroke' }"
   />
   <inline-svg
     :src="src"

@@ -26,14 +26,14 @@ const state = reactive({
     background: getColorConfig(),
     icons: [
       {
-        id: 'plus',
-        name: 'Plus',
-        value: 'icon-plus.svg',
+        id: 'ArrowLeftIcon',
+        name: 'ArrowLeftIcon',
+        value: 'ArrowLeftIcon',
       },
       {
-        id: 'check',
-        name: 'Check',
-        value: 'icon-check.svg',
+        id: 'ArrowLeftCircleIcon',
+        name: 'ArrowLeftCircleIcon',
+        value: 'ArrowLeftCircleIcon',
       },
     ],
     borderRadius: [

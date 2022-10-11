@@ -130,6 +130,7 @@ export default {
           result.iconObject = {
             icon: this.blockConfig.state.options.icons[index].value,
             slot: 'start',
+            isFromLibrary: true,
           };
         }
       }

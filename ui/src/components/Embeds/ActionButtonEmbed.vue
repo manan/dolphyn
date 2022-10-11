@@ -11,7 +11,7 @@
     <Icon
       v-if="iconObject.icon"
       :isSecondary="iconObject.isSecondary"
-      :src="assetUrl(iconObject.icon)"
+      :src="iconObject.isFromLibrary ? iconObject.icon : assetUrl(iconObject.icon)"
       :height='iconObject.iconSize ?? 18'
       :width='iconObject.iconSize ?? 18'
       :style="iconStyleToUse"
