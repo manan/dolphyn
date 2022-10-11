@@ -42,6 +42,7 @@
                 <StyledComboBox
                   :items="item.options" :selectedId="item.selectedId"
                   @selected-item-id="updateConfigFromDropdown($event, item)"
+                  :placeholder="'Select an icon'"
                 />
               </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
@@ -54,8 +55,10 @@
                   v-if="!('selectedId' in item)"
                 />
                 <StyledComboBox
-                :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                  v-if="item.id === 'background'"
+                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                  :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
+                />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <StackedButton

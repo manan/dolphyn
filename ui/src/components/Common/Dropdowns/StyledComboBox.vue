@@ -11,7 +11,7 @@
       <ComboboxButton
         :style="{ position: 'absolute', right: '0px', top: '0px', bottom: '0px', left: '0px', display: 'flex', alignItems: 'center', justifyContent: 'start', paddingLeft: appTheme.spacing.s2, paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: 'transparent', cursor: 'default', opacity: 1 }"
       >
-        <span v-if="selectedItem == null && !open" :style="{ color: appTheme.palette.neutral[300] }">Select an option</span>
+        <span v-if="selectedItem == null && !open" :style="{ color: appTheme.palette.neutral[300] }">{{ placeholder }}</span>
       </ComboboxButton>
     </div>
     <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, position: 'relative', zIndex: open ? 1 : 0, maxHeight: '500px', overflow: 'hidden auto' }" v-if="open">
@@ -103,6 +103,10 @@ export default {
     },
     selectedId: {
       type: String,
+    },
+    placeholder: {
+      type: String,
+      default: 'Select an option',
     },
   },
 };
