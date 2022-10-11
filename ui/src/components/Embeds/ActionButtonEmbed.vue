@@ -17,6 +17,7 @@
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot ?? 'start'"
+      :isFromLibrary="iconObject.isFromLibrary"
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"

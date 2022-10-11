@@ -17,6 +17,7 @@
         :width='leftIcon.iconSize ?? 14'
         :style="iconStyleLeft"
         :vProps="leftIcon.vProps"
+        :isFromLibrary="leftIcon.isFromLibrary"
       />
     </slot>
     <div :style="textStyle" v-if="title">{{ title }}</div>

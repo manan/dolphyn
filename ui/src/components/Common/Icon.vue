@@ -1,14 +1,23 @@
 <template>
+  <component
+    v-if="isFromLibrary"
+    :is="iconComponent"
+    :style="{ height: vProps?.height ?? '18px', width: vProps.width ?? '18px',
+      color: vProps?.fill ?? 'black' }"
+  />
   <inline-svg
     :src="src"
     :height="vProps?.height"
     :width="vProps?.width"
     :fill="vProps?.fill"
     :stroke="vProps?.stroke"
+    v-else
   ></inline-svg>
 </template>
 
 <script>
+import * as solid24 from '@heroicons/vue/24/solid';
+import * as outline24 from '@heroicons/vue/24/outline';
 
 export default {
   name: 'Icon',
@@ -31,6 +40,10 @@ export default {
         return {};
       },
     },
+    isFromLibrary: {
+      type: Boolean,
+      default: false,
+    },
   },
   computed: {
     computedStroke() {
@@ -39,6 +52,10 @@ export default {
       if (this.flipColor) return this.appTheme.flippedPrimaryIconStroke;
 
       return this.appTheme.primaryIconStroke;
+    },
+    iconComponent() {
+      if (this.vProps.fill != null) return solid24[this.src];
+      return outline24[this.src];
     },
   },
 };
