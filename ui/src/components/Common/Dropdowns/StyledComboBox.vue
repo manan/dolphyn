@@ -48,6 +48,8 @@ import {
   ComboboxOption,
   ComboboxButton,
 } from '@headlessui/vue';
+import { useFuse } from '@vueuse/integrations/useFuse';
+
 import Icon from '@/components/common/Icon.vue';
 import downIcon from '@/assets/icons/icon-chevron-down.svg';
 import checkIcon from '@/assets/icons/icon-check.svg';
@@ -66,10 +68,16 @@ export default {
 
     // query and filtering items
     const query = ref('');
-    const filteredItems = computed(() => {
-      if (query.value === '') return props.items;
-      return props.items.filter((item) => item.name.toLowerCase().includes(query.value.toLowerCase()));
+    const { results } = useFuse(query, items, {
+      fuseOptions: {
+        keys: [
+          { name: 'id', weight: 1 },
+          { name: 'value', weight: 1 },
+        ],
+      },
+      matchAllWhenSearchEmpty: true,
     });
+    const filteredItems = computed(() => results.value.map((r) => r.item));
 
     return { query, filteredItems, selectedItem, downIcon, checkIcon };
   },

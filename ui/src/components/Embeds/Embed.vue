@@ -114,10 +114,12 @@ export default {
     transformConfig(config) {
       const result = {};
       if ('background' in config) {
-        result.colorDict = {
-          type: config.background.selectedId.split(' ')[0],
-          level: parseInt(config.background.selectedId.split(' ')[1], 10),
-        };
+        if (config.background.selectedId != null) {
+          result.colorDict = {
+            type: config.background.selectedId.split(' ')[0],
+            level: parseInt(config.background.selectedId.split(' ')[1], 10),
+          };
+        }
       }
       if ('content' in config) {
         result.title = config.content.value;
