@@ -16,7 +16,7 @@
             :style="{ height: '28px' }"
             v-if="showTitleInput"
           />
-          <Button :title="title" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
+          <Button :title="title" :alignment="'flex-start'" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
           <Button
             :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ width: '28px', height: '28px' }"
@@ -168,6 +168,7 @@ export default {
     sectionZeroStyle() {
       return {
         padding: `${this.appTheme.spacing.s2} ${this.appTheme.spacing.s4}`,
+        paddingLeft: this.appTheme.spacing.s2,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },

@@ -89,6 +89,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    alignment: {
+      type: String,
+      default: 'center',
+    },
   },
   data() {
     return {
@@ -237,6 +241,7 @@ export default {
       if (this.active) {
         return {
           ...this.defaultStyle,
+          justifyContent: this.alignment,
           background: this.activeBackground,
           color: this.activeColor,
           border: this.normalBorder,
@@ -248,6 +253,7 @@ export default {
       if (this.hovering) {
         return {
           ...this.defaultStyle,
+          justifyContent: this.alignment,
           background: this.hoverBackground,
           color: this.hoverColor,
           border: this.normalBorder,
@@ -258,6 +264,7 @@ export default {
 
       return {
         ...this.defaultStyle,
+        justifyContent: this.alignment,
         background: this.normalBackground,
         color: this.normalColor,
         border: this.normalBorder,
@@ -268,6 +275,7 @@ export default {
     textStyle() {
       return {
         ...this.defaultTextStyle,
+        justifyContent: this.alignment,
         fontSize: this.fontSizeToUse,
       };
     },
