@@ -129,7 +129,7 @@ export default {
         if (index >= 0) {
           result.iconObject = {
             icon: this.blockConfig.state.options.icons[index].value,
-            slot: 'start',
+            slot: (result.title ?? '').length > 0 ? 'start' : 'icon-only',
             isFromLibrary: true,
           };
         }
