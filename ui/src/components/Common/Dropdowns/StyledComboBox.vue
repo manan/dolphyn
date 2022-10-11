@@ -7,11 +7,11 @@
         :displayValue="(item) => item?.name"
         :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4  }"
       />
-      <!-- <ComboboxButton
-        :style="{ position: 'absolute', right: '8px', top: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], cursor: 'default' }"
+      <ComboboxButton
+        :style="{ position: 'absolute', right: '0px', top: '0px', bottom: '0px', left: '0px', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingRight: appTheme.spacing.s1, borderRadius: appTheme.borderRadius.large, border: 'none', background: 'transparent', cursor: 'default', opacity: 1 }"
       >
-        <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" />
-      </ComboboxButton> -->
+        <!-- <Icon :src="downIcon" :style="{ transform: 'translate(0px, -3px)'}" :isSecondary="true" /> -->
+      </ComboboxButton>
     </div>
     <ComboboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, position: 'relative', zIndex: open ? 1 : 0, maxHeight: '500px', overflow: 'hidden auto' }" v-if="open">
       <ComboboxOption
@@ -73,7 +73,7 @@ export default {
     ComboboxInput,
     ComboboxOptions,
     ComboboxOption,
-    // ComboboxButton,
+    ComboboxButton,
     Icon,
   },
   props: {
