@@ -54,12 +54,18 @@
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item)"
                 />
-                <StyledComboBox
+                <!-- <StyledComboBox
                   v-if="item.id === 'background'"
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
                   :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                   :placeholder="'Select a color'"
-                />
+                /> -->
+                <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
+                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4 }">Solutions</PopoverButton>
+                  <PopoverPanel :style="{ position: 'absolute', left: '-50%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
+                    <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                  </PopoverPanel>
+                </Popover>
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <StackedButton
@@ -118,6 +124,8 @@ import { cloneDeep } from 'lodash';
 import { useBlockStore } from '@/store/blockStore';
 import * as helpers from '@/helpers/commonFunctions';
 
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
+
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
@@ -159,14 +167,17 @@ export default {
     ActionButtonEmbed,
     StyledComboBox,
     StackedButton,
-    // ColorPicker,
+    ColorPicker,
+    Popover,
+    PopoverButton,
+    PopoverPanel,
   },
   computed: {
     containerStyle() {
       return {
         width: '100%',
         position: 'relative',
-        overflow: 'hidden',
+        // overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         flexGrow: '1',
@@ -181,7 +192,7 @@ export default {
     scrollerStyle() {
       return {
         flexGrow: '1',
-        overflow: 'hidden auto',
+        // overflow: 'hidden auto',
         display: 'flex',
         flexDirection: 'column',
         maxHeight: '100%',

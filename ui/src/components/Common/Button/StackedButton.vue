@@ -101,7 +101,7 @@ export default {
           background: this.isSelected ? this.appTheme.palette.neutral[50] : this.appTheme.palette.neutral[0],
           activeBackground: this.appTheme.palette.neutral[100],
           hoverBackground: this.appTheme.palette.neutral[50],
-          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[50]}` : null,
+          border: null,
         },
       };
     },
