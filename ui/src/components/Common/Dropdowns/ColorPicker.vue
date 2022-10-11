@@ -6,11 +6,11 @@
       :key="section.title"
       :style="sectionStyle"
     >
-      <label>{{ section.title }}</label>
+      <label :style="{ fontSize: appTheme.fontSize.f3, color: appTheme.palette.neutral[300], textTransform: 'uppercase', fontWeight: 500 }">{{ section.title }}</label>
       <div v-for="item in section.items" :key="item.label" :style="sectionRowStyle">
-        <label :style="{ flexGrow: 1 }">{{ item.label }}</label>
+        <label :style="{ fontSize: appTheme.fontSize.f3 }">{{ item.label }}</label>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <div :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px', flexGrow: 0, flexShrink: 0, width: '180px' }">
+        <div :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px', flexGrow: 0, flexShrink: 0, width: '180px', padding: `${appTheme.spacing.s1} 0px` }">
           <StackedButton
             v-for="option in item.options" :key="option"
             :style="{ height: '32px', width: '32px', flexGrow: 0, flexShrink: 0 }"
@@ -77,8 +77,8 @@ export default {
               options: [100, 300, 500, 700, 900],
             },
             {
-              label: 'Purple',
-              id: 'accent4',
+              label: 'Orange',
+              id: 'accent2',
               options: [100, 300, 500, 700, 900],
             },
           ],
@@ -87,7 +87,7 @@ export default {
     },
     containerStyle() {
       return {
-        width: '290px',
+        width: '270px',
         height: '100%',
         borderRadius: this.appTheme.borderRadius.large,
         display: 'flex',
@@ -116,7 +116,6 @@ export default {
   },
   methods: {
     getStyleForColorOption(id, option) {
-      console.log(id, option);
       return {
         width: '24px',
         height: '24px',
