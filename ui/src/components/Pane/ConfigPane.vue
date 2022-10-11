@@ -58,7 +58,7 @@
                 v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
-                <div
+                <!-- <div
                   v-for="option in item.options"
                   :key="option.id"
                   :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
@@ -66,7 +66,21 @@
                 >
                   <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
                   <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
-                </div>
+                </div> -->
+                <StackedButton
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
+                >
+                  <template v-slot:top>
+                    <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
               </div>
               <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
                 <div
@@ -103,6 +117,8 @@ import * as helpers from '@/helpers/commonFunctions';
 
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
+import StackedButton from '@/components/Common/Button/StackedButton.vue';
+
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
@@ -138,6 +154,7 @@ export default {
     Button,
     ActionButtonEmbed,
     StyledComboBox,
+    StackedButton,
   },
   computed: {
     containerStyle() {
