@@ -172,11 +172,13 @@ const lightPalette = {
   success: {},
   danger: {},
   warning: {},
+  purple: {},
 };
 
 lightPalette.success = { ...lightPalette.accent1 };
 lightPalette.danger = { ...lightPalette.accent3 };
 lightPalette.warning = { ...lightPalette.accent4 };
+lightPalette.purple = { ...lightPalette.accent2 };
 
 const darkPalette = {
   ...lightPalette,

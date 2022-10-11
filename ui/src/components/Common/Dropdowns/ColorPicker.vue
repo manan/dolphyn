@@ -89,7 +89,7 @@ export default {
             },
             {
               label: 'Purple',
-              id: 'accent2',
+              id: 'purple',
               options: [100, 300, 500, 700, 900],
             },
           ],
