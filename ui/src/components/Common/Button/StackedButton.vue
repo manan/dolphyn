@@ -95,13 +95,13 @@ export default {
     purposeMap() {
       return {
         normal: {
-          color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
+          color: this.appTheme.palette.neutral[900],
+          activeColor: this.appTheme.palette.neutral[900],
+          hoverColor: this.appTheme.palette.neutral[900],
           background: this.isSelected ? this.appTheme.palette.neutral[50] : this.appTheme.palette.neutral[0],
-          activeBackground: this.appTheme.palette.neutral[200],
-          hoverBackground: this.appTheme.palette.neutral[100],
-          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[100]}` : null,
+          activeBackground: this.appTheme.palette.neutral[100],
+          hoverBackground: this.appTheme.palette.neutral[50],
+          border: this.hasBorder ? `1px solid ${this.appTheme.palette.neutral[50]}` : null,
         },
       };
     },
