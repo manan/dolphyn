@@ -143,7 +143,7 @@ export default {
         ...this.defaultContainerStyle,
         height: `${this.height}px`,
         fontSize: `${this.fontSize}px`,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         background,
         boxShadow,
         width,
