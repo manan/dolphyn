@@ -74,10 +74,11 @@ export default {
           { name: 'id', weight: 1 },
           { name: 'value', weight: 1 },
         ],
+        includeScore: true,
       },
       matchAllWhenSearchEmpty: true,
     });
-    const filteredItems = computed(() => results.value.map((r) => r.item));
+    const filteredItems = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
 
     return { query, filteredItems, selectedItem, downIcon, checkIcon };
   },
