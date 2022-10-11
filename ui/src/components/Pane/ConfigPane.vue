@@ -74,15 +74,20 @@
                 </StackedButton>
               </div>
               <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
-                <div
+                <StackedButton
                   v-for="option in item.options"
                   :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
                   @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
                 >
-                  <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
-                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
-                </div>
+                  <template v-slot:top>
+                    <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
                 <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
