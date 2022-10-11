@@ -20,7 +20,7 @@
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"
-      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5', fontSize: '1rem' }"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5', fontSize }"
     >
       {{ title }}
     </span>
@@ -82,6 +82,10 @@ export default {
     borderRadius: {
       type: String,
       default: '4px',
+    },
+    fontSize: {
+      type: String,
+      default: '1rem',
     },
   },
   setup() {
@@ -166,9 +170,6 @@ export default {
     iconVProps() {
       return { stroke: this.normalColor };
     },
-    borderRadiusToUse() {
-      return this.appTheme.borderRadius.extraLarge;
-    },
     wrapperStyle() {
       if (this.isDesktopOrLaptop) return { height: '32px' };
       return {};
@@ -201,6 +202,6 @@ export default {
     mask-image: paint(smooth-corners);
   }
   .button-clear {
-    font-size: 1rem;
+    font-size: v-bind(fontSize);
   }
 </style>
