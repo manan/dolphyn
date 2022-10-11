@@ -181,7 +181,7 @@ export default defineComponent({
       };
       if (!this.layout.state.floatingPanes) return result;
       result.position = 'absolute';
-      result.top = 0;
+      result.top = '16px';
       result.right = 0;
       result.background = this.appTheme.palette.neutral[0];
       return result;
@@ -197,7 +197,7 @@ export default defineComponent({
       };
       if (!this.layout.state.floatingPanes) return result;
       result.position = 'absolute';
-      result.top = 0;
+      result.top = '16px';
       result.left = 0;
       result.background = this.appTheme.palette.neutral[0];
       return result;
