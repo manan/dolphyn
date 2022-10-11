@@ -15,6 +15,7 @@
             v-for="option in item.options" :key="option"
             :style="{ height: '32px', width: '32px', flexGrow: 0, flexShrink: 0 }"
             :isSelected="`${item.id} ${option}` === selectedId"
+            class="smooth"
             @click="$emit('selected-item-id', `${item.id} ${option}`)"
           >
             <template v-slot:top>
@@ -139,5 +140,8 @@ export default {
 </script>
 
 <style scoped>
-
+.smooth {
+  --smooth-corners: 4;
+  mask-image: paint(smooth-corners);
+}
 </style>

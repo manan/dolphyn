@@ -71,6 +71,7 @@
                   :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
                   @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
                   :isSelected="item.selectedId === option.id"
+                  class="smooth"
                 >
                   <template v-slot:top>
                     <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
@@ -87,6 +88,7 @@
                   :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
                   @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
                   :isSelected="item.selectedId === option.id"
+                  class="smooth"
                 >
                   <template v-slot:top>
                     <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
