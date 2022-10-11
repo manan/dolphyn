@@ -68,7 +68,7 @@
           />
           <Button
             title="Insert"
-            :leftIcon="{ icon: 'BeakerIcon', isFromLibrary: true, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
+            :leftIcon="{ icon: insertIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.insert"
             @click="toggleStickyMenu('insert')"
