@@ -74,10 +74,12 @@ const state = reactive({
       {
         id: 'confetti',
         name: '🎊 Confetti',
+        icon: 'icon-zap.svg',
       },
       {
         id: 'more confetti',
         name: '🎊 More Confetti',
+        icon: 'icon-zap.svg',
       },
     ],
   },
