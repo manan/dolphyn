@@ -58,6 +58,7 @@
                   v-if="item.id === 'background'"
                   :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
                   :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
+                  :placeholder="'Select a color'"
                 />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
@@ -93,7 +94,10 @@
                 </StackedButton>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                <StyledComboBox
+                  :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
+                  :placeholder="'Select an action'"
+                />
               </div>
             </div>
           </div>
