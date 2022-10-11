@@ -88,7 +88,7 @@ export default {
               options: [100, 300, 500, 700, 900],
             },
             {
-              label: 'Orange',
+              label: 'Purple',
               id: 'accent2',
               options: [100, 300, 500, 700, 900],
             },

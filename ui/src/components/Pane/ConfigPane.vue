@@ -54,12 +54,6 @@
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item)"
                 />
-                <!-- <StyledComboBox
-                  v-if="item.id === 'background'"
-                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                  :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
-                  :placeholder="'Select a color'"
-                /> -->
                 <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4 }">
                     {{ item.selectedId }}
