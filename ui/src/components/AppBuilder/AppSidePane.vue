@@ -91,12 +91,9 @@ export default {
       return this.layout.getStickyMenuItems(this.side);
     },
     containerStyle() {
-      // const borderRadiusKey = this.side === 'right' ? 'borderTopLeftRadius' : 'borderTopRightRadius';
       return {
         ...this.defaultContainerStyle,
         width: `${this.layout.getStickyMenuWidth(this.side)}px`,
-        borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
-        // [borderRadiusKey]: '6px',
       };
     },
     verticalStyle() {

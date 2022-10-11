@@ -8,13 +8,15 @@
             :focused="focusIndex === -1"
             :placeholder="'Add block title'"
             v-model="title"
-            :hasCloseButton="true"
-            :clearInputOnEscape="true"
             @keydown.up.prevent
             @click="focusIndex = -1"
+            @did-blur="showTitleInput = false"
+            @did-enter="showTitleInput = false"
             tabindex="-1"
             :style="{ height: '28px' }"
+            v-if="showTitleInput"
           />
+          <Button :title="title" :alignment="'flex-start'" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
           <Button
             :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ width: '28px', height: '28px' }"
@@ -40,6 +42,7 @@
                 <StyledComboBox
                   :items="item.options" :selectedId="item.selectedId"
                   @selected-item-id="updateConfigFromDropdown($event, item)"
+                  :placeholder="'Select an icon'"
                 />
               </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
@@ -51,34 +54,55 @@
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item)"
                 />
-                <StyledComboBox
-                :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
+                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
+                    <div :style="{ width: '20px', height: '20px', borderRadius: appTheme.borderRadius.large, background: appTheme.palette[item.selectedId.split(' ')[0]][item.selectedId.split(' ')[1]] }"></div>
+                    <span>{{ `${item.selectedId.charAt(0).toUpperCase()}${item.selectedId.slice(1)}`}}</span>
+                  </PopoverButton>
+                  <PopoverPanel :style="{ position: 'absolute', left: '-50%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
+                    <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                  </PopoverPanel>
+                </Popover>
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
-                <div
+                <StackedButton
                   v-for="option in item.options"
                   :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
                   @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
+                  class="smooth"
                 >
-                  <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
-                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
-                </div>
+                  <template v-slot:top>
+                    <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
               </div>
               <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
-                <div
+                <StackedButton
                   v-for="option in item.options"
                   :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
                   @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
+                  class="smooth"
                 >
-                  <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
-                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
-                </div>
+                  <template v-slot:top>
+                    <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                <StyledComboBox
+                  :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
+                  :placeholder="'Select an action'"
+                />
               </div>
             </div>
           </div>
@@ -99,12 +123,17 @@ import { cloneDeep } from 'lodash';
 import { useBlockStore } from '@/store/blockStore';
 import * as helpers from '@/helpers/commonFunctions';
 
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
+
 import Input from '@/components/Common/Input.vue';
 import Button from '@/components/Common/Button/Button.vue';
+import StackedButton from '@/components/Common/Button/StackedButton.vue';
+
 import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
+import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 
 // when defining the schema for component config
 // decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
@@ -124,6 +153,7 @@ export default {
   inject: ['blockConfig'],
   data() {
     return {
+      showTitleInput: false,
       focusIndex: -1,
       title: '',
       moreIcon,
@@ -135,13 +165,18 @@ export default {
     Button,
     ActionButtonEmbed,
     StyledComboBox,
+    StackedButton,
+    ColorPicker,
+    Popover,
+    PopoverButton,
+    PopoverPanel,
   },
   computed: {
     containerStyle() {
       return {
         width: '100%',
         position: 'relative',
-        overflow: 'hidden',
+        // overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         flexGrow: '1',
@@ -150,13 +185,13 @@ export default {
         maxWidth: '360px',
         height: '100%',
         maxHeight: '100%',
-        padding: `${this.appTheme.spacing.s1} 0px`,
+        padding: `0px 0px ${this.appTheme.spacing.s1} 0px`,
       };
     },
     scrollerStyle() {
       return {
         flexGrow: '1',
-        overflow: 'hidden auto',
+        // overflow: 'hidden auto',
         display: 'flex',
         flexDirection: 'column',
         maxHeight: '100%',
@@ -164,10 +199,8 @@ export default {
     },
     sectionZeroStyle() {
       return {
-        paddingLeft: this.appTheme.spacing.s4,
-        paddingRight: this.appTheme.spacing.s4,
-        paddingTop: this.appTheme.spacing.s4,
-        paddingBottom: this.appTheme.spacing.s4,
+        padding: `${this.appTheme.spacing.s2} ${this.appTheme.spacing.s4}`,
+        paddingLeft: this.appTheme.spacing.s2,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },
@@ -181,7 +214,7 @@ export default {
         minHeight: '28px',
         fontSize: '0.875rem',
         flex: '1 1 auto',
-        gap: this.appTheme.spacing.s4,
+        gap: this.appTheme.spacing.s3,
       };
     },
     sectionStyle() {
