@@ -95,7 +95,7 @@ export default {
       return {
         ...this.defaultContainerStyle,
         width: `${this.layout.getStickyMenuWidth(this.side)}px`,
-        borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
+        // borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
         // [borderRadiusKey]: '6px',
       };
     },
