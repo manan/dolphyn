@@ -305,3 +305,5 @@ const getHeroIconName = (filename) => {
 };
 
 export const allIconNames = allIconFileNames.map((name) => getHeroIconName(name));
+
+export const allIconObjects = allIconNames.map((name) => ({ id: name, name, value: name }));

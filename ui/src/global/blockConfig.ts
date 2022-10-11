@@ -3,6 +3,7 @@
 /* eslint-disable no-unneeded-ternary */
 /* eslint-disable func-names */
 import { reactive, readonly } from 'vue';
+import * as iconUtils from '@/utilities/icons';
 import theme from './theme';
 
 const appTheme = theme.appTheme();
@@ -24,18 +25,7 @@ const state = reactive({
   options: {
     colors: getColorConfig(),
     background: getColorConfig(),
-    icons: [
-      {
-        id: 'ArrowLeftIcon',
-        name: 'ArrowLeftIcon',
-        value: 'ArrowLeftIcon',
-      },
-      {
-        id: 'ArrowLeftCircleIcon',
-        name: 'ArrowLeftCircleIcon',
-        value: 'ArrowLeftCircleIcon',
-      },
-    ],
+    icons: iconUtils.allIconObjects.slice(0, 32),
     borderRadius: [
       {
         id: 'friendly',

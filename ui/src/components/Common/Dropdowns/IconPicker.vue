@@ -24,7 +24,7 @@ export default {
   },
   computed: {
     icons() {
-      return this.blockConfig.state.options.icons;
+      return this.blockConfig.state.options.icons.slice(0, 32);
     },
     containerStyle() {
       return {
