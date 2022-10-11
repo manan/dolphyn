@@ -23,7 +23,6 @@
           />
         </div>
       </div>
-      <ColorPicker />
       <div :style="sectionContainerStyle">
         <div
           :style="sectionStyle"
@@ -160,7 +159,7 @@ export default {
     ActionButtonEmbed,
     StyledComboBox,
     StackedButton,
-    ColorPicker,
+    // ColorPicker,
   },
   computed: {
     containerStyle() {

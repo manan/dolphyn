@@ -14,6 +14,8 @@
           <StackedButton
             v-for="option in item.options" :key="option"
             :style="{ height: '32px', width: '32px', flexGrow: 0, flexShrink: 0 }"
+            :isSelected="`${item.id} ${option}` === selectedId"
+            @click="$emit('selected-item-id', `${item.id} ${option}`)"
           >
             <template v-slot:top>
               <div :style="getStyleForColorOption(item.id, option)"></div>
@@ -34,6 +36,15 @@ export default {
   },
   components: {
     StackedButton,
+  },
+  emits: ['selected-item-id'],
+  props: {
+    items: {
+      type: Array,
+    },
+    selectedId: {
+      type: String,
+    },
   },
   computed: {
     sections() {
