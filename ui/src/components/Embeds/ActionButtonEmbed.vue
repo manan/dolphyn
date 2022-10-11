@@ -197,10 +197,13 @@ export default {
     --border-radius: v-bind(borderRadius);
 
     --border-width: 1px;
+  }
 
+  .button {
     --smooth-corners: 4;
     mask-image: paint(smooth-corners);
   }
+
   .button-clear {
     font-size: v-bind(fontSize);
   }
