@@ -240,10 +240,10 @@ export default {
       return this.page?.properties.outputs.md ?? {};
     },
     blueBackground() {
-      return this.appTheme.selectedBackground;
+      return this.appTheme.palette.primary[600];
     },
     blueColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     codeBackground() {
       return this.appTheme.codeSnippetBackground;
@@ -252,10 +252,10 @@ export default {
       return this.appTheme.codeInlineBackground;
     },
     mentionColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     linkUnderlineColor() {
-      return this.appTheme.newPropertyText;
+      return this.appTheme.palette.neutral[500];
     },
     placeholderColor() {
       return this.appTheme.subtitleText;
@@ -264,14 +264,14 @@ export default {
       return this.rgbWithOpacity(this.appTheme.subtitleText, 0.4);
     },
     borderColor() {
-      return this.appTheme.border;
+      return this.appTheme.palette.neutral[100];
     },
     containerStyle() {
       if (this.textType === 'callout') {
         return {
           ...this.defaultContainerStyle,
           color: this.appTheme.headingText,
-          // borderLeft: `1px solid ${this.appTheme.border}`,
+          // borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
           padding: '32px',
           background: this.bgColor,
           border: `1px solid ${this.bgColor}`,
@@ -295,7 +295,7 @@ export default {
         lineHeight: '1.2',
         borderRadius: '4px',
         background: this.appTheme.popupBackground,
-        boxShadow: this.appTheme.selectionMenuBoxShadow,
+        boxShadow: 'var(--shadow-elevation-medium)',
         width: '100%',
         // width: '378px',
         maxWidth: '1000px', // a bit hacky
@@ -306,7 +306,7 @@ export default {
     },
     rowButtonStyle() {
       return {
-        boxShadow: this.appTheme.contextButtonBoxShadow,
+        boxShadow: 'var(--shadow-elevation-medium)',
         marginRight: '1px',
       };
     },

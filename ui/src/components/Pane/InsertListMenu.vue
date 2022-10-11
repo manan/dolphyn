@@ -303,7 +303,7 @@ export default {
         display: 'flex',
         justifyContent: 'flex-end',
         padding: '12px',
-        borderTop: `1px solid ${this.appTheme.border}`,
+        borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
         gap: '4px',
         minHeight: '53px',
       };

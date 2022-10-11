@@ -44,7 +44,7 @@ export default {
           opacity: '0.2',
           height: `${height}px`,
           width: `${width}px`,
-          backgroundColor: this.appTheme.primaryColor,
+          backgroundColor: this.appTheme.palette.primary[500],
         };
       }
       return {

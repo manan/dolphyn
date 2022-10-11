@@ -6,8 +6,9 @@
       :backButtonId="menu?.context?.backButtonId"
       @clicked-back-button="handleClickedBackButton(menu?.context?.backButtonId)"
       @clicked-close-button="handleClickedCloseButton()"
+      v-if="showPaneHeader"
     />
-    <div :style="innerContainerStyle">
+    <div :style="innerContainerStyle" v-if="showPaneHeader">
       <div :style="nameContainerStyle">
         <div :style="nameStyle">{{ menu.displayName }}</div>
         <div :style="subNameStyle" v-if="menu?.context?.subtitle">
@@ -51,6 +52,7 @@ import { mapGetters } from 'vuex';
 // import CommentHouse from '@/components/Comments/CommentHouse.vue';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
+import ConfigPane from '@/components/Pane/ConfigPane.vue';
 
 import * as insertMenu from '@/utilities/insertMenu';
 import * as customAPIForm from '@/logic/paneMenu/customAPIForm';
@@ -167,7 +169,7 @@ export default {
       if (this.index > 0) {
         return {
           ...style,
-          // borderTop: `1px solid ${this.appTheme.border}`,
+          // borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
         };
       }
 
@@ -304,6 +306,9 @@ export default {
     bigQueryAPIConnections() {
       return this.allData.filter((x) => x.pageSubtype === 'bigQuery');
     },
+    showPaneHeader() {
+      return this.menu.name !== 'ConfigPane';
+    },
     ...mapGetters('modernPages', ['pageObject']),
     ...mapGetters('modernPages', ['allComponents', 'configObject']),
     ...mapGetters('integrations', ['oauthConnections', 'validDataTypes', 'buttonsAvailable', 'integrationsAvailable']),
@@ -315,6 +320,7 @@ export default {
         // CommentHouse,
         InsertListMenu,
         InsertSchemaMenu,
+        ConfigPane,
       };
 
       return components[menu.name];

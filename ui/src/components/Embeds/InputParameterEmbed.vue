@@ -284,7 +284,7 @@ export default {
       return {
         // background: this.appTheme.mainBackground,
         position: 'relative',
-        // border: `1px solid ${this.appTheme.border}`,
+        // border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
         maxWidth: '100%',
         width: this.isWideScreen ? 'calc(100%)' : '708px',
@@ -309,7 +309,7 @@ export default {
         cursor: 'text',
         position: 'relative',
         marginTop: '4px',
-        background: this.appTheme.inputBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.inputBoxShadow,
       };
     },
@@ -322,14 +322,14 @@ export default {
     progressBarContainerStyle() {
       const height = '0px';
       return {
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.neutral[100]}`,
         height,
         width: '100%',
       };
     },
     progressBarStyle() {
       return {
-        background: this.appTheme.blueBackground,
+        background: this.appTheme.palette.primary[500],
         width: '0%',
         height: '2px',
       };
@@ -343,7 +343,7 @@ export default {
     dfStyle() {
       return {
         ...this.defaultDfStyle,
-        color: this.appTheme.primaryColor,
+        color: this.appTheme.palette.primary[500],
         background: this.appTheme.codeInlineBackground,
         border: `1px solid ${this.appTheme.codeInlineBorder}`,
       };
@@ -378,7 +378,7 @@ export default {
       return {
         display: 'flex',
         color: this.appTheme.headingText,
-        border: `1px solid ${this.appTheme.border}`,
+        border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
         padding: '2px',
       };

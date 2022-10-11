@@ -4,7 +4,7 @@
     :style="containerStyle"
     ref="el"
     id="editor"
-    v-click-outside="() => { showComponentMenu = false; selectedBlockId = null; } "
+    v-click-outside="() => { showComponentMenu = false; } "
     @mouseleave="mouseLeaveEditor"
     @mouseover="mouseOverEditor"
   >
@@ -26,7 +26,7 @@
         <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
         <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
       </div>
-      <transition name="slide">
+      <!-- <transition name="slide">
         <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
           <Button
             :leftIcon="{
@@ -38,12 +38,20 @@
             v-for="command in commands" :key="command">
           </Button>
         </div>
-      </transition>
+      </transition> -->
 
       <GenericBlock
         v-for="id in allBlocks"
         :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
+        @show-confetti="handleShowConfetti($event)"
+      />
+      <Particles
+        id="tsparticles"
+        :particlesInit="particlesInit"
+        :options="{ preset: 'confetti' }"
+        :style="confettiBlockPosition"
+        v-if="showConfetti"
       />
     </div>
   </div>
@@ -67,6 +75,9 @@ import { useBlockStore } from '@/store/blockStore';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
+
+import { loadFull } from 'tsparticles';
+import { loadConfettiPreset } from 'tsparticles-preset-confetti';
 
 import GenericBlock from './GenericBlock.vue';
 
@@ -115,7 +126,15 @@ export default {
 
     const selectedBlockId = inject('selectedBlockId');
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId };
+    // confetti
+    const particlesInit = async (engine) => {
+      await loadConfettiPreset(engine);
+    };
+
+    const confettiBlockPosition = ref({});
+    const showConfetti = ref(false);
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti };
   },
   inject: ['layout'],
   props: {
@@ -138,7 +157,7 @@ export default {
     },
   },
   components: {
-    Button,
+    // Button,
     GenericBlock,
   },
   emits: ['clicked-grid-cell'],
@@ -151,17 +170,23 @@ export default {
       showHoverBox: false,
       showMouseDownBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
+      confettiId: null,
     };
   },
   computed: {
     containerStyle() {
       return {
         display: 'flex',
-        border: `1px solid ${this.appTheme.border}`,
-        borderRadius: '6px',
+        border: `1px solid ${this.appTheme.palette.primary[50]}`,
+        borderRadius: this.isLargeScreen ? this.appTheme.borderRadius.large : this.appTheme.borderRadius.giant,
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
         // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
+        transition: 'width 400ms ease-in-out',
+        outline: `4px solid ${this.appTheme.palette.primary[700]}`,
+        overflow: 'hidden auto',
+        // scrollbarColor: 'rebeccapurple green',
+        scrollbarWidth: 'thin',
       };
     },
     innerContainerStyle() {
@@ -185,14 +210,14 @@ export default {
       const result = {
         position: 'absolute',
         transform: `translate3d(${this.componentMenuPosition.gridX * this.columnWidth}px, ${this.componentMenuPosition.gridY * this.columnWidth}px, 0px)`,
-        border: `1px solid ${this.appTheme.primaryColor}`,
+        border: `1px solid ${this.appTheme.palette.primary[500]}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
-        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+        result.paddingRight = `${this.columnWidth / 2 - 1}px`;
       }
       return result;
     },
@@ -200,14 +225,14 @@ export default {
       const result = {
         position: 'absolute',
         transform: `translate3d(${this.gridX * this.columnWidth}px, ${this.gridY * this.columnWidth}px, 0px)`,
-        border: `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 1 : this.softOpacity)}`,
+        border: `1px solid ${this.rgbWithOpacity(this.appTheme.palette.primary[500], this.showMouseDownBox ? 1 : this.softOpacity)}`,
         padding: `${this.columnWidth / 2 - 0.5}px`,
         pointerEvents: 'none',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.showMouseDownBox ? 0.5 : this.softOpacity),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.showMouseDownBox ? 0.5 : this.softOpacity),
         borderRadius: '2px',
       };
       if (this.gridX === this.gridCount - 1) {
-        result.paddingRight = `${this.columnWidth / 2 - 2.5}px`;
+        result.paddingRight = `${this.columnWidth / 2 - 1}px`;
       }
       return result;
     },
@@ -236,7 +261,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        borderLeft: `1px dashed ${this.appTheme.primaryColor}`,
+        borderLeft: `1px dashed ${this.appTheme.palette.primary[500]}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -250,7 +275,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px dashed ${this.appTheme.primaryColor}`,
+        border: `0.5px dashed ${this.appTheme.palette.primary[500]}`,
         position: 'absolute',
       };
       if (Number.isInteger(columnIndex)) return result;
@@ -281,11 +306,8 @@ export default {
       };
       return result;
     },
-    primaryColor() {
-      return this.appTheme.primaryColor;
-    },
     menuButtonStyle() {
-      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.primaryColor, 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
+      return { height: '100%', background: this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5), width: `${this.menuButtonWrapperConfig.height}px` };
     },
     menuButtonWrapperConfig() {
       const height = 48;
@@ -303,6 +325,9 @@ export default {
         ...commandWindow.textBlocks.subcommands,
         ...commandWindow.inputBlocks.subcommands,
       ];
+    },
+    isLargeScreen() {
+      return this.category === 'desktop' || this.category === 'laptop';
     },
   },
   methods: {
@@ -325,7 +350,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.primary[50]}`,
         position: 'absolute',
       };
       if (columnIndex === 0) {
@@ -339,7 +364,7 @@ export default {
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',
-        border: `0.5px solid ${this.appTheme.border}`,
+        border: `0.5px solid ${this.appTheme.palette.primary[50]}`,
         position: 'absolute',
       };
       if (rowIndex === 0) {
@@ -355,6 +380,15 @@ export default {
     },
     setSelectedBlockId(id) {
       this.selectedBlockId = id;
+    },
+    handleShowConfetti(style) {
+      this.confettiBlockPosition = { ...style, position: 'absolute', width: '500px', height: '500px' };
+      // clearTimeout(this.confettiId);
+      this.showConfetti = false;
+      this.showConfetti = true;
+      this.confettiId = setTimeout(() => {
+        this.showConfetti = false;
+      }, 2000);
     },
   },
 };

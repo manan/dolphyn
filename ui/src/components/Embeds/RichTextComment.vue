@@ -89,7 +89,7 @@ export default {
       ];
     },
     mentionColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
     ...mapGetters('modernPages', ['currPage']),
     ...mapGetters('user', ['allUsers']),

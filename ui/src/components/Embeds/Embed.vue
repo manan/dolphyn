@@ -3,7 +3,8 @@
     :style="containerStyle"
     ref="embed"
   >
-    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
+    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)"
+      @click="$emit('show-confetti')" />
   </div>
 </template>
 
@@ -36,6 +37,8 @@ export default {
       type: String,
     },
   },
+  inject: ['blockConfig'],
+  emits: ['show-confetti'],
   setup(props) {
     const blockStore = useBlockStore();
     return { blockStore };
@@ -105,10 +108,44 @@ export default {
   },
   methods: {
     componentFor(key) {
-      // if (this.isActionButton) return ActionButtonEmbed;
-      // if (this.isRichText) return RichTextEmbed;
-      // if (this.isInputParameter) return InputParameterEmbed;
+      if (this.isActionButton) return ActionButtonEmbed;
       return ActionButtonEmbed;
+    },
+    transformConfig(config) {
+      const result = {};
+      if ('background' in config) {
+        if (config.background.selectedId != null) {
+          result.colorDict = {
+            type: config.background.selectedId.split(' ')[0],
+            level: parseInt(config.background.selectedId.split(' ')[1], 10),
+          };
+        }
+      }
+      if ('content' in config) {
+        result.title = config.content.value;
+      }
+      if ('icons' in config) {
+        const index = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
+        if (index >= 0) {
+          result.iconObject = {
+            icon: this.blockConfig.state.options.icons[index].value,
+            slot: 'start',
+          };
+        }
+      }
+      if ('borderRadius' in config) {
+        const index = this.blockConfig.state.options.borderRadius.map((option) => option.id).indexOf(config.borderRadius.selectedId);
+        if (index >= 0) {
+          result.borderRadius = this.blockConfig.state.options.borderRadius[index].value;
+        }
+      }
+      if ('buttonStates' in config) {
+        const index = this.blockConfig.state.options.buttonStates.map((option) => option.id).indexOf(config.buttonStates.selectedId);
+        if (index >= 0) {
+          result.fill = this.blockConfig.state.options.buttonStates[index].value;
+        }
+      }
+      return result;
     },
     propsForComponent(key) {
       let propsDict = {
@@ -116,7 +153,7 @@ export default {
       };
       propsDict = {
         ...propsDict,
-        ...this.config,
+        ...this.transformConfig(this.config),
       };
       return propsDict;
     },

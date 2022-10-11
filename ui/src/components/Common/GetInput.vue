@@ -62,8 +62,8 @@ export default {
   },
   computed: {
     blueFocus() {
-      const blueShadowOne = this.rgbWithOpacity(this.appTheme.primaryColor, 0.7);
-      const blueShadowTwo = this.rgbWithOpacity(this.appTheme.primaryColor, 0.4);
+      const blueShadowOne = this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.7);
+      const blueShadowTwo = this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.4);
 
       return `${blueShadowOne} 0px 0px 0px 1px inset, ${blueShadowTwo} 0px 0px 0px 2px`;
     },
@@ -81,7 +81,7 @@ export default {
       return {
         ...this.defaultInputStyle,
         color: this.appTheme.headingText,
-        background: this.appTheme.inputBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
   },

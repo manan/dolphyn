@@ -6,6 +6,7 @@
     :style="containerStyle" :data-block-id="pageId"
     @mouseover="hovering = true"
     @mouseleave="hovering = false"
+    @click="showConfig"
   >
     <div ref="target" :style="{ width: '100%', height: '100%' }">
       <div :style="grabContainerStyle" v-if="isActive">
@@ -16,7 +17,7 @@
         />
       </div>
       <div :style="componentStyle">
-        <Embed :pageId="pageId" />
+        <Embed :pageId="pageId" @show-confetti="showConfetti"/>
       </div>
     </div>
     <GenericBlockResizer
@@ -71,6 +72,9 @@ import * as definitions from '@/logic/definitions/components';
 import Button from '@/components/Common/Button/Button.vue';
 import grabIcon from '@/assets/icons/icon-grab.svg';
 import Embed from '@/components/Embeds/Embed.vue';
+
+import { useSound } from '@vueuse/sound';
+import snapFingers from '@/assets/sounds/snap-fingers-2.mp3';
 
 import GenericBlockResizer from './GenericBlockResizer.vue';
 
@@ -144,8 +148,13 @@ export default {
 
     const currentDraggingElementPosition = inject('currentDraggingElementPosition');
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay };
+    // play snap or lock sound
+    const snapSound = useSound(snapFingers, { volume: 0.25 });
+
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay, snapSound };
   },
+  inject: ['layout'],
+  emits: ['show-confetti'],
   props: {
     pageId: {
       type: String,
@@ -167,6 +176,7 @@ export default {
     return {
       hovering: false,
       grabIcon,
+      startPositionForDrag: {},
     };
   },
   components: {
@@ -208,10 +218,10 @@ export default {
         willChange: 'transform',
       };
       if (this.isActive) {
-        result.outline = `1px solid ${this.appTheme.primaryColor}`;
+        result.outline = `1px solid ${this.appTheme.palette.primary[500]}`;
       }
       if (this.areOtherBlocksBeingChanged) {
-        result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.primaryColor, 0.5)}`;
+        result.outline = `1px solid ${this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.5)}`;
       }
       if (this.isDragging || this.isResizing) {
         result.cursor = 'default';
@@ -227,7 +237,7 @@ export default {
         transform: 'translateY(calc(-100% - 2px))',
         display: 'flex',
         gap: '1px',
-        background: this.rgbWithOpacity(this.appTheme.primaryColor, this.softOpacity),
+        background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.softOpacity),
         fontSize: '0.5rem',
         color: this.appTheme.headingText,
         top: '0px',
@@ -282,7 +292,16 @@ export default {
       this.blockStore.setDragBlockId(this.isDragging ? this.pageId : null);
       this.currentDraggingElementPosition.x = this.snappedX;
       this.currentDraggingElementPosition.y = this.snappedY;
-      if (!this.isDragging) this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+      if (this.isDragging) {
+        this.startPositionForDrag = JSON.parse(JSON.stringify(this.positionObject));
+      }
+      if (!this.isDragging) {
+        // if block has actually moved, play sound
+        if (!isEqual(this.startPositionForDrag, this.positionObject)) {
+          this.snapSound.play();
+        }
+        this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+      }
     },
     snappedY() {
       this.currentDraggingElementPosition.y = this.snappedY;
@@ -313,6 +332,11 @@ export default {
         ...this.positionObject,
         ...obj,
       };
+    },
+    blockSelected() {
+      if (!this.blockSelected) {
+        this.hideConfig();
+      }
     },
   },
   methods: {
@@ -363,7 +387,25 @@ export default {
       };
     },
     savePosition(direction) {
+      // play sound
+      this.snapSound.play();
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
+    },
+    showConfig() {
+      this.layout.pushStickyMenu({
+        name: 'ConfigPane',
+        displayName: 'Config',
+        context: {
+          hasCloseButton: true,
+          blockId: this.pageId,
+        },
+      }, 'right');
+    },
+    showConfetti() {
+      this.$emit('show-confetti', { transform: `translate3d(${this.snappedX}px, ${this.snappedY / 2}px, 0px)` });
+    },
+    hideConfig() {
+      this.layout.popStickyMenu('right');
     },
   },
 };

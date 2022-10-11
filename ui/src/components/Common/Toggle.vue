@@ -72,7 +72,7 @@ export default {
       return {
         ...this.defaultRollerStyle,
         // background: '#0abde3',
-        background: this.appTheme.primaryColor,
+        background: this.appTheme.palette.primary[500],
       };
     },
   },

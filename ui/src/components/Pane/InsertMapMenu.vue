@@ -104,7 +104,7 @@ export default {
       return {
         ...this.sectionOneStyle,
         marginTop: '6px',
-        boxShadow: `${this.appTheme.border} 0px -1px 0px`,
+        boxShadow: `${this.appTheme.palette.neutral[100]} 0px -1px 0px`,
       };
     },
     sectionTitleStyle() {

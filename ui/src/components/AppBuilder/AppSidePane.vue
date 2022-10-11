@@ -30,10 +30,12 @@
     <SidebarResizer
       :sidebarName="sidebarName"
       :direction="direction"
+      v-if="side === 'left'"
     />
   </div>
 </template>
 <script>
+/* eslint-disable max-len */
 // import Button from '@/components/Common/Button/Button.vue';
 import SidebarResizer from '@/components/Resizer/SidebarResizer.vue';
 import chevronsRightIcon from '@/assets/icons/icon-chevrons-right.svg';
@@ -89,12 +91,12 @@ export default {
       return this.layout.getStickyMenuItems(this.side);
     },
     containerStyle() {
-      const borderRadiusKey = this.side === 'right' ? 'borderTopLeftRadius' : 'borderTopRightRadius';
+      // const borderRadiusKey = this.side === 'right' ? 'borderTopLeftRadius' : 'borderTopRightRadius';
       return {
         ...this.defaultContainerStyle,
         width: `${this.layout.getStickyMenuWidth(this.side)}px`,
-        borderTop: `1px solid ${this.appTheme.border}`,
-        [borderRadiusKey]: '6px',
+        borderTop: `1px solid ${this.appTheme.palette.neutral[100]}`,
+        // [borderRadiusKey]: '6px',
       };
     },
     verticalStyle() {

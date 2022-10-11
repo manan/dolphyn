@@ -60,7 +60,7 @@ export default {
     containerStyle() {
       return {
         ...this.defaultContainerStyle,
-        accentColor: this.appTheme.primaryColor,
+        accentColor: this.appTheme.palette.primary[500],
         color: this.appTheme.headingText,
       };
     },

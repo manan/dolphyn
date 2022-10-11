@@ -91,13 +91,13 @@ export const useGridSetting = (options: gridSetting) => {
 };
 
 export const usePointerWithinElement = (el) => {
-  const elementResult = useElementBounding(el);
   const pointerResult = usePointer();
   const scrollResult = useScroll(el);
   const x = ref(0);
   const y = ref(0);
 
   const update = () => {
+    const elementResult = useElementBounding(el);
     x.value = pointerResult.x.value - elementResult.x.value + scrollResult.x.value;
     y.value = pointerResult.y.value - elementResult.y.value + scrollResult.y.value;
   };
@@ -210,7 +210,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
 
   // if going to Mobile, we only really allow 1 or 0.5 * gridCount or gridCount as the new length
   if (toMobile) {
-    convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+    convertedUnits = Math.max(Math.round((fromColumnWidth * units) / toColumnWidth), 1);
     if (convertedUnits <= 1) return { convertedUnits };
     if (convertedUnits <= 0.5 * toGridCount) {
       convertedUnits = Math.floor(0.5 * toGridCount);
@@ -228,7 +228,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   }
 
   // maintain length
-  convertedUnits = Math.max(Math.floor((fromColumnWidth * units) / toColumnWidth), 1);
+  convertedUnits = Math.max(Math.round((fromColumnWidth * units) / toColumnWidth), 1);
   convertedUnits = Math.min(convertedUnits, toGridCount);
   return { convertedUnits };
 };
@@ -255,10 +255,14 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
   const getNewUnit = (i, dimension) => {
     const orderedPosition = orderedBlocks[i].position[from.display];
     const unit = orderedPosition[dimension];
-    if (unit === 0) {
+
+    // if unit is 0 or stored density for the from display is different from the from.density, use desktop density and desktop units to convert
+    if (unit === 0 || orderedPosition.density !== from.density) {
       const desktopPosition = orderedBlocks[i].position.desktop;
       return useUnitsConversionForComponent(desktopPosition[dimension], { from: { display: 'desktop', density: desktopPosition.density }, to: options.to, dimension }).convertedUnits;
     }
+
+    // use standard from and to values to convert
     return useUnitsConversionForComponent(unit, { from: options.from, to: options.to, dimension }).convertedUnits;
   };
 
@@ -273,7 +277,8 @@ export const useAutoLayout = (id, options: UnitsConversionOptions) => {
     let newYUnit = 0;
 
     const isCurrentElementBelowPreviousOne = i > 0 && orderedPosition.y > orderedBlocks[i - 1].position[from.display].y;
-    // can fit in current line
+
+    // can fit in current line -> has x remaining that can accommodate the width and current element was not below previous one in the previous layout
     if (xRemainingOnCurrentLine >= newWidthUnit && !isCurrentElementBelowPreviousOne) {
       newXUnit = toGridCount - xRemainingOnCurrentLine;
       newYUnit = yFilledSoFar;

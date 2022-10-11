@@ -16,11 +16,11 @@
       :width='iconObject.iconSize ?? 18'
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
-      :slot="iconObject.slot"
+      :slot="iconObject.slot ?? 'start'"
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"
-      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5' }"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5', fontSize }"
     >
       {{ title }}
     </span>
@@ -79,6 +79,14 @@ export default {
       type: String,
       default: undefined, // round, undefined
     },
+    borderRadius: {
+      type: String,
+      default: '4px',
+    },
+    fontSize: {
+      type: String,
+      default: '1rem',
+    },
   },
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
@@ -107,9 +115,9 @@ export default {
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
-      if (this.fill === 'clear') return { type: 'gray', level: 0 };
-      if (this.fill === 'outline') return { type: 'gray', level: 0 };
-      return { type: 'gray', level: 0 };
+      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
+      if (this.fill === 'outline') return { type: 'neutral', level: 0 };
+      return { type: 'neutral', level: 0 };
     },
     normalBackground() {
       return this.getColorFromDict(this.normalBackgroundColorDict);
@@ -121,17 +129,27 @@ export default {
       return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
     },
     normalTextColorDict() {
-      if (this.fill === 'default') return { type: 'gray', level: 0 };
-      if (this.fill === 'solid') return { type: 'gray', level: 0 };
+      if (this.fill === 'default') return { type: 'neutral', level: 0 };
+      if (this.fill === 'solid') return { type: 'neutral', level: 0 };
       if (this.fill === 'clear') return this.colorDict;
+      if (this.fill === 'outline') return this.colorDict;
+      return this.colorDict;
+    },
+    borderColorDict() {
+      if (this.fill === 'default') return this.colorDict;
+      if (this.fill === 'solid') return this.colorDict;
+      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
       if (this.fill === 'outline') return this.colorDict;
       return this.colorDict;
     },
     normalColor() {
       return this.getColorFromDict(this.normalTextColorDict);
     },
+    borderColor() {
+      return this.getColorFromDict(this.borderColorDict);
+    },
     hoverColor() {
-      if (this.normalTextColorDict.type === 'gray' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
+      if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
       return this.getHoverColorFromBaseDict(this.normalTextColorDict);
     },
     activeColor() {
@@ -150,10 +168,7 @@ export default {
       return { ...this.iconStyle };
     },
     iconVProps() {
-      return { fill: this.normalColor, stroke: this.normalColor };
-    },
-    borderRadiusToUse() {
-      return this.appTheme.borderRadius.extraLarge;
+      return { stroke: this.normalColor };
     },
     wrapperStyle() {
       if (this.isDesktopOrLaptop) return { height: '32px' };
@@ -177,9 +192,19 @@ export default {
     --color-activated: v-bind(activeColor);
     --color-focused: v-bind(activeColor);
 
-    --border-width: 1px;
+    --border-color: v-bind(borderColor);
 
+    --border-radius: v-bind(borderRadius);
+
+    --border-width: 1px;
+  }
+
+  .button {
     --smooth-corners: 4;
     mask-image: paint(smooth-corners);
+  }
+
+  .button-clear {
+    font-size: v-bind(fontSize);
   }
 </style>
