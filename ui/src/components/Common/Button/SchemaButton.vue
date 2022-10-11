@@ -202,7 +202,7 @@ export default {
       let padding = '4px 8px 4px 6px';
       let marginTop = '4px';
       let marginBottom = '4px';
-      let border = `1px solid ${this.appTheme.border}`;
+      let border = `1px solid ${this.appTheme.palette.neutral[100]}`;
       if (this.isSmall) {
         minHeight = '32px';
         padding = '4px 8px 4px 6px';
@@ -241,14 +241,14 @@ export default {
       if (this.active) {
         return {
           ...style,
-          background: this.rgbWithOpacity(this.appTheme.primaryColor, this.activeOpacity),
-          border: `1px solid ${this.appTheme.primaryColor}`,
+          background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.activeOpacity),
+          border: `1px solid ${this.appTheme.palette.primary[500]}`,
         };
       } if (this.hovering) {
         return {
           ...style,
-          background: this.rgbWithOpacity(this.appTheme.primaryColor, this.hoverOpacity),
-          border: `1px solid ${this.appTheme.primaryColor}`,
+          background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.hoverOpacity),
+          border: `1px solid ${this.appTheme.palette.primary[500]}`,
         };
       }
       return style;
@@ -330,7 +330,7 @@ export default {
       return {
         height,
         width: '1px',
-        borderLeft: `1px solid ${this.appTheme.border}`,
+        borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
         margin: '0px 6px 0px 8px',
       };
     },

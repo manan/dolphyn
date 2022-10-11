@@ -1,3 +1,4 @@
+/* eslint-disable arrow-body-style */
 /* eslint-disable no-unneeded-ternary */
 /* eslint-disable func-names */
 import { reactive, readonly } from 'vue';
@@ -11,6 +12,8 @@ const state = reactive({
     items: [],
     width: (localStorage.getItem('d_stickyMenu_width') ?? '385') === 'null' ? '385' : (localStorage.getItem('d_stickyMenu_width') ?? '385'),
   },
+  floatingPanes: true,
+  rightSidePaneWidth: 290,
   stickyMenusKnowledge: {
     Environment: {
       name: 'Environment',
@@ -32,6 +35,10 @@ const state = reactive({
       name: 'InsertSchemaMenu',
       displayName: 'InsertSchemaMenu',
     },
+    ConfigPane: {
+      name: 'ConfigPane',
+      displayName: '',
+    },
   },
   isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
   deviceCategoryConfig: {
@@ -48,7 +55,7 @@ const state = reactive({
     laptop: {
       breakpoint: 1500,
       maxWidth: 1200,
-      defaultHeight: 1000,
+      defaultHeight: 900,
     },
     desktop: {
       breakpoint: 1900,
@@ -129,13 +136,14 @@ const isStickyMenuShowing = (side = 'right') => {
 
 const getStickyMenuWidth = (side = 'right') => {
   const stickyMenuName = getStickyMenuKeyName(side);
-  return isStickyMenuShowing(side) ? parseFloat(state[stickyMenuName].width) : 0;
+  let result = parseFloat(state[stickyMenuName].width);
+  if (side === 'right') result = state.rightSidePaneWidth;
+  return isStickyMenuShowing(side) ? result : 0;
 };
 
 const getTotalStickyMenuWidth = () => {
-  const rightWidth = isStickyMenuShowing('right') ? parseFloat(state.stickyMenu.width) : 0;
-  const leftWidth = isStickyMenuShowing('left') ? parseFloat(state.leftStickyMenu.width) : 0;
-  return rightWidth + leftWidth;
+  if (state.floatingPanes) return 0;
+  return getStickyMenuWidth('left') + getStickyMenuWidth('right');
 };
 
 const widthWithStickyPanes = () => `calc(100vw - ${getTotalStickyMenuWidth()}px)`;

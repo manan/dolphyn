@@ -5,41 +5,10 @@
 /* eslint-disable max-len */
 /* eslint-disable prefer-object-spread */
 /* eslint-disable import/prefer-default-export */
+
 import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
-import type { BlockObject, BlockObjects } from '@/types/blocks';
-
-const getDefaultWidth = () => {
-  return {
-    units: 2,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultHeight = () => {
-  return {
-    units: 2,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultX = () => {
-  return {
-    units: 0,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
-
-const getDefaultY = () => {
-  return {
-    units: 0,
-    display: 'desktop',
-    density: 'normal',
-  };
-};
+import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
 
 const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
   const defaultDict = {
@@ -70,6 +39,42 @@ const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'de
   return result;
 };
 
+const getDefaultConfig = (): BlockConfig => {
+  const result = {
+    background: {
+      id: 'background',
+      value: '',
+      selectedId: 'primary 500',
+    },
+    content: {
+      id: 'content',
+      value: 'Build Faces!',
+    },
+    icons: {
+      id: 'icons',
+      value: null,
+      selectedId: '',
+    },
+    borderRadius: {
+      id: 'borderRadius',
+      value: null,
+      selectedId: 'friendly',
+    },
+    buttonStates: {
+      id: 'buttonStates',
+      value: null,
+      selectedId: 'filled',
+    },
+    actions: {
+      id: 'actions',
+      value: null,
+      selectedId: 'confetti',
+    },
+  };
+
+  return result;
+};
+
 export const useBlockStore = defineStore('blockStore', {
   state: () => ({
     blockData: {
@@ -81,12 +86,10 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          iconObject: {
-            icon: 'icon-moon.svg',
-            slot: 'start',
-          },
-          title: 'Dolphyn',
-          fill: 'solid',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'my block' },
+          borderRadius: { id: 'borderRadius', selectedId: 'playful' },
+          buttonStates: { id: 'buttonStates', selectedId: 'filled' },
         },
         position: {
           mobile: {
@@ -131,8 +134,8 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          title: 'Barrel Through',
-          fill: 'outline',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'your block' },
         },
         position: {
           mobile: {
@@ -177,12 +180,8 @@ export const useBlockStore = defineStore('blockStore', {
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          iconObject: {
-            icon: 'icon-plus.svg',
-            slot: 'start',
-          },
-          title: 'Faces',
-          fill: 'clear',
+          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          content: { id: 'content', value: 'whose block' },
         },
         position: {
           mobile: {
@@ -235,7 +234,7 @@ export const useBlockStore = defineStore('blockStore', {
     pageSubtype: (state) => ((id) => state.blockData[id]?.pageSubtype),
     config: (state) => ((id) => state.blockData[id]?.config),
     position: (state) => ((id) => state.blockData[id]?.position),
-    positionByDisplay: (state) => ((id, display) => state.blockData[id]?.position[display]),
+    positionByDisplay: (state) => ((id, display) => (state.blockData[id]?.position ?? {})[display] ?? {}),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -264,9 +263,13 @@ export const useBlockStore = defineStore('blockStore', {
       const value = { ...positionObject, density, setByUser };
       blockStorage.updateProps(id, { keyPath: ['position', display], value });
     },
+    updateTitle(id, title) {
+      const blockStorage = useBlockStore();
+      blockStorage.updateProps(id, { keyPath: ['title'], value: title });
+    },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
       if (id == null) id = helpers.guid();
-      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}) };
+      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}), config: JSON.parse(JSON.stringify(getDefaultConfig())) };
       this.blockData[id] = { ...object };
       await helpers.sleep(100);
       return id;

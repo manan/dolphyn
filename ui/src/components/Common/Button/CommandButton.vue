@@ -143,7 +143,7 @@ export default {
     iconContainerStyle() {
       return {
         ...this.defaultIconContainerStyle,
-        boxShadow: `${this.appTheme.border} 0px 0px 0px 1px`,
+        boxShadow: `${this.appTheme.palette.neutral[100]} 0px 0px 0px 1px`,
       };
     },
   },

@@ -135,7 +135,8 @@ export default {
       }
 
       if (this.isBlue) {
-        style.color = this.appTheme.primaryColor;
+        // eslint-disable-next-line prefer-destructuring
+        style.color = this.appTheme.palette.primary[500];
       }
 
       if (this.active) {

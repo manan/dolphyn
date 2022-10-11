@@ -137,7 +137,7 @@ export default {
       const style = {
         ...this.defaultContainerStyle,
         color: this.appTheme.headingText,
-        border: `1px solid ${this.appTheme.border}`,
+        border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         background: this.appTheme.selectBackground,
       };
 

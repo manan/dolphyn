@@ -47,12 +47,12 @@
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
-            :leftIcon="{ icon: plusIcon }"
+            :leftIcon="{ icon: plusIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="addBlock"
           />
           <Button
             :style="{ height: '28px' }"
-            :leftIcon="{ icon: closeIcon }"
+            :leftIcon="{ icon: closeIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="deleteBlock"
             v-if="selectedBlockId != null"
           />
@@ -68,7 +68,7 @@
           />
           <Button
             title="Insert"
-            :leftIcon="{ icon: insertIcon, iconSize: 18 }"
+            :leftIcon="{ icon: insertIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.insert"
             @click="toggleStickyMenu('insert')"
@@ -76,7 +76,7 @@
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{ icon: commentIcon, iconSize: 18 }"
+            :leftIcon="{ icon: commentIcon, iconSize: 18,  vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.comment"
             data-header-button="comment"
@@ -85,7 +85,7 @@
             v-if="permissions.code.run"
           />
           <Button
-            :leftIcon="{ icon: moreIcon, iconSize: 18 }"
+            :leftIcon="{ icon: moreIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.more"
             @click="moreMenu($event)"
@@ -354,7 +354,7 @@ export default {
     dividerStyle() {
       return {
         ...this.defaultDividerStyle,
-        background: this.appTheme.border,
+        background: this.appTheme.palette.neutral[100],
       };
     },
     ...mapGetters('modernPages', ['currPage', 'currAnchor', 'pageType']),
@@ -446,7 +446,6 @@ export default {
           displayName: 'Comments',
           context: {
             hasCloseButton: true,
-            includeNestedBlocks: true,
           },
         }, side);
       }
@@ -479,7 +478,6 @@ export default {
         displayName: 'Comments',
         context: {
           hasCloseButton: true,
-          includeNestedBlocks: true,
         },
       }, 'left');
     },

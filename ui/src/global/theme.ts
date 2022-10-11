@@ -6,54 +6,6 @@ const state = reactive({
   isDarkMode: false,
 });
 
-const editorLightTheme = {
-  '--background': '#FFF',
-  '--selection-background': '#C0E6F4',
-  '--cursor-color': '#333',
-  '--default-color': '#A6A6A6',
-  '--line-number-color': '#A6A6A6',
-  '--comment-color': '#A6A6A6',
-  '--keyword-builtin-color': '#1289A7',
-  '--def-color': '#ED4C67',
-  '--operator-color': '#F79F1F',
-  '--number-color': '#833471',
-  '--string-color': '#009432',
-  '--var-property-color': '#333',
-  '--meta-color': 'rgb(149, 149, 149)',
-  '--placeholder-color': '#A6A6A6',
-  '--page-link-line-color': 'rgba(55, 53, 47, 0.16)',
-  '--page-link-color': 'rgba(55, 53, 47, 0.16)',
-  '--dolphyn-model-color': 'rgba(86, 186, 223, 0.8)',
-  '--dolphyn-model-hover-color': 'rgba(86, 186, 223, 1.0)',
-  '--page-link-hover-color': '#A6A6A6',
-  '--block-param-background': 'rgba(18, 203, 196, 0.4)',
-  '--block-param-color': '#333',
-};
-
-const editorDarkTheme = {
-  '--background': 'rgb(48, 52, 55)',
-  '--selection-background': '#2F5768',
-  '--cursor-color': 'rgba(255, 255, 255, 0.9)',
-  '--default-color': 'rgba(255, 255, 255, 0.6)',
-  '--line-number-color': 'rgba(255, 255, 255, 0.6)',
-  '--comment-color': 'rgba(255, 255, 255, 0.6)',
-  '--keyword-builtin-color': '#FDA7DF',
-  '--def-color': '#ED4C67',
-  '--operator-color': '#FFC312',
-  '--number-color': '#FDA7DF',
-  '--string-color': '#C4E538',
-  '--var-property-color': 'rgba(255, 255, 255, 0.9)',
-  '--meta-color': '#8395a7',
-  '--placeholder-color': 'rgba(255, 255, 255, 0.6)',
-  '--page-link-line-color': 'rgba(255, 255, 255, 0.24)',
-  '--page-link-color': 'rgba(255, 255, 255, 0.6)',
-  '--page-link-hover-color': 'rgba(255, 255, 255, 0.9)',
-  '--dolphyn-model-color': 'rgba(86, 186, 223, 0.8)',
-  '--dolphyn-model-hover-color': 'rgba(86, 186, 223, 1.0)',
-  '--block-param-background': 'rgba(66, 69, 72, 1.0)',
-  '--block-param-color': 'rgba(255, 255, 255, 0.6)',
-};
-
 // Using Apple's MacOS Vibrant system colors from their Human interface guidelines
 // https://developer.apple.com/design/human-interface-guidelines/foundations/color
 
@@ -89,30 +41,6 @@ const darkColors = {
   brown: 'rgb(182, 152, 114)',
 };
 
-const tagsLightTheme = {
-  ...lightColors,
-};
-
-const tagsDarkTheme = {
-  ...darkColors,
-};
-
-const tablesLightTheme = {
-  ...lightColors,
-};
-
-const tablesDarkTheme = {
-  ...darkColors,
-};
-
-const chartsLightTheme = {
-  ...lightColors,
-};
-
-const chartsDarkTheme = {
-  ...darkColors,
-};
-
 const initializeTheme = () => {
   const isDark = window.localStorage.getItem(THEME_KEY);
   if (isDark == null) {
@@ -144,6 +72,7 @@ const borderRadius = {
   medium: '4px',
   large: '8px',
   extraLarge: '16px',
+  giant: '32px',
 };
 
 const fontSize = {
@@ -168,6 +97,7 @@ const opacity = {
 
 const lightPalette = {
   primary: {
+    50: 'hsl(202, 100%, 95%)',
     100: 'hsl(204, 100%, 86%)',
     200: 'hsl(206, 93%, 73%)',
     300: 'hsl(208, 88%, 62%)',
@@ -222,7 +152,7 @@ const lightPalette = {
     800: 'hsl(44, 92%, 63%)',
     900: 'hsl(15, 86%, 30%)',
   },
-  gray: {
+  neutral: {
     0: 'hsl(216, 0%, 100%)',
     50: 'hsl(216, 33%, 97%)',
     100: 'hsl(214, 15%, 91%)',
@@ -235,111 +165,78 @@ const lightPalette = {
     800: 'hsl(209, 20%, 25%)',
     900: 'hsl(210, 24%, 16%)',
   },
+  success: {},
+  danger: {},
+  warning: {},
 };
+
+lightPalette.success = { ...lightPalette.accent1 };
+lightPalette.danger = { ...lightPalette.accent3 };
+lightPalette.warning = { ...lightPalette.accent4 };
 
 const darkPalette = {
   ...lightPalette,
 };
 
 const darkTheme = {
-  sidebarBackground: darkPalette.gray[900],
-  mainBackground: darkPalette.gray[900],
-  codeSnippetBackground: darkPalette.gray[800],
+  sidebarBackground: darkPalette.neutral[900],
+  mainBackground: darkPalette.neutral[900],
+  codeSnippetBackground: darkPalette.neutral[800],
   codeInlineBackground: darkPalette.primary[100],
   codeInlineBorder: darkPalette.primary[200],
-  hoverBackground: darkPalette.gray[800],
+  hoverBackground: darkPalette.neutral[800],
   activeBackground: 'rgb(63, 68, 71)',
   popupBackground: 'hsl(0, 0%, 22%)',
-  modalBackground: 'rgba(15, 15, 15, 0.6)',
   tooltipBackground: 'rgb(202, 204, 206)',
-  inputBackground: 'rgba(15, 15, 15, 0.3)',
   selectBackground: 'rgba(15, 15, 15, 0.3)',
   toggleBackground: 'rgba(202, 204, 206, 0.3)',
   tableBackground: 'rgb(63, 68, 71)',
-  orgIconText: 'rgba(255, 255, 255, 0.9)',
-  newPropertyText: 'rgba(255, 255, 255, 0.4)',
   headingText: 'rgba(255, 255, 255, 0.9)',
   subtitleText: 'rgba(255, 255, 255, 0.6)',
   tooltipText: '#333',
   tooltipSubtitleText: 'rgba(47, 52, 55, 0.6)',
   blueText: 'white', // what looks good against a teal background - white is actually low constrast
   blueTextPure: 'rgb(20, 142, 255)',
-  border: 'rgba(255, 255, 255, 0.14)',
-  sidebarBoxShadow: 'rgba(255, 255, 255, 0.14) -1px 0 0 0 inset',
-  sidebarSectionBoxShadow: 'rgba(255, 255, 255, 0.07) 0px 1px 0px',
   buttonBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px, rgba(150, 150, 150, 0.2) 0px 2px 4px',
-  blueButtonBoxShadow: 'rgba(15, 15, 15, 0.2) 0px 0px 0px 1px inset, rgba(15, 15, 15, 0.1) 0px 1px 2px',
   inputBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
   modalBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
-  contextButtonBoxShadow: 'rgba(255, 255, 255, 0.07) 1px 0px 0px',
-  selectionMenuBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
-  notificationBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
-  svgButtonBackground: 'rgb(71, 76, 80)',
   svgButtonActiveBackground: 'rgb(63, 68, 71)',
-  preBackground: 'rgb(56, 60, 63)',
-  selectedBackground: 'rgba(10, 189, 227, 0.3)',
-  selectedActiveBackground: 'rgba(10, 189, 227, 0.4)',
-  activeBorder: 'hsla(202, 22%, 52%, 0.5)',
-  blueBackground: 'hsl(191, 98%, 35%)', // slightly more accessible than teal
-  blueHoverBackground: 'hsla(193, 94%, 30%, 1)', // slightly more accessible than teal
-  blueActiveBackground: 'hsla(193, 94%, 25%, 1)', // slightly more accessible than teal
   primaryIconStroke: 'rgba(255, 255, 255, 0.9)',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: 'rgba(255, 255, 255, 0.6)',
-  selectedPageBackground: 'rgb(63, 68, 71)',
   primaryColor: 'rgb(20, 142, 255)',
   primaryColorHover: 'rgb(0, 125, 241)',
   primaryColorActive: 'rgb(0, 107, 207)',
 };
 
 const lightTheme = {
-  sidebarBackground: lightPalette.gray[0],
-  mainBackground: lightPalette.gray[0],
-  codeSnippetBackground: lightPalette.gray[800],
+  sidebarBackground: lightPalette.neutral[0],
+  mainBackground: lightPalette.neutral[0],
+  codeSnippetBackground: lightPalette.neutral[800],
   codeInlineBackground: lightPalette.primary[100],
   codeInlineBorder: lightPalette.primary[200],
-  hoverBackground: lightPalette.gray[100],
+  hoverBackground: lightPalette.neutral[100],
   activeBackground: 'rgb(240, 240, 242)',
   popupBackground: 'white',
-  modalBackground: 'rgba(0, 0, 0, 0.4)',
   tooltipBackground: 'rgb(15, 15, 15)',
-  inputBackground: 'rgba(242, 241, 238, 0.6)',
   selectBackground: 'white',
   toggleBackground: 'rgba(135, 131, 120, 0.3)',
   tableBackground: 'rgb(247, 247, 245)',
-  orgIconText: '#1F1F1E',
-  newPropertyText: 'rgba(55, 53, 47, 0.4)',
   headingText: '#1F1F1E',
   subtitleText: '#AEAEAE',
   tooltipText: 'white',
   tooltipSubtitleText: 'rgba(255, 255, 255, 0.6)',
   blueText: 'white',
   blueTextPure: 'rgb(0, 112, 245)',
-  border: '#EDEDEC',
-  sidebarBoxShadow: '#EDEDEC -1px 0 0 0 inset',
-  sidebarSectionBoxShadow: 'rgba(55, 53, 47, 0.09) 0px 1px 0px',
   buttonBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px',
-  blueButtonBoxShadow: 'rgba(15, 15, 15, 0.2) 0px 0px 0px 1px inset, rgba(15, 15, 15, 0.1) 0px 1px 2px',
   inputBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
   modalBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
-  contextButtonBoxShadow: '#EDEDEC 1px 0px 0px',
-  selectionMenuBoxShadow: 'rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 3px 6px, rgba(15, 15, 15, 0.2) 0px 9px 24px',
-  notificationBoxShadow: 'rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 5px 10px, rgba(15, 15, 15, 0.2) 0px 15px 40px',
-  svgButtonBackground: 'rgba(55, 53, 47, 0.3)',
   svgButtonActiveBackground: 'rgba(55, 53, 47, 0.5)',
-  preBackground: 'rgb(247, 247, 245)',
-  selectedBackground: 'hsla(230, 62%, 47%, 0.3)',
-  selectedActiveBackground: 'hsla(230, 62%, 47%, 0.4)',
-  activeBorder: 'hsla(202, 22%, 27%, 0.5)',
-  blueBackground: 'hsl(230, 62%, 47%)', // purple
-  blueHoverBackground: 'hsl(230, 71%, 35%)', // purple
-  blueActiveBackground: 'hsl(230, 71%, 28%)', // purple
   primaryIconStroke: '#1F1F1E',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: '#AEAEAE',
-  selectedPageBackground: '#F0F0F2',
   primaryColor: 'rgb(0, 112, 245)',
   primaryColorHover: 'rgb(0, 96, 211)',
   primaryColorActive: 'rgb(0, 81, 177)',
@@ -349,11 +246,7 @@ const appTheme = () => {
   if (state.isDarkMode) {
     return readonly({
       ...darkTheme,
-      editor: editorDarkTheme,
       colors: darkColors,
-      tags: tagsDarkTheme,
-      tables: tablesDarkTheme,
-      charts: chartsDarkTheme,
       spacing,
       borderRadius,
       fontSize,
@@ -365,11 +258,7 @@ const appTheme = () => {
 
   return readonly({
     ...lightTheme,
-    editor: editorLightTheme,
     colors: lightColors,
-    tags: tagsLightTheme,
-    tables: tablesLightTheme,
-    charts: chartsLightTheme,
     spacing,
     borderRadius,
     fontSize,

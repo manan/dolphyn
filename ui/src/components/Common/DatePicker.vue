@@ -45,7 +45,7 @@ export default {
       return this.appTheme.headingText;
     },
     borderColor() {
-      return this.appTheme.border;
+      return this.appTheme.palette.neutral[100];
     },
     selectBackground() {
       return this.appTheme.selectBackground;
@@ -57,7 +57,7 @@ export default {
       return this.appTheme.popupBoxShadow;
     },
     blueColor() {
-      return this.appTheme.primaryColor;
+      return this.appTheme.palette.primary[500];
     },
   },
   watch: {

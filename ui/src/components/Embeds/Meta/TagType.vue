@@ -4,7 +4,7 @@
       v-for="item in vProps.items"
       :key="item"
       :tag="item.name"
-      :color="appTheme.tags[item.color]"
+      :color="appTheme.colors[item.color]"
       :style="tagStyle"
     />
   </div>

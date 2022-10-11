@@ -1,0 +1,343 @@
+<!-- eslint-disable max-len -->
+<template>
+  <div :style="containerStyle">
+    <div :style="scrollerStyle">
+      <div :style="sectionZeroStyle">
+        <div :style="inputContainerstyle">
+          <Input
+            :focused="focusIndex === -1"
+            :placeholder="'Add block title'"
+            v-model="title"
+            :hasCloseButton="true"
+            :clearInputOnEscape="true"
+            @keydown.up.prevent
+            @click="focusIndex = -1"
+            tabindex="-1"
+            :style="{ height: '28px' }"
+          />
+          <Button
+            :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
+            :style="{ width: '28px', height: '28px' }"
+          />
+        </div>
+      </div>
+      <div :style="sectionContainerStyle">
+        <div
+          :style="sectionStyle"
+          v-for="section in configRows"
+          :key="section"
+        >
+          <label :style="sectionTitleStyle">
+            {{ section.title }}
+          </label>
+          <div :style="sectionInnerStyle">
+            <div
+              v-for="item in section.items"
+              :key="item"
+              :style="innerRowStyle"
+            >
+              <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
+                <StyledComboBox
+                  :items="item.options" :selectedId="item.selectedId"
+                  @selected-item-id="updateConfigFromDropdown($event, item)"
+                />
+              </div>
+              <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
+                <label >{{ item.label }}</label>
+                <Input
+                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                  :placeholder="'Add block content'"
+                  :modelValue="item.value"
+                  @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
+                  v-if="!('selectedId' in item)"
+                />
+                <StyledComboBox
+                :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+              </div>
+              <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
+                <div
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                >
+                  <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
+                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                </div>
+              </div>
+              <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
+                <div
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                >
+                  <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
+                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                </div>
+              </div>
+              <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
+                <StyledComboBox :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+/* eslint-disable max-len */
+/* eslint-disable no-unused-vars */
+/* eslint-disable no-param-reassign */
+
+import { ref, computed } from 'vue';
+import { cloneDeep } from 'lodash';
+
+import { useBlockStore } from '@/store/blockStore';
+import * as helpers from '@/helpers/commonFunctions';
+
+import Input from '@/components/Common/Input.vue';
+import Button from '@/components/Common/Button/Button.vue';
+import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
+import moreIcon from '@/assets/icons/icon-more.svg';
+
+import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
+
+// when defining the schema for component config
+// decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
+// in fact, the schema shouldn't even have sections - it should be more granular - at the level of individual config row
+// do not store options in the schema - options are likely to change
+// basically, any thing that's likely to change or is purely a ui concern - should not be stored
+// config schema shoul really be about the necessary things we need to store with this component - to be able to render it and re render it on page load
+
+export default {
+  setup() {
+    const blockStore = useBlockStore();
+    return { blockStore };
+  },
+  props: {
+    vProps: Object,
+  },
+  inject: ['blockConfig'],
+  data() {
+    return {
+      focusIndex: -1,
+      title: '',
+      moreIcon,
+      configRows: [],
+    };
+  },
+  components: {
+    Input,
+    Button,
+    ActionButtonEmbed,
+    StyledComboBox,
+  },
+  computed: {
+    containerStyle() {
+      return {
+        width: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        flexGrow: '1',
+        flexShrink: '1',
+        minWidth: '180px',
+        maxWidth: '360px',
+        height: '100%',
+        maxHeight: '100%',
+        padding: `${this.appTheme.spacing.s1} 0px`,
+      };
+    },
+    scrollerStyle() {
+      return {
+        flexGrow: '1',
+        overflow: 'hidden auto',
+        display: 'flex',
+        flexDirection: 'column',
+        maxHeight: '100%',
+      };
+    },
+    sectionZeroStyle() {
+      return {
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
+      };
+    },
+    inputContainerstyle() {
+      return {
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.2',
+        width: 'calc(100%)',
+        userSelect: 'none',
+        minHeight: '28px',
+        fontSize: '0.875rem',
+        flex: '1 1 auto',
+        gap: this.appTheme.spacing.s4,
+      };
+    },
+    sectionStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        alignItems: 'stretch',
+        // gap: this.appTheme.spacing.s2,
+        borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
+        paddingLeft: this.appTheme.spacing.s4,
+        paddingRight: this.appTheme.spacing.s4,
+        paddingTop: this.appTheme.spacing.s4,
+        paddingBottom: this.appTheme.spacing.s4,
+      };
+    },
+    sectionTitleStyle() {
+      return {
+        alignSelf: 'flex-start',
+        textTransform: 'uppercase',
+        color: this.appTheme.palette.neutral[300],
+        fontWeight: 500,
+        fontSize: this.appTheme.fontSize.f3,
+        marginBottom: this.appTheme.spacing.s4,
+      };
+    },
+    sectionContainerStyle() {
+      return {
+      };
+    },
+    sectionInnerStyle() {
+      return {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: this.appTheme.spacing.s2,
+        alignItems: 'stretch',
+      };
+    },
+    innerRowStyle() {
+      return {
+        display: 'flex',
+        color: this.appTheme.palette.neutral[900],
+        fontSize: this.appTheme.fontSize.f3,
+        alignItems: 'center',
+      };
+    },
+    configRowsCore() {
+      return [
+        {
+          title: 'Basic',
+          items: [
+            {
+              type: 'keyValue',
+              label: 'Text',
+              id: 'content',
+              value: 'ok',
+            },
+            {
+              type: 'keyValue',
+              label: 'Background',
+              id: 'background',
+              value: null,
+              selectedId: 'primary 500',
+              options: [],
+            },
+          ],
+        },
+        {
+          title: 'Icon',
+          items: [
+            {
+              type: 'icons',
+              id: 'icons',
+              value: null,
+              selectedId: '',
+              options: [],
+            },
+          ],
+        },
+        {
+          title: 'Border Radius',
+          items: [
+            {
+              type: 'borderRadius',
+              id: 'borderRadius',
+              value: null,
+              selectedId: 'friendly',
+              options: [],
+            },
+          ],
+        },
+        {
+          title: 'Display',
+          items: [
+            {
+              type: 'buttonStates',
+              id: 'buttonStates',
+              value: null,
+              selectedId: 'filled',
+              options: [],
+            },
+          ],
+        },
+        {
+          title: 'Action',
+          items: [
+            {
+              type: 'actions',
+              id: 'actions',
+              value: null,
+              selectedId: 'confetti',
+              options: [],
+            },
+          ],
+        },
+      ];
+    },
+  },
+  methods: {
+    constructConfigRows(storedConfig) {
+      const result = cloneDeep(this.configRowsCore);
+      result.forEach((section) => {
+        section.items.forEach((item, index) => {
+          if (item.id in storedConfig) {
+            const options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
+            section.items[index] = { ...item, ...storedConfig[item.id], options };
+          }
+        });
+      });
+      return result;
+    },
+    // TODO - debounce this function
+    updateConfig(keyPath, value) {
+      this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
+    },
+    updateConfigFromDropdown(event, item) {
+      item.selectedId = event;
+      this.updateConfig(['config', item.id, 'selectedId'], event);
+    },
+    updateTitle() {
+      this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+  },
+  watch: {
+    title() {
+      this.updateTitle();
+    },
+  },
+  mounted() {
+    this.title = this.blockStore.title(this.vProps.blockId);
+    const storedConfig = this.blockStore.config(this.vProps.blockId);
+    this.configRows = this.constructConfigRows(storedConfig);
+  },
+};
+</script>
+
+<style scoped>
+
+</style>

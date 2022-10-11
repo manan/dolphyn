@@ -131,7 +131,7 @@ export default {
         width = `${this.width}px`;
       }
 
-      let background = this.appTheme.inputBackground;
+      let background = this.appTheme.palette.neutral[0];
       let boxShadow = this.boxShadow;
 
       if (this.isTransparent) {
@@ -152,7 +152,7 @@ export default {
     closeButtonStyle() {
       return {
         ...this.defaultCloseButtonStyle,
-        fill: this.appTheme.svgButtonBackground,
+        fill: this.appTheme.palette.neutral[400],
         '--fillActive': this.appTheme.svgButtonActiveBackground,
       };
     },
@@ -167,9 +167,6 @@ export default {
       };
     },
     boxShadow() {
-      // const blueShadowOne = this.rgbWithOpacity(this.appTheme.primaryColor, 0.7);
-      // const blueShadowTwo = this.rgbWithOpacity(this.appTheme.primaryColor, 0.4);
-
       const errorShadowOne = this.rgbWithOpacity(this.appTheme.colors.red, 0.7);
       const errorShadowTwo = this.rgbWithOpacity(this.appTheme.colors.red, 0.4);
 
@@ -180,9 +177,9 @@ export default {
       // return `${blueShadowOne} 0px 0px 0px 1px inset, ${blueShadowTwo} 0px 0px 0px 2px`;
       return this.appTheme.inputBoxShadow;
     },
-    blueShadow() {
-      const blueShadowOne = this.rgbWithOpacity(this.appTheme.primaryColor, 0.7);
-      const blueShadowTwo = this.rgbWithOpacity(this.appTheme.primaryColor, 0.4);
+    primaryShadow() {
+      const blueShadowOne = this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.7);
+      const blueShadowTwo = this.rgbWithOpacity(this.appTheme.palette.primary[500], 0.4);
 
       if (this.isTransparent) return 'none';
 
@@ -291,7 +288,7 @@ export default {
 
 <style scoped>
 .input-container:focus-within {
-  box-shadow: v-bind(blueShadow) !important;
+  box-shadow: v-bind(primaryShadow) !important;
 }
 
 input:focus {

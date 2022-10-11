@@ -42,7 +42,7 @@ export default {
         opacity = 1;
       }
       return {
-        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.border}`,
+        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.palette.neutral[100]}`,
         position: 'absolute',
         width: `${this.width * 3}px`,
         height: '100%',
