@@ -61,7 +61,9 @@
                   :placeholder="'Select a color'"
                 /> -->
                 <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
-                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4 }">Solutions</PopoverButton>
+                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4 }">
+                    {{ item.selectedId }}
+                  </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-50%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
                   </PopoverPanel>

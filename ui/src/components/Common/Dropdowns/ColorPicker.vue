@@ -128,8 +128,8 @@ export default {
   methods: {
     getStyleForColorOption(id, option) {
       return {
-        width: '24px',
-        height: '24px',
+        width: '20px',
+        height: '20px',
         borderRadius: this.appTheme.borderRadius.large,
         background: this.appTheme.palette[id][option],
       };
