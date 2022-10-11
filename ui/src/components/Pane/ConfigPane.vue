@@ -23,6 +23,7 @@
           />
         </div>
       </div>
+      <ColorPicker />
       <div :style="sectionContainerStyle">
         <div
           :style="sectionStyle"
@@ -126,6 +127,7 @@ import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
+import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 
 // when defining the schema for component config
 // decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
@@ -158,6 +160,7 @@ export default {
     ActionButtonEmbed,
     StyledComboBox,
     StackedButton,
+    ColorPicker,
   },
   computed: {
     containerStyle() {
