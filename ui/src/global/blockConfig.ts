@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /* eslint-disable arrow-body-style */
 /* eslint-disable no-unneeded-ternary */
 /* eslint-disable func-names */
@@ -6,10 +7,25 @@ import theme from './theme';
 
 const appTheme = theme.appTheme();
 
+const allowedLevelsForColors = ['100', '300', '500', '700', '900'];
+const colorTypes = ['primary', 'neutral', 'success', 'warning', 'danger'];
+
+const getColorConfig = () => {
+  let result: any[] = [];
+  colorTypes.forEach((colorType) => {
+    const capitalColorType = `${colorType.charAt(0).toUpperCase()}${colorType.slice(1)}`;
+    const items = Object.keys(appTheme.palette[colorType]).filter((id) => allowedLevelsForColors.includes(id)).map((id) => ({ id: `${colorType} ${id}`, name: `${capitalColorType} ${id}` }));
+    result = [...result, ...items];
+  });
+  return result;
+};
+
 const state = reactive({
   options: {
-    colors: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
-    background: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    // colors: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    // background: Object.keys(appTheme.palette.primary).map((id) => ({ id: `primary ${id}`, name: `Primary ${id}` })),
+    colors: getColorConfig(),
+    background: getColorConfig(),
     icons: [
       {
         id: 'plus',

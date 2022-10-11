@@ -171,8 +171,8 @@ const lightPalette = {
 };
 
 lightPalette.success = { ...lightPalette.accent1 };
-lightPalette.danger = { ...lightPalette.danger };
-lightPalette.warning = { ...lightPalette.warning };
+lightPalette.danger = { ...lightPalette.accent3 };
+lightPalette.warning = { ...lightPalette.accent4 };
 
 const darkPalette = {
   ...lightPalette,
