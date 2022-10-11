@@ -20,7 +20,7 @@
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"
-      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5' }"
+      :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: '1.5', fontSize: '1rem' }"
     >
       {{ title }}
     </span>
@@ -199,5 +199,8 @@ export default {
 
     --smooth-corners: 4;
     mask-image: paint(smooth-corners);
+  }
+  .button-clear {
+    font-size: 1rem;
   }
 </style>
