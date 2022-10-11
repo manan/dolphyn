@@ -58,15 +58,6 @@
                 v-if="item.id === 'background'" :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
-                <!-- <div
-                  v-for="option in item.options"
-                  :key="option.id"
-                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', background: item.selectedId === option.id ? appTheme.palette.neutral[50] : appTheme.mainBackground, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'default' }"
-                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
-                >
-                  <div :style="{ width: '24px', height: '24px', borderLeft: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTop: `2px solid ${item.selectedId === option.id ? appTheme.palette.primary[500] : appTheme.palette.neutral[900]}`, borderTopLeftRadius: option.value, marginBottom: '4px' }"></div>
-                  <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
-                </div> -->
                 <StackedButton
                   v-for="option in item.options"
                   :key="option.id"
