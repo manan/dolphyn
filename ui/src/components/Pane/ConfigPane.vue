@@ -8,13 +8,15 @@
             :focused="focusIndex === -1"
             :placeholder="'Add block title'"
             v-model="title"
-            :hasCloseButton="true"
-            :clearInputOnEscape="true"
             @keydown.up.prevent
             @click="focusIndex = -1"
+            @did-blur="showTitleInput = false"
+            @did-enter="showTitleInput = false"
             tabindex="-1"
             :style="{ height: '28px' }"
+            v-if="showTitleInput"
           />
+          <Button :title="title" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
           <Button
             :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ width: '28px', height: '28px' }"
@@ -124,6 +126,7 @@ export default {
   inject: ['blockConfig'],
   data() {
     return {
+      showTitleInput: false,
       focusIndex: -1,
       title: '',
       moreIcon,
@@ -150,7 +153,7 @@ export default {
         maxWidth: '360px',
         height: '100%',
         maxHeight: '100%',
-        padding: `${this.appTheme.spacing.s1} 0px`,
+        padding: `0px 0px ${this.appTheme.spacing.s1} 0px`,
       };
     },
     scrollerStyle() {
@@ -164,10 +167,7 @@ export default {
     },
     sectionZeroStyle() {
       return {
-        paddingLeft: this.appTheme.spacing.s4,
-        paddingRight: this.appTheme.spacing.s4,
-        paddingTop: this.appTheme.spacing.s4,
-        paddingBottom: this.appTheme.spacing.s4,
+        padding: `${this.appTheme.spacing.s2} ${this.appTheme.spacing.s4}`,
         borderBottom: `1px solid ${this.appTheme.palette.neutral[100]}`,
       };
     },
@@ -181,7 +181,7 @@ export default {
         minHeight: '28px',
         fontSize: '0.875rem',
         flex: '1 1 auto',
-        gap: this.appTheme.spacing.s4,
+        gap: this.appTheme.spacing.s3,
       };
     },
     sectionStyle() {
