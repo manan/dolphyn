@@ -81,7 +81,7 @@ export default {
       return {
         ...this.defaultInputStyle,
         color: this.appTheme.headingText,
-        background: this.appTheme.inputBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
   },

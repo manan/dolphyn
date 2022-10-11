@@ -131,7 +131,7 @@ export default {
         width = `${this.width}px`;
       }
 
-      let background = this.appTheme.inputBackground;
+      let background = this.appTheme.palette.neutral[0];
       let boxShadow = this.boxShadow;
 
       if (this.isTransparent) {

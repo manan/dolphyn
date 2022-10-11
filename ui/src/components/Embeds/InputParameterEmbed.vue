@@ -309,7 +309,7 @@ export default {
         cursor: 'text',
         position: 'relative',
         marginTop: '4px',
-        background: this.appTheme.inputBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.inputBoxShadow,
       };
     },
