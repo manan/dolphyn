@@ -140,7 +140,13 @@ export default {
       }
 
       return {
-        ...this.defaultContainerStyle,
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.5',
+        borderRadius: this.appTheme.borderRadius.large,
+        padding: '4px 6px 4px 12px',
+        cursor: 'text',
         height: `${this.height}px`,
         fontSize: `${this.fontSize}px`,
         color: this.appTheme.palette.neutral[900],
@@ -213,15 +219,6 @@ export default {
       color: 'red',
       setupComplete: false,
       showInputClose: false,
-      defaultContainerStyle: {
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        lineHeight: '1.5',
-        borderRadius: '6px',
-        padding: '4px 6px',
-        cursor: 'text',
-      },
       inputStyle: {
         position: 'relative',
         font: 'inherit',
