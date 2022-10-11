@@ -298,7 +298,7 @@ export default {
       if (!this.isDragging) {
         // if block has actually moved, play sound
         if (!isEqual(this.startPositionForDrag, this.positionObject)) {
-          this.snapSound.play();
+          // this.snapSound.play();
         }
         this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
       }
@@ -388,7 +388,7 @@ export default {
     },
     savePosition(direction) {
       // play sound
-      this.snapSound.play();
+      // this.snapSound.play();
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
     showConfig() {
