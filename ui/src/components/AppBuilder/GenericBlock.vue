@@ -397,7 +397,6 @@ export default {
         displayName: 'Config',
         context: {
           hasCloseButton: true,
-          includeNestedBlocks: true,
           blockId: this.pageId,
         },
       }, 'right');

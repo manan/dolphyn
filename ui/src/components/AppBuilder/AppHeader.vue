@@ -446,7 +446,6 @@ export default {
           displayName: 'Comments',
           context: {
             hasCloseButton: true,
-            includeNestedBlocks: true,
           },
         }, side);
       }
@@ -479,7 +478,6 @@ export default {
         displayName: 'Comments',
         context: {
           hasCloseButton: true,
-          includeNestedBlocks: true,
         },
       }, 'left');
     },
