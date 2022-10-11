@@ -15,7 +15,7 @@
         :isSecondary="topIcon.isSecondary"
         :height='topIcon.iconSize ?? 14'
         :width='topIcon.iconSize ?? 14'
-        :style="iconStyleLeft"
+        :style="iconStyleTop"
         :vProps="topIcon.vProps"
       />
     </slot>
@@ -179,16 +179,9 @@ export default {
         fontSize: this.fontSizeToUse,
       };
     },
-    iconStyleLeft() {
+    iconStyleTop() {
       return {
         ...this.iconStyle,
-        marginRight: '0px',
-      };
-    },
-    iconStyleRight() {
-      return {
-        ...this.iconStyle,
-        marginLeft: '0px',
       };
     },
   },
