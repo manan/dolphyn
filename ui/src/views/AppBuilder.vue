@@ -218,8 +218,10 @@ export default defineComponent({
     scrollerStyle() {
       return {
         ...this.defaultScrollerStyle,
-        paddingTop: '20px',
+        paddingTop: '16px',
         paddingBottom: '80px',
+        paddingLeft: '32px',
+        paddingRight: '32px',
       };
     },
     totalStickyMenuWidth() {
