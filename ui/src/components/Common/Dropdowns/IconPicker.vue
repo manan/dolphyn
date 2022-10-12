@@ -1,7 +1,7 @@
 <!-- eslint-disable max-len -->
 <template>
   <div :style="containerStyle">
-    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s2, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
+    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
       <Button title="Icons" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
@@ -107,7 +107,7 @@ export default {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: `${this.appTheme.spacing.s4} 0px 0px 0px`,
+        padding: `${this.appTheme.spacing.s3} 0px 0px 0px`,
         background: this.appTheme.palette.neutral[0],
       };
     },
