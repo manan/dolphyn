@@ -50,12 +50,6 @@
             :leftIcon="{ icon: plusIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="addBlock"
           />
-          <Button
-            :style="{ height: '28px' }"
-            :leftIcon="{ icon: closeIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
-            @click.stop="deleteBlock"
-            v-if="selectedBlockId != null"
-          />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div style="display: flex; align-items: stretch; flex-grow: 0; flex-shrink: 0; gap: 4px">
@@ -484,11 +478,6 @@ export default {
     addBlock() {
       const action = this.blockStore.createPage({});
       action.then((id) => { this.selectedBlockId = id; });
-    },
-    deleteBlock() {
-      if (this.selectedBlockId == null) return;
-      this.blockStore.deletePage(this.selectedBlockId);
-      this.selectedBlockId = null;
     },
   },
   watch: {
