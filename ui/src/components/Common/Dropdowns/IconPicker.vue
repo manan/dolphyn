@@ -3,6 +3,7 @@
   <div :style="containerStyle">
     <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
       <Button title="Icons" />
+      <Button title="Emojis" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
       <Input
@@ -13,27 +14,6 @@
         :style="{ height: '100%', width: '100%' }"
       />
     </div>
-    <!-- <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'flex-start', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
-      <div
-        v-for="iconRow, idx in iconRows"
-        :key="idx"
-        :style="{ display: 'flex', gap: appTheme.spacing.s2, justifyContent: 'flex-start', alignItems: 'center' }"
-      >
-        <StackedButton
-          v-for="icon in iconRow"
-          :key="icon?.id"
-          :style="{ height: '32px', width: '32px' }"
-          @click="$emit('selected-item-id', icon.id)"
-        >
-          <template v-slot:top>
-            <Icon :src="icon.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
-          </template>
-        </StackedButton>
-      </div>
-      <div v-if="iconRows.length === 0">
-        No matching icons found.
-      </div>
-    </div> -->
     <div v-bind="containerProps" :style="{ padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%' }">
       <div v-bind="wrapperProps" :style="{ display: 'flex', flexDirection: 'column', gap: '8px' }">
         <div
@@ -42,14 +22,14 @@
           :style="{ display: 'flex', gap: appTheme.spacing.s2, justifyContent: 'flex-start', alignItems: 'center' }"
         >
           <StackedButton
-            v-for="icon in iconRows[index]"
-            :key="icon?.id"
+            v-for="item in itemRows[index]"
+            :key="item?.id"
             :style="{ height: '32px', width: '32px' }"
-            :isSelected="icon?.id === selectedId"
-            @click="$emit('selected-item-id', icon.id)"
+            :isSelected="item?.id === selectedId"
+            @click="$emit('selected-item-id', item.id)"
           >
             <template v-slot:top>
-              <Icon :src="icon.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+              <Icon :src="item.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
             </template>
           </StackedButton>
         </div>
@@ -77,29 +57,32 @@ import { useVirtualListVertical } from '@/utilities/useVirtualListVertical';
 export default {
   setup() {
     const blockConfig = inject('blockConfig');
-    const numIconsPerRow = ref(8);
+    const numItemsPerRow = ref(8);
 
     const icons = computed(() => blockConfig.state.options.icons.slice(0, 560));
+
+    // use query to filter items
     const query = ref('');
     const { results } = useFuse(query, icons, {
       fuseOptions: {
         keys: [
-          { name: 'value', weight: 1 },
+          { name: 'id', weight: 1 },
         ],
         includeScore: true,
       },
       matchAllWhenSearchEmpty: true,
     });
-    const filteredIcons = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
+    const filteredItems = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
 
-    const iconRows = computed(() => {
+    // create bins
+    const itemRows = computed(() => {
       const result = [];
-      const numBins = Math.ceil(filteredIcons.value.length / numIconsPerRow.value);
+      const numBins = Math.ceil(filteredItems.value.length / numItemsPerRow.value);
       for (let n = 0; n < numBins; n += 1) {
         const tempRow = [];
-        for (let i = 0; i < numIconsPerRow.value; i += 1) {
-          if (n * numIconsPerRow.value + i < filteredIcons.value.length) {
-            tempRow.push(filteredIcons.value[n * numIconsPerRow.value + i]);
+        for (let i = 0; i < numItemsPerRow.value; i += 1) {
+          if (n * numItemsPerRow.value + i < filteredItems.value.length) {
+            tempRow.push(filteredItems.value[n * numItemsPerRow.value + i]);
           }
         }
         result.push(tempRow);
@@ -107,17 +90,17 @@ export default {
       return result;
     });
 
-    const iconRowsMapped = computed(() => iconRows.value.map((i) => ({ height: 32 })));
-
+    // virtual list logic
+    const itemRowsMapped = computed(() => itemRows.value.map((i) => ({ height: 32 })));
     const { list, containerProps, wrapperProps, scrollTo } = useVirtualListVertical(
-      iconRowsMapped,
+      itemRowsMapped,
       {
-        itemHeight: (i) => (iconRowsMapped.value[i].height + 8),
+        itemHeight: (i) => (itemRowsMapped.value[i].height + 8),
         overscan: 2,
       },
     );
 
-    return { query, filteredIcons, iconRows, containerProps, wrapperProps, list };
+    return { query, filteredItems, itemRows, containerProps, wrapperProps, list };
   },
   components: {
     StackedButton,
