@@ -45,6 +45,7 @@ export const useWindowCategory = (options: gridSetting) => {
     if (layout.state.deviceCategoryConfig[category.value].breakpoint > layout.state.deviceCategoryConfig[resolveUnref(options.displayMode)].breakpoint) {
       category.value = resolveUnref(options.displayMode);
     }
+    category.value = resolveUnref(options.displayMode);
   };
 
   update();
