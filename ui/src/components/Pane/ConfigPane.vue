@@ -40,14 +40,10 @@
               :style="innerRowStyle"
             >
               <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
-                <!-- <StyledComboBox
-                  :items="item.options" :selectedId="item.selectedId"
-                  @selected-item-id="updateConfigFromDropdown($event, item)"
-                  :placeholder="'Select an icon'"
-                /> -->
                 <Popover :style="{ position: 'relative', width: '100%' }">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
-                    <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+                    <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" v-if="item.selectedId" />
+                    <div :style="{ color: appTheme.palette.neutral[300] }" v-else>Select an icon</div>
                   </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-35%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <IconPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
