@@ -16,7 +16,7 @@
             <AppSidePane :style="stickyStyleLeft"
               :side="'left'" :pageId="pageId" v-if="isLeftStickyMenuShowing" />
           </transition>
-          <div ref="scroller" :style="scrollerStyle" id="scroller">
+          <div ref="editorWrapper" :style="scrollerStyle" id="editorWrapper">
             <AppEditor :pageId="pageId" :displayMode="displayMode" :density="density"
               :totalStickyMenuWidth="totalStickyMenuWidth" :scrollPositionY="y" />
           </div>
@@ -53,14 +53,14 @@ const Blank = defineAsyncComponent(() => import('@/views/Blank.vue'));
 
 export default defineComponent({
   setup() {
-    const scroller = ref(null);
-    const { x, y } = useScroll(scroller);
+    const editorWrapper = ref(null);
+    const { x, y } = useScroll(editorWrapper);
     const update = () => {
-      const scrollResult = useScroll(scroller);
+      const scrollResult = useScroll(editorWrapper);
       x.value = scrollResult.x.value;
       y.value = scrollResult.y.value;
     };
-    useEventListener(scroller, 'resize', { passive: true });
+    useEventListener(editorWrapper, 'resize', { passive: true });
 
     const selectedBlockId = ref(null);
     provide('selectedBlockId', selectedBlockId);
@@ -68,7 +68,7 @@ export default defineComponent({
     const displayMode = ref('desktop');
     provide('displayMode', displayMode);
 
-    return { x, y, scroller, selectedBlockId, displayMode };
+    return { x, y, editorWrapper, selectedBlockId, displayMode };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],

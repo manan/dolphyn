@@ -13,7 +13,7 @@
 //     scrollSpeed = 0;
 //   }
 //   const scrollAmount = scrollSpeed * timer;
-//   const scroller = document.getElementById('scroller');
+//   const scroller = document.getElementById('editorWrapper');
 //   if (scroller == null) return { scrollAmount: 0, totalScroll: 0 };
 //   scroller.scrollBy(0, scrollAmount);
 //   return { scrollAmount, totalScroll: scroller.scrollTop };

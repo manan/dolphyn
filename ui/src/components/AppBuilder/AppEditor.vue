@@ -63,7 +63,7 @@
 /* eslint-disable prefer-destructuring */
 
 import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide, toRefs } from 'vue';
-import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
+import { useElementSize, useScroll, useElementBounding, usePointer, onClickOutside } from '@vueuse/core';
 
 import { useWindowCategory, useGridSetting, usePointerWithinElement } from '@/composables/styles';
 
@@ -133,7 +133,16 @@ export default {
     const confettiBlockPosition = ref({});
     const showConfetti = ref(false);
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti };
+    // show component menu
+    const showComponentMenu = ref(false);
+
+    // click outside handler
+    onClickOutside(el, (event) => {
+      showComponentMenu.value = false;
+      console.log(event.target);
+    });
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu };
   },
   inject: ['layout'],
   props: {
@@ -165,7 +174,6 @@ export default {
   },
   data() {
     return {
-      showComponentMenu: false,
       showHoverBox: false,
       showMouseDownBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
