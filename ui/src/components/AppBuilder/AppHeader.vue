@@ -14,13 +14,13 @@
           </div>
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+        <!-- <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
             :title="'Data'"
             @click.stop="toggleStickyMenu('comment', 'left')"
           />
-        </div>
+        </div> -->
         <div style="flex-grow: 0.2; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button

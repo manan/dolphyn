@@ -181,7 +181,7 @@ const popStickyMenu = (side = 'right') => {
     name: 'PlaceholderPane',
     displayName: '',
     context: {
-      hasCloseButton: true,
+      hasCloseButton: false,
     },
   });
   // const stickyMenuName = getStickyMenuKeyName(side);
