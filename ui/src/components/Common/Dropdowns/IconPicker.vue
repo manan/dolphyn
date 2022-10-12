@@ -1,7 +1,7 @@
 <!-- eslint-disable max-len -->
 <template>
   <div :style="containerStyle">
-    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s2, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[300]}` }">
+    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s2, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
       <Button title="Icons" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
@@ -13,7 +13,7 @@
         :style="{ height: '100%', width: '100%' }"
       />
     </div>
-    <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'center', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', overflow: 'hidden auto' }">
+    <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'center', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
       <div
         v-for="iconRow, idx in iconRows"
         :key="idx"
@@ -62,7 +62,7 @@ export default {
   },
   data() {
     return {
-      numIconsPerRow: 5,
+      numIconsPerRow: 8,
     };
   },
   computed: {
@@ -85,7 +85,7 @@ export default {
     },
     containerStyle() {
       return {
-        width: '270px',
+        width: '344px', // 32 * 8 + 16 * 2 + 8 * 7 = 256 + 32 + 56 = 344
         // height: '100%',
         borderRadius: this.appTheme.borderRadius.large,
         display: 'flex',
@@ -93,7 +93,7 @@ export default {
         alignItems: 'center',
         justifyContent: 'center',
         padding: `${this.appTheme.spacing.s4} 0px`,
-        background: this.appTheme.palette.neutral[50],
+        background: this.appTheme.palette.neutral[0],
       };
     },
     sectionStyle() {

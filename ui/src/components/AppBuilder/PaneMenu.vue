@@ -92,7 +92,7 @@ export default {
       hovering: false,
       active: false,
       defaultContainerStyle: {
-        overflow: 'hidden',
+        // overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         minWidth: '180px',

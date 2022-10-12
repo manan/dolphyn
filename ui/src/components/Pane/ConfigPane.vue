@@ -49,7 +49,7 @@
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
                     <span>{{ item.selectedId }}</span>
                   </PopoverButton>
-                  <PopoverPanel :style="{ position: 'absolute', left: '0', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
+                  <PopoverPanel :style="{ position: 'absolute', left: '-35%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <IconPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
                   </PopoverPanel>
                 </Popover>
