@@ -51,7 +51,7 @@ import { useFuse } from '@vueuse/integrations/useFuse';
 export default {
   setup() {
     const blockConfig = inject('blockConfig');
-    const icons = computed(() => blockConfig.state.options.icons.slice(0, 32));
+    const icons = computed(() => blockConfig.state.options.icons.slice(0, 560));
     const query = ref('');
     const { results } = useFuse(query, icons, {
       fuseOptions: {

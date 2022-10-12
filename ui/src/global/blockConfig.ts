@@ -25,7 +25,7 @@ const state = reactive({
   options: {
     colors: getColorConfig(),
     background: getColorConfig(),
-    icons: iconUtils.allIconObjects.slice(0, 32),
+    icons: iconUtils.allIconObjects,
     borderRadius: [
       {
         id: 'friendly',
