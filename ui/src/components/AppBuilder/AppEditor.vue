@@ -139,7 +139,9 @@ export default {
     // click outside handler
     onClickOutside(el, (event) => {
       showComponentMenu.value = false;
-      console.log(event.target);
+      if (event.target.id === 'editorWrapper') {
+        selectedBlockId.value = null;
+      }
     });
 
     return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu };
@@ -192,7 +194,6 @@ export default {
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
         overflow: 'hidden auto',
-        // scrollbarColor: 'rebeccapurple green',
         scrollbarWidth: 'thin',
       };
     },
