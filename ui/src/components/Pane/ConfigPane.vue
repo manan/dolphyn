@@ -107,7 +107,7 @@
                 </StackedButton>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <StyledComboBox
+                <StyledSelect
                   :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                   :placeholder="'Select an action'"
                 />
@@ -142,6 +142,8 @@ import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
+import StyledSelect from '@/components/Common/Dropdowns/StyledSelect.vue';
+
 import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
 
@@ -175,13 +177,14 @@ export default {
     Icon,
     Button,
     ActionButtonEmbed,
-    StyledComboBox,
+    // StyledComboBox,
     StackedButton,
     ColorPicker,
     IconPicker,
     Popover,
     PopoverButton,
     PopoverPanel,
+    StyledSelect,
   },
   computed: {
     containerStyle() {
