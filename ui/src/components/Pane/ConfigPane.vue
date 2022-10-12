@@ -23,7 +23,6 @@
           />
         </div>
       </div>
-      <!-- <IconPicker /> -->
       <div :style="sectionContainerStyle">
         <div
           :style="sectionStyle"
@@ -44,7 +43,7 @@
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
                     <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-if="item.selectedId">
                       <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
-                      <div>{{ item.selectedId.replace(/([A-Z])/g, ' $1').replace(/^./, function(str){ return str.toUpperCase(); }) }}</div>
+                      <div>{{ blockConfig.getIconRepresentationFromId(item.selectedId) }}</div>
                     </div>
                     <div :style="{ color: appTheme.palette.neutral[300] }" v-else>Select an icon</div>
                   </PopoverButton>

@@ -21,6 +21,9 @@ const getColorConfig = () => {
   return result;
 };
 
+const addSpacesToIconName = (name) => name.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+const getIconRepresentationFromId = (id) => addSpacesToIconName(id).slice(0, -4);
+
 const state = reactive({
   options: {
     colors: getColorConfig(),
@@ -77,4 +80,6 @@ const state = reactive({
 
 export default {
   state: readonly(state),
+  addSpacesToIconName,
+  getIconRepresentationFromId,
 };
