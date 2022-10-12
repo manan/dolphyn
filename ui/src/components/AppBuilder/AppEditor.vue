@@ -46,7 +46,7 @@
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
         @show-confetti="handleShowConfetti($event)"
       />
-      <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', }">
+      <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
         <Particles
           id="tsparticles"
           :particlesInit="particlesInit"
