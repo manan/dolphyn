@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable arrow-body-style */
 /* eslint-disable no-unneeded-ternary */
 /* eslint-disable func-names */
@@ -38,6 +39,10 @@ const state = reactive({
     ConfigPane: {
       name: 'ConfigPane',
       displayName: '',
+    },
+    PlaceholderPane: {
+      name: 'Placeholder Pane',
+      displayName: 'placeholder',
     },
   },
   isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
@@ -172,10 +177,17 @@ const pushStickyMenu = (menu, side = 'right') => {
 };
 
 const popStickyMenu = (side = 'right') => {
-  const stickyMenuName = getStickyMenuKeyName(side);
-  state[stickyMenuName].items = [];
-  const itemNames = state[stickyMenuName].items.map((x) => x.name);
-  window.localStorage.setItem('d_sticky_menus', itemNames);
+  pushStickyMenu({
+    name: 'PlaceholderPane',
+    displayName: 'Placeholder',
+    context: {
+      hasCloseButton: true,
+    },
+  });
+  // const stickyMenuName = getStickyMenuKeyName(side);
+  // state[stickyMenuName].items = [];
+  // const itemNames = state[stickyMenuName].items.map((x) => x.name);
+  // window.localStorage.setItem('d_sticky_menus', itemNames);
 };
 
 const setStickyMenus = (menuNames, side = 'right') => {
