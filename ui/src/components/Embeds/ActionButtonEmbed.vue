@@ -12,8 +12,8 @@
       v-if="iconObject.icon"
       :isSecondary="iconObject.isSecondary"
       :src="iconObject.isFromLibrary ? iconObject.icon : assetUrl(iconObject.icon)"
-      :height='iconObject.iconSize ?? 18'
-      :width='iconObject.iconSize ?? 18'
+      :height='iconObject.iconSize ?? 20'
+      :width='iconObject.iconSize ?? 20'
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot ?? 'start'"
@@ -169,7 +169,7 @@ export default {
       return { ...this.iconStyle };
     },
     iconVProps() {
-      return { stroke: this.normalColor };
+      return { stroke: this.normalColor, height: this.iconObject?.iconSize ?? 20, width: this.iconObject?.iconSize ?? 20 };
     },
     wrapperStyle() {
       if (this.isDesktopOrLaptop) return { height: '32px' };
