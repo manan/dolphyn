@@ -81,7 +81,6 @@ export default defineComponent({
   },
   data() {
     return {
-      // displayMode: 'desktop',
       density: 'normal',
       pageObj: null,
       vObj: null,
