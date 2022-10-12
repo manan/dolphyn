@@ -17,7 +17,7 @@
             v-if="showTitleInput"
           />
           <Button :title="title" :alignment="'flex-start'" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
-          <StyledMoreMenu :items="[{ name: 'Delete', icon: 'icon-trash.svg' }]" />
+          <StyledMoreMenu :items="moreMenuItems" @selected-item-id="handleMoreMenuAction($event)" />
         </div>
       </div>
       <div :style="sectionContainerStyle">
@@ -121,7 +121,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-param-reassign */
 
-import { ref, computed } from 'vue';
+import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
@@ -154,7 +154,8 @@ import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
 export default {
   setup() {
     const blockStore = useBlockStore();
-    return { blockStore };
+    const selectedBlockId = inject('selectedBlockId');
+    return { blockStore, selectedBlockId };
   },
   props: {
     vProps: Object,
@@ -345,6 +346,15 @@ export default {
         },
       ];
     },
+    moreMenuItems() {
+      return [
+        {
+          id: 'delete',
+          icon: 'icon-trash.svg',
+          name: 'Delete',
+        },
+      ];
+    },
   },
   methods: {
     constructConfigRows(storedConfig) {
@@ -369,6 +379,12 @@ export default {
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+    handleMoreMenuAction(actionId) {
+      if (actionId === 'delete') {
+        this.selectedBlockId = null;
+        this.blockStore.deletePage(this.vProps.blockId);
+      }
     },
   },
   watch: {
