@@ -13,7 +13,7 @@
         :style="{ height: '100%', width: '100%' }"
       />
     </div>
-    <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'flex-start', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
+    <!-- <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'flex-start', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
       <div
         v-for="iconRow, idx in iconRows"
         :key="idx"
@@ -33,6 +33,26 @@
       <div v-if="iconRows.length === 0">
         No matching icons found.
       </div>
+    </div> -->
+    <div v-bind="containerProps" :style="{ padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%' }">
+      <div v-bind="wrapperProps" :style="{ display: 'flex', flexDirection: 'column', gap: '8px' }">
+        <div
+          v-for="{ index } in list"
+          :key="index"
+          :style="{ display: 'flex', gap: appTheme.spacing.s2, justifyContent: 'flex-start', alignItems: 'center' }"
+        >
+          <StackedButton
+            v-for="icon in iconRows[index]"
+            :key="icon?.id"
+            :style="{ height: '32px', width: '32px' }"
+            @click="$emit('selected-item-id', icon.id)"
+          >
+            <template v-slot:top>
+              <Icon :src="icon.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+            </template>
+          </StackedButton>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -40,6 +60,7 @@
 <script>
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
+/* eslint-disable object-curly-newline */
 import { ref, inject, computed } from 'vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 import Button from '@/components/Common/Button/Button.vue';
@@ -47,10 +68,13 @@ import Input from '@/components/Common/Input.vue';
 import Icon from '@/components/Common/Icon.vue';
 
 import { useFuse } from '@vueuse/integrations/useFuse';
+import { useVirtualListVertical } from '@/utilities/useVirtualListVertical';
 
 export default {
   setup() {
     const blockConfig = inject('blockConfig');
+    const numIconsPerRow = ref(8);
+
     const icons = computed(() => blockConfig.state.options.icons.slice(0, 560));
     const query = ref('');
     const { results } = useFuse(query, icons, {
@@ -64,7 +88,32 @@ export default {
     });
     const filteredIcons = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
 
-    return { query, filteredIcons };
+    const iconRows = computed(() => {
+      const result = [];
+      const numBins = Math.ceil(filteredIcons.value.length / numIconsPerRow.value);
+      for (let n = 0; n < numBins; n += 1) {
+        const tempRow = [];
+        for (let i = 0; i < numIconsPerRow.value; i += 1) {
+          if (n * numIconsPerRow.value + i < filteredIcons.value.length) {
+            tempRow.push(filteredIcons.value[n * numIconsPerRow.value + i]);
+          }
+        }
+        result.push(tempRow);
+      }
+      return result;
+    });
+
+    const iconRowsMapped = computed(() => iconRows.value.map((i) => ({ height: 32 })));
+
+    const { list, containerProps, wrapperProps, scrollTo } = useVirtualListVertical(
+      iconRowsMapped,
+      {
+        itemHeight: (i) => (iconRowsMapped.value[i].height + 8),
+        overscan: 2,
+      },
+    );
+
+    return { query, filteredIcons, iconRows, containerProps, wrapperProps, list };
   },
   components: {
     StackedButton,
@@ -80,28 +129,12 @@ export default {
   },
   data() {
     return {
-      numIconsPerRow: 8,
     };
   },
   computed: {
-    iconRows() {
-      const result = [];
-      const numBins = Math.ceil(this.filteredIcons.length / this.numIconsPerRow);
-      for (let n = 0; n < numBins; n += 1) {
-        const tempRow = [];
-        for (let i = 0; i < this.numIconsPerRow; i += 1) {
-          if (n * this.numIconsPerRow + i < this.filteredIcons.length) {
-            tempRow.push(this.filteredIcons[n * this.numIconsPerRow + i]);
-          }
-        }
-        result.push(tempRow);
-      }
-      return result;
-    },
     containerStyle() {
       return {
         width: '344px', // 32 * 8 + 16 * 2 + 8 * 7 = 256 + 32 + 56 = 344
-        // height: '100%',
         borderRadius: this.appTheme.borderRadius.large,
         display: 'flex',
         flexDirection: 'column',
