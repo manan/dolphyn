@@ -402,7 +402,7 @@ export default {
       }, 'right');
     },
     showConfetti() {
-      this.$emit('show-confetti', { transform: `translate3d(${this.snappedX}px, ${this.snappedY / 2}px, 0px)` });
+      this.$emit('show-confetti', { transform: 'translate(100px, 0px)' });
     },
     hideConfig() {
       this.layout.popStickyMenu('right');

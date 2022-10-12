@@ -50,7 +50,6 @@
         id="tsparticles"
         :particlesInit="particlesInit"
         :options="{ preset: 'confetti' }"
-        :style="confettiBlockPosition"
         v-if="showConfetti"
       />
     </div>
@@ -382,7 +381,8 @@ export default {
       this.selectedBlockId = id;
     },
     handleShowConfetti(style) {
-      this.confettiBlockPosition = { ...style, position: 'absolute', width: '500px', height: '500px' };
+      this.confettiBlockPosition = { position: 'absolute', width: '500px', height: '500px' };
+      // console.log(this.confettiBlockPosition);
       // clearTimeout(this.confettiId);
       this.showConfetti = false;
       this.showConfetti = true;
