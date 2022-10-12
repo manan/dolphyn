@@ -11,13 +11,14 @@
     <Icon
       v-if="iconObject.icon"
       :isSecondary="iconObject.isSecondary"
-      :src="iconObject.isFromLibrary ? iconObject.icon : assetUrl(iconObject.icon)"
+      :src="(iconObject.isFromLibrary || iconObject.isEmoji) ? iconObject.icon : assetUrl(iconObject.icon)"
       :height='iconObject.iconSize ?? 20'
       :width='iconObject.iconSize ?? 20'
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot ?? 'start'"
       :isFromLibrary="iconObject.isFromLibrary"
+      :isEmoji="iconObject.isEmoji"
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"

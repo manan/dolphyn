@@ -5,6 +5,7 @@
     :style="{ height: vProps?.height ?? '18px', width: vProps.width ?? '18px',
       color: vProps?.fill ?? vProps?.stroke ?? 'stroke' }"
   />
+  <span v-else-if="isEmoji">{{ src }}</span>
   <inline-svg
     :src="src"
     :height="vProps?.height"
@@ -41,6 +42,10 @@ export default {
       },
     },
     isFromLibrary: {
+      type: Boolean,
+      default: false,
+    },
+    isEmoji: {
       type: Boolean,
       default: false,
     },

@@ -18,6 +18,7 @@
         :style="iconStyleLeft"
         :vProps="leftIcon.vProps"
         :isFromLibrary="leftIcon.isFromLibrary"
+        :isEmoji="leftIcon.isEmoji"
       />
     </slot>
     <div :style="textStyle" v-if="title">{{ title }}</div>
@@ -30,6 +31,8 @@
         :width='rightIcon.iconSize ?? 14'
         :style="iconStyleRight"
         :vProps="rightIcon.vProps"
+        :isFromLibrary="rightIcon.isFromLibrary"
+        :isEmoji="rightIcon.isEmoji"
       />
     </slot>
   </div>
