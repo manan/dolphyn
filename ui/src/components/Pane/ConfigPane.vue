@@ -17,10 +17,7 @@
             v-if="showTitleInput"
           />
           <Button :title="title" :alignment="'flex-start'" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
-          <Button
-            :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
-            :style="{ width: '28px', height: '28px' }"
-          />
+          <StyledMoreMenu :items="[{ name: 'Delete', icon: 'icon-trash.svg' }]" />
         </div>
       </div>
       <div :style="sectionContainerStyle">
@@ -142,6 +139,7 @@ import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 import StyledSelect from '@/components/Common/Dropdowns/StyledSelect.vue';
+import StyledMoreMenu from '@/components/Common/Dropdowns/StyledMoreMenu.vue';
 
 import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
@@ -184,6 +182,7 @@ export default {
     PopoverButton,
     PopoverPanel,
     StyledSelect,
+    StyledMoreMenu,
   },
   computed: {
     containerStyle() {
