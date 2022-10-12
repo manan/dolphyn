@@ -73,7 +73,7 @@ export const useMaxAppWidth = (options: gridSetting) => {
 export const useGridSetting = (options: gridSetting) => {
   const displayMode = ref<string>(resolveUnref(options.displayMode) ?? 'desktop');
   const density = resolveUnref(options.density);
-  const margin = resolveUnref(options.margin) ?? 20;
+  const margin = resolveUnref(options.margin) ?? 32;
 
   const gridCount = ref(0);
   const columnWidth = ref(0);
