@@ -25,6 +25,8 @@ const getColorConfig = () => {
 
 const addSpacesToIconName = (name) => name.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
 const getIconRepresentationFromId = (id) => addSpacesToIconName(id).slice(0, -4);
+const getEmojiRepresentationFromId = (id) => emojiUtils.allEmojiObjects.filter((obj) => obj.id === id)[0]?.name ?? '';
+const getEmojiValueFromId = (id) => emojiUtils.allEmojis[id];
 
 const state = reactive({
   options: {
@@ -85,4 +87,6 @@ export default {
   state: readonly(state),
   addSpacesToIconName,
   getIconRepresentationFromId,
+  getEmojiRepresentationFromId,
+  getEmojiValueFromId,
 };

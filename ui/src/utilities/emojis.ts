@@ -6,7 +6,7 @@
 
 export const allEmojis = {
   'thumbs_up': '👍',
-  '-1': '👎',
+  'thumbs_down': '👎',
   'sob': '😭',
   'confused': '😕',
   'neutral_face': '😐',
@@ -635,7 +635,7 @@ export const allEmojis = {
   'small_blue_diamond': '🔹',
 };
 
-const turnIntoKebab = (s) => s.replace('_', '-');
+const turnIntoKebab = (s) => s.replaceAll('_', '-');
 
 const camelize = (s) => s.replace(/-./g, (x) => x[1].toUpperCase());
 

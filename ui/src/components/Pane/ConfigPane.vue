@@ -38,9 +38,15 @@
               <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
                 <Popover :style="{ position: 'relative', width: '100%' }">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
-                    <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-if="item.selectedId">
-                      <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
-                      <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getIconRepresentationFromId(item.selectedId) }}</div>
+                    <div v-if="item.selectedId">
+                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-if="item.selectedId.includes('Icon')">
+                        <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getIconRepresentationFromId(item.selectedId) }}</div>
+                      </div>
+                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-else>
+                        <Icon :src="blockConfig.getEmojiValueFromId(item.selectedId)" :isEmoji="true" :vProps="{ height: 20, width: 20 }" />
+                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getEmojiRepresentationFromId(item.selectedId) }}</div>
+                      </div>
                     </div>
                     <div :style="{ color: appTheme.palette.neutral[300] }" v-else>Select an icon</div>
                   </PopoverButton>
