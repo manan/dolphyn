@@ -13,7 +13,7 @@
         :style="{ height: '100%', width: '100%' }"
       />
     </div>
-    <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'center', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
+    <div :style="{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'flex-start', alignItems: 'flex-start', padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%', overflow: 'hidden auto' }">
       <div
         v-for="iconRow, idx in iconRows"
         :key="idx"
@@ -30,22 +30,41 @@
           </template>
         </StackedButton>
       </div>
+      <div v-if="iconRows.length === 0">
+        No matching icons found.
+      </div>
     </div>
   </div>
 </template>
 
 <script>
 /* eslint-disable no-unused-vars */
-import { ref } from 'vue';
+/* eslint-disable max-len */
+import { ref, inject, computed } from 'vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import Input from '@/components/Common/Input.vue';
 import Icon from '@/components/Common/Icon.vue';
 
+import { useFuse } from '@vueuse/integrations/useFuse';
+
 export default {
   setup() {
+    const blockConfig = inject('blockConfig');
+    const icons = computed(() => blockConfig.state.options.icons.slice(0, 32));
     const query = ref('');
-    return { query };
+    const { results } = useFuse(query, icons, {
+      fuseOptions: {
+        keys: [
+          { name: 'value', weight: 1 },
+        ],
+        includeScore: true,
+      },
+      matchAllWhenSearchEmpty: true,
+    });
+    const filteredIcons = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
+
+    return { query, filteredIcons };
   },
   components: {
     StackedButton,
@@ -54,7 +73,6 @@ export default {
     Icon,
   },
   emits: ['selected-item-id'],
-  inject: ['blockConfig'],
   props: {
     selectedId: {
       type: String,
@@ -66,17 +84,14 @@ export default {
     };
   },
   computed: {
-    icons() {
-      return this.blockConfig.state.options.icons.slice(0, 32);
-    },
     iconRows() {
       const result = [];
-      const numBins = Math.ceil(this.icons.length / this.numIconsPerRow);
+      const numBins = Math.ceil(this.filteredIcons.length / this.numIconsPerRow);
       for (let n = 0; n < numBins; n += 1) {
         const tempRow = [];
         for (let i = 0; i < this.numIconsPerRow; i += 1) {
-          if (n * this.numIconsPerRow + i < this.icons.length) {
-            tempRow.push(this.icons[n * this.numIconsPerRow + i]);
+          if (n * this.numIconsPerRow + i < this.filteredIcons.length) {
+            tempRow.push(this.filteredIcons[n * this.numIconsPerRow + i]);
           }
         }
         result.push(tempRow);
@@ -92,7 +107,7 @@ export default {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: `${this.appTheme.spacing.s4} 0px`,
+        padding: `${this.appTheme.spacing.s4} 0px 0px 0px`,
         background: this.appTheme.palette.neutral[0],
       };
     },
@@ -107,7 +122,6 @@ export default {
   methods: {
   },
   mounted() {
-    console.log(this.iconRows);
   },
 };
 </script>
