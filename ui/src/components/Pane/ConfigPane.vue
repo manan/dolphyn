@@ -47,7 +47,7 @@
                 /> -->
                 <Popover :style="{ position: 'relative', width: '100%' }">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
-                    <span>{{ item.selectedId }}</span>
+                    <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
                   </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-35%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <IconPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
@@ -135,6 +135,7 @@ import * as helpers from '@/helpers/commonFunctions';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
 
 import Input from '@/components/Common/Input.vue';
+import Icon from '@/components/Common/Icon.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 
@@ -144,6 +145,7 @@ import moreIcon from '@/assets/icons/icon-more.svg';
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
 import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
+
 // when defining the schema for component config
 // decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
 // in fact, the schema shouldn't even have sections - it should be more granular - at the level of individual config row
@@ -171,6 +173,7 @@ export default {
   },
   components: {
     Input,
+    Icon,
     Button,
     ActionButtonEmbed,
     StyledComboBox,
