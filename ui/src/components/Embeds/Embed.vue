@@ -125,13 +125,22 @@ export default {
         result.title = config.content.value;
       }
       if ('icons' in config) {
-        const index = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
-        if (index >= 0) {
+        const iconIndex = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
+        if (iconIndex >= 0) {
           result.iconObject = {
-            icon: this.blockConfig.state.options.icons[index].value,
+            icon: this.blockConfig.state.options.icons[iconIndex].value,
             slot: (result.title ?? '').length > 0 ? 'start' : 'icon-only',
             isFromLibrary: true,
           };
+        } else {
+          const emojiIndex = this.blockConfig.state.options.emojis.map((option) => option.id).indexOf(config.icons.selectedId);
+          if (emojiIndex >= 0) {
+            result.iconObject = {
+              icon: this.blockConfig.state.options.emojis[emojiIndex].value,
+              slot: (result.title ?? '').length > 0 ? 'start' : 'icon-only',
+              isEmoji: true,
+            };
+          }
         }
       }
       if ('borderRadius' in config) {

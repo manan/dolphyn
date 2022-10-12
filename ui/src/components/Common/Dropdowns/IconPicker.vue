@@ -2,8 +2,8 @@
 <template>
   <div :style="containerStyle">
     <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
-      <Button title="Icons" />
-      <Button title="Emojis" />
+      <Button title="Icons" :state="selectedType === 'icons' ? 'selected' : null" @click="selectedType = 'icons'"/>
+      <Button title="Emojis" :state="selectedType === 'emojis' ? 'selected' : null" @click="selectedType = 'emojis'" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
       <Input
@@ -29,12 +29,13 @@
             @click="$emit('selected-item-id', item.id)"
           >
             <template v-slot:top>
-              <Icon :src="item.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+              <Icon :src="item.value" :isFromLibrary="selectedType === 'icons'" :isEmoji="selectedType === 'emojis'"
+                :vProps="{ height: 20, width: 20 }" />
             </template>
           </StackedButton>
         </div>
         <div v-if="list.length === 0" :style="{ marginLeft: '8px' }">
-          No matching icons found.
+          No matching {{ selectedType }} found.
         </div>
       </div>
     </div>
@@ -45,7 +46,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
-import { ref, inject, computed } from 'vue';
+import { ref, inject, computed, watch } from 'vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import Input from '@/components/Common/Input.vue';
@@ -60,10 +61,15 @@ export default {
     const numItemsPerRow = ref(8);
 
     const icons = computed(() => blockConfig.state.options.icons.slice(0, 560));
+    const emojis = computed(() => blockConfig.state.options.emojis);
+
+    // selectedType
+    const selectedType = ref('icons');
+    const items = computed(() => (selectedType.value === 'icons' ? icons.value : emojis.value));
 
     // use query to filter items
     const query = ref('');
-    const { results } = useFuse(query, icons, {
+    const { results } = useFuse(query, items, {
       fuseOptions: {
         keys: [
           { name: 'id', weight: 1 },
@@ -72,6 +78,7 @@ export default {
       },
       matchAllWhenSearchEmpty: true,
     });
+
     const filteredItems = computed(() => results.value.filter((r) => r.score < 0.3 || r.score == null).map((r) => r.item));
 
     // create bins
@@ -100,7 +107,7 @@ export default {
       },
     );
 
-    return { query, filteredItems, itemRows, containerProps, wrapperProps, list };
+    return { selectedType, query, filteredItems, itemRows, containerProps, wrapperProps, list };
   },
   components: {
     StackedButton,
