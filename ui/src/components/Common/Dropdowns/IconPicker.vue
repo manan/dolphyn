@@ -46,7 +46,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
 /* eslint-disable object-curly-newline */
-import { ref, inject, computed, watch } from 'vue';
+import { ref, inject, computed, watch, toRefs } from 'vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import Input from '@/components/Common/Input.vue';
@@ -56,15 +56,18 @@ import { useFuse } from '@vueuse/integrations/useFuse';
 import { useVirtualListVertical } from '@/utilities/useVirtualListVertical';
 
 export default {
-  setup() {
+  setup(props) {
     const blockConfig = inject('blockConfig');
     const numItemsPerRow = ref(8);
+    const { selectedId } = toRefs(props);
 
     const icons = computed(() => blockConfig.state.options.icons.slice(0, 560));
     const emojis = computed(() => blockConfig.state.options.emojis);
 
     // selectedType
-    const selectedType = ref('icons');
+    console.log(selectedId.value);
+    const isSelectedIdInIcons = selectedId?.value == null || selectedId?.value === '' || selectedId?.value?.includes('Icon');
+    const selectedType = ref(isSelectedIdInIcons ? 'icons' : 'emojis');
     const items = computed(() => (selectedType.value === 'icons' ? icons.value : emojis.value));
 
     // use query to filter items
