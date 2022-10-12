@@ -1,3 +1,4 @@
+<!-- eslint-disable max-len -->
 <template>
   <component
     v-if="isFromLibrary"
@@ -5,7 +6,11 @@
     :style="{ height: vProps?.height ?? '18px', width: vProps.width ?? '18px',
       color: vProps?.fill ?? vProps?.stroke ?? 'stroke' }"
   />
-  <span v-else-if="isEmoji">{{ src }}</span>
+  <div
+    v-else-if="isEmoji"
+    :style="{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: `${vProps.width ?? 16}px` }">
+    {{ src }}
+  </div>
   <inline-svg
     :src="src"
     :height="vProps?.height"

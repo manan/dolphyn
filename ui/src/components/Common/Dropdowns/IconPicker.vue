@@ -1,7 +1,7 @@
 <!-- eslint-disable max-len -->
 <template>
   <div :style="containerStyle">
-    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
+    <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', gap: '4px', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
       <Button title="Icons" :state="selectedType === 'icons' ? 'selected' : null" @click="selectedType = 'icons'"/>
       <Button title="Emojis" :state="selectedType === 'emojis' ? 'selected' : null" @click="selectedType = 'emojis'" />
     </div>
@@ -9,12 +9,12 @@
       <Input
         :focused="true"
         @keydown.up.prevent
-        :placeholder="'Search for an icon'"
+        :placeholder="`Search for an ${selectedType.slice(0, -1)}`"
         v-model="query"
         :style="{ height: '100%', width: '100%' }"
       />
     </div>
-    <div v-bind="containerProps" :style="{ padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '168px', width: '100%' }">
+    <div v-bind="containerProps" :style="{ padding: `0 ${appTheme.spacing.s4} ${appTheme.spacing.s4} ${appTheme.spacing.s4}`, height: '166px', width: '100%' }">
       <div v-bind="wrapperProps" :style="{ display: 'flex', flexDirection: 'column', gap: '8px' }">
         <div
           v-for="{ index } in list"
