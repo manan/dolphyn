@@ -46,12 +46,15 @@
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
         @show-confetti="handleShowConfetti($event)"
       />
-      <Particles
-        id="tsparticles"
-        :particlesInit="particlesInit"
-        :options="{ preset: 'confetti' }"
-        v-if="showConfetti"
-      />
+      <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', }">
+        <Particles
+          id="tsparticles"
+          :particlesInit="particlesInit"
+          :options="{ preset: 'confetti', fullScreen: { enable: false } }"
+          v-if="showConfetti"
+          :style="{ position: 'absolute', height: '400px', width: '400px' }"
+        />
+      </div>
     </div>
   </div>
 </template>
