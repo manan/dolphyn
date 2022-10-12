@@ -108,6 +108,7 @@ export default defineComponent({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
+        justifyContent: 'center',
         flexGrow: '1',
         position: 'relative',
         marginRight: '0px',
@@ -218,7 +219,7 @@ export default defineComponent({
     scrollerStyle() {
       return {
         ...this.defaultScrollerStyle,
-        paddingTop: '16px',
+        paddingTop: '32px',
         paddingBottom: '80px',
         paddingLeft: '32px',
         paddingRight: '32px',
