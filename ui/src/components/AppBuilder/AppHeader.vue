@@ -482,7 +482,7 @@ export default {
       }, 'left');
     },
     addBlock() {
-      const action = this.blockStore.createPage({ title: 'new block' });
+      const action = this.blockStore.createPage({});
       action.then((id) => { this.selectedBlockId = id; });
     },
     deleteBlock() {
