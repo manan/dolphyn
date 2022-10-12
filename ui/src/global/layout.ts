@@ -179,7 +179,7 @@ const pushStickyMenu = (menu, side = 'right') => {
 const popStickyMenu = (side = 'right') => {
   pushStickyMenu({
     name: 'PlaceholderPane',
-    displayName: 'Placeholder',
+    displayName: '',
     context: {
       hasCloseButton: true,
     },
