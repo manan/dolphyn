@@ -18,7 +18,7 @@
         v-slot="{ active }"
       >
         <div
-          :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'default', select: 'none', position: 'relative', display: 'flex', alignItems: 'center', gap: '16px' }"
+          :style="{ height: '36px', width: '100%', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, background: active ? appTheme.palette.neutral[100] : appTheme.palette.neutral[0], cursor: 'pointer', select: 'none', position: 'relative', display: 'flex', alignItems: 'center', gap: '16px' }"
           @click="$emit('selected-item-id', item?.id)"
         >
           <Icon :src="assetUrl(item.icon)" v-if="item.icon" :vProps="{ height: 14, width: 14 }" />
