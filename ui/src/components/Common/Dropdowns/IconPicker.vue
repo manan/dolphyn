@@ -45,12 +45,16 @@
             v-for="icon in iconRows[index]"
             :key="icon?.id"
             :style="{ height: '32px', width: '32px' }"
+            :isSelected="icon?.id === selectedId"
             @click="$emit('selected-item-id', icon.id)"
           >
             <template v-slot:top>
               <Icon :src="icon.value" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
             </template>
           </StackedButton>
+        </div>
+        <div v-if="list.length === 0" :style="{ marginLeft: '8px' }">
+          No matching icons found.
         </div>
       </div>
     </div>

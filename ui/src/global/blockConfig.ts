@@ -4,6 +4,8 @@
 /* eslint-disable func-names */
 import { reactive, readonly } from 'vue';
 import * as iconUtils from '@/utilities/icons';
+import * as emojiUtils from '@/utilities/emojis';
+
 import theme from './theme';
 
 const appTheme = theme.appTheme();
@@ -29,6 +31,7 @@ const state = reactive({
     colors: getColorConfig(),
     background: getColorConfig(),
     icons: iconUtils.allIconObjects,
+    emojis: emojiUtils.allEmojiObjects,
     borderRadius: [
       {
         id: 'friendly',
