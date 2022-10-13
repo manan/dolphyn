@@ -4,6 +4,8 @@
     <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', gap: '4px', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
       <Button title="Icons" :state="selectedType === 'icons' ? 'selected' : null" @click="selectedType = 'icons'"/>
       <Button title="Emojis" :state="selectedType === 'emojis' ? 'selected' : null" @click="selectedType = 'emojis'" />
+      <div :style="{ flexGrow: 1, flexShrink: 1 }"></div>
+      <Button title="Clear" purpose="secondary" @click="$emit('selected-item-id', null)" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
       <Input
