@@ -2,7 +2,48 @@
 
 export const configPaneSkaffold = [
   {
-    title: 'Basic for List embed',
+    title: 'Content',
+    items: [
+      {
+        type: 'keyValue',
+        label: 'Title',
+        id: 'contentTitle',
+        value: null,
+        selectedId: null,
+        dataId: null,
+        options: [],
+      },
+      {
+        type: 'keyValue',
+        label: 'Details',
+        id: 'contentDetails',
+        value: null,
+        selectedId: null,
+        dataId: null,
+        options: [],
+      },
+      {
+        type: 'keyValue',
+        label: 'Caption',
+        id: 'contentDetails',
+        value: null,
+        selectedId: null,
+        dataId: null,
+        options: [],
+      },
+      {
+        type: 'keyValue',
+        label: 'Image',
+        id: 'contentImage',
+        value: null,
+        selectedId: null,
+        dataId: null,
+        options: [],
+      },
+    ],
+  },
+  {
+    title: 'Color',
     items: [
       {
         type: 'keyValue',

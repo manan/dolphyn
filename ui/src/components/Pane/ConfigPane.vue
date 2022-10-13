@@ -97,6 +97,12 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
                   </PopoverPanel>
                 </Popover>
+                <div :style="{ width: '180px' }" v-if="item.id.startsWith('content')">
+                  <StyledSelect
+                    :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
+                    :placeholder="'Select an action'"
+                  />
+                </div>
               </div>
               <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'borderRadius'">
                 <StackedButton
@@ -308,75 +314,6 @@ export default {
     },
     configRowsCore() {
       return this.blockConfig.state.configs[this.keyToUse]?.configPaneSkaffold ?? [];
-      // return [
-      //   {
-      //     title: 'Basic',
-      //     items: [
-      //       {
-      //         type: 'keyValue',
-      //         label: 'Text',
-      //         id: 'content',
-      //         value: 'ok',
-      //       },
-      //       {
-      //         type: 'keyValue',
-      //         label: 'Background',
-      //         id: 'background',
-      //         value: null,
-      //         selectedId: 'primary 500',
-      //         options: [],
-      //       },
-      //     ],
-      //   },
-      //   {
-      //     title: 'Icon',
-      //     items: [
-      //       {
-      //         type: 'icons',
-      //         id: 'icons',
-      //         value: null,
-      //         selectedId: '',
-      //         options: [],
-      //       },
-      //     ],
-      //   },
-      //   {
-      //     title: 'Border Radius',
-      //     items: [
-      //       {
-      //         type: 'borderRadius',
-      //         id: 'borderRadius',
-      //         value: null,
-      //         selectedId: 'friendly',
-      //         options: [],
-      //       },
-      //     ],
-      //   },
-      //   {
-      //     title: 'Display',
-      //     items: [
-      //       {
-      //         type: 'buttonStates',
-      //         id: 'buttonStates',
-      //         value: null,
-      //         selectedId: 'filled',
-      //         options: [],
-      //       },
-      //     ],
-      //   },
-      //   {
-      //     title: 'Action',
-      //     items: [
-      //       {
-      //         type: 'actions',
-      //         id: 'actions',
-      //         value: null,
-      //         selectedId: 'confetti',
-      //         options: [],
-      //       },
-      //     ],
-      //   },
-      // ];
     },
     moreMenuItems() {
       return [

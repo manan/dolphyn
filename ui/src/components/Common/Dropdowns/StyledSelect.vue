@@ -12,7 +12,10 @@
           <template v-slot:left>
             <Icon :src="assetUrl(selectedItemIcon)" v-if="selectedItemIcon" :vProps="{ height: 14, width: 14 }" :style="{}" />
           </template>
-          <template v-slot:content><span>{{ selectedItem?.name }}</span></template>
+          <template v-slot:content>
+            <span v-if="selectedId != null">{{ selectedItem?.name }}</span>
+            <span :style="{ color: appTheme.palette.neutral[300] }" v-else>{{ placeholder }}</span>
+          </template>
         </Button>
       </ListboxButton>
     </div>
@@ -89,6 +92,10 @@ export default {
     },
     selectedId: {
       type: String,
+    },
+    placeholder: {
+      type: String,
+      default: 'Select an item',
     },
   },
 };
