@@ -2,10 +2,16 @@
 <template>
   <div :style="containerStyle">
     <div :style="{ width: '100%', height: '40px', paddingLeft: appTheme.spacing.s3, paddingRight: appTheme.spacing.s2, display: 'flex', gap: '4px', justifyContent: 'flex-start', alignItems: 'center', borderBottom: `1px solid ${appTheme.palette.neutral[100]}` }">
-      <Button title="Icons" :state="selectedType === 'icons' ? 'selected' : null" @click="selectedType = 'icons'"/>
-      <Button title="Emojis" :state="selectedType === 'emojis' ? 'selected' : null" @click="selectedType = 'emojis'" />
+      <div :style="{ position: 'relative' }">
+        <Button title="Icons" :state="selectedType === 'icons' ? 'selected' : null" @click="selectedType = 'icons'"/>
+        <div v-if="selectedType === 'icons'" :style="{ position: 'absolute', border: `1px solid ${appTheme.palette.neutral[900]}`, borderRadius: '1px', height: '1px', width: '100%', transform: 'translateY(6px)' }"></div>
+      </div>
+      <div :style="{ position: 'relative' }">
+        <Button title="Emojis" :state="selectedType === 'emojis' ? 'selected' : null" @click="selectedType = 'emojis'" />
+        <div v-if="selectedType === 'emojis'" :style="{ position: 'absolute', border: `1px solid ${appTheme.palette.neutral[900]}`, borderRadius: '1px', height: '1px', width: '100%', transform: 'translateY(6px)' }"></div>
+      </div>
       <div :style="{ flexGrow: 1, flexShrink: 1 }"></div>
-      <Button title="Clear" purpose="secondary" @click="$emit('selected-item-id', null)" />
+      <Button title="Remove" @click="$emit('selected-item-id', null)" />
     </div>
     <div :style="{ padding: appTheme.spacing.s4, position: 'relative', height: '64px', width: '100%' }">
       <Input
@@ -139,7 +145,7 @@ export default {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: `${this.appTheme.spacing.s3} 0px 0px 0px`,
+        padding: `${this.appTheme.spacing.s4} 0px 0px 0px`,
         background: this.appTheme.palette.neutral[0],
       };
     },
