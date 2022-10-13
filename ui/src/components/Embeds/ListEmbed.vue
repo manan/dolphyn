@@ -12,18 +12,20 @@
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
       button detail="true">
-      <Icon
-        v-if="item.iconObject?.icon"
-        :isSecondary="item.iconObject.isSecondary"
-        :src="(item.iconObject?.isFromLibrary || item.iconObject?.isEmoji) ? item.iconObject?.icon : assetUrl(item.iconObject?.icon)"
-        :height='item.iconObject?.iconSize ?? 20'
-        :width='item.iconObject?.iconSize ?? 20'
-        :style="iconStyleToUse"
-        :vProps="item.iconObject?.vProps ?? iconVProps"
-        :isFromLibrary="item.iconObject?.isFromLibrary"
-        :isEmoji="item.iconObject?.isEmoji"
-        slot="start"
-      />
+      <IonLabel v-if="item.iconObject?.icon" slot="start">
+        <Icon
+          v-if="item.iconObject?.icon"
+          :isSecondary="item.iconObject.isSecondary"
+          :src="(item.iconObject?.isFromLibrary || item.iconObject?.isEmoji) ? item.iconObject?.icon : assetUrl(item.iconObject?.icon)"
+          :height='item.iconObject?.iconSize ?? 20'
+          :width='item.iconObject?.iconSize ?? 20'
+          :style="iconStyleToUse"
+          :vProps="item.iconObject?.vProps ?? iconVProps"
+          :isFromLibrary="item.iconObject?.isFromLibrary"
+          :isEmoji="item.iconObject?.isEmoji"
+          slot="start"
+        />
+      </IonLabel>
       <IonLabel>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.875rem', fontWeight: 700 }">{{ item.title }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.75rem', fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
@@ -57,10 +59,18 @@ export default {
           {
             title: 'GTO',
             subtitle: 'long term winning',
+            iconObject: {
+              icon: 'TrashIcon',
+              isFromLibrary: true,
+            },
           },
           {
             title: 'Exploitative',
             subtitle: 'short term winning',
+            // iconObject: {
+            //   icon: 'CheckIcon',
+            //   isFromLibrary: true,
+            // },
           },
         ];
       },
