@@ -25,7 +25,7 @@ export const configPaneSkaffold = [
       {
         type: 'keyValue',
         label: 'Caption',
-        id: 'contentDetails',
+        id: 'contentCaption',
         value: null,
         selectedId: null,
         dataId: null,
@@ -51,18 +51,6 @@ export const configPaneSkaffold = [
         id: 'background',
         value: null,
         selectedId: 'primary 500',
-        options: [],
-      },
-    ],
-  },
-  {
-    title: 'Icon',
-    items: [
-      {
-        type: 'icons',
-        id: 'icons',
-        value: null,
-        selectedId: '',
         options: [],
       },
     ],
@@ -99,24 +87,30 @@ export const defaultConfig = {
     value: '',
     selectedId: 'primary 500',
   },
-  content: {
-    id: 'content',
-    value: 'Build Faces!',
-  },
-  icons: {
-    id: 'icons',
+  contentTitle: {
+    id: 'contentTitle',
     value: null,
-    selectedId: '',
+    selectedId: null,
+  },
+  contentDetails: {
+    id: 'contentDetails',
+    value: null,
+    selectedId: null,
+  },
+  contentCaption: {
+    id: 'contentCaption',
+    value: null,
+    selectedId: null,
+  },
+  contentImage: {
+    id: 'contentImage',
+    value: null,
+    selectedId: null,
   },
   borderRadius: {
     id: 'borderRadius',
     value: null,
     selectedId: 'friendly',
-  },
-  buttonStates: {
-    id: 'buttonStates',
-    value: null,
-    selectedId: 'filled',
   },
   actions: {
     id: 'actions',

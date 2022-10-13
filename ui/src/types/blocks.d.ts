@@ -11,7 +11,7 @@ export interface Position {
   [key: string]: PositionForDisplay;
 }
 
-export interface BlockConfig {
+export interface ActionButtonConfig {
   background: {
     id: string;
     value: string | null | undefined;
@@ -42,6 +42,46 @@ export interface BlockConfig {
     selectedId: string | null |undefined,
   };
 }
+
+export interface ListEmbedConfig {
+  background: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null | undefined,
+  };
+  borderRadius: {
+    id: string,
+    value: string | null | undefined,
+    selectedId: string | null | undefined,
+  };
+  actions: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null |undefined;
+  };
+  contentTitle: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null |undefined;
+  };
+  contentDetails: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null |undefined;
+  };
+  contentCaption: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null |undefined;
+  };
+  contentImage: {
+    id: string;
+    value: string | null | undefined;
+    selectedId: string | null |undefined;
+  };
+}
+
+export type BlockConfig = ActionButtonConfig | ListEmbedConfig;
 
 export interface BlockObject {
   id: string;
