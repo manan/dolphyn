@@ -17,8 +17,6 @@
           v-if="item.iconObject?.icon"
           :isSecondary="item.iconObject.isSecondary"
           :src="(item.iconObject?.isFromLibrary || item.iconObject?.isEmoji) ? item.iconObject?.icon : assetUrl(item.iconObject?.icon)"
-          :height='item.iconObject?.iconSize ?? 20'
-          :width='item.iconObject?.iconSize ?? 20'
           :style="iconStyleToUse"
           :vProps="item.iconObject?.vProps ?? iconVProps"
           :isFromLibrary="item.iconObject?.isFromLibrary"
@@ -26,9 +24,15 @@
           slot="start"
         />
       </IonLabel>
+      <IonAvatar v-if="item.iconObject?.avatar" slot="start">
+        <img alt="Silhouette of a person's head" :src="item.iconObject?.avatar" />
+      </IonAvatar>
+      <IonThumbnail v-if="item.iconObject?.thumbnail" slot="start">
+        <img alt="Silhouette of a person's head" :src="item.iconObject?.thumbnail" />
+      </IonThumbnail>
       <IonLabel>
-        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.875rem', fontWeight: 700 }">{{ item.title }}</div>
-        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.75rem', fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
     </IonItem>
   </IonList>
@@ -37,10 +41,11 @@
 <script>
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
+/* eslint-disable object-curly-newline */
 
 import { inject } from 'vue';
 import Icon from '@/components/Common/Icon.vue';
-import { IonItem, IonLabel, IonList } from '@ionic/vue';
+import { IonItem, IonLabel, IonList, IonAvatar, IonThumbnail } from '@ionic/vue';
 
 // may need 2 flavours - serious and playful - series is for more compact list view, playful is for more spacious list view
 
@@ -50,6 +55,8 @@ export default {
     Icon,
     IonList,
     IonItem,
+    IonAvatar,
+    IonThumbnail,
   },
   props: {
     items: {
@@ -97,6 +104,10 @@ export default {
       type: String,
       default: '4px',
     },
+    look: {
+      type: String, // compact, spacious
+      default: 'compact',
+    },
   },
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
@@ -121,6 +132,15 @@ export default {
     },
     isDesktopOrLaptop() {
       return this.displayMode === 'laptop' || this.displayMode === 'desktop';
+    },
+    isCompact() {
+      return this.look === 'compact';
+    },
+    fontSizeTitle() {
+      return this.isCompact ? '0.875rem' : '1rem';
+    },
+    fontSizeSubtitle() {
+      return this.isCompact ? '0.75rem' : '0.875rem';
     },
     normalBackgroundColorDict() {
       return this.colorDict;
@@ -159,8 +179,12 @@ export default {
     iconStyleToUse() {
       return { ...this.iconStyle };
     },
+    iconDims() {
+      // ion-thumbnail takes up 56 X 56
+      return this.isCompact ? 24 : 30; // TOOD - not sure which sizes to pick - images are 36 X 26 when coming from ion-avatar
+    },
     iconVProps() {
-      return { stroke: this.normalColor, height: 20, width: 20 };
+      return { stroke: this.normalColor, height: this.iconDims, width: this.iconDims };
     },
   },
 };
