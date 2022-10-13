@@ -12,7 +12,7 @@
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
       button detail="true">
-      <IonLabel v-if="item.iconObject?.icon" slot="start">
+      <div v-if="item.iconObject?.icon" slot="start">
         <Icon
           v-if="item.iconObject?.icon"
           :isSecondary="item.iconObject.isSecondary"
@@ -23,14 +23,14 @@
           :isEmoji="item.iconObject?.isEmoji"
           slot="start"
         />
-      </IonLabel>
+      </div>
       <IonAvatar v-if="item.iconObject?.avatar" slot="start">
         <img alt="Silhouette of a person's head" :src="item.iconObject?.avatar" />
       </IonAvatar>
       <IonThumbnail v-if="item.iconObject?.thumbnail" slot="start">
         <img alt="Silhouette of a person's head" :src="item.iconObject?.thumbnail" />
       </IonThumbnail>
-      <IonLabel>
+      <IonLabel :style="{ padding: 0 }">
         <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
@@ -57,6 +57,7 @@ export default {
     IonItem,
     IonAvatar,
     IonThumbnail,
+    IonLabel,
   },
   props: {
     items: {
@@ -200,10 +201,13 @@ ion-item {
   --color-hover: v-bind(hoverColor);
   --color-activated: v-bind(activeColor);
   --color-focused: v-bind(activeColor);
-  --inner-padding-bottom: 8px;
-  --inner-padding-top: 8px;
+  /* --inner-padding-bottom: 8px;
+  --inner-padding-top: 8px; */
   --border-color: v-bind(borderColor);
   --border-width: 1px;
+  --inner-padding-bottom: 0px;
+  --inner-padding-end: 0px;
+  --inner-padding-top: 0px;
 }
 
 </style>

@@ -161,6 +161,7 @@ import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
+import { useTableStore } from '@/store/tableStore';
 import * as helpers from '@/helpers/commonFunctions';
 import * as definitions from '@/logic/definitions/components';
 
@@ -191,8 +192,9 @@ import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
 export default {
   setup() {
     const blockStore = useBlockStore();
+    const tableStore = useTableStore();
     const selectedBlockId = inject('selectedBlockId');
-    return { blockStore, selectedBlockId };
+    return { blockStore, tableStore, selectedBlockId };
   },
   props: {
     vProps: Object,
@@ -340,7 +342,12 @@ export default {
       result.forEach((section) => {
         section.items.forEach((item, index) => {
           if (item.id in storedConfig) {
-            const options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
+            let options = [];
+            if ('dataId' in item) {
+              options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users'));
+            } else {
+              options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
+            }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
           }
         });

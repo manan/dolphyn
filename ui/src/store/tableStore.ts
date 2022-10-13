@@ -29,6 +29,7 @@ export const useTableStore = defineStore('tableStore', {
     tableData: (state) => ((id: string) => state.data[id] ?? {}),
     columnOptions: (state) => ((id) => {
       const data = state.data[id] ?? {};
+      console.log(data);
       return Object.keys(data).map((columnName) => ({ name: columnName, id: columnName, value: columnName }));
     }),
     tableCoreData(): any {
