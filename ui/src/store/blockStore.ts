@@ -10,6 +10,7 @@ import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
 import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
 import { isActionButton } from '@/logic/definitions/components';
+import blockConfig from '@/global/blockConfig';
 
 const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
   const defaultDict = {
@@ -40,40 +41,41 @@ const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'de
   return result;
 };
 
-const getDefaultConfig = (): BlockConfig => {
-  const result = {
-    background: {
-      id: 'background',
-      value: '',
-      selectedId: 'primary 500',
-    },
-    content: {
-      id: 'content',
-      value: 'Build Faces!',
-    },
-    icons: {
-      id: 'icons',
-      value: null,
-      selectedId: '',
-    },
-    borderRadius: {
-      id: 'borderRadius',
-      value: null,
-      selectedId: 'friendly',
-    },
-    buttonStates: {
-      id: 'buttonStates',
-      value: null,
-      selectedId: 'filled',
-    },
-    actions: {
-      id: 'actions',
-      value: null,
-      selectedId: 'confetti',
-    },
-  };
+const getDefaultConfig = (blockType = 'actionButton'): BlockConfig => {
+  return blockConfig.state.configs[blockType].defaultConfig ?? {};
+  // const result = {
+  //   background: {
+  //     id: 'background',
+  //     value: '',
+  //     selectedId: 'primary 500',
+  //   },
+  //   content: {
+  //     id: 'content',
+  //     value: 'Build Faces!',
+  //   },
+  //   icons: {
+  //     id: 'icons',
+  //     value: null,
+  //     selectedId: '',
+  //   },
+  //   borderRadius: {
+  //     id: 'borderRadius',
+  //     value: null,
+  //     selectedId: 'friendly',
+  //   },
+  //   buttonStates: {
+  //     id: 'buttonStates',
+  //     value: null,
+  //     selectedId: 'filled',
+  //   },
+  //   actions: {
+  //     id: 'actions',
+  //     value: null,
+  //     selectedId: 'confetti',
+  //   },
+  // };
 
-  return result;
+  // return result;
 };
 
 export const useBlockStore = defineStore('blockStore', {
@@ -83,14 +85,12 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'abc',
         pageType: 'embed',
         pageSubtype: 'list',
-        title: 'button1',
+        title: 'list1',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
-          content: { id: 'content', value: 'my block' },
+          ...(JSON.parse(JSON.stringify(getDefaultConfig('list')))),
           borderRadius: { id: 'borderRadius', selectedId: 'playful' },
-          buttonStates: { id: 'buttonStates', selectedId: 'filled' },
         },
         position: {
           mobile: {

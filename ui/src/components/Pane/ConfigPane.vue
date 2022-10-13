@@ -97,7 +97,7 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
                   </PopoverPanel>
                 </Popover>
-                <div :style="{ width: '180px' }" v-if="item.id.startsWith('content')">
+                <div :style="{ width: '180px' }" v-if="item.id.startsWith('content') && 'selectedId' in item">
                   <StyledSelect
                     :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                     :placeholder="'Select an action'"
