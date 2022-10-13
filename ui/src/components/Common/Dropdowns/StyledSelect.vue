@@ -3,10 +3,17 @@
   <Listbox v-model="selectedItem" as="div" :style="{ height: '36px', width: '100%' }" v-slot="{ open }" nullable>
     <div :style="{ position: 'relative', width: '100%'}">
       <ListboxButton
-        :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, background: appTheme.palette.neutral[0], fontSize: appTheme.fontSize.f4, cursor: 'default', select: 'none', position: 'relative', display: 'flex', alignItems: 'center', gap: '16px' }"
+        :style="{ padding: 0, height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], fontSize: appTheme.fontSize.f4, select: 'none', position: 'relative' }"
       >
-        <Icon :src="assetUrl(selectedItemIcon)" v-if="selectedItemIcon" :vProps="{ height: 14, width: 14 }" :style="{}" />
-        <span>{{ selectedItem?.name }}</span>
+        <Button
+          alignment="flex-start"
+          :style="{ height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, fontSize: appTheme.fontSize.f4, select: 'none', position: 'relative', gap: '16px' }"
+        >
+          <template v-slot:left>
+            <Icon :src="assetUrl(selectedItemIcon)" v-if="selectedItemIcon" :vProps="{ height: 14, width: 14 }" :style="{}" />
+          </template>
+          <template v-slot:content><span>{{ selectedItem?.name }}</span></template>
+        </Button>
       </ListboxButton>
     </div>
     <ListboxOptions as="div" :style="{ background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, position: 'relative', zIndex: open ? 1 : 0, maxHeight: '500px', overflow: 'hidden auto' }" v-if="open">
@@ -45,7 +52,7 @@ import {
   ListboxButton,
 } from '@headlessui/vue';
 import { useFuse } from '@vueuse/integrations/useFuse';
-
+import Button from '@/components/Common/Button/Button.vue';
 import Icon from '@/components/Common/Icon.vue';
 import checkIcon from '@/assets/icons/icon-check.svg';
 
@@ -74,6 +81,7 @@ export default {
     ListboxOption,
     ListboxButton,
     Icon,
+    Button,
   },
   props: {
     items: {
