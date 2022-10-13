@@ -78,10 +78,15 @@ export default defineComponent({
       else newLevel = Math.min(level + 200, 900);
       return this.appTheme.palette[type][newLevel];
     },
-    getContrastColorFromBaseDict(colorDict) {
+    getContrastColorDictFromBaseDict(colorDict) {
       const { level } = colorDict;
-      if (level >= 400) return { type: 'neutral', level: 0 };
+      if (level >= 300) return { type: 'neutral', level: 0 };
       return { type: 'neutral', level: 900 };
+    },
+    getSubtitleColorDictFromBaseDict(colorDict) {
+      const { level } = colorDict;
+      if (level >= 300) return { type: 'neutral', level: 100 };
+      return { type: 'neutral', level: 800 };
     },
     getColorFromDict(colorDict) {
       const { type, level } = colorDict;

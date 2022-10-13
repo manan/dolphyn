@@ -131,8 +131,8 @@ export default {
       return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
     },
     normalTextColorDict() {
-      if (this.fill === 'default') return this.getContrastColorFromBaseDict(this.colorDict);
-      if (this.fill === 'solid') return this.getContrastColorFromBaseDict(this.colorDict);
+      if (this.fill === 'default') return this.getContrastColorDictFromBaseDict(this.colorDict);
+      if (this.fill === 'solid') return this.getContrastColorDictFromBaseDict(this.colorDict);
       if (this.fill === 'clear') return this.colorDict;
       if (this.fill === 'outline') return this.colorDict;
       return this.colorDict;

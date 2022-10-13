@@ -26,7 +26,7 @@
       />
       <IonLabel>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.875rem', fontWeight: 700 }">{{ item.title }}</div>
-        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.75rem', fontWeight: 400, color: appTheme.palette.neutral[100] }">{{ item.subtitle }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.75rem', fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
     </IonItem>
   </IonList>
@@ -40,10 +40,12 @@ import { inject } from 'vue';
 import Icon from '@/components/Common/Icon.vue';
 import { IonItem, IonLabel, IonList } from '@ionic/vue';
 
+// may need 2 flavours - serious and playful - series is for more compact list view, playful is for more spacious list view
+
 export default {
   name: 'ListEmbed',
   components: {
-    // Icon,
+    Icon,
     IonList,
     IonItem,
   },
@@ -122,7 +124,10 @@ export default {
       return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
     },
     normalTextColorDict() {
-      return this.getContrastColorFromBaseDict(this.colorDict);
+      return this.getContrastColorDictFromBaseDict(this.colorDict);
+    },
+    subtitleColor() {
+      return this.getColorFromDict(this.getSubtitleColorDictFromBaseDict(this.colorDict));
     },
     borderColorDict() {
       return this.colorDict;
