@@ -82,7 +82,7 @@ export const useBlockStore = defineStore('blockStore', {
       abc: {
         id: 'abc',
         pageType: 'embed',
-        pageSubtype: 'actionButton',
+        pageSubtype: 'list',
         title: 'button1',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
@@ -118,8 +118,8 @@ export const useBlockStore = defineStore('blockStore', {
             setByUser: false,
           },
           desktop: {
-            width: 6,
-            height: 2,
+            width: 10,
+            height: 10,
             x: 2,
             y: 5,
             density: 'normal',

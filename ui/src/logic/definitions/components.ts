@@ -23,3 +23,5 @@ export const isTable = (page) => page?.properties?.outputs?.data?.view === 'tabl
 export const isChart = (page) => page?.properties?.outputs?.data?.view === 'chart';
 
 export const isActionButton = (page) => page?.pageSubtype === 'actionButton';
+
+export const isListEmbed = (page) => page?.pageSubtype === 'list';

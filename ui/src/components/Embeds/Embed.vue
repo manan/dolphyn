@@ -26,6 +26,7 @@ import { useBlockStore } from '@/store/blockStore';
 import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
 import ActionButtonEmbed from './ActionButtonEmbed.vue';
+import ListEmbed from './ListEmbed.vue';
 
 export default {
   name: 'Embed',
@@ -96,6 +97,9 @@ export default {
     isChart() {
       return definitions.isChart(this.page);
     },
+    isListEmbed() {
+      return definitions.isListEmbed(this.page);
+    },
     containerStyle() {
       const tempStyle = {
         ...this.containerStyleDefault,
@@ -109,6 +113,7 @@ export default {
   methods: {
     componentFor(key) {
       if (this.isActionButton) return ActionButtonEmbed;
+      if (this.isListEmbed) return ListEmbed;
       return ActionButtonEmbed;
     },
     transformConfig(config) {
