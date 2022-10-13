@@ -21,7 +21,7 @@
         :isEmoji="leftIcon.isEmoji"
       />
     </slot>
-    <div :style="textStyle" v-if="title">{{ title }}</div>
+    <slot name="content"><div :style="textStyle" v-if="title">{{ title }}</div></slot>
     <slot name="right">
       <Icon
         v-if="rightIcon.icon"
