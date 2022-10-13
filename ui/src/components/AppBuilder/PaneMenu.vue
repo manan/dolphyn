@@ -53,6 +53,7 @@ import { mapGetters } from 'vuex';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
 import ConfigPane from '@/components/Pane/ConfigPane.vue';
+import PlaceholderPane from '@/components/Pane/PlaceholderPane.vue';
 
 import * as insertMenu from '@/utilities/insertMenu';
 import * as customAPIForm from '@/logic/paneMenu/customAPIForm';
@@ -92,7 +93,7 @@ export default {
       hovering: false,
       active: false,
       defaultContainerStyle: {
-        overflow: 'hidden',
+        // overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         minWidth: '180px',
@@ -321,6 +322,7 @@ export default {
         InsertListMenu,
         InsertSchemaMenu,
         ConfigPane,
+        PlaceholderPane,
       };
 
       return components[menu.name];

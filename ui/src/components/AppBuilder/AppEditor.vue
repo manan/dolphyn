@@ -46,13 +46,15 @@
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
         @show-confetti="handleShowConfetti($event)"
       />
-      <Particles
-        id="tsparticles"
-        :particlesInit="particlesInit"
-        :options="{ preset: 'confetti' }"
-        :style="confettiBlockPosition"
-        v-if="showConfetti"
-      />
+      <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
+        <Particles
+          id="tsparticles"
+          :particlesInit="particlesInit"
+          :options="{ preset: 'confetti', fullScreen: { enable: false } }"
+          v-if="showConfetti"
+          :style="{ position: 'absolute', height: '400px', width: '400px' }"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -64,7 +66,7 @@
 /* eslint-disable prefer-destructuring */
 
 import { computed, watch, watchEffect, ref, onMounted, reactive, inject, provide, toRefs } from 'vue';
-import { useElementSize, useScroll, useElementBounding, usePointer } from '@vueuse/core';
+import { useElementSize, useScroll, useElementBounding, usePointer, onClickOutside } from '@vueuse/core';
 
 import { useWindowCategory, useGridSetting, usePointerWithinElement } from '@/composables/styles';
 
@@ -81,6 +83,8 @@ import { loadConfettiPreset } from 'tsparticles-preset-confetti';
 
 import GenericBlock from './GenericBlock.vue';
 
+const useScaling = false;
+
 export default {
   setup(props) {
     const el = ref(null);
@@ -89,7 +93,7 @@ export default {
     const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
 
     // grid calc logic
-    const { gridCount, columnWidth, maxWidth, category, defaultHeight } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
+    const { gridCount, columnWidth, maxWidth, category, defaultHeight, scale } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
     const maxHeight = ref(defaultHeight.value);
     maxHeight.value -= (maxHeight.value % columnWidth.value);
     const update = () => {
@@ -101,13 +105,14 @@ export default {
       defaultHeight.value = gridSettingResult.defaultHeight.value;
       maxHeight.value = defaultHeight.value;
       maxHeight.value -= (maxHeight.value % columnWidth.value);
+      scale.value = gridSettingResult.scale.value;
     };
 
     watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
 
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
-    const gridY = computed(() => Math.floor(yWithScroll.value / columnWidth.value));
-    const gridX = computed(() => Math.floor((x.value) / columnWidth.value));
+    const gridY = computed(() => Math.floor(yWithScroll.value / ((useScaling ? scale.value : 1) * columnWidth.value)));
+    const gridX = computed(() => Math.floor((x.value) / ((useScaling ? scale.value : 1) * columnWidth.value)));
     const numRows = computed(() => Math.ceil(maxHeight.value / columnWidth.value));
 
     // set up generic block for loop
@@ -134,7 +139,18 @@ export default {
     const confettiBlockPosition = ref({});
     const showConfetti = ref(false);
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti };
+    // show component menu
+    const showComponentMenu = ref(false);
+
+    // click outside handler
+    onClickOutside(el, (event) => {
+      showComponentMenu.value = false;
+      if (event.target.id === 'editorWrapper') {
+        selectedBlockId.value = null;
+      }
+    });
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale };
   },
   inject: ['layout'],
   props: {
@@ -166,7 +182,6 @@ export default {
   },
   data() {
     return {
-      showComponentMenu: false,
       showHoverBox: false,
       showMouseDownBox: false,
       componentMenuPosition: { x: 0, y: 0, gridX: 0, gridY: 0 },
@@ -181,12 +196,11 @@ export default {
         borderRadius: this.isLargeScreen ? this.appTheme.borderRadius.large : this.appTheme.borderRadius.giant,
         width: '100%',
         maxWidth: `${this.maxWidth + 2}px`,
-        // overflow: 'hidden auto', // TODO - decide if we want scroll outside editor OR on editor
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
         overflow: 'hidden auto',
-        // scrollbarColor: 'rebeccapurple green',
         scrollbarWidth: 'thin',
+        transform: useScaling ? `scale(${this.scale})` : 'revert',
       };
     },
     innerContainerStyle() {
@@ -382,14 +396,18 @@ export default {
       this.selectedBlockId = id;
     },
     handleShowConfetti(style) {
-      this.confettiBlockPosition = { ...style, position: 'absolute', width: '500px', height: '500px' };
-      // clearTimeout(this.confettiId);
+      this.confettiBlockPosition = { position: 'absolute', width: '500px', height: '500px' };
       this.showConfetti = false;
       this.showConfetti = true;
       this.confettiId = setTimeout(() => {
         this.showConfetti = false;
       }, 2000);
     },
+  },
+  watch: {
+    // scale() {
+    //   console.log(`maxWidth is ${this.maxWidth}, category is ${this.category}, scale os ${this.scale}`);
+    // },
   },
 };
 

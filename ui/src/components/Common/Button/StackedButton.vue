@@ -17,6 +17,8 @@
         :width='topIcon.iconSize ?? 14'
         :style="iconStyleTop"
         :vProps="topIcon.vProps"
+        :isFromLibrary="topIcon.isFromLibrary"
+        :isEmoji="topIcon.isEmoji"
       />
     </slot>
     <slot name="content">
