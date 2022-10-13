@@ -37,18 +37,33 @@
             >
               <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
                 <Popover :style="{ position: 'relative', width: '100%' }">
-                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
-                    <div v-if="item.selectedId">
-                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-if="item.selectedId.includes('Icon')">
-                        <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
-                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getIconRepresentationFromId(item.selectedId) }}</div>
-                      </div>
-                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-else>
-                        <Icon :src="blockConfig.getEmojiValueFromId(item.selectedId)" :isEmoji="true" :vProps="{ height: 20, width: 20 }" />
-                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getEmojiRepresentationFromId(item.selectedId) }}</div>
-                      </div>
+                  <PopoverButton :style="{ padding: 0, background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `none`, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2, cursor: 'pointer' }"
+                  >
+                    <div v-if="item.selectedId" :style="{ width: '100%' }">
+                      <Button
+                        v-if="item.selectedId.includes('Icon')"
+                        :leftIcon="{ icon: item.selectedId, isFromLibrary: true, vProps: { height: 20, width: 20 } }"
+                        :title="blockConfig.getIconRepresentationFromId(item.selectedId)"
+                        :alignment="'flex-start'"
+                        :style="{ width: '100%', height: '36px', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, }"
+                      />
+                      <Button
+                        v-else
+                        :leftIcon="{ icon: blockConfig.getEmojiValueFromId(item.selectedId), isEmoji: true, vProps: { height: 20, width: 20 } }"
+                        :title="blockConfig.getEmojiRepresentationFromId(item.selectedId)"
+                        :alignment="'flex-start'"
+                        :style="{ width: '100%', height: '36px', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, }"
+                      />
                     </div>
-                    <div :style="{ color: appTheme.palette.neutral[300] }" v-else>Select an icon</div>
+                    <Button
+                      v-else
+                      :alignment="'flex-start'"
+                      :style="{ fontSize: appTheme.fontSize.f4, width: '100%', height: '36px', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, }"
+                    >
+                      <template v-slot:content>
+                        <div :style="{ color: appTheme.palette.neutral[300] }">Select an icon</div>
+                      </template>
+                    </Button>
                   </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-35%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <IconPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
@@ -65,9 +80,18 @@
                   v-if="!('selectedId' in item)"
                 />
                 <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
-                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
-                    <div :style="{ width: '20px', height: '20px', borderRadius: appTheme.borderRadius.large, background: appTheme.palette[item.selectedId.split(' ')[0]][item.selectedId.split(' ')[1]] }"></div>
-                    <span>{{ `${item.selectedId.charAt(0).toUpperCase()}${item.selectedId.slice(1)}`}}</span>
+                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], padding: 0, height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: 'none', fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
+                    <Button
+                      alignment="flex-start"
+                      :style="{ fontSize: appTheme.fontSize.f4, width: '100%', height: '36px', padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, }"
+                    >
+                      <template v-slot:content>
+                        <div :style="{ display: 'flex', alignItems: 'center', gap: '8px' }">
+                          <div :style="{ width: '20px', height: '20px', borderRadius: appTheme.borderRadius.large, background: appTheme.palette[item.selectedId.split(' ')[0]][item.selectedId.split(' ')[1]] }"></div>
+                          <span>{{ `${item.selectedId.charAt(0).toUpperCase()}${item.selectedId.slice(1)}`}}</span>
+                        </div>
+                      </template>
+                    </Button>
                   </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-50%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
@@ -178,7 +202,7 @@ export default {
   },
   components: {
     Input,
-    Icon,
+    // Icon,
     Button,
     ActionButtonEmbed,
     // StyledComboBox,
@@ -361,6 +385,15 @@ export default {
         },
       ];
     },
+    normalBackground() {
+      return this.appTheme.palette.neutral[0];
+    },
+    hoverBackground() {
+      return this.appTheme.palette.neutral[50];
+    },
+    activeBackground() {
+      return this.appTheme.palette.neutral[100];
+    },
   },
   methods: {
     constructConfigRows(storedConfig) {
@@ -407,5 +440,4 @@ export default {
 </script>
 
 <style scoped>
-
 </style>

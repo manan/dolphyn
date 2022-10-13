@@ -21,7 +21,7 @@
         :isEmoji="leftIcon.isEmoji"
       />
     </slot>
-    <div :style="textStyle" v-if="title">{{ title }}</div>
+    <slot name="content"><div :style="textStyle" v-if="title">{{ title }}</div></slot>
     <slot name="right">
       <Icon
         v-if="rightIcon.icon"
@@ -165,9 +165,9 @@ export default {
           border: null,
         },
         secondary: {
-          color: this.appTheme.blueTextPure,
-          activeColor: this.appTheme.blueTextPure,
-          hoverColor: this.appTheme.blueTextPure,
+          color: this.appTheme.palette.primary[700],
+          activeColor: this.appTheme.palette.primary[800],
+          hoverColor: this.appTheme.palette.primary[900],
           background: this.appTheme.palette.neutral[0],
           activeBackground: this.appTheme.palette.neutral[100],
           hoverBackground: this.appTheme.palette.neutral[50],
