@@ -5,6 +5,7 @@
 import { reactive, readonly } from 'vue';
 import * as iconUtils from '@/utilities/icons';
 import * as emojiUtils from '@/utilities/emojis';
+import * as componentUtils from '@/utilities/components';
 
 import theme from './theme';
 
@@ -81,6 +82,7 @@ const state = reactive({
       },
     ],
   },
+  configs: componentUtils.componentConfigs,
 });
 
 export default {

@@ -156,6 +156,7 @@ import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
 import * as helpers from '@/helpers/commonFunctions';
+import * as definitions from '@/logic/definitions/components';
 
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
 
@@ -306,75 +307,76 @@ export default {
       };
     },
     configRowsCore() {
-      return [
-        {
-          title: 'Basic',
-          items: [
-            {
-              type: 'keyValue',
-              label: 'Text',
-              id: 'content',
-              value: 'ok',
-            },
-            {
-              type: 'keyValue',
-              label: 'Background',
-              id: 'background',
-              value: null,
-              selectedId: 'primary 500',
-              options: [],
-            },
-          ],
-        },
-        {
-          title: 'Icon',
-          items: [
-            {
-              type: 'icons',
-              id: 'icons',
-              value: null,
-              selectedId: '',
-              options: [],
-            },
-          ],
-        },
-        {
-          title: 'Border Radius',
-          items: [
-            {
-              type: 'borderRadius',
-              id: 'borderRadius',
-              value: null,
-              selectedId: 'friendly',
-              options: [],
-            },
-          ],
-        },
-        {
-          title: 'Display',
-          items: [
-            {
-              type: 'buttonStates',
-              id: 'buttonStates',
-              value: null,
-              selectedId: 'filled',
-              options: [],
-            },
-          ],
-        },
-        {
-          title: 'Action',
-          items: [
-            {
-              type: 'actions',
-              id: 'actions',
-              value: null,
-              selectedId: 'confetti',
-              options: [],
-            },
-          ],
-        },
-      ];
+      return this.blockConfig.state.configs[this.keyToUse]?.configPaneSkaffold ?? [];
+      // return [
+      //   {
+      //     title: 'Basic',
+      //     items: [
+      //       {
+      //         type: 'keyValue',
+      //         label: 'Text',
+      //         id: 'content',
+      //         value: 'ok',
+      //       },
+      //       {
+      //         type: 'keyValue',
+      //         label: 'Background',
+      //         id: 'background',
+      //         value: null,
+      //         selectedId: 'primary 500',
+      //         options: [],
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     title: 'Icon',
+      //     items: [
+      //       {
+      //         type: 'icons',
+      //         id: 'icons',
+      //         value: null,
+      //         selectedId: '',
+      //         options: [],
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     title: 'Border Radius',
+      //     items: [
+      //       {
+      //         type: 'borderRadius',
+      //         id: 'borderRadius',
+      //         value: null,
+      //         selectedId: 'friendly',
+      //         options: [],
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     title: 'Display',
+      //     items: [
+      //       {
+      //         type: 'buttonStates',
+      //         id: 'buttonStates',
+      //         value: null,
+      //         selectedId: 'filled',
+      //         options: [],
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     title: 'Action',
+      //     items: [
+      //       {
+      //         type: 'actions',
+      //         id: 'actions',
+      //         value: null,
+      //         selectedId: 'confetti',
+      //         options: [],
+      //       },
+      //     ],
+      //   },
+      // ];
     },
     moreMenuItems() {
       return [
@@ -385,14 +387,14 @@ export default {
         },
       ];
     },
-    normalBackground() {
-      return this.appTheme.palette.neutral[0];
+    isActionButton() {
+      return definitions.isActionButton(this.blockStore.page(this.vProps.blockId));
     },
-    hoverBackground() {
-      return this.appTheme.palette.neutral[50];
+    isListEmbed() {
+      return definitions.isListEmbed(this.blockStore.page(this.vProps.blockId));
     },
-    activeBackground() {
-      return this.appTheme.palette.neutral[100];
+    keyToUse() {
+      return this.blockStore.page(this.vProps.blockId)?.pageSubtype;
     },
   },
   methods: {
