@@ -9,6 +9,7 @@
 import { defineStore } from 'pinia';
 import * as helpers from '@/helpers/commonFunctions';
 import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
+import { isActionButton } from '@/logic/definitions/components';
 
 const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
   const defaultDict = {
@@ -82,7 +83,7 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'abc',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        title: 'Dolphyn',
+        title: 'button1',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
@@ -130,7 +131,7 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'def',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        title: 'Barrel Through',
+        title: 'button2',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
@@ -176,7 +177,7 @@ export const useBlockStore = defineStore('blockStore', {
         id: 'ghi',
         pageType: 'embed',
         pageSubtype: 'actionButton',
-        title: 'Faces',
+        title: 'button3',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
@@ -235,6 +236,7 @@ export const useBlockStore = defineStore('blockStore', {
     config: (state) => ((id) => state.blockData[id]?.config),
     position: (state) => ((id) => state.blockData[id]?.position),
     positionByDisplay: (state) => ((id, display) => (state.blockData[id]?.position ?? {})[display] ?? {}),
+    allButtons: (state) => Object.values(state.blockData).filter((obj) => isActionButton(obj) && !obj.isDeleted),
   },
   actions: {
     updateProps(id: string, { keyPath = [], value } : { keyPath: string[], value: any }) {
@@ -269,6 +271,9 @@ export const useBlockStore = defineStore('blockStore', {
     },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
       if (id == null) id = helpers.guid();
+      if (title === '' || title == null) {
+        title = `button${this.allButtons.length + 1}`;
+      }
       const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}), config: JSON.parse(JSON.stringify(getDefaultConfig())) };
       this.blockData[id] = { ...object };
       await helpers.sleep(100);

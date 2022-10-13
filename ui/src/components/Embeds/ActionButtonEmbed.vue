@@ -11,12 +11,14 @@
     <Icon
       v-if="iconObject.icon"
       :isSecondary="iconObject.isSecondary"
-      :src="assetUrl(iconObject.icon)"
-      :height='iconObject.iconSize ?? 18'
-      :width='iconObject.iconSize ?? 18'
+      :src="(iconObject.isFromLibrary || iconObject.isEmoji) ? iconObject.icon : assetUrl(iconObject.icon)"
+      :height='iconObject.iconSize ?? 20'
+      :width='iconObject.iconSize ?? 20'
       :style="iconStyleToUse"
       :vProps="iconObject.vProps ?? iconVProps"
       :slot="iconObject.slot ?? 'start'"
+      :isFromLibrary="iconObject.isFromLibrary"
+      :isEmoji="iconObject.isEmoji"
     />
     <span
       v-if="title && iconObject.slot !== 'icon-only'"
@@ -129,8 +131,8 @@ export default {
       return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
     },
     normalTextColorDict() {
-      if (this.fill === 'default') return { type: 'neutral', level: 0 };
-      if (this.fill === 'solid') return { type: 'neutral', level: 0 };
+      if (this.fill === 'default') return this.getContrastColorFromBaseDict(this.colorDict);
+      if (this.fill === 'solid') return this.getContrastColorFromBaseDict(this.colorDict);
       if (this.fill === 'clear') return this.colorDict;
       if (this.fill === 'outline') return this.colorDict;
       return this.colorDict;
@@ -168,7 +170,7 @@ export default {
       return { ...this.iconStyle };
     },
     iconVProps() {
-      return { stroke: this.normalColor };
+      return { stroke: this.normalColor, height: this.iconObject?.iconSize ?? 20, width: this.iconObject?.iconSize ?? 20 };
     },
     wrapperStyle() {
       if (this.isDesktopOrLaptop) return { height: '32px' };

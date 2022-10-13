@@ -34,7 +34,7 @@ interface gridSetting {
 }
 
 export const useWindowCategory = (options: gridSetting) => {
-  const { width } = useWindowSize();
+  const { width, height } = useWindowSize();
   const category = ref<string>(resolveUnref(options.displayMode) ?? 'laptop');
 
   const update = () => {
@@ -45,40 +45,48 @@ export const useWindowCategory = (options: gridSetting) => {
     if (layout.state.deviceCategoryConfig[category.value].breakpoint > layout.state.deviceCategoryConfig[resolveUnref(options.displayMode)].breakpoint) {
       category.value = resolveUnref(options.displayMode);
     }
+    category.value = resolveUnref(options.displayMode);
+    height.value -= 93; // 45 + 16 + 32
   };
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { category, width };
+  return { category, width, height };
 };
 
 export const useMaxAppWidth = (options: gridSetting) => {
-  const { category, width } = useWindowCategory({ displayMode: options.displayMode });
+  const { category, width, height } = useWindowCategory({ displayMode: options.displayMode });
   const maxWidth = ref(0);
   const defaultHeight = ref(500);
+  const scaleX = ref(1);
+  const scaleY = ref(1);
+  const scale = ref(1);
   const update = () => {
     maxWidth.value = Math.min(getMaxWidthByCategory(category.value), width.value);
     if (maxWidth.value === width.value && category.value !== 'mobile') {
       maxWidth.value = width.value - 2 * resolveUnref(options.margin);
     }
     defaultHeight.value = getDefaultHeightByCategory(category.value);
+    scaleX.value = maxWidth.value / getMaxWidthByCategory(category.value);
+    scaleY.value = height.value / getDefaultHeightByCategory(category.value);
+    scale.value = Math.min(scaleX.value, scaleY.value);
   };
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { maxWidth, category, width, defaultHeight };
+  return { maxWidth, category, width, scale, defaultHeight };
 };
 
 export const useGridSetting = (options: gridSetting) => {
   const displayMode = ref<string>(resolveUnref(options.displayMode) ?? 'desktop');
   const density = resolveUnref(options.density);
-  const margin = resolveUnref(options.margin) ?? 20;
+  const margin = resolveUnref(options.margin) ?? 32;
 
   const gridCount = ref(0);
   const columnWidth = ref(0);
 
   const settings = layout.state.gridLevels[density];
-  const { category, maxWidth, defaultHeight } = useMaxAppWidth({ margin, displayMode: options.displayMode });
+  const { category, maxWidth, defaultHeight, scale } = useMaxAppWidth({ margin, displayMode: options.displayMode });
 
   const update = () => {
     gridCount.value = settings[category.value];
@@ -87,7 +95,7 @@ export const useGridSetting = (options: gridSetting) => {
 
   update();
   useEventListener('resize', update, { passive: true });
-  return { gridCount, columnWidth, maxWidth, category, defaultHeight };
+  return { gridCount, columnWidth, maxWidth, category, defaultHeight, scale };
 };
 
 export const usePointerWithinElement = (el) => {

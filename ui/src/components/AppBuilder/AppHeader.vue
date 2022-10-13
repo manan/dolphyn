@@ -14,13 +14,13 @@
           </div>
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+        <!-- <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
             :title="'Data'"
             @click.stop="toggleStickyMenu('comment', 'left')"
           />
-        </div>
+        </div> -->
         <div style="flex-grow: 0.2; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
@@ -49,12 +49,6 @@
             :style="{ height: '28px' }"
             :leftIcon="{ icon: plusIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
             @click.stop="addBlock"
-          />
-          <Button
-            :style="{ height: '28px' }"
-            :leftIcon="{ icon: closeIcon, vProps: { stroke: appTheme.palette.neutral[900] } }"
-            @click.stop="deleteBlock"
-            v-if="selectedBlockId != null"
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
@@ -482,13 +476,8 @@ export default {
       }, 'left');
     },
     addBlock() {
-      const action = this.blockStore.createPage({ title: 'new block' });
+      const action = this.blockStore.createPage({});
       action.then((id) => { this.selectedBlockId = id; });
-    },
-    deleteBlock() {
-      if (this.selectedBlockId == null) return;
-      this.blockStore.deletePage(this.selectedBlockId);
-      this.selectedBlockId = null;
     },
   },
   watch: {

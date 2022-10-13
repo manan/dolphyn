@@ -17,10 +17,7 @@
             v-if="showTitleInput"
           />
           <Button :title="title" :alignment="'flex-start'" @click="showTitleInput = true" :style="{ width: '100%' }" v-else />
-          <Button
-            :leftIcon="{ icon: moreIcon, iconSize: '14px', vProps: { stroke: appTheme.palette.neutral[900] } }"
-            :style="{ width: '28px', height: '28px' }"
-          />
+          <StyledMoreMenu :items="moreMenuItems" @selected-item-id="handleMoreMenuAction($event)" />
         </div>
       </div>
       <div :style="sectionContainerStyle">
@@ -39,11 +36,24 @@
               :style="innerRowStyle"
             >
               <div v-if="item.type === 'icons'" :style="{ width: '100%' }">
-                <StyledComboBox
-                  :items="item.options" :selectedId="item.selectedId"
-                  @selected-item-id="updateConfigFromDropdown($event, item)"
-                  :placeholder="'Select an icon'"
-                />
+                <Popover :style="{ position: 'relative', width: '100%' }">
+                  <PopoverButton :style="{ background: appTheme.palette.neutral[0], height: '36px', width: '100%', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: `1px solid ${appTheme.palette.neutral[100]}`, padding: `${appTheme.spacing.s2} ${appTheme.spacing.s3}`, paddingLeft: appTheme.spacing.s3, fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
+                    <div v-if="item.selectedId">
+                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-if="item.selectedId.includes('Icon')">
+                        <Icon :src="item.selectedId" :isFromLibrary="true" :vProps="{ height: 20, width: 20 }" />
+                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getIconRepresentationFromId(item.selectedId) }}</div>
+                      </div>
+                      <div :style="{ display: 'flex', gap: '8px', alignItems: 'center' }" v-else>
+                        <Icon :src="blockConfig.getEmojiValueFromId(item.selectedId)" :isEmoji="true" :vProps="{ height: 20, width: 20 }" />
+                        <div :style="{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }">{{ blockConfig.getEmojiRepresentationFromId(item.selectedId) }}</div>
+                      </div>
+                    </div>
+                    <div :style="{ color: appTheme.palette.neutral[300] }" v-else>Select an icon</div>
+                  </PopoverButton>
+                  <PopoverPanel :style="{ position: 'absolute', left: '-35%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
+                    <IconPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                  </PopoverPanel>
+                </Popover>
               </div>
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
                 <label >{{ item.label }}</label>
@@ -99,7 +109,7 @@
                 </StackedButton>
               </div>
               <div v-if="item.type === 'actions'" :style="{ width: '100%' }">
-                <StyledComboBox
+                <StyledSelect
                   :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                   :placeholder="'Select an action'"
                 />
@@ -117,7 +127,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-param-reassign */
 
-import { ref, computed } from 'vue';
+import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
 
 import { useBlockStore } from '@/store/blockStore';
@@ -126,6 +136,7 @@ import * as helpers from '@/helpers/commonFunctions';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
 
 import Input from '@/components/Common/Input.vue';
+import Icon from '@/components/Common/Icon.vue';
 import Button from '@/components/Common/Button/Button.vue';
 import StackedButton from '@/components/Common/Button/StackedButton.vue';
 
@@ -133,7 +144,11 @@ import ActionButtonEmbed from '@/components/Embeds/ActionButtonEmbed.vue';
 import moreIcon from '@/assets/icons/icon-more.svg';
 
 import StyledComboBox from '@/components/Common/Dropdowns/StyledComboBox.vue';
+import StyledSelect from '@/components/Common/Dropdowns/StyledSelect.vue';
+import StyledMoreMenu from '@/components/Common/Dropdowns/StyledMoreMenu.vue';
+
 import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
+import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
 
 // when defining the schema for component config
 // decouple it from ui - the order in which sections appear in the ui shouldnt matter for the schema of the component config
@@ -145,7 +160,8 @@ import ColorPicker from '@/components/Common/Dropdowns/ColorPicker.vue';
 export default {
   setup() {
     const blockStore = useBlockStore();
-    return { blockStore };
+    const selectedBlockId = inject('selectedBlockId');
+    return { blockStore, selectedBlockId };
   },
   props: {
     vProps: Object,
@@ -162,14 +178,18 @@ export default {
   },
   components: {
     Input,
+    Icon,
     Button,
     ActionButtonEmbed,
-    StyledComboBox,
+    // StyledComboBox,
     StackedButton,
     ColorPicker,
+    IconPicker,
     Popover,
     PopoverButton,
     PopoverPanel,
+    StyledSelect,
+    StyledMoreMenu,
   },
   computed: {
     containerStyle() {
@@ -332,6 +352,15 @@ export default {
         },
       ];
     },
+    moreMenuItems() {
+      return [
+        {
+          id: 'delete',
+          icon: 'icon-trash.svg',
+          name: 'Delete',
+        },
+      ];
+    },
   },
   methods: {
     constructConfigRows(storedConfig) {
@@ -356,6 +385,12 @@ export default {
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+    handleMoreMenuAction(actionId) {
+      if (actionId === 'delete') {
+        this.selectedBlockId = null;
+        this.blockStore.deletePage(this.vProps.blockId);
+      }
     },
   },
   watch: {

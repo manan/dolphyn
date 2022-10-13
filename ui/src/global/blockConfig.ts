@@ -3,6 +3,9 @@
 /* eslint-disable no-unneeded-ternary */
 /* eslint-disable func-names */
 import { reactive, readonly } from 'vue';
+import * as iconUtils from '@/utilities/icons';
+import * as emojiUtils from '@/utilities/emojis';
+
 import theme from './theme';
 
 const appTheme = theme.appTheme();
@@ -20,22 +23,17 @@ const getColorConfig = () => {
   return result;
 };
 
+const addSpacesToIconName = (name) => name.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+const getIconRepresentationFromId = (id) => addSpacesToIconName(id).slice(0, -4);
+const getEmojiRepresentationFromId = (id) => emojiUtils.allEmojiObjects.filter((obj) => obj.id === id)[0]?.name ?? '';
+const getEmojiValueFromId = (id) => emojiUtils.allEmojis[id];
+
 const state = reactive({
   options: {
     colors: getColorConfig(),
     background: getColorConfig(),
-    icons: [
-      {
-        id: 'plus',
-        name: 'Plus',
-        value: 'icon-plus.svg',
-      },
-      {
-        id: 'check',
-        name: 'Check',
-        value: 'icon-check.svg',
-      },
-    ],
+    icons: iconUtils.allIconObjects,
+    emojis: emojiUtils.allEmojiObjects,
     borderRadius: [
       {
         id: 'friendly',
@@ -87,4 +85,8 @@ const state = reactive({
 
 export default {
   state: readonly(state),
+  addSpacesToIconName,
+  getIconRepresentationFromId,
+  getEmojiRepresentationFromId,
+  getEmojiValueFromId,
 };

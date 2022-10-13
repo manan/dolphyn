@@ -56,7 +56,7 @@ export default {
             {
               label: 'Blue',
               id: 'primary',
-              options: [100, 300, 500, 700, 900],
+              options: [700, 500, 400, 300, 100],
             },
           ],
         },
@@ -66,7 +66,7 @@ export default {
             {
               label: 'Gray',
               id: 'neutral',
-              options: [100, 300, 500, 700, 900],
+              options: [900, 700, 500, 300, 100],
             },
           ],
         },
@@ -76,22 +76,22 @@ export default {
             {
               label: 'Green',
               id: 'success',
-              options: [100, 300, 500, 700, 900],
+              options: [700, 500, 400, 300, 100],
             },
             {
               label: 'Red',
               id: 'danger',
-              options: [100, 300, 500, 700, 900],
+              options: [700, 500, 400, 300, 100],
             },
             {
               label: 'Yellow',
               id: 'warning',
-              options: [100, 300, 500, 700, 900],
+              options: [700, 500, 400, 300, 100],
             },
             {
               label: 'Purple',
               id: 'purple',
-              options: [100, 300, 500, 700, 900],
+              options: [700, 500, 400, 300, 100],
             },
           ],
         },
