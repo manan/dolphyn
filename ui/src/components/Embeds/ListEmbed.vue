@@ -25,8 +25,8 @@
         slot="start"
       />
       <IonLabel>
-        <h3 :style="{ marginTop: '4px', marginBottom: '4px' }">{{ item.title }}</h3>
-        <span :style="{ marginTop: '4px', marginBottom: '4px' }">{{ item.subtitle }}</span>
+        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.875rem', fontWeight: 700 }">{{ item.title }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: '0.75rem', fontWeight: 400, color: appTheme.palette.neutral[100] }">{{ item.subtitle }}</div>
       </IonLabel>
     </IonItem>
   </IonList>
