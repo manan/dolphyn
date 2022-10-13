@@ -67,10 +67,11 @@ export default {
           {
             title: 'Exploitative',
             subtitle: 'short term winning',
-            // iconObject: {
-            //   icon: 'CheckIcon',
-            //   isFromLibrary: true,
-            // },
+            iconObject: {
+              icon: '💪',
+              // isFromLibrary: true,
+              isEmoji: true,
+            },
           },
         ];
       },
@@ -146,7 +147,7 @@ export default {
       return this.getColorFromDict(this.normalTextColorDict);
     },
     borderColor() {
-      return this.getColorFromDict(this.borderColorDict);
+      return this.appTheme.palette.neutral[300];
     },
     hoverColor() {
       if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
@@ -177,7 +178,7 @@ ion-item {
   --color-focused: v-bind(activeColor);
   --inner-padding-bottom: 8px;
   --inner-padding-top: 8px;
-  --border-color: v-bind(normalColor);
+  --border-color: v-bind(borderColor);
   --border-width: 1px;
 }
 
