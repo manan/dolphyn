@@ -344,8 +344,8 @@ export default {
       return {
         ...this.defaultDfStyle,
         color: this.appTheme.palette.primary[500],
-        background: this.appTheme.codeInlineBackground,
-        border: `1px solid ${this.appTheme.codeInlineBorder}`,
+        background: this.appTheme.palette.primary[100],
+        border: `1px solid ${this.appTheme.palette.primary[200]}`,
       };
     },
     statusStyle() {

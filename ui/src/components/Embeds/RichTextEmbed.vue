@@ -246,10 +246,10 @@ export default {
       return this.appTheme.palette.primary[500];
     },
     codeBackground() {
-      return this.appTheme.codeSnippetBackground;
+      return this.appTheme.palette.neutral[800];
     },
     codeInlineBackground() {
-      return this.appTheme.codeInlineBackground;
+      return this.appTheme.palette.primary[100];
     },
     mentionColor() {
       return this.appTheme.palette.primary[500];

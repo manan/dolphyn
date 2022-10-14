@@ -186,9 +186,6 @@ const darkPalette = {
 
 const darkTheme = {
   mainBackground: darkPalette.neutral[900],
-  codeSnippetBackground: darkPalette.neutral[800],
-  codeInlineBackground: darkPalette.primary[100],
-  codeInlineBorder: darkPalette.primary[200],
   hoverBackground: darkPalette.neutral[800],
   activeBackground: 'rgb(63, 68, 71)',
   popupBackground: 'hsl(0, 0%, 22%)',
@@ -210,9 +207,6 @@ const darkTheme = {
 
 const lightTheme = {
   mainBackground: lightPalette.neutral[0],
-  codeSnippetBackground: lightPalette.neutral[800],
-  codeInlineBackground: lightPalette.primary[100],
-  codeInlineBorder: lightPalette.primary[200],
   hoverBackground: lightPalette.neutral[100],
   activeBackground: 'rgb(240, 240, 242)',
   popupBackground: 'white',
