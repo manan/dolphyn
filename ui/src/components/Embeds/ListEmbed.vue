@@ -7,7 +7,7 @@
     lines="none"
     :style="{ borderRadius }"
   >
-    <IonItem
+    <ion-item
       v-for="item, idx in items"
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
@@ -37,7 +37,7 @@
         <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title ?? 'Title' }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
-    </IonItem>
+    </ion-item>
   </IonList>
 </template>
 
@@ -201,8 +201,11 @@ export default {
 ion-item {
   --background: v-bind(normalBackground);
   --background-hover: v-bind(hoverBackground);
+  --background-hover-opacity: 1;
   --background-activated: v-bind(activeBackground);
+  --background-activated-opacity: 1;
   --background-focused: v-bind(activeBackground);
+  --background-focused-opacity: 1;
   --color: v-bind(normalColor);
   --color-hover: v-bind(hoverColor);
   --color-activated: v-bind(activeColor);

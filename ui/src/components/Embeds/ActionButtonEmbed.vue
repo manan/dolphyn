@@ -186,8 +186,11 @@ export default {
   ion-button {
     --background: v-bind(normalBackground);
     --background-hover: v-bind(hoverBackground);
+    --background-hover-opacity: 1;
     --background-activated: v-bind(activeBackground);
+    --background-activated-opacity: 1;
     --background-focused: v-bind(activeBackground);
+    --background-focused-opacity: 1;
 
     --color: v-bind(normalColor);
     --color-hover: v-bind(hoverColor);
