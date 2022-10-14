@@ -32,7 +32,7 @@ export const useTableStore = defineStore('tableStore', {
       const result = Object.keys(data).map((columnName) => ({ name: columnName, id: columnName, value: columnName }));
       if (allowNone) {
         // adding a none option
-        return [{ name: '--', id: null, value: null }, ...result];
+        return [{ name: '—', id: null, value: null }, ...result];
       }
       return result;
     }),

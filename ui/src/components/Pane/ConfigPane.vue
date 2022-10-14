@@ -100,7 +100,7 @@
                 <div :style="{ width: '180px' }" v-if="item.id.startsWith('content') && 'selectedId' in item">
                   <StyledSelect
                     :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
-                    :placeholder="'Select an action'"
+                    :placeholder="'Select a value'"
                   />
                 </div>
               </div>
@@ -344,7 +344,7 @@ export default {
           if (item.id in storedConfig) {
             let options = [];
             if ('dataId' in item) {
-              options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users', true));
+              options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users', !(item.isRequired)));
             } else {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             }

@@ -13,7 +13,7 @@
             <Icon :src="assetUrl(selectedItemIcon)" v-if="selectedItemIcon" :vProps="{ height: 14, width: 14 }" :style="{}" />
           </template>
           <template v-slot:content>
-            <span v-if="selectedId != null">{{ selectedItem?.name }}</span>
+            <span v-if="selectedItem?.name">{{ selectedItem?.name }}</span>
             <span :style="{ color: appTheme.palette.neutral[300] }" v-else>{{ placeholder }}</span>
           </template>
         </Button>
