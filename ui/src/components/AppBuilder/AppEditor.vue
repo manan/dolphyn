@@ -403,11 +403,27 @@ export default {
         this.showConfetti = false;
       }, 2000);
     },
+    hideConfig() {
+      this.layout.popStickyMenu('right');
+    },
+    showConfig() {
+      this.layout.pushStickyMenu({
+        name: 'ConfigPane',
+        displayName: 'Config',
+        context: {
+          blockId: this.selectedBlockId,
+        },
+      }, 'right');
+    },
   },
   watch: {
-    // scale() {
-    //   console.log(`maxWidth is ${this.maxWidth}, category is ${this.category}, scale os ${this.scale}`);
-    // },
+    selectedBlockId() {
+      if (this.selectedBlockId == null) {
+        this.hideConfig();
+        return;
+      }
+      this.showConfig();
+    },
   },
 };
 

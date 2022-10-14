@@ -6,7 +6,6 @@
     :style="containerStyle" :data-block-id="pageId"
     @mouseover="hovering = true"
     @mouseleave="hovering = false"
-    @click="showConfig"
   >
     <div ref="target" :style="{ width: '100%', height: '100%' }">
       <div :style="grabContainerStyle" v-if="isActive">
@@ -333,14 +332,6 @@ export default {
         ...obj,
       };
     },
-    blockSelected() {
-      if (!this.blockSelected) {
-        this.hideConfig();
-      }
-      if (this.blockSelected) {
-        this.showConfig();
-      }
-    },
   },
   methods: {
     calculateNewPosition(positionObject, { prevDensityDisplay, currentDensityDisplay }) {
@@ -394,21 +385,8 @@ export default {
       // this.snapSound.play();
       this.blockStore.updatePosition(this.pageId, { positionObject: this.positionObject, display: this.category, density: this.density });
     },
-    showConfig() {
-      this.layout.pushStickyMenu({
-        name: 'ConfigPane',
-        displayName: 'Config',
-        context: {
-          hasCloseButton: true,
-          blockId: this.pageId,
-        },
-      }, 'right');
-    },
     showConfetti() {
       this.$emit('show-confetti', { transform: 'translate(100px, 0px)' });
-    },
-    hideConfig() {
-      this.layout.popStickyMenu('right');
     },
   },
 };
