@@ -337,6 +337,9 @@ export default {
       if (!this.blockSelected) {
         this.hideConfig();
       }
+      if (this.blockSelected) {
+        this.showConfig();
+      }
     },
   },
   methods: {
