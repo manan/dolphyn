@@ -65,7 +65,7 @@ export default {
       if (!this.isOn) {
         return {
           ...this.defaultRollerStyle,
-          background: this.appTheme.toggleBackground,
+          background: this.appTheme.palette.neutral[50],
         };
       }
 
