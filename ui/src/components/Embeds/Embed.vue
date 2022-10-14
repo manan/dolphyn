@@ -22,6 +22,7 @@ import moreIcon from '@/assets/icons/icon-more.svg';
 
 import * as definitions from '@/logic/definitions/components';
 import { useBlockStore } from '@/store/blockStore';
+import { useTableStore } from '@/store/tableStore';
 
 import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
@@ -42,7 +43,8 @@ export default {
   emits: ['show-confetti'],
   setup(props) {
     const blockStore = useBlockStore();
-    return { blockStore };
+    const tableStore = useTableStore();
+    return { blockStore, tableStore };
   },
   data() {
     return {
@@ -129,6 +131,36 @@ export default {
       if ('content' in config) {
         result.title = config.content.value;
       }
+      if ('contentTitle' in config && 'contentDetails' in config && 'contentCaption' in config && 'contentImage' in config) {
+        const items = [];
+        const data = this.tableStore.tableData('users'); // TODO - need to use the dataId - but havent decided where to access dataId from for a given embed - for example, can an embed have references to multiple data ids? or only one?
+        const columnNames = Object.keys(data); // TODO - add column length check codnition
+        const numRows = data[columnNames[0]].length;
+        const itemObject = {};
+        if (config.contentTitle.selectedId) {
+          itemObject.title = data[config.contentTitle.selectedId];
+        }
+        if (config.contentDetails.selectedId) {
+          itemObject.subtitle = data[config.contentDetails.selectedId];
+        }
+        if (config.contentCaption.selectedId) {
+          itemObject.caption = data[config.contentDetails.selectedId];
+        }
+        if (config.contentImage.selectedId) {
+          itemObject.iconObject = data[config.contentImage.selectedId].map((media) => ({ avatar: media }));
+        }
+
+        for (let i = 0; i < numRows; i += 1) {
+          const tempObject = {};
+          tempObject.title = (itemObject.title ?? [])[i];
+          tempObject.subtitle = (itemObject.subtitle ?? [])[i];
+          tempObject.caption = (itemObject.caption ?? [])[i];
+          tempObject.iconObject = (itemObject.iconObject ?? [])[i];
+          items.push(tempObject);
+        }
+        result.items = items;
+      }
+
       if ('icons' in config) {
         const iconIndex = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
         if (iconIndex >= 0) {

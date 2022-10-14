@@ -24,14 +24,17 @@
           slot="start"
         />
       </div>
-      <IonAvatar v-if="item.iconObject?.avatar" slot="start">
-        <img alt="Silhouette of a person's head" :src="item.iconObject?.avatar" />
+      <IonAvatar v-else-if="item.iconObject?.avatar" slot="start">
+        <img alt="Silhouette of a person's head" :src="imageUrl(item.iconObject?.avatar)" />
       </IonAvatar>
-      <IonThumbnail v-if="item.iconObject?.thumbnail" slot="start">
+      <IonThumbnail v-else-if="item.iconObject?.thumbnail" slot="start">
         <img alt="Silhouette of a person's head" :src="item.iconObject?.thumbnail" />
       </IonThumbnail>
+      <IonAvatar v-else slot="start">
+        <img alt="Silhouette of a person's head" :src="'https://ionicframework.com/docs/img/demos/avatar.svg'" />
+      </IonAvatar>
       <IonLabel :style="{ padding: 0 }">
-        <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title ?? 'Title' }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
     </IonItem>
@@ -111,11 +114,14 @@ export default {
     },
   },
   setup() {
-    const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
-    const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+    const icons = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => icons[Object.keys(icons).find((path) => path.endsWith(name))];
+
+    const images = import.meta.globEager('@/assets/images/*.png', { as: 'url' });
+    const imageUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
     const displayMode = inject('displayMode');
-    return { assetUrl, displayMode };
+    return { assetUrl, imageUrl, displayMode };
   },
   data() {
     return {
@@ -201,8 +207,6 @@ ion-item {
   --color-hover: v-bind(hoverColor);
   --color-activated: v-bind(activeColor);
   --color-focused: v-bind(activeColor);
-  /* --inner-padding-bottom: 8px;
-  --inner-padding-top: 8px; */
   --border-color: v-bind(borderColor);
   --border-width: 1px;
   --inner-padding-bottom: 0px;

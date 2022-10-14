@@ -119,7 +119,7 @@ export const useBlockStore = defineStore('blockStore', {
           },
           desktop: {
             width: 10,
-            height: 6,
+            height: 10,
             x: 2,
             y: 5,
             density: 'normal',
