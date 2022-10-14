@@ -156,6 +156,7 @@
 /* eslint-disable max-len */
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-param-reassign */
+/* eslint-disable prefer-destructuring */
 
 import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
@@ -349,6 +350,11 @@ export default {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
+
+            // make sure required fields are not empty - TODO - need to think this through - and this should perhaps happen when component is created
+            // if ('selectedId' in section.items[index] && section.items[index].selectedId == null && section.items[index].isRequired) {
+            //   section.items[index].selectedId = section.items[index]?.options[0]?.id;
+            // }
           }
         });
       });
