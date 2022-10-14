@@ -43,39 +43,6 @@ const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'de
 
 const getDefaultConfig = (blockType = 'actionButton'): BlockConfig => {
   return blockConfig.state.configs[blockType].defaultConfig ?? {};
-  // const result = {
-  //   background: {
-  //     id: 'background',
-  //     value: '',
-  //     selectedId: 'primary 500',
-  //   },
-  //   content: {
-  //     id: 'content',
-  //     value: 'Build Faces!',
-  //   },
-  //   icons: {
-  //     id: 'icons',
-  //     value: null,
-  //     selectedId: '',
-  //   },
-  //   borderRadius: {
-  //     id: 'borderRadius',
-  //     value: null,
-  //     selectedId: 'friendly',
-  //   },
-  //   buttonStates: {
-  //     id: 'buttonStates',
-  //     value: null,
-  //     selectedId: 'filled',
-  //   },
-  //   actions: {
-  //     id: 'actions',
-  //     value: null,
-  //     selectedId: 'confetti',
-  //   },
-  // };
-
-  // return result;
 };
 
 export const useBlockStore = defineStore('blockStore', {

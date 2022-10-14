@@ -215,7 +215,6 @@ export default {
       });
       return result;
     },
-    // TODO - debounce this function
     updateConfig(keyPath, value) {
       this.blockStore.updateProps(this.vProps.blockId, { keyPath, value });
     },
