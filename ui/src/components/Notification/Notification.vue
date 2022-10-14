@@ -46,7 +46,7 @@ export default {
       };
     },
     dialogStyle() {
-      let color = this.appTheme.tooltipText;
+      let color = this.appTheme.palette.neutral[0];
       let fontWeight = '500';
 
       if (this.notification.isError) {

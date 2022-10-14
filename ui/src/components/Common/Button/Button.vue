@@ -156,9 +156,9 @@ export default {
           border: this.hasBorder ? '0.5px solid rgba(238, 82, 83, 0.5)' : null,
         },
         primary: {
-          color: this.appTheme.blueText,
-          activeColor: this.appTheme.blueText,
-          hoverColor: this.appTheme.blueText,
+          color: this.getColorFromDict(this.getContrastColorDictFromBaseDict({ type: 'primary', level: 500 })),
+          activeColor: this.getColorFromDict(this.getContrastColorDictFromBaseDict({ type: 'primary', level: 500 })),
+          hoverColor: this.getColorFromDict(this.getContrastColorDictFromBaseDict({ type: 'primary', level: 500 })),
           background: this.appTheme.palette.primary[500],
           activeBackground: this.appTheme.palette.primary[700],
           hoverBackground: this.appTheme.palette.primary[600],

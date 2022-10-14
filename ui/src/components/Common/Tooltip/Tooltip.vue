@@ -142,12 +142,12 @@ export default {
         ...this.defaultTtStyle,
         ...transform,
         background: this.tooltip.lightBackground ? this.appTheme.sidebarBackground : this.appTheme.tooltipBackground,
-        color: this.appTheme.tooltipText,
+        color: this.appTheme.palette.neutral[0],
       };
     },
     subtitleStyle() {
       return {
-        color: this.appTheme.tooltipSubtitleText,
+        color: this.appTheme.palette.neutral[300],
       };
     },
   },
