@@ -86,12 +86,12 @@ export default defineComponent({
     getSubtitleColorDictFromBaseDict(colorDict) {
       const { level } = colorDict;
       if (level >= 300) return { type: 'neutral', level: 100 };
-      return { type: 'neutral', level: 800 };
+      return { type: 'neutral', level: 400 };
     },
     getContrastMutedColorDictFromBaseDict(colorDict) {
       const { level } = colorDict;
       if (level >= 300) return { type: 'neutral', level: 300 };
-      return { type: 'neutral', level: 500 };
+      return { type: 'neutral', level: 300 };
     },
     getColorFromDict(colorDict) {
       const { type, level } = colorDict;

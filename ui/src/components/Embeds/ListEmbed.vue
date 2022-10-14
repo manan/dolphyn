@@ -34,7 +34,7 @@
         <img alt="Silhouette of a person's head" :src="'https://ionicframework.com/docs/img/demos/avatar.svg'" />
       </IonAvatar>
       <IonLabel :style="{ padding: 0 }">
-        <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title ?? 'Title' }}</div>
+        <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.title ?? 'Title' }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
       <div slot="end">
@@ -42,7 +42,7 @@
           :isSecondary="true"
           :src="'ChevronRightIcon'"
           :style="iconStyleToUse"
-          :vProps="{ stroke: mutedColor, height: 16, width: 16 }"
+          :vProps="{ stroke: mutedColor, height: 14, width: 14 }"
           :isFromLibrary="true"
           slot="end"
         />
@@ -187,7 +187,7 @@ export default {
       return this.getColorFromDict(this.normalTextColorDict);
     },
     borderColor() {
-      return this.appTheme.palette.neutral[300];
+      return this.appTheme.palette.neutral[100];
     },
     hoverColor() {
       if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
