@@ -27,9 +27,14 @@ export const useTableStore = defineStore('tableStore', {
   getters: {
     tablePage: (state) => ((id: string) => state.data[id] ?? {}),
     tableData: (state) => ((id: string) => state.data[id] ?? {}),
-    columnOptions: (state) => ((id) => {
+    columnOptions: (state) => ((id, allowNone = false) => {
       const data = state.data[id] ?? {};
-      return Object.keys(data).map((columnName) => ({ name: columnName, id: columnName, value: columnName }));
+      const result = Object.keys(data).map((columnName) => ({ name: columnName, id: columnName, value: columnName }));
+      if (allowNone) {
+        // adding a none option
+        return [{ name: '--', id: null, value: null }, ...result];
+      }
+      return result;
     }),
     tableCoreData(): any {
       return (id: string) => {

@@ -344,7 +344,7 @@ export default {
           if (item.id in storedConfig) {
             let options = [];
             if ('dataId' in item) {
-              options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users'));
+              options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users', true));
             } else {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             }

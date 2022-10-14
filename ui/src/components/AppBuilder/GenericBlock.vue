@@ -214,7 +214,7 @@ export default {
         alignItems: 'center',
         transition: 'transform 30ms ease-in-out, width 30ms ease-in-out, height 30ms ease-in-out',
         borderRadius: this.appTheme.borderRadius.small,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         willChange: 'transform',
       };
       if (this.isActive) {
