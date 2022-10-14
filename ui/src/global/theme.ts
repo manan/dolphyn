@@ -185,7 +185,6 @@ const darkPalette = {
 };
 
 const darkTheme = {
-  sidebarBackground: darkPalette.neutral[900],
   mainBackground: darkPalette.neutral[900],
   codeSnippetBackground: darkPalette.neutral[800],
   codeInlineBackground: darkPalette.primary[100],
@@ -207,13 +206,9 @@ const darkTheme = {
   primaryIconStroke: 'rgba(255, 255, 255, 0.9)',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: 'rgba(255, 255, 255, 0.6)',
-  primaryColor: 'rgb(20, 142, 255)',
-  primaryColorHover: 'rgb(0, 125, 241)',
-  primaryColorActive: 'rgb(0, 107, 207)',
 };
 
 const lightTheme = {
-  sidebarBackground: lightPalette.neutral[0],
   mainBackground: lightPalette.neutral[0],
   codeSnippetBackground: lightPalette.neutral[800],
   codeInlineBackground: lightPalette.primary[100],
@@ -235,9 +230,6 @@ const lightTheme = {
   primaryIconStroke: '#1F1F1E',
   flippedPrimaryIconStroke: '#FFF',
   secondaryIconStroke: '#AEAEAE',
-  primaryColor: 'rgb(0, 112, 245)',
-  primaryColorHover: 'rgb(0, 96, 211)',
-  primaryColorActive: 'rgb(0, 81, 177)',
 };
 
 const appTheme = () => {

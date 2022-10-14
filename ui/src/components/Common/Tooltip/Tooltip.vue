@@ -141,7 +141,7 @@ export default {
       return {
         ...this.defaultTtStyle,
         ...transform,
-        background: this.tooltip.lightBackground ? this.appTheme.sidebarBackground : this.appTheme.tooltipBackground,
+        background: this.tooltip.lightBackground ? this.appTheme.palette.neutral[0] : this.appTheme.tooltipBackground,
         color: this.appTheme.palette.neutral[0],
       };
     },
