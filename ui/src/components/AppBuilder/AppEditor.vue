@@ -201,6 +201,7 @@ export default {
         overflow: 'hidden auto',
         scrollbarWidth: 'thin',
         transform: useScaling ? `scale(${this.scale})` : 'revert',
+        background: this.appTheme.palette.neutral[50],
       };
     },
     innerContainerStyle() {
