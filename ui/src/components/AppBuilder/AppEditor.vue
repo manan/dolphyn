@@ -45,6 +45,7 @@
         :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
         @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
         @show-confetti="handleShowConfetti($event)"
+        @mouseover.stop="mouseOverGenericBlock"
       />
       <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
         <Particles
@@ -392,6 +393,9 @@ export default {
     },
     mouseOverEditor() {
       this.showHoverBox = true;
+    },
+    mouseOverGenericBlock() {
+      this.showHoverBox = false;
     },
     setSelectedBlockId(id) {
       this.selectedBlockId = id;
