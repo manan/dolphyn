@@ -11,7 +11,7 @@
       v-for="item, idx in items"
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
-      button detail="true">
+      button detail="false">
       <div v-if="item.iconObject?.icon" slot="start">
         <Icon
           v-if="item.iconObject?.icon"
@@ -37,6 +37,16 @@
         <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 700 }">{{ item.title ?? 'Title' }}</div>
         <div :style="{ marginTop: '0px', marginBottom: '0px', fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</div>
       </IonLabel>
+      <div slot="end">
+        <Icon
+          :isSecondary="true"
+          :src="'ChevronRightIcon'"
+          :style="iconStyleToUse"
+          :vProps="{ stroke: subtitleColor, height: 20, width: 20 }"
+          :isFromLibrary="true"
+          slot="end"
+        />
+      </div>
     </ion-item>
   </IonList>
 </template>
