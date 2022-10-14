@@ -42,7 +42,7 @@
           :isSecondary="true"
           :src="'ChevronRightIcon'"
           :style="iconStyleToUse"
-          :vProps="{ stroke: subtitleColor, height: 20, width: 20 }"
+          :vProps="{ stroke: mutedColor, height: 16, width: 16 }"
           :isFromLibrary="true"
           slot="end"
         />
@@ -109,8 +109,8 @@ export default {
       type: Object,
       default() {
         return {
-          type: 'primary',
-          level: 500,
+          type: 'neutral',
+          level: 0,
         };
       },
     },
@@ -176,6 +176,9 @@ export default {
     },
     subtitleColor() {
       return this.getColorFromDict(this.getSubtitleColorDictFromBaseDict(this.colorDict));
+    },
+    mutedColor() {
+      return this.getColorFromDict(this.getContrastMutedColorDictFromBaseDict(this.colorDict));
     },
     borderColorDict() {
       return this.colorDict;

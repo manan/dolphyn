@@ -88,6 +88,11 @@ export default defineComponent({
       if (level >= 300) return { type: 'neutral', level: 100 };
       return { type: 'neutral', level: 800 };
     },
+    getContrastMutedColorDictFromBaseDict(colorDict) {
+      const { level } = colorDict;
+      if (level >= 300) return { type: 'neutral', level: 300 };
+      return { type: 'neutral', level: 500 };
+    },
     getColorFromDict(colorDict) {
       const { type, level } = colorDict;
       return this.appTheme.palette[type][level];

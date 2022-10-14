@@ -45,20 +45,20 @@ export const configPaneSkaffold = [
       },
     ],
   },
-  {
-    title: 'Color',
-    items: [
-      {
-        type: 'keyValue',
-        label: 'Background',
-        id: 'background',
-        value: null,
-        selectedId: 'primary 500',
-        options: [],
-        isRequired: true,
-      },
-    ],
-  },
+  // {
+  //   title: 'Color',
+  //   items: [
+  //     {
+  //       type: 'keyValue',
+  //       label: 'Background',
+  //       id: 'background',
+  //       value: null,
+  //       selectedId: 'primary 500',
+  //       options: [],
+  //       isRequired: true,
+  //     },
+  //   ],
+  // },
   {
     title: 'Border Radius',
     items: [
@@ -88,11 +88,11 @@ export const configPaneSkaffold = [
 ];
 
 export const defaultConfig = {
-  background: {
-    id: 'background',
-    value: '',
-    selectedId: 'primary 500',
-  },
+  // background: {
+  //   id: 'background',
+  //   value: '',
+  //   selectedId: 'primary 500',
+  // },
   contentTitle: {
     id: 'contentTitle',
     value: null,
