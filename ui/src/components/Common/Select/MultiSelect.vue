@@ -138,7 +138,7 @@ export default {
         ...this.defaultContainerStyle,
         color: this.appTheme.headingText,
         border: `1px solid ${this.appTheme.palette.neutral[100]}`,
-        background: this.appTheme.selectBackground,
+        background: this.appTheme.palette.neutral[0],
       };
 
       if (this.active) {

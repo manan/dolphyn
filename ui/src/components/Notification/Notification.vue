@@ -56,7 +56,7 @@ export default {
 
       return {
         ...this.defaultDialogStyle,
-        background: this.appTheme.tooltipBackground,
+        background: this.appTheme.palette.neutral[900],
         boxShadow: 'var(--shadow-elevation-medium)',
         color,
         fontWeight,

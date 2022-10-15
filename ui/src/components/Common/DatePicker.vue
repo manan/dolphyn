@@ -48,7 +48,7 @@ export default {
       return this.appTheme.palette.neutral[100];
     },
     selectBackground() {
-      return this.appTheme.selectBackground;
+      return this.appTheme.palette.neutral[0];
     },
     hoverBackground() {
       return this.appTheme.hoverBackground;
