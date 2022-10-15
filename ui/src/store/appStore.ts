@@ -11,7 +11,7 @@ export const useAppStore = defineStore('appStore', {
         config: {
           background: {
             id: 'background',
-            selectedId: 'neutral 0',
+            selectedId: 'neutral 50',
             value: null,
           },
         },
