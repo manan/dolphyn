@@ -27,22 +27,6 @@ const lightColors = {
   brown: 'rgb(152, 122, 84)',
 };
 
-const darkColors = {
-  blue: 'rgb(20, 142, 255)',
-  orange: 'rgb(255, 169, 20)',
-  yellow: 'rgb(255, 224, 20)',
-  green: 'rgb(60, 225, 85)',
-  red: 'rgb(255, 79, 68)',
-  gray: 'rgb(162, 162, 167)',
-  purple: 'rgb(204, 101, 255)',
-  mint: 'rgb(108, 224, 219)',
-  teal: 'rgb(68, 212, 237)',
-  cyan: 'rgb(90, 205, 250)',
-  indigo: 'rgb(99, 97, 242)',
-  pink: 'rgb(255, 65, 105)',
-  brown: 'rgb(182, 152, 114)',
-};
-
 const initializeTheme = () => {
   const themeName = window.localStorage.getItem(THEME_KEY);
   console.log(themeName);
@@ -182,20 +166,6 @@ lightPalette.success = { ...lightPalette.accent1 };
 lightPalette.danger = { ...lightPalette.accent3 };
 lightPalette.warning = { ...lightPalette.accent4 };
 lightPalette.purple = { ...lightPalette.accent2 };
-
-const darkPalette = {
-  ...lightPalette,
-};
-
-const darkTheme = {
-  mainBackground: darkPalette.neutral[900],
-  hoverBackground: darkPalette.neutral[800],
-  subtitleText: 'rgba(255, 255, 255, 0.6)',
-  buttonBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px, rgba(150, 150, 150, 0.2) 0px 2px 4px',
-  inputBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px inset',
-  popupBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
-  modalBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
-};
 
 const lightTheme = {
   mainBackground: lightPalette.neutral[0],
