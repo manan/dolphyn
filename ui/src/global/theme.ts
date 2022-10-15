@@ -81,7 +81,7 @@ const opacity = {
   chart: 0.3,
 };
 
-const lightPalette = {
+const palette = {
   primary: {
     50: 'hsl(201, 100%, 96%)',
     100: 'hsl(200, 88%, 90%)',
@@ -161,15 +161,15 @@ const lightPalette = {
   purple: {},
 };
 
-lightPalette.success = { ...lightPalette.accent1 };
-lightPalette.danger = { ...lightPalette.accent3 };
-lightPalette.warning = { ...lightPalette.accent4 };
-lightPalette.purple = { ...lightPalette.accent2 };
+palette.success = { ...palette.accent1 };
+palette.danger = { ...palette.accent3 };
+palette.warning = { ...palette.accent4 };
+palette.purple = { ...palette.accent2 };
 
-const lightTheme = {
-  mainBackground: lightPalette.neutral[0],
-  hoverBackground: lightPalette.neutral[50],
-  subtitleText: '#AEAEAE',
+const paletteExtensions = {
+  mainBackground: palette.neutral[0],
+  hoverBackground: palette.neutral[50],
+  subtitleText: palette.neutral[300],
   buttonBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px',
   inputBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
@@ -178,13 +178,13 @@ const lightTheme = {
 
 const appTheme = () => {
   return readonly({
-    ...lightTheme,
+    ...paletteExtensions,
     colors,
     spacing,
     borderRadius,
     fontSize,
     opacity,
-    palette: lightPalette,
+    palette,
     name: state.themeName,
   });
 };
