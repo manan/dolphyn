@@ -59,7 +59,7 @@ export default {
             {
               label: 'Blue',
               id: 'primary',
-              options: [700, 500, 400, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('primary')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
           ],
         },
@@ -69,7 +69,7 @@ export default {
             {
               label: 'Gray',
               id: 'neutral',
-              options: [900, 700, 500, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('neutral')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
           ],
         },
@@ -79,22 +79,22 @@ export default {
             {
               label: 'Green',
               id: 'success',
-              options: [700, 500, 400, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('success')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
             {
               label: 'Red',
               id: 'danger',
-              options: [700, 500, 400, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('danger')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
             {
               label: 'Yellow',
               id: 'warning',
-              options: [700, 500, 400, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('warning')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
             {
               label: 'Supporting',
               id: 'supporting',
-              options: [700, 500, 400, 300, 100],
+              options: this.options.filter((obj) => obj.id.startsWith('supporting')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
             },
           ],
         },
@@ -138,6 +138,9 @@ export default {
         background: this.appTheme.palette[id][option],
       };
     },
+  },
+  mounted() {
+    console.log(this.options);
   },
 };
 </script>
