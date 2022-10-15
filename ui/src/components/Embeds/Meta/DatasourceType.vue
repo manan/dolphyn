@@ -2,7 +2,7 @@
   <div :style="containerStyle">
     <div :style="dsContainerStyle">
       <div style="margin-right: 6px;">
-        <img :src="imgSrcPath(vProps.icon)" :style="iconStyle" />
+        <img :src="vProps.icon" :style="iconStyle" />
       </div>
       <div :style="nameStyle">{{ vProps.name }}</div>
     </div>

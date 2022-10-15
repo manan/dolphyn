@@ -36,13 +36,6 @@ export default defineComponent({
     },
   },
   methods: {
-    imgSrcPath(iconName) {
-      if (theme.state.isDarkMode) {
-        return `../icons/${iconName}-dark.svg`;
-      }
-
-      return `../icons/${iconName}.svg`;
-    },
     mdToHtml(str) {
       return new showdown.Converter().makeHtml(str);
     },

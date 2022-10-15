@@ -7,9 +7,6 @@
     @mouseup="mouseUp()"
     role="button"
   >
-    <!-- <div :style="iconContainerStyle">
-      <img v-if="item.icon" :src="imgSrcPath(item.icon)" :style="iconStyle" />
-    </div> -->
     <div :style="iconContainerStyle">
       <Icon :src="item.icon" :style="iconStyle" />
     </div>
