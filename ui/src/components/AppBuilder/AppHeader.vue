@@ -44,6 +44,12 @@
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
+        <div :style="{ width: '180px', height: '36px', display: 'flex' }">
+          <StyledSelect
+            :items="[{ id: 'light1', name: 'Palette 20' }, { id: 'light2', name: 'Palette 8' }]" :selectedId="themeName" @selected-item-id="theme.changeTheme($event)"
+          />
+        </div>
+        <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
@@ -102,7 +108,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable max-len */
 import { mapState, mapGetters } from 'vuex';
-import { inject } from 'vue';
+import { inject, ref, computed } from 'vue';
 
 import { useBlockStore } from '@/store/blockStore';
 
@@ -129,11 +135,16 @@ import plusIcon from '@/assets/icons/icon-plus.svg';
 import closeIcon from '@/assets/icons/icon-close.svg';
 
 import Button from '@/components/Common/Button/Button.vue';
+import StyledSelect from '@/components/Common/Dropdowns/StyledSelect.vue';
 
 export default {
   setup() {
     const blockStore = useBlockStore();
     const selectedBlockId = inject('selectedBlockId');
+
+    const theme = inject('theme');
+    const themeName = computed(() => theme.state.themeName);
+
     return {
       blockStore,
       expandIcon,
@@ -150,6 +161,8 @@ export default {
       plusIcon,
       closeIcon,
       selectedBlockId,
+      theme,
+      themeName,
     };
   },
   props: {
@@ -166,8 +179,9 @@ export default {
   },
   components: {
     Button,
+    StyledSelect,
   },
-  inject: ['jwtActions', 'layout'],
+  inject: ['jwtActions', 'layout', 'theme'],
   emits: ['selected-display-mode', 'selected-density'],
   data() {
     return {
@@ -189,7 +203,7 @@ export default {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        overflow: 'hidden',
+        // overflow: 'hidden',
         height: '45px',
         padding: '0 12px',
       },
