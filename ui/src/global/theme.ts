@@ -187,7 +187,6 @@ const darkPalette = {
 const darkTheme = {
   mainBackground: darkPalette.neutral[900],
   hoverBackground: darkPalette.neutral[800],
-  headingText: 'rgba(255, 255, 255, 0.9)',
   subtitleText: 'rgba(255, 255, 255, 0.6)',
   buttonBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px, rgba(150, 150, 150, 0.2) 0px 2px 4px',
   inputBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px inset',
@@ -202,7 +201,6 @@ const darkTheme = {
 const lightTheme = {
   mainBackground: lightPalette.neutral[0],
   hoverBackground: lightPalette.neutral[50],
-  headingText: '#1F1F1E',
   subtitleText: '#AEAEAE',
   buttonBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px',
   inputBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px inset',

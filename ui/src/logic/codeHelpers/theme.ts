@@ -84,7 +84,7 @@ export const codeOnlyBaseTheme = EditorView.baseTheme({
     // top: '1px',
     transform: 'translateY(1px)',
     overflow: 'hidden',
-    borderRight: `1px solid ${theme.appTheme().border}`,
+    borderRight: `1px solid ${theme.appTheme().palette.neutral[300]}`,
     minHeight: `${heightOfSQL}px !important`,
   },
   '.cm-gutter': {
@@ -117,7 +117,7 @@ export const codeOnlyBaseThemeForJSON = EditorView.baseTheme({
     // top: '1px',
     transform: 'translateY(1px)',
     overflow: 'hidden',
-    borderRight: `1px solid ${theme.appTheme().border}`,
+    borderRight: `1px solid ${theme.appTheme().palette.neutral[300]}`,
     minHeight: '320px !important',
   },
   '.cm-gutter': {
@@ -150,16 +150,16 @@ export const lightColors = EditorView.theme({
     color: '#A6A6A6',
   },
   '.cm-tooltip': {
-    background: theme.appTheme().popupBackground,
+    background: theme.appTheme().palette.neutral[0],
     boxShadow: theme.appTheme().popupBoxShadow,
-    color: `${theme.appTheme().headingText} !important`,
+    color: `${theme.appTheme().palette.neutral[900]} !important`,
     overflow: 'hidden',
     maxWidth: 'calc(100vw - 24px)',
     border: '0',
   },
   '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
     background: `${theme.appTheme().hoverBackground} !important`,
-    color: `${theme.appTheme().headingText} !important`,
+    color: `${theme.appTheme().palette.neutral[900]} !important`,
   },
 }, { dark: false });
 
