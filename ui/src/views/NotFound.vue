@@ -123,14 +123,14 @@ export default defineComponent({
     headerContainerStyle() {
       return {
         ...this.defaultHeaderContainerStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
     mainStyle() {
       return {
         ...this.defaultMainStyle,
         color: this.appTheme.palette.neutral[900],
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
     logoStyle() {

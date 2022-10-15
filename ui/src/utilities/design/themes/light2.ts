@@ -85,7 +85,6 @@ palette.warning = { ...palette.accent4 };
 palette.supporting = { ...palette.accent2 };
 
 const paletteExtensions = {
-  mainBackground: palette.neutral[0],
   hoverBackground: palette.neutral[50],
   subtitleText: palette.neutral[300],
   buttonBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 2px 4px',

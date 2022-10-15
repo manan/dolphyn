@@ -282,7 +282,7 @@ export default {
     },
     containerStyle() {
       return {
-        // background: this.appTheme.mainBackground,
+        // background: this.appTheme.palette.neutral[0],
         position: 'relative',
         // border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
@@ -294,7 +294,7 @@ export default {
     cellContainerStyle() {
       return {
         ...this.defaultCellContainerStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         color: this.appTheme.palette.neutral[900],
       };
     },

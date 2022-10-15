@@ -79,7 +79,7 @@ export default {
       return {
         ...this.defaultDialogstyle,
         ...this.customStyle.dialogStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.modalBoxShadow,
         maxWidth,
       };

@@ -233,8 +233,8 @@ export default {
       return this.page?.properties?.outputs?.bgColorId;
     },
     bgColor() {
-      if (this.bgColorId != null) return this.rgbWithOpacity(this.appTheme.colors[this.bgColorId], this.softOpacity) ?? this.appTheme.mainBackground;
-      return this.appTheme.mainBackground;
+      if (this.bgColorId != null) return this.rgbWithOpacity(this.appTheme.colors[this.bgColorId], this.softOpacity) ?? this.appTheme.palette.neutral[0];
+      return this.appTheme.palette.neutral[0];
     },
     md() {
       return this.page?.properties.outputs.md ?? {};

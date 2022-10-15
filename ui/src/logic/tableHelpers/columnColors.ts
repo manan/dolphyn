@@ -17,7 +17,7 @@ export const monoColors = (context) => {
   // Add the default option
   // colors.unshift({
   //   name: 'None',
-  //   hex: context.appTheme.mainBackground,
+  //   hex: context.appTheme.palette.neutral[0],
   //   id: 'none',
   // });
 
@@ -59,7 +59,7 @@ export const threeTones = (context) => {
     },
     {
       name: `Blue, ${neutralColor} & red`,
-      colors: [context.appTheme.colors.blue, context.appTheme.mainBackground, context.appTheme.colors.red],
+      colors: [context.appTheme.colors.blue, context.appTheme.palette.neutral[0], context.appTheme.colors.red],
       id: '3_blue_neutral_red',
     },
   ];

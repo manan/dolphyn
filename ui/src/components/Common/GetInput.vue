@@ -74,7 +74,7 @@ export default {
       return {
         ...this.defaultContainerStyle,
         color: this.appTheme.palette.neutral[900],
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
     inputStyle() {

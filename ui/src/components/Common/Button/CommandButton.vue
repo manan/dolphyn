@@ -134,7 +134,7 @@ export default {
     iconStyle() {
       return {
         ...this.defaultIconStyle,
-        // background: this.appTheme.mainBackground,
+        // background: this.appTheme.palette.neutral[0],
         // marginLeft: '14px',
         // marginTop: '1px',
         // marginRight: '4px',

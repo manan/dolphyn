@@ -18,7 +18,7 @@ export default defineComponent({
       return {
         height: '100vh',
         width: '100vw',
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
   },

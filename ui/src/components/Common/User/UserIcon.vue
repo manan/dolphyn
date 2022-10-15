@@ -72,7 +72,7 @@ export default {
 
       return {
         borderRadius: '100%',
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow,
       };
     },
@@ -99,7 +99,7 @@ export default {
       return {
         ...this.defaultMainStyle,
         border: `1px solid ${this.appTheme.palette.neutral[900]}`,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         color: this.appTheme.palette.neutral[900],
         opacity,
         width: size,

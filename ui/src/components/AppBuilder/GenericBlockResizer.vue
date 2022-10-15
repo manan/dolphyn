@@ -219,7 +219,7 @@ export default {
     lineStyle() {
       if (this.direction === 'left' || this.direction === 'right') {
         return {
-          [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
+          [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.palette.neutral[0]}`,
           position: 'absolute',
           width: '5px',
           height: '100%',
@@ -234,7 +234,7 @@ export default {
       }
 
       return {
-        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.mainBackground}`,
+        [`border-${this.direction}`]: `${this.width}px solid ${this.appTheme.palette.neutral[0]}`,
         position: 'absolute',
         height: '5px',
         width: '100%',
@@ -268,7 +268,7 @@ export default {
           zIndex: 10,
           pointerEvents: 'auto',
           borderRadius: this.appTheme.borderRadius.large,
-          background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.mainBackground,
+          background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.palette.neutral[0],
           border: `1px solid ${this.appTheme.palette.primary[500]}`,
           transform: `translate(${horizontalTranslate}%, -50%)`,
         };
@@ -288,7 +288,7 @@ export default {
         zIndex: 10,
         pointerEvents: 'auto',
         borderRadius: this.appTheme.borderRadius.large,
-        background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.mainBackground,
+        background: this.isHoveringOverResizer || this.isResizing ? this.appTheme.palette.primary[500] : this.appTheme.palette.neutral[0],
         border: `1px solid ${this.appTheme.palette.primary[500]}`,
         transform: `translate(-50%, ${verticalTranslate}%)`,
       };

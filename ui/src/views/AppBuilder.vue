@@ -167,7 +167,7 @@ export default defineComponent({
 
       return {
         ...this.defaultFrameStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         width: `${width}px`,
       };
     },
@@ -206,7 +206,7 @@ export default defineComponent({
     containerStyle() {
       return {
         ...this.defaultContainerStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
       };
     },
     innerContainerStyle() {

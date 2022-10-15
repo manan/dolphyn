@@ -244,7 +244,7 @@ export default {
 
       return {
         ...this.defaultSchemaContainerStyle,
-        background: this.appTheme.mainBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.popupBoxShadow,
         bottom,
         zIndex: 1,
