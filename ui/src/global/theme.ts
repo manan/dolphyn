@@ -11,7 +11,7 @@ const state = reactive({
 // Using Apple's MacOS Vibrant system colors from their Human interface guidelines
 // https://developer.apple.com/design/human-interface-guidelines/foundations/color
 
-const lightColors = {
+const colors = {
   blue: 'rgb(0, 112, 245)',
   orange: 'rgb(245, 139, 0)',
   yellow: 'rgb(245, 194, 0)',
@@ -29,7 +29,6 @@ const lightColors = {
 
 const initializeTheme = () => {
   const themeName = window.localStorage.getItem(THEME_KEY);
-  console.log(themeName);
   if (themeName == null) {
     state.themeName = 'light1';
     window.localStorage.setItem(THEME_KEY, 'light1');
@@ -180,7 +179,7 @@ const lightTheme = {
 const appTheme = () => {
   return readonly({
     ...lightTheme,
-    colors: lightColors,
+    colors,
     spacing,
     borderRadius,
     fontSize,
