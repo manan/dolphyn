@@ -205,10 +205,10 @@ export default {
     containerStyle() {
       return {
         display: 'flex',
-        border: `1px solid ${this.appTheme.palette.primary[50]}`,
+        // border: `1px solid ${this.appTheme.palette.primary[50]}`,
         borderRadius: this.isLargeScreen ? this.appTheme.borderRadius.large : this.appTheme.borderRadius.giant,
         width: '100%',
-        maxWidth: `${this.maxWidth + 2}px`,
+        maxWidth: `${this.maxWidth}px`,
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
         overflow: 'hidden auto',
