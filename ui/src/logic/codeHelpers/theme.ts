@@ -158,7 +158,7 @@ export const lightColors = EditorView.theme({
     border: '0',
   },
   '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
-    background: `${theme.appTheme().hoverBackground} !important`,
+    background: `${theme.appTheme().palette.neutral[50]} !important`,
     color: `${theme.appTheme().palette.neutral[900]} !important`,
   },
 }, { dark: false });

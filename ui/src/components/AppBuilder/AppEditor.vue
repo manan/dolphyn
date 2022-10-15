@@ -267,7 +267,7 @@ export default {
         margin: 'auto',
         alignItems: 'stretch',
         gap: `${this.menuButtonWrapperConfig.gap}px`,
-        background: this.appTheme.hoverBackground,
+        background: this.appTheme.palette.neutral[50],
       };
     },
     firstThirdLine() {

@@ -226,7 +226,7 @@ export default {
       } if (this.hovering) {
         return {
           ...this.defaultButtonStyle,
-          background: this.appTheme.hoverBackground,
+          background: this.appTheme.palette.neutral[50],
         };
       }
 

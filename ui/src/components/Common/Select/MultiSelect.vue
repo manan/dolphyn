@@ -149,7 +149,7 @@ export default {
       } if (this.hovering) {
         return {
           ...style,
-          background: this.appTheme.hoverBackground,
+          background: this.appTheme.palette.neutral[50],
         };
       }
       return style;

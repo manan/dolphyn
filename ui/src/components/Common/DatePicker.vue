@@ -51,7 +51,7 @@ export default {
       return this.appTheme.palette.neutral[0];
     },
     hoverBackground() {
-      return this.appTheme.hoverBackground;
+      return this.appTheme.palette.neutral[50];
     },
     menuBoxShadow() {
       return this.appTheme.popupBoxShadow;
