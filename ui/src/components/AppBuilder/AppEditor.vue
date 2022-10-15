@@ -378,7 +378,7 @@ export default {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px solid ${this.appTheme.palette.primary[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
+        border: `0.5px solid ${this.appTheme.palette.neutral[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
         position: 'absolute',
       };
       if (columnIndex === 0) {
@@ -392,7 +392,7 @@ export default {
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',
-        border: `0.5px solid ${this.appTheme.palette.primary[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
+        border: `0.5px solid ${this.appTheme.palette.neutral[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
         position: 'absolute',
       };
       if (rowIndex === 0) {
