@@ -26,6 +26,26 @@ const state = reactive({
     colors: getColorConfig(),
     background: getColorConfig(),
   },
+  configs: {
+    app: {
+      configPaneSkaffold: [
+        {
+          title: 'Color',
+          items: [
+            {
+              type: 'keyValue',
+              label: 'Background',
+              id: 'background',
+              value: null,
+              selectedId: 'neutral 0',
+              options: [],
+              isRequired: true,
+            },
+          ],
+        },
+      ],
+    },
+  },
 });
 
 export default {
