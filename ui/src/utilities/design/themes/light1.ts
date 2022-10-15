@@ -76,13 +76,13 @@ const palette = {
   success: {},
   danger: {},
   warning: {},
-  purple: {},
+  supporting: {},
 };
 
 palette.success = { ...palette.accent1 };
 palette.danger = { ...palette.accent3 };
 palette.warning = { ...palette.accent4 };
-palette.purple = { ...palette.accent2 };
+palette.supporting = { ...palette.accent2 };
 
 const paletteExtensions = {
   mainBackground: palette.neutral[0],
@@ -94,7 +94,15 @@ const paletteExtensions = {
   modalBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
 };
 
+// this is used in the theme switcher - name should be user friendly
+// like moss, neptune, light, dark
+const paletteRepresentation = {
+  id: 'light1',
+  name: 'Palette 20',
+};
+
 export default {
   palette,
   paletteExtensions,
+  paletteRepresentation,
 };

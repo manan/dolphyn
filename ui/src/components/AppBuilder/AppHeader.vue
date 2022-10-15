@@ -46,7 +46,7 @@
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ width: '180px', height: '36px', display: 'flex' }">
           <StyledSelect
-            :items="[{ id: 'light1', name: 'Palette 20' }, { id: 'light2', name: 'Palette 8' }]" :selectedId="themeName" @selected-item-id="theme.changeTheme($event)"
+            :items="themeList" :selectedId="themeName" @selected-item-id="theme.changeTheme($event)"
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
@@ -144,6 +144,7 @@ export default {
 
     const theme = inject('theme');
     const themeName = computed(() => theme.state.themeName);
+    const themeList = computed(() => theme.state.themeList);
 
     return {
       blockStore,
@@ -163,6 +164,7 @@ export default {
       selectedBlockId,
       theme,
       themeName,
+      themeList,
     };
   },
   props: {

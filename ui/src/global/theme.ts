@@ -11,6 +11,7 @@ const THEME_KEY = 'd_themeName';
 
 const state = reactive({
   themeName: 'light1',
+  themeList: Object.keys(allThemes).map((key) => (allThemes[key].paletteRepresentation)),
 });
 
 const initializeTheme = () => {
@@ -29,9 +30,9 @@ const changeTheme = (newTheme) => {
   window.localStorage.setItem(THEME_KEY, newTheme);
 };
 
-const { palette, paletteExtensions } = allThemes[state.themeName] ?? allThemes.light1;
-
 const appTheme = () => {
+  const { palette, paletteExtensions } = allThemes[state.themeName] ?? allThemes.light1;
+
   return readonly({
     ...paletteExtensions,
     colors,

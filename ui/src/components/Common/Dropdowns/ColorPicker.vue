@@ -89,8 +89,8 @@ export default {
               options: [700, 500, 400, 300, 100],
             },
             {
-              label: 'Purple',
-              id: 'purple',
+              label: 'Supporting',
+              id: 'supporting',
               options: [700, 500, 400, 300, 100],
             },
           ],
@@ -99,7 +99,7 @@ export default {
     },
     containerStyle() {
       return {
-        width: '270px',
+        width: '290px',
         height: '100%',
         borderRadius: this.appTheme.borderRadius.large,
         display: 'flex',
