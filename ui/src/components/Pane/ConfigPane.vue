@@ -94,7 +94,7 @@
                     </Button>
                   </PopoverButton>
                   <PopoverPanel :style="{ position: 'absolute', left: '-62%', transform: 'translateY(8px)', zIndex: 1, background: appTheme.palette.neutral[0], boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, borderRadius: appTheme.borderRadius.large }">
-                    <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
+                    <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" :optios="item.options" />
                   </PopoverPanel>
                 </Popover>
                 <div :style="{ width: '180px' }" v-if="item.id.startsWith('content') && 'selectedId' in item">

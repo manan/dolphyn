@@ -46,6 +46,9 @@ export default {
     selectedId: {
       type: String,
     },
+    options: {
+      type: Array,
+    },
   },
   computed: {
     sections() {
