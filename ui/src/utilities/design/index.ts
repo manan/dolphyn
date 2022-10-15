@@ -42,6 +42,9 @@ const opacity = {
   chart: 0.3,
 };
 
+// Using Apple's MacOS Vibrant system colors from their Human interface guidelines
+// https://developer.apple.com/design/human-interface-guidelines/foundations/color
+
 const colors = {
   blue: 'rgb(0, 112, 245)',
   orange: 'rgb(245, 139, 0)',
