@@ -143,7 +143,7 @@ export default {
       if (this.active || this.focused) {
         return {
           ...style,
-          background: this.appTheme.activeBackground,
+          background: this.appTheme.palette.neutral[100],
         };
       } if (this.hovering) {
         return {

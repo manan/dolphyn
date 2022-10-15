@@ -58,7 +58,7 @@ export default {
       if (this.active) {
         return {
           ...this.defaultStyle,
-          background: this.appTheme.activeBackground,
+          background: this.appTheme.palette.neutral[100],
         };
       } if (this.hovering) {
         return {
