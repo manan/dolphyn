@@ -55,21 +55,21 @@ export default defineComponent({
 
       return tempDict;
     },
-    getHoverColorFromBaseDict(colorDict) {
+    getHoverColorDictFromBaseDict(colorDict) {
       const { type, level } = colorDict;
       let newLevel = level;
       if (level === 0) newLevel = 50;
       else if (level === 50) newLevel = 100;
       else newLevel = Math.min(level + 100, 900);
-      return this.appTheme.palette[type][newLevel];
+      return { type, level: newLevel };
     },
-    getActiveColorFromBaseDict(colorDict) {
+    getActiveColorDictFromBaseDict(colorDict) {
       const { type, level } = colorDict;
       let newLevel = level;
       if (level === 0) newLevel = 100;
       else if (level === 50) newLevel = 200;
       else newLevel = Math.min(level + 200, 900);
-      return this.appTheme.palette[type][newLevel];
+      return { type, level: newLevel };
     },
     getContrastColorDictFromBaseDict(colorDict) {
       const { level } = colorDict;

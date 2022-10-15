@@ -125,10 +125,10 @@ export default {
       return this.getColorFromDict(this.normalBackgroundColorDict);
     },
     hoverBackground() {
-      return this.getHoverColorFromBaseDict(this.normalBackgroundColorDict);
+      return this.getColorFromDict(this.getHoverColorDictFromBaseDict(this.normalBackgroundColorDict));
     },
     activeBackground() {
-      return this.getActiveColorFromBaseDict(this.normalBackgroundColorDict);
+      return this.getColorFromDict(this.getActiveColorDictFromBaseDict(this.normalBackgroundColorDict));
     },
     normalTextColorDict() {
       if (this.fill === 'default') return this.getContrastColorDictFromBaseDict(this.colorDict);
@@ -152,10 +152,10 @@ export default {
     },
     hoverColor() {
       if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
-      return this.getHoverColorFromBaseDict(this.normalTextColorDict);
+      return this.getColorFromDict(this.getHoverColorDictFromBaseDict(this.normalTextColorDict));
     },
     activeColor() {
-      return this.getActiveColorFromBaseDict(this.normalTextColorDict);
+      return this.getColorFromDict(this.getActiveColorDictFromBaseDict(this.normalTextColorDict));
     },
     paddingToUse() {
       if (this.size === 'small') return '0 6px';
