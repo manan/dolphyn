@@ -19,13 +19,6 @@
             >
               <div :style="{ display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'space-between', width: '100%' }" v-if="item.type === 'keyValue'">
                 <label >{{ item.label }}</label>
-                <Input
-                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
-                  :placeholder="'Add block content'"
-                  :modelValue="item.value"
-                  @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
-                  v-if="!('selectedId' in item)"
-                />
                 <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], padding: 0, height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: 'none', fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
                     <Button
@@ -44,12 +37,6 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" />
                   </PopoverPanel>
                 </Popover>
-                <div :style="{ width: '180px' }" v-if="item.id.startsWith('content') && 'selectedId' in item">
-                  <StyledSelect
-                    :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
-                    :placeholder="'Select a value'"
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -113,13 +100,13 @@ export default {
     };
   },
   components: {
-    Input,
+    // Input,
     Button,
     ColorPicker,
     Popover,
     PopoverButton,
     PopoverPanel,
-    StyledSelect,
+    // StyledSelect,
   },
   computed: {
     containerStyle() {
@@ -205,11 +192,6 @@ export default {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
             }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
-
-            // make sure required fields are not empty - TODO - need to think this through - and this should perhaps happen when component is created
-            if ('selectedId' in section.items[index] && section.items[index].selectedId == null && section.items[index].isRequired) {
-              this.updateConfigFromDropdown(section.items[index]?.options[0]?.id, section.items[index]);
-            }
           }
         });
       });

@@ -75,6 +75,7 @@ import * as directives from '@/helpers/directives';
 import * as commandWindow from '@/utilities/commandWindow';
 
 import { useBlockStore } from '@/store/blockStore';
+import { useAppStore } from '@/store/appStore';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
@@ -151,7 +152,18 @@ export default {
       }
     });
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale };
+    // app store and config
+    const appStore = useAppStore();
+    const appBackgroundColorDict = computed(() => {
+      const id = appStore.config(props.pageId)?.background?.selectedId;
+      const result = { type: 'neutral', level: 0 };
+      if (id === null) return result;
+      result.type = id.split(' ')[0];
+      result.level = id.split(' ')[1];
+      return result;
+    });
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, appStore, appBackgroundColorDict };
   },
   inject: ['layout'],
   props: {
@@ -202,7 +214,7 @@ export default {
         overflow: 'hidden auto',
         scrollbarWidth: 'thin',
         transform: useScaling ? `scale(${this.scale})` : 'revert',
-        background: this.appTheme.palette.neutral[50],
+        background: this.getColorFromDict(this.appBackgroundColorDict),
       };
     },
     innerContainerStyle() {
