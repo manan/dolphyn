@@ -159,7 +159,7 @@ export default {
       return {
         ...this.defaultCloseButtonStyle,
         fill: this.appTheme.palette.neutral[400],
-        '--fillActive': this.appTheme.svgButtonActiveBackground,
+        '--fillActive': this.appTheme.palette.neutral[300],
       };
     },
     infoIconContainerStyle() {

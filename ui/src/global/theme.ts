@@ -192,10 +192,6 @@ const darkTheme = {
   inputBoxShadow: 'rgba(150, 150, 150, 0.2) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px',
   modalBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px, rgba(15, 15, 15, 0.2) 0px 5px 10px, rgba(15, 15, 15, 0.4) 0px 15px 40px',
-  svgButtonActiveBackground: 'rgb(63, 68, 71)',
-  primaryIconStroke: 'rgba(255, 255, 255, 0.9)',
-  flippedPrimaryIconStroke: '#FFF',
-  secondaryIconStroke: 'rgba(255, 255, 255, 0.6)',
 };
 
 const lightTheme = {
@@ -206,10 +202,6 @@ const lightTheme = {
   inputBoxShadow: 'rgba(15, 15, 15, 0.1) 0px 0px 0px 1px inset',
   popupBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
   modalBoxShadow: 'rgba(30, 29, 30, 0.05) 0px 0px 0px 1px, rgba(30, 29, 30, 0.1) 0px 5px 10px, rgba(30, 29, 30, 0.2) 0px 15px 40px',
-  svgButtonActiveBackground: 'rgba(55, 53, 47, 0.5)',
-  primaryIconStroke: '#1F1F1E',
-  flippedPrimaryIconStroke: '#FFF',
-  secondaryIconStroke: '#AEAEAE',
 };
 
 const appTheme = () => {

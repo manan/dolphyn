@@ -58,10 +58,10 @@ export default {
   computed: {
     computedStroke() {
       if (this.vProps.stroke) return this.vProps.stroke;
-      if (this.isSecondary) return this.appTheme.secondaryIconStroke;
-      if (this.flipColor) return this.appTheme.flippedPrimaryIconStroke;
+      if (this.isSecondary) return this.appTheme.palette.neutral[300];
+      if (this.flipColor) return this.appTheme.palette.neutral[0];
 
-      return this.appTheme.primaryIconStroke;
+      return this.appTheme.palette.neutral[900];
     },
     iconComponent() {
       if (this.vProps.fill != null) return solid24[this.src];
