@@ -295,7 +295,7 @@ export default {
       return {
         ...this.defaultCellContainerStyle,
         background: this.appTheme.mainBackground,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     urlContainerStyle() {
@@ -315,7 +315,7 @@ export default {
     },
     titleStyle() {
       return {
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         fontSize: '0.875rem',
       };
     },
@@ -338,7 +338,7 @@ export default {
       return this.rgbWithOpacity(this.appTheme.colors.gray, this.softOpacity);
     },
     colorForStatus() {
-      return this.appTheme.headingText;
+      return this.appTheme.palette.neutral[900];
     },
     dfStyle() {
       return {
@@ -377,7 +377,7 @@ export default {
     fileUploadStyle() {
       return {
         display: 'flex',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         borderRadius: '4px',
         padding: '2px',

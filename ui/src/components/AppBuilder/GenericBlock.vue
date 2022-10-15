@@ -238,7 +238,7 @@ export default {
         gap: '1px',
         background: this.rgbWithOpacity(this.appTheme.palette.primary[500], this.softOpacity),
         fontSize: '0.5rem',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         top: '0px',
         left: '-1px',
         alignItems: 'center',
@@ -251,7 +251,7 @@ export default {
     },
     componentStyle() {
       return {
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         fontSize: '1rem',
         width: '100%',
         height: '100%',

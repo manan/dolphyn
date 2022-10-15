@@ -270,7 +270,7 @@ export default {
       if (this.textType === 'callout') {
         return {
           ...this.defaultContainerStyle,
-          color: this.appTheme.headingText,
+          color: this.appTheme.palette.neutral[900],
           // borderLeft: `1px solid ${this.appTheme.palette.neutral[100]}`,
           padding: '32px',
           background: this.bgColor,
@@ -281,7 +281,7 @@ export default {
       }
       return {
         ...this.defaultContainerStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     bubbleMenuStyle() {

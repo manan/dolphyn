@@ -129,7 +129,7 @@ export default defineComponent({
     mainStyle() {
       return {
         ...this.defaultMainStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         background: this.appTheme.mainBackground,
       };
     },
@@ -137,7 +137,7 @@ export default defineComponent({
       return {
         fontWeight: '500',
         fontSize: '1rem',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
   },

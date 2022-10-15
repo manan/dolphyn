@@ -174,9 +174,9 @@ export default {
           border: null,
         },
         normal: {
-          color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
-          hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.headingText,
+          color: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.palette.neutral[900],
+          activeColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.palette.neutral[900],
+          hoverColor: this.isSubtitle ? this.appTheme.subtitleText : this.appTheme.palette.neutral[900],
           background: this.state === 'selected' ? this.appTheme.palette.neutral[50] : this.appTheme.palette.neutral[0],
           activeBackground: this.appTheme.palette.neutral[100],
           hoverBackground: this.appTheme.palette.neutral[50],

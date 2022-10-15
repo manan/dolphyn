@@ -42,7 +42,7 @@ export default {
       },
     },
     headingText() {
-      return this.appTheme.headingText;
+      return this.appTheme.palette.neutral[900];
     },
     borderColor() {
       return this.appTheme.palette.neutral[100];

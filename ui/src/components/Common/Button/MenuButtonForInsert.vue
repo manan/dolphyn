@@ -137,7 +137,7 @@ export default {
     buttonStyle() {
       const style = {
         ...this.defaultStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
 
       if (this.active || this.focused) {

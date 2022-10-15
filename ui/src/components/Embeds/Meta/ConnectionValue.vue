@@ -101,7 +101,7 @@ export default {
     buttonStyle() {
       const style = {
         ...this.defaultStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
 
       const isFrozen = (!this.permissions.pageConfig.edit && !this.connection.isEditable) || this.isDatasourceType;

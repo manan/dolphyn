@@ -73,14 +73,14 @@ export default {
     containerStyle() {
       return {
         ...this.defaultContainerStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         background: this.appTheme.mainBackground,
       };
     },
     inputStyle() {
       return {
         ...this.defaultInputStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         background: this.appTheme.palette.neutral[0],
       };
     },

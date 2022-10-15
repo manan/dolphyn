@@ -82,7 +82,7 @@ export default {
     },
     textStyle() {
       return {
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         fontSize: '0.875rem',
         marginBottom: '4px',
         marginLeft: '2px',
@@ -95,7 +95,7 @@ export default {
         alignItems: 'baseline',
         flex: '1',
         gap: '16px',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     ...mapGetters('modernPages', ['currPage', 'pageObject', 'currPageId']),

@@ -43,7 +43,7 @@ export default {
         ...this.defaultButtonStyle,
         background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.buttonBoxShadow,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
 
       if (this.active) {

@@ -224,7 +224,7 @@ export default {
         minHeight,
         gap: '4px',
         padding,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         border,
         borderRadius: '6px',
         marginBottom,

@@ -61,7 +61,7 @@ export default {
       return {
         ...this.defaultContainerStyle,
         accentColor: this.appTheme.palette.primary[500],
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     outerContainerStyle() {
@@ -69,7 +69,7 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
   },

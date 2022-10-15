@@ -106,7 +106,7 @@ export default {
     },
     textStyle() {
       return {
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         fontSize: '0.875rem',
         marginBottom: '4px',
         marginLeft: '2px',

@@ -99,7 +99,7 @@ export default {
     containerStyle() {
       return {
         ...this.defaultStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     innerContainerStyle() {

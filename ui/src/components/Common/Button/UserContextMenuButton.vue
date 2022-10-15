@@ -87,7 +87,7 @@ export default {
     userNameStyle() {
       return {
         ...this.defaultUserNameStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     fullName() {

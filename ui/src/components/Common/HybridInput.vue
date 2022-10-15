@@ -233,7 +233,7 @@ export default {
     titleStyle() {
       return {
         ...this.defaultTitleStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         width: '100%',
       };
     },

@@ -90,7 +90,7 @@ export default {
     buttonStyle() {
       const style = {
         ...this.defaultStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         height: `${this.height}px`,
       };
 

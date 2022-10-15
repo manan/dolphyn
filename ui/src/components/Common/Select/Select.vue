@@ -136,7 +136,7 @@ export default {
     containerStyle() {
       const style = {
         ...this.defaultContainerStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         border: `1px solid ${this.appTheme.palette.neutral[100]}`,
         background: this.appTheme.palette.neutral[0],
       };
@@ -157,7 +157,7 @@ export default {
     optionContainerStyle() {
       return {
         ...this.defaultOptionContainerStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
     ddStyle() {

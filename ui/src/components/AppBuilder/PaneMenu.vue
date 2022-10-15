@@ -179,7 +179,7 @@ export default {
     nameStyle() {
       return {
         ...this.defaultNameStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         fontSize: '1.25rem',
         fontWeight: 500,
         // whiteSpace: 'nowrap',
@@ -254,7 +254,7 @@ export default {
         background: color,
         border: `1px solid ${color}`,
         borderRadius: '6px',
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         minHeight: '50px',
         padding: '8px 16px',
         fontSize: '0.875rem',

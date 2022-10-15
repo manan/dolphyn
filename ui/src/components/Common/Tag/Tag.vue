@@ -53,7 +53,7 @@ export default {
       const style = {
         ...this.defaultContainerStyle,
         background: this.rgbWithOpacity(this.color, this.tagOpacity),
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
 
       if (this.showDelete) {

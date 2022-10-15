@@ -98,9 +98,9 @@ export default {
 
       return {
         ...this.defaultMainStyle,
-        border: `1px solid ${this.appTheme.headingText}`,
+        border: `1px solid ${this.appTheme.palette.neutral[900]}`,
         background: this.appTheme.mainBackground,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
         opacity,
         width: size,
         height: size,

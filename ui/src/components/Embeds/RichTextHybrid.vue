@@ -86,7 +86,7 @@ export default {
     containerStyle() {
       return {
         ...this.defaultContainerStyle,
-        // color: this.appTheme.headingText,
+        // color: this.appTheme.palette.neutral[900],
       };
     },
     mentionNameList() {

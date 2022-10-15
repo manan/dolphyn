@@ -94,7 +94,7 @@ export default {
     nameStyle() {
       return {
         ...this.defaultNameStyle,
-        color: this.appTheme.headingText,
+        color: this.appTheme.palette.neutral[900],
       };
     },
   },
