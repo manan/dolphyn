@@ -41,7 +41,7 @@ export default {
     buttonStyle() {
       const style = {
         ...this.defaultButtonStyle,
-        background: this.appTheme.popupBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.buttonBoxShadow,
         color: this.appTheme.headingText,
       };

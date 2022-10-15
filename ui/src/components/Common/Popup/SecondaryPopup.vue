@@ -214,7 +214,7 @@ export default {
     mainStyle() {
       return {
         ...this.defaultMainStyle,
-        background: this.appTheme.popupBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.popupBoxShadow,
       };
     },

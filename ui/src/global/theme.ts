@@ -187,8 +187,6 @@ const darkPalette = {
 const darkTheme = {
   mainBackground: darkPalette.neutral[900],
   hoverBackground: darkPalette.neutral[800],
-  activeBackground: 'rgb(63, 68, 71)',
-  popupBackground: 'hsl(0, 0%, 22%)',
   tooltipBackground: 'rgb(202, 204, 206)',
   selectBackground: 'rgba(15, 15, 15, 0.3)',
   headingText: 'rgba(255, 255, 255, 0.9)',
@@ -205,9 +203,7 @@ const darkTheme = {
 
 const lightTheme = {
   mainBackground: lightPalette.neutral[0],
-  hoverBackground: lightPalette.neutral[100],
-  activeBackground: 'rgb(240, 240, 242)',
-  popupBackground: 'white',
+  hoverBackground: lightPalette.neutral[50],
   tooltipBackground: 'rgb(15, 15, 15)',
   selectBackground: 'white',
   headingText: '#1F1F1E',

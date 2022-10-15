@@ -94,7 +94,7 @@ export default {
     containerStyle() {
       return {
         ...this.defaultContainerStyle,
-        background: this.appTheme.popupBackground,
+        background: this.appTheme.palette.neutral[0],
         color: this.appTheme.subtitleText,
         boxShadow: this.appTheme.popupBoxShadow,
       };

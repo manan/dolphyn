@@ -54,7 +54,7 @@ export default {
       return {
         ...this.defaultContainerStyle,
         width: `${this.vProps.width}px`,
-        background: this.appTheme.popupBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: this.appTheme.popupBoxShadow,
       };
     },

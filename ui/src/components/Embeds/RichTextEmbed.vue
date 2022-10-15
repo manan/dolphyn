@@ -294,7 +294,7 @@ export default {
         fontSize: '0.875rem',
         lineHeight: '1.2',
         borderRadius: '4px',
-        background: this.appTheme.popupBackground,
+        background: this.appTheme.palette.neutral[0],
         boxShadow: 'var(--shadow-elevation-medium)',
         width: '100%',
         // width: '378px',
