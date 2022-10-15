@@ -86,6 +86,11 @@ export default defineComponent({
       if (level >= 300) return { type: 'neutral', level: 300 };
       return { type: 'neutral', level: 300 };
     },
+    getContrastCloseColorDictFromBaseDict(colorDict) {
+      const { type, level } = colorDict;
+      if (level >= 300) return { type, level: level - 100 };
+      return { type, level: level === 50 ? 100 : level + 100 };
+    },
     getColorFromDict(colorDict) {
       const { type, level } = colorDict;
       return this.appTheme.palette[type][level];

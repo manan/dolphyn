@@ -374,11 +374,12 @@ export default {
     },
     yAxisStyle(columnIndex) {
       const dist = this.columnWidth * columnIndex;
+      const { type, level } = this.getContrastCloseColorDictFromBaseDict(this.appBackgroundColorDict);
       const result = {
         height: '100%',
         transform: `translateX(${dist}px)`,
         width: '0px',
-        border: `0.5px solid ${this.appTheme.palette.neutral[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
+        border: `0.5px solid ${this.appTheme.palette[type][level]}`,
         position: 'absolute',
       };
       if (columnIndex === 0) {
@@ -388,11 +389,12 @@ export default {
     },
     xAxisStyle(rowIndex) {
       const dist = this.columnWidth * rowIndex;
+      const { type, level } = this.getContrastCloseColorDictFromBaseDict(this.appBackgroundColorDict);
       const result = {
         width: '100%',
         transform: `translateY(${dist}px)`,
         height: '0px',
-        border: `0.5px solid ${this.appTheme.palette.neutral[this.getHoverColorDictFromBaseDict(this.appBackgroundColorDict).level]}`,
+        border: `0.5px solid ${this.appTheme.palette[type][level]}`,
         position: 'absolute',
       };
       if (rowIndex === 0) {
