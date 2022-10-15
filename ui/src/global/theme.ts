@@ -1,9 +1,11 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable arrow-body-style */
 import { reactive, readonly } from 'vue';
 
-const THEME_KEY = 'd_isDarkMode';
+const THEME_KEY = 'd_themeName';
 
 const state = reactive({
-  isDarkMode: false,
+  themeName: 'light1',
 });
 
 // Using Apple's MacOS Vibrant system colors from their Human interface guidelines
@@ -42,19 +44,20 @@ const darkColors = {
 };
 
 const initializeTheme = () => {
-  const isDark = window.localStorage.getItem(THEME_KEY);
-  if (isDark == null) {
-    state.isDarkMode = false;
-    window.localStorage.setItem(THEME_KEY, 'false');
+  const themeName = window.localStorage.getItem(THEME_KEY);
+  console.log(themeName);
+  if (themeName == null) {
+    state.themeName = 'light1';
+    window.localStorage.setItem(THEME_KEY, 'light1');
     return;
   }
 
-  state.isDarkMode = (isDark === 'true');
+  state.themeName = themeName;
 };
 
-const toggleDarkMode = (isDark) => {
-  state.isDarkMode = isDark;
-  window.localStorage.setItem(THEME_KEY, isDark);
+const changeTheme = (newTheme) => {
+  state.themeName = newTheme;
+  window.localStorage.setItem(THEME_KEY, newTheme);
 };
 
 const spacing = {
@@ -205,19 +208,6 @@ const lightTheme = {
 };
 
 const appTheme = () => {
-  if (state.isDarkMode) {
-    return readonly({
-      ...darkTheme,
-      colors: darkColors,
-      spacing,
-      borderRadius,
-      fontSize,
-      opacity,
-      palette: darkPalette,
-      name: 'dark',
-    });
-  }
-
   return readonly({
     ...lightTheme,
     colors: lightColors,
@@ -226,7 +216,7 @@ const appTheme = () => {
     fontSize,
     opacity,
     palette: lightPalette,
-    name: 'light',
+    name: state.themeName,
   });
 };
 
@@ -234,5 +224,5 @@ export default {
   state: readonly(state),
   appTheme,
   initializeTheme,
-  toggleDarkMode,
+  changeTheme,
 };
