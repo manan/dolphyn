@@ -8,7 +8,7 @@ import theme from './theme';
 
 const appTheme = theme.appTheme();
 
-const allowedLevelsForColors = [700, 500, 300, 100, 50];
+const allowedLevelsForColors = [900, 500, 300, 100, 50];
 const colorTypes = ['primary', 'neutral', 'success', 'warning', 'danger', 'supporting'];
 
 const getColorConfig = () => {

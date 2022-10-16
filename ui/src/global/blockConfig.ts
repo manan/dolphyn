@@ -12,7 +12,7 @@ import theme from './theme';
 const appTheme = theme.appTheme();
 
 const allowedLevelsForColors = [700, 500, 400, 300, 100];
-const colorTypes = ['primary', 'neutral', 'success', 'warning', 'danger'];
+const colorTypes = ['primary', 'neutral', 'success', 'warning', 'danger', 'supporting'];
 
 const getColorConfig = () => {
   let result: any[] = [];
