@@ -1,9 +1,11 @@
 import light1 from './themes/light1';
 import light2 from './themes/light2';
+import light3 from './themes/light3';
 
 const allThemes = {
   light1,
   light2,
+  light3,
 };
 
 const spacing = {
