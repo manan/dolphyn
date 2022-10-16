@@ -296,17 +296,20 @@ export default defineComponent({
       await this.handleAnonymousUser();
     }
 
-    // this.$store.dispatch('modernPages/constructPageMetaData', { pageId: this.pageId });
-
-    // if (!helpers.isObjectNullOrEmpty(this.userData)) {
-    //   this.joinSocketRooms();
-    // }
-
     if (this.pageObj) {
       if (this.pageObj?.properties?.title) {
         document.title = `${this.pageObj?.properties?.title} | Dolphyn`;
       }
     }
+  },
+  mounted() {
+    this.layout.pushStickyMenu({
+      name: 'PlaceholderPane',
+      displayName: '',
+      context: {
+        hasCloseButton: false,
+      },
+    });
   },
 });
 </script>
