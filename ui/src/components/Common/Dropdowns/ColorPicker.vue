@@ -10,7 +10,7 @@
       <div v-for="item in section.items" :key="item.label" :style="sectionRowStyle">
         <label :style="{ fontSize: appTheme.fontSize.f3 }">{{ item.label }}</label>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <div :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px', flexGrow: 0, flexShrink: 0, width: '180px', padding: `${appTheme.spacing.s1} 0px` }">
+        <div :style="{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '4px', flexGrow: 0, flexShrink: 0, width: '180px', padding: `${appTheme.spacing.s1} 0px` }">
           <StackedButton
             v-for="option in item.options" :key="option"
             :style="{ height: '32px', width: '32px', flexGrow: 0, flexShrink: 0 }"
@@ -95,6 +95,16 @@ export default {
               label: 'Supporting',
               id: 'supporting',
               options: this.options.filter((obj) => obj.id.startsWith('supporting')).map((obj) => parseInt(obj.id.split(' ')[1], 10)).reverse(),
+            },
+          ],
+        },
+        {
+          title: 'Pure',
+          items: [
+            {
+              label: 'Pure',
+              id: 'neutral',
+              options: [1000, 0],
             },
           ],
         },
