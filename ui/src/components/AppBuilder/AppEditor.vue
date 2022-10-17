@@ -14,6 +14,7 @@
         @mouseup.stop="showMouseDownBox = false"
         @mousemove.stop="showMouseDownBox = false"
         @click.stop="handleClickedGridCell(gridX, gridY)"
+        v-if="isShowingGrid"
       >
         <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
         :style="yAxisStyle(columnIndex)"></div>
@@ -163,7 +164,10 @@ export default {
       return result;
     });
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, appStore, appBackgroundColorDict };
+    // grid showing
+    const isShowingGrid = inject('isShowingGrid');
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, appStore, appBackgroundColorDict, isShowingGrid };
   },
   inject: ['layout'],
   props: {

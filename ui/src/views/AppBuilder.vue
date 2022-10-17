@@ -68,7 +68,10 @@ export default defineComponent({
     const displayMode = ref('desktop');
     provide('displayMode', displayMode);
 
-    return { x, y, editorWrapper, selectedBlockId, displayMode };
+    const isShowingGrid = ref(true);
+    provide('isShowingGrid', isShowingGrid);
+
+    return { x, y, editorWrapper, selectedBlockId, displayMode, isShowingGrid };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],

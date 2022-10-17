@@ -42,6 +42,11 @@
             v-for="densityChoice in densityChoices"
             :key="densityChoice.mode"
           />
+          <Button
+            :style="{ height: '28px' }"
+            :title="isShowingGrid ? 'Grid' : 'No grid'"
+            @click.stop="isShowingGrid = !isShowingGrid"
+          />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ width: '180px', height: '36px', display: 'flex' }">
@@ -146,6 +151,8 @@ export default {
     const themeName = computed(() => theme.state.themeName);
     const themeList = computed(() => theme.state.themeList);
 
+    const isShowingGrid = inject('isShowingGrid');
+
     return {
       blockStore,
       expandIcon,
@@ -165,6 +172,7 @@ export default {
       theme,
       themeName,
       themeList,
+      isShowingGrid,
     };
   },
   props: {
