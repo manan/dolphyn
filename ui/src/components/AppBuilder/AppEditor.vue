@@ -9,24 +9,24 @@
     @mouseover="mouseOverEditor"
   >
     <div :style="innerContainerStyle" ref="innerEl">
-      <div :style="gridContainterStyle"
-        @mousedown.stop="showMouseDownBox = true"
-        @mouseup.stop="showMouseDownBox = false"
-        @mousemove.stop="showMouseDownBox = false"
-        @click.stop="handleClickedGridCell(gridX, gridY)"
-        v-if="isShowingGrid"
-      >
-        <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
-        :style="yAxisStyle(columnIndex)"></div>
-        <div v-for="count, rowIndex in (new Array(numRows))" :key="rowIndex"
-        :style="xAxisStyle(rowIndex)"></div>
-        <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
-        <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
-        <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
-        <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
-        <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
-        <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
-      </div>
+        <div :style="gridContainterStyle"
+          @mousedown.stop="showMouseDownBox = true"
+          @mouseup.stop="showMouseDownBox = false"
+          @mousemove.stop="showMouseDownBox = false"
+          @click.stop="handleClickedGridCell(gridX, gridY)"
+          v-if="isShowingGrid"
+        >
+          <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
+          :style="yAxisStyle(columnIndex)"></div>
+          <div v-for="count, rowIndex in (new Array(numRows))" :key="rowIndex"
+          :style="xAxisStyle(rowIndex)"></div>
+          <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+          <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+          <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
+          <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
+          <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+          <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+        </div>
       <!-- <transition name="slide">
         <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
           <Button
@@ -40,6 +40,7 @@
           </Button>
         </div>
       </transition> -->
+      <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
 
       <GenericBlock
         v-for="id in allBlocks"
@@ -437,6 +438,9 @@ export default {
           blockId: this.selectedBlockId,
         },
       }, 'right');
+    },
+    handleClickOnGhost(event) {
+      this.selectedBlockId = null;
     },
   },
   watch: {
