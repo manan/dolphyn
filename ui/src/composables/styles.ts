@@ -79,9 +79,6 @@ export const useMaxAppWidth = (options: gridSetting) => {
 
 export const useGridSetting = (options: gridSetting) => {
   const displayMode = ref<string>(resolveUnref(options.displayMode) ?? 'desktop');
-  // const density = resolveUnref(options.density);
-  // const margin = resolveUnref(options.margin) ?? 32;
-
   const gridCount = ref(0);
   const columnWidth = ref(0);
   const maxWidth = ref(0);
@@ -89,11 +86,7 @@ export const useGridSetting = (options: gridSetting) => {
   const category = ref(resolveUnref(options.displayMode));
   const scale = ref(1);
 
-  // const settings = layout.state.gridLevels[density];
-  // const { category, maxWidth, defaultHeight, scale } = useMaxAppWidth({ margin, displayMode: options.displayMode });
-
   const update = () => {
-    console.log(`updating grid config category: ${category.value}, density ${resolveUnref(options.density)}`);
     const margin = resolveUnref(options.margin) ?? 32;
 
     const settings = layout.state.gridLevels[resolveUnref(options.density)];
