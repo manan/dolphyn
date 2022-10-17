@@ -79,7 +79,7 @@
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item)"
                 />
-                <Popover :style="{ position: 'relative' }" v-if="item.id === 'background'">
+                <Popover :style="{ position: 'relative' }" v-else-if="item.id === 'background'">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], padding: 0, height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: 'none', fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
                     <Button
                       alignment="flex-start"
@@ -97,7 +97,7 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" :options="item.options" />
                   </PopoverPanel>
                 </Popover>
-                <div :style="{ width: '180px' }" v-if="item.id.startsWith('content') && 'selectedId' in item">
+                <div :style="{ width: '180px' }" v-else-if="'selectedId' in item">
                   <StyledSelect
                     :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                     :placeholder="'Select a value'"

@@ -52,6 +52,34 @@ const state = reactive({
         value: '16px',
       },
     ],
+    padding: [
+      {
+        id: 'none',
+        label: 'None',
+        name: 'None',
+        value: '0px',
+      },
+      {
+        id: 'loose',
+        label: 'Loose',
+        name: 'Loose',
+        value: '8px',
+      },
+    ],
+    scroll: [
+      {
+        id: 'page',
+        label: 'Default',
+        name: 'Default',
+        value: 'page',
+      },
+      {
+        id: 'container',
+        label: 'Container',
+        name: 'Container',
+        value: 'container',
+      },
+    ],
     buttonStates: [
       {
         id: 'filled',

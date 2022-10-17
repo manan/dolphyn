@@ -60,6 +60,29 @@ export const configPaneSkaffold = [
   //   ],
   // },
   {
+    title: 'Design',
+    items: [
+      {
+        type: 'keyValue',
+        label: 'Padding',
+        id: 'padding',
+        value: null,
+        selectedId: null,
+        options: [],
+        isRequired: true,
+      },
+      {
+        type: 'keyValue',
+        label: 'Scroll',
+        id: 'scroll',
+        value: null,
+        selectedId: null,
+        options: [],
+        isRequired: true,
+      },
+    ],
+  },
+  {
     title: 'Border Radius',
     items: [
       {
@@ -117,6 +140,16 @@ export const defaultConfig = {
     id: 'borderRadius',
     value: null,
     selectedId: 'friendly',
+  },
+  padding: {
+    id: 'padding',
+    value: null,
+    selectedId: 'none',
+  },
+  scroll: {
+    id: 'scroll',
+    value: null,
+    selectedId: 'page',
   },
   actions: {
     id: 'actions',
