@@ -96,9 +96,6 @@ export default {
       const tempStyle = {
         ...this.containerStyleDefault,
       };
-      if (this.isRichText) {
-        tempStyle.overflow = 'visible';
-      }
       return tempStyle;
     },
   },
