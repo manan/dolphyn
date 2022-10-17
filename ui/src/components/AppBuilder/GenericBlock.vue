@@ -250,7 +250,7 @@ export default {
       return { height: '18px', padding: '0px 4px 0px 0px', borderRadius: this.appTheme.borderRadius.small, gap: '2px', cursor: 'move' };
     },
     componentStyle() {
-      return {
+      const result = {
         color: this.appTheme.palette.neutral[900],
         fontSize: '1rem',
         width: '100%',
@@ -260,6 +260,12 @@ export default {
         alignItems: 'center',
         justifyContent: 'center',
       };
+      if (this.isListEmbed) {
+        result.alignItems = 'flex-start';
+        result.overflow = 'scroll';
+        return result;
+      }
+      return result;
     },
     isActive() {
       return this.hovering || this.isDragging || this.isResizing || this.blockSelected;
@@ -281,6 +287,9 @@ export default {
     },
     isActionButton() {
       return definitions.isActionButton(this.blockStore.page(this.pageId));
+    },
+    isListEmbed() {
+      return definitions.isListEmbed(this.blockStore.page(this.pageId));
     },
     showVerticalResizer() {
       return !this.isActionButton;
