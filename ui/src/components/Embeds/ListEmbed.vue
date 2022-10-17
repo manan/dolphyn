@@ -30,8 +30,8 @@
       <IonThumbnail v-else-if="item.iconObject?.thumbnail" slot="start">
         <img alt="Silhouette" :src="item.iconObject?.thumbnail" />
       </IonThumbnail>
-      <IonAvatar v-else slot="start">
-        <img alt="Silhouette" :src="'https://ionicframework.com/docs/img/demos/avatar.svg'" />
+      <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center' }"  v-else slot="start">
+        <div :style="{ height: '32px', width: '32px', borderRadius: '1000px', background: appTheme.palette.neutral[100] }"></div>
       </IonAvatar>
       <IonLabel :style="{ padding: 0 }">
         <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.title ?? 'Title' }}</div>
