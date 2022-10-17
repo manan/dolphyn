@@ -263,6 +263,8 @@ export default {
       if (this.isListEmbed) {
         result.alignItems = 'flex-start';
         result.overflow = 'scroll';
+        result.paddingRight = 0;
+        result.paddingLeft = 0;
         return result;
       }
       return result;
