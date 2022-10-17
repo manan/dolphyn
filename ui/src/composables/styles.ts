@@ -79,22 +79,37 @@ export const useMaxAppWidth = (options: gridSetting) => {
 
 export const useGridSetting = (options: gridSetting) => {
   const displayMode = ref<string>(resolveUnref(options.displayMode) ?? 'desktop');
-  const density = resolveUnref(options.density);
-  const margin = resolveUnref(options.margin) ?? 32;
+  // const density = resolveUnref(options.density);
+  // const margin = resolveUnref(options.margin) ?? 32;
 
   const gridCount = ref(0);
   const columnWidth = ref(0);
+  const maxWidth = ref(0);
+  const defaultHeight = ref(0);
+  const category = ref(resolveUnref(options.displayMode));
+  const scale = ref(1);
 
-  const settings = layout.state.gridLevels[density];
-  const { category, maxWidth, defaultHeight, scale } = useMaxAppWidth({ margin, displayMode: options.displayMode });
+  // const settings = layout.state.gridLevels[density];
+  // const { category, maxWidth, defaultHeight, scale } = useMaxAppWidth({ margin, displayMode: options.displayMode });
 
   const update = () => {
+    console.log(`updating grid config category: ${category.value}, density ${resolveUnref(options.density)}`);
+    const margin = resolveUnref(options.margin) ?? 32;
+
+    const settings = layout.state.gridLevels[resolveUnref(options.density)];
+    const result = useMaxAppWidth({ margin, displayMode: options.displayMode });
+    category.value = result.category.value;
+    maxWidth.value = result.maxWidth.value;
+    defaultHeight.value = result.defaultHeight.value;
+    scale.value = result.scale.value;
+
     gridCount.value = settings[category.value];
     columnWidth.value = maxWidth.value / gridCount.value;
   };
 
   update();
   useEventListener('resize', update, { passive: true });
+  watch(() => [resolveUnref(options.displayMode), resolveUnref(options.density), resolveUnref(options.totalStickyMenuWidth)], update);
   return { gridCount, columnWidth, maxWidth, category, defaultHeight, scale };
 };
 

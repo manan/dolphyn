@@ -98,21 +98,21 @@ export default {
 
     // grid calc logic
     const { gridCount, columnWidth, maxWidth, category, defaultHeight, scale } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
-    const maxHeight = ref(defaultHeight.value);
-    maxHeight.value -= (maxHeight.value % columnWidth.value);
-    const update = () => {
-      const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
-      maxWidth.value = gridSettingResult.maxWidth.value;
-      gridCount.value = gridSettingResult.gridCount.value;
-      columnWidth.value = gridSettingResult.columnWidth.value;
-      category.value = gridSettingResult.category.value;
-      defaultHeight.value = gridSettingResult.defaultHeight.value;
-      maxHeight.value = defaultHeight.value;
-      maxHeight.value -= (maxHeight.value % columnWidth.value);
-      scale.value = gridSettingResult.scale.value;
-    };
+    const maxHeight = computed(() => defaultHeight.value - (defaultHeight.value % columnWidth.value));
 
-    watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
+    // const update = () => {
+    //   const gridSettingResult = useGridSetting({ displayMode: props.displayMode, density: props.density, totalStickyMenuWidth: props.totalStickyMenuWidth });
+    //   maxWidth.value = gridSettingResult.maxWidth.value;
+    //   gridCount.value = gridSettingResult.gridCount.value;
+    //   columnWidth.value = gridSettingResult.columnWidth.value;
+    //   category.value = gridSettingResult.category.value;
+    //   defaultHeight.value = gridSettingResult.defaultHeight.value;
+    //   maxHeight.value = defaultHeight.value;
+    //   maxHeight.value -= (maxHeight.value % columnWidth.value);
+    //   scale.value = gridSettingResult.scale.value;
+    // };
+
+    // watch(() => [props.displayMode, props.density, props.totalStickyMenuWidth], update);
 
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
     const gridY = computed(() => Math.floor(yWithScroll.value / ((useScaling ? scale.value : 1) * columnWidth.value)));

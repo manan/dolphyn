@@ -135,8 +135,6 @@ export default defineComponent({
       default: '',
     },
   },
-  watch: {
-  },
   computed: {
     ...mapGetters('modernPages', ['currAnchor', 'currAnchorId', 'currPage', 'pageMetaSchemasForTeam']),
     ...mapGetters('modernPages', ['childrenForPage', 'pageMetaArray']),
@@ -263,6 +261,14 @@ export default defineComponent({
     },
     changeDensity(den) {
       this.density = den;
+    },
+  },
+  watch: {
+    density(newVal, oldVal) {
+      console.log(`density changed from ${oldVal} to ${newVal}, displayMode is ${this.displayMode}`);
+    },
+    displayMode(newVal, oldVal) {
+      console.log(`displayMode changed from ${oldVal} to ${newVal}, density is ${this.density}`);
     },
   },
   async created() {
