@@ -1,9 +1,11 @@
 <template>
-  <div
-    :style="containerStyle"
-    ref="embed"
-  >
-    <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
+  <div :style="wrapperStyle">
+    <div
+      :style="containerStyle"
+      ref="embed"
+    >
+      <component :is="componentFor(lookupKey)" v-bind="propsForComponent(lookupKey)" />
+    </div>
   </div>
 </template>
 
@@ -97,6 +99,26 @@ export default {
         ...this.containerStyleDefault,
       };
       return tempStyle;
+    },
+    wrapperStyle() {
+      const result = {
+        color: this.appTheme.palette.neutral[900],
+        fontSize: '1rem',
+        width: '100%',
+        height: '100%',
+        padding: '8px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      };
+      if (this.isListEmbed) {
+        result.alignItems = 'flex-start';
+        result.overflow = 'scroll';
+        result.paddingRight = 0;
+        result.paddingLeft = 0;
+        return result;
+      }
+      return result;
     },
   },
   methods: {

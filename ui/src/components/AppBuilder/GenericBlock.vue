@@ -15,9 +15,10 @@
           :style="grabButtonStyle"
         />
       </div>
-      <div :style="componentStyle">
+      <!-- <div :style="componentStyle">
         <Embed :pageId="pageId" @click="handleClickOnEmbed"/>
-      </div>
+      </div> -->
+      <Embed :pageId="pageId" @click="handleClickOnEmbed"/>
     </div>
     <GenericBlockResizer
       :pageId="pageId" :direction="'right'" :columnWidth="columnWidth" :gridCount="gridCount"
