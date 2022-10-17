@@ -25,13 +25,13 @@
         />
       </div>
       <IonAvatar v-else-if="item.iconObject?.avatar" slot="start">
-        <img alt="Silhouette of a person's head" :src="imageUrl(item.iconObject?.avatar)" />
+        <img alt="Silhouette" :src="imageUrl(item.iconObject?.avatar)" />
       </IonAvatar>
       <IonThumbnail v-else-if="item.iconObject?.thumbnail" slot="start">
-        <img alt="Silhouette of a person's head" :src="item.iconObject?.thumbnail" />
+        <img alt="Silhouette" :src="item.iconObject?.thumbnail" />
       </IonThumbnail>
       <IonAvatar v-else slot="start">
-        <img alt="Silhouette of a person's head" :src="'https://ionicframework.com/docs/img/demos/avatar.svg'" />
+        <img alt="Silhouette" :src="'https://ionicframework.com/docs/img/demos/avatar.svg'" />
       </IonAvatar>
       <IonLabel :style="{ padding: 0 }">
         <div :style="{ marginTop: '0px', marginBottom: isCompact ? '0px' : '4px', fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.title ?? 'Title' }}</div>
