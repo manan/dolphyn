@@ -16,7 +16,7 @@
         />
       </div>
       <div :style="componentStyle">
-        <Embed :pageId="pageId" @show-confetti="showConfetti"/>
+        <Embed :pageId="pageId" @click="handleClickOnEmbed"/>
       </div>
     </div>
     <GenericBlockResizer
@@ -387,6 +387,13 @@ export default {
     },
     showConfetti() {
       this.$emit('show-confetti', { transform: 'translate(100px, 0px)' });
+    },
+    handleClickOnEmbed() {
+      const config = this.blockStore.config(this.pageId);
+      if (config?.actions?.selectedId == null) return;
+      if (config?.actions?.selectedId.includes('confetti')) {
+        this.showConfetti();
+      }
     },
   },
 };

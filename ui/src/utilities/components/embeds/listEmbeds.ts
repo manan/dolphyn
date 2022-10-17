@@ -79,7 +79,7 @@ export const configPaneSkaffold = [
         type: 'actions',
         id: 'actions',
         value: null,
-        selectedId: 'confetti',
+        selectedId: null,
         options: [],
         isRequired: true,
       },
@@ -121,7 +121,7 @@ export const defaultConfig = {
   actions: {
     id: 'actions',
     value: null,
-    selectedId: 'confetti',
+    selectedId: null,
   },
 };
 

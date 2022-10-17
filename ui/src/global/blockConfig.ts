@@ -71,13 +71,18 @@ const state = reactive({
     ],
     actions: [
       {
-        id: 'confetti',
+        id: null,
+        name: '--',
+        icon: 'icon-zap.svg',
+      },
+      {
+        id: 'regular_confetti',
         name: '🎊 Confetti',
         icon: 'icon-zap.svg',
       },
       {
-        id: 'more confetti',
-        name: '🎊 More Confetti',
+        id: 'fireworks_confetti',
+        name: '🎊 Fireworks',
         icon: 'icon-zap.svg',
       },
     ],
