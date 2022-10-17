@@ -6,10 +6,10 @@
       :backButtonId="menu?.context?.backButtonId"
       @clicked-back-button="handleClickedBackButton(menu?.context?.backButtonId)"
       @clicked-close-button="handleClickedCloseButton()"
-      v-if="showPaneHeader"
+      v-if="showPaneHeader && menu.displayName"
     />
-    <div :style="innerContainerStyle" v-if="showPaneHeader">
-      <div :style="nameContainerStyle">
+    <div :style="innerContainerStyle" v-if="showPaneHeader && menu.displayName">
+      <div :style="nameContainerStyle" v-if="menu.displayName">
         <div :style="nameStyle">{{ menu.displayName }}</div>
         <div :style="subNameStyle" v-if="menu?.context?.subtitle">
           {{ menu?.context?.subtitle }}

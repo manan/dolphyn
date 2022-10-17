@@ -428,7 +428,7 @@ export default {
     showConfig() {
       this.layout.pushStickyMenu({
         name: 'ConfigPane',
-        displayName: 'Config',
+        displayName: '',
         context: {
           blockId: this.selectedBlockId,
         },
