@@ -149,7 +149,7 @@ export const defaultConfig = {
   scroll: {
     id: 'scroll',
     value: null,
-    selectedId: 'page',
+    selectedId: 'container',
   },
   actions: {
     id: 'actions',
