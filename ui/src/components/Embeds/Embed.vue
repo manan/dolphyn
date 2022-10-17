@@ -112,10 +112,26 @@ export default {
         justifyContent: 'center',
       };
       if (this.isListEmbed) {
-        result.alignItems = 'flex-start';
-        result.overflow = 'scroll';
-        result.paddingRight = 0;
-        result.paddingLeft = 0;
+        const scrollId = this.config?.scroll?.selectedId;
+        if (scrollId === 'container') {
+          result.alignItems = 'flex-start';
+          result.overflow = 'scroll';
+        } else {
+          result.alignItems = 'center';
+          result.overflow = 'revert';
+        }
+
+        const paddingId = this.config?.padding?.selectedId;
+        if (paddingId === 'none') {
+          result.paddingRight = '0px';
+          result.paddingLeft = '0px';
+        } else if (paddingId === 'standard') {
+          result.paddingRight = '8px';
+          result.paddingLeft = '8px';
+        } else if (paddingId === 'loose') {
+          result.paddingRight = '16px';
+          result.paddingLeft = '16px';
+        }
         return result;
       }
       return result;

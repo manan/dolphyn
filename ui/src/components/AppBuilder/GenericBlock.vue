@@ -15,9 +15,6 @@
           :style="grabButtonStyle"
         />
       </div>
-      <!-- <div :style="componentStyle">
-        <Embed :pageId="pageId" @click="handleClickOnEmbed"/>
-      </div> -->
       <Embed :pageId="pageId" @click="handleClickOnEmbed"/>
     </div>
     <GenericBlockResizer
@@ -249,26 +246,6 @@ export default {
     },
     grabButtonStyle() {
       return { height: '18px', padding: '0px 4px 0px 0px', borderRadius: this.appTheme.borderRadius.small, gap: '2px', cursor: 'move' };
-    },
-    componentStyle() {
-      const result = {
-        color: this.appTheme.palette.neutral[900],
-        fontSize: '1rem',
-        width: '100%',
-        height: '100%',
-        padding: '8px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      };
-      if (this.isListEmbed) {
-        result.alignItems = 'flex-start';
-        result.overflow = 'scroll';
-        result.paddingRight = 0;
-        result.paddingLeft = 0;
-        return result;
-      }
-      return result;
     },
     isActive() {
       return this.hovering || this.isDragging || this.isResizing || this.blockSelected;

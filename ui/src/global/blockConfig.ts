@@ -60,10 +60,16 @@ const state = reactive({
         value: '0px',
       },
       {
+        id: 'standard',
+        label: 'Standard',
+        name: 'Standard',
+        value: '8px',
+      },
+      {
         id: 'loose',
         label: 'Loose',
         name: 'Loose',
-        value: '8px',
+        value: '16px',
       },
     ],
     scroll: [
