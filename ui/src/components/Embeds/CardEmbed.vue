@@ -5,21 +5,22 @@
     :mode="mode"
     :inset="inset"
     lines="none"
-    :style="{ borderRadius }"
+    :style="{ borderRadius, background: normalBackground }"
   >
     <ion-card
       v-for="item, idx in items"
       :key="idx"
       :mode="mode"
       button
+      :style="{}"
     >
-      <img alt="Silhouette of mountains" :style="{ width: '100%' }" src="https://ionicframework.com/docs/img/demos/card-media.png" />
-      <ion-card-header>
-        <ion-card-title>{{ item.title }}</ion-card-title>
-        <ion-card-subtitle>{{ item.subtitle }}</ion-card-subtitle>
+      <img alt="Silhouette of mountains" :style="{ width: '100%', aspectRatio }" src="https://ionicframework.com/docs/img/demos/card-media.png" />
+      <ion-card-header :style="{ padding: '8px' }">
+        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.title }}</ion-card-title>
+        <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</ion-card-subtitle>
       </ion-card-header>
 
-      <ion-card-content>
+      <ion-card-content v-if="item.details">
         {{ item.details }}
       </ion-card-content>
     </ion-card>
@@ -97,6 +98,10 @@ export default {
     look: {
       type: String, // compact, spacious
       default: 'compact',
+    },
+    aspectRatio: {
+      type: Number,
+      default: 1,
     },
   },
   setup() {
@@ -213,15 +218,13 @@ ion-card-header.ios {
 }
 
 ion-card {
-  --background: #000;
-  --color: #9efff0;
+  --background: v-bind(normalBackground);;
 }
 
-ion-card-title {
-  --color: #52ffe4;
+.ellipsis {
+  white-space: 'nowrap';
+  overflow: 'hidden';
+  text-overflow: 'ellipsis';
 }
 
-ion-card-subtitle {
-  --color: #d1fff8;
-}
 </style>
