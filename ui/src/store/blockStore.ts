@@ -94,12 +94,12 @@ export const useBlockStore = defineStore('blockStore', {
       def: {
         id: 'def',
         pageType: 'embed',
-        pageSubtype: 'actionButton',
-        title: 'button2',
+        pageSubtype: 'card',
+        title: 'card1',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          ...(JSON.parse(JSON.stringify(getDefaultConfig('card')))),
           content: { id: 'content', value: 'your block' },
         },
         position: {

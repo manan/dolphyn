@@ -13,7 +13,7 @@
       :mode="mode"
       button
     >
-      <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png" />
+      <img alt="Silhouette of mountains" :style="{ width: '100%' }" src="https://ionicframework.com/docs/img/demos/card-media.png" />
       <ion-card-header>
         <ion-card-title>{{ item.title }}</ion-card-title>
         <ion-card-subtitle>{{ item.subtitle }}</ion-card-subtitle>
@@ -206,4 +206,22 @@ ion-item {
   --inner-padding-top: 0px;
 }
 
+/* iOS places the subtitle above the title */
+ion-card-header.ios {
+  display: flex;
+  flex-flow: column-reverse;
+}
+
+ion-card {
+  --background: #000;
+  --color: #9efff0;
+}
+
+ion-card-title {
+  --color: #52ffe4;
+}
+
+ion-card-subtitle {
+  --color: #d1fff8;
+}
 </style>
