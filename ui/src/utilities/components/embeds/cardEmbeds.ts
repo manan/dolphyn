@@ -180,15 +180,40 @@ export const defaultConfig = {
     value: null,
     selectedId: null,
   },
+  orientation: {
+    id: 'orientation',
+    value: null,
+    selectedId: null,
+  },
+  overlayButton: {
+    id: 'overlayButton',
+    value: null,
+    selectedId: null,
+  },
+  overlayTag: {
+    id: 'overlayTag',
+    value: null,
+    selectedId: null,
+  },
+  overlayAvatar: {
+    id: 'overlayAvatar',
+    value: null,
+    selectedId: null,
+  },
+  overlayAvatarText: {
+    id: 'overlayAvatarText',
+    value: null,
+    selectedId: null,
+  },
+  overlayCaption: {
+    id: 'overlayCaption',
+    value: null,
+    selectedId: null,
+  },
   borderRadius: {
     id: 'borderRadius',
     value: null,
     selectedId: 'friendly',
-  },
-  scroll: {
-    id: 'scroll',
-    value: null,
-    selectedId: 'container',
   },
   actions: {
     id: 'actions',

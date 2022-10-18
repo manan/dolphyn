@@ -95,6 +95,9 @@ export default {
     isListEmbed() {
       return definitions.isListEmbed(this.page);
     },
+    isCardEmbed() {
+      return definitions.isCardEmbed(this.page);
+    },
     containerStyle() {
       const tempStyle = {
         ...this.containerStyleDefault,
@@ -112,7 +115,7 @@ export default {
         alignItems: 'center',
         justifyContent: 'center',
       };
-      if (this.isListEmbed) {
+      if (this.isListEmbed || this.isCardEmbed) {
         const scrollId = this.config?.scroll?.selectedId;
         if (scrollId === 'container') {
           result.alignItems = 'flex-start';
@@ -142,6 +145,7 @@ export default {
     componentFor(key) {
       if (this.isActionButton) return ActionButtonEmbed;
       if (this.isListEmbed) return ListEmbed;
+      if (this.isCardEmbed) return CardEmbed;
       return ActionButtonEmbed;
     },
     transformConfig(config) {

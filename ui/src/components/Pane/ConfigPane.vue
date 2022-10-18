@@ -330,9 +330,6 @@ export default {
     isActionButton() {
       return definitions.isActionButton(this.blockStore.page(this.vProps.blockId));
     },
-    isListEmbed() {
-      return definitions.isListEmbed(this.blockStore.page(this.vProps.blockId));
-    },
     keyToUse() {
       return this.blockStore.page(this.vProps.blockId)?.pageSubtype;
     },
