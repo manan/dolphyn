@@ -29,6 +29,7 @@ import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
 import ActionButtonEmbed from './ActionButtonEmbed.vue';
 import ListEmbed from './ListEmbed.vue';
+import CardEmbed from './CardEmbed.vue';
 
 export default {
   name: 'Embed',

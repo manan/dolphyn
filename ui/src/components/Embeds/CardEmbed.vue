@@ -1,0 +1,209 @@
+<!-- eslint-disable max-len -->
+<!-- eslint-disable vue/no-deprecated-slot-attribute -->
+<template>
+  <IonList
+    :mode="mode"
+    :inset="inset"
+    lines="none"
+    :style="{ borderRadius }"
+  >
+    <ion-card
+      v-for="item, idx in items"
+      :key="idx"
+      :mode="mode"
+      button
+    >
+      <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png" />
+      <ion-card-header>
+        <ion-card-title>{{ item.title }}</ion-card-title>
+        <ion-card-subtitle>{{ item.subtitle }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        {{ item.details }}
+      </ion-card-content>
+    </ion-card>
+  </IonList>
+</template>
+
+<script>
+/* eslint-disable max-len */
+/* eslint-disable no-unused-vars */
+/* eslint-disable object-curly-newline */
+
+import { inject } from 'vue';
+import Icon from '@/components/Common/Icon.vue';
+import { IonCard, IonCardHeader, IonList, IonCardTitle, IonCardSubtitle, IonCardContent } from '@ionic/vue';
+
+export default {
+  name: 'CardEmbed',
+  components: {
+    // Icon,
+    IonList,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+  },
+  props: {
+    items: {
+      type: Array,
+      default() {
+        return [
+          {
+            title: 'GTO',
+            subtitle: 'long term winning',
+            details: '',
+            iconObject: {
+              icon: 'TrashIcon',
+              isFromLibrary: true,
+            },
+          },
+          {
+            title: 'Exploitative',
+            subtitle: 'short term winning',
+            details: '',
+            iconObject: {
+              icon: '💪',
+              // isFromLibrary: true,
+              isEmoji: true,
+            },
+          },
+        ];
+      },
+    },
+    lines: {
+      type: String,
+      default: 'none',
+    },
+    inset: {
+      type: Boolean,
+      default: false,
+    },
+    colorDict: {
+      type: Object,
+      default() {
+        return {
+          type: 'neutral',
+          level: 0,
+        };
+      },
+    },
+    borderRadius: {
+      type: String,
+      default: '4px',
+    },
+    look: {
+      type: String, // compact, spacious
+      default: 'compact',
+    },
+  },
+  setup() {
+    const icons = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => icons[Object.keys(icons).find((path) => path.endsWith(name))];
+
+    const images = import.meta.globEager('@/assets/images/*.png', { as: 'url' });
+    const imageUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+
+    const displayMode = inject('displayMode');
+    return { assetUrl, imageUrl, displayMode };
+  },
+  data() {
+    return {
+      iconStyle: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: '0',
+      },
+    };
+  },
+  computed: {
+    mode() {
+      return 'ios'; // to be inferred from a central store TODO
+    },
+    isDesktopOrLaptop() {
+      return this.displayMode === 'laptop' || this.displayMode === 'desktop';
+    },
+    isCompact() {
+      return this.look === 'compact';
+    },
+    fontSizeTitle() {
+      return this.isCompact ? '0.875rem' : '1rem';
+    },
+    fontSizeSubtitle() {
+      return this.isCompact ? '0.75rem' : '0.875rem';
+    },
+    normalBackgroundColorDict() {
+      return this.colorDict;
+    },
+    normalBackground() {
+      return this.getColorFromDict(this.normalBackgroundColorDict);
+    },
+    hoverBackground() {
+      return this.getColorFromDict(this.getHoverColorDictFromBaseDict(this.normalBackgroundColorDict));
+    },
+    activeBackground() {
+      return this.getColorFromDict(this.getActiveColorDictFromBaseDict(this.normalBackgroundColorDict));
+    },
+    normalTextColorDict() {
+      return this.getContrastColorDictFromBaseDict(this.colorDict);
+    },
+    subtitleColor() {
+      return this.getColorFromDict(this.getSubtitleColorDictFromBaseDict(this.colorDict));
+    },
+    mutedColor() {
+      return this.getColorFromDict(this.getContrastMutedColorDictFromBaseDict(this.colorDict));
+    },
+    borderColorDict() {
+      return this.colorDict;
+    },
+    normalColor() {
+      return this.getColorFromDict(this.normalTextColorDict);
+    },
+    borderColor() {
+      return this.appTheme.palette.neutral[100];
+    },
+    hoverColor() {
+      if (this.normalTextColorDict.type === 'neutral' && this.normalTextColorDict.level === 0) return this.getColorFromDict(this.normalTextColorDict);
+      return this.getColorFromDict(this.getHoverColorDictFromBaseDict(this.normalTextColorDict));
+    },
+    activeColor() {
+      return this.getColorFromDict(this.getActiveColorDictFromBaseDict(this.normalTextColorDict));
+    },
+    iconStyleToUse() {
+      return { ...this.iconStyle };
+    },
+    iconDims() {
+      // ion-thumbnail takes up 56 X 56
+      return this.isCompact ? 24 : 30; // TOOD - not sure which sizes to pick - images are 36 X 26 when coming from ion-avatar
+    },
+    iconVProps() {
+      return { stroke: this.normalColor, height: this.iconDims, width: this.iconDims };
+    },
+  },
+};
+</script>
+
+<style scoped>
+ion-item {
+  --background: v-bind(normalBackground);
+  --background-hover: v-bind(hoverBackground);
+  --background-hover-opacity: 1;
+  --background-activated: v-bind(activeBackground);
+  --background-activated-opacity: 1;
+  --background-focused: v-bind(activeBackground);
+  --background-focused-opacity: 1;
+  --color: v-bind(normalColor);
+  --color-hover: v-bind(hoverColor);
+  --color-activated: v-bind(activeColor);
+  --color-focused: v-bind(activeColor);
+  --border-color: v-bind(borderColor);
+  --border-width: 1px;
+  --inner-padding-bottom: 0px;
+  --inner-padding-end: 0px;
+  --inner-padding-top: 0px;
+}
+
+</style>

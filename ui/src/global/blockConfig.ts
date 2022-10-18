@@ -72,6 +72,48 @@ const state = reactive({
         value: '16px',
       },
     ],
+    cardSize: [
+      {
+        id: 'full',
+        label: 'Full Size',
+        name: 'Full Size',
+        value: 'full',
+      },
+      {
+        id: 'half',
+        label: 'Half Size',
+        name: 'Half Size',
+        value: 'half',
+      },
+    ],
+    orientation: [
+      {
+        id: 'vertical',
+        label: 'Vertical',
+        name: 'Vertical',
+        value: 'vertical',
+      },
+      {
+        id: 'horizontal',
+        label: 'Horizontal',
+        name: 'Horizontal',
+        value: 'horizontal',
+      },
+    ],
+    overlayButton: [
+      {
+        id: null,
+        label: '-',
+        name: '-',
+        value: null,
+      },
+      {
+        id: 'favourite',
+        label: 'Favourite',
+        name: 'Favourite',
+        value: 'favourite',
+      },
+    ],
     scroll: [
       {
         id: 'page',
