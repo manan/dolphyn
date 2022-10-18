@@ -161,34 +161,42 @@ export const defaultConfig = {
 export const defaultDimensions = {
   desktop: {
     normal: {
-
+      width: 10,
+      height: 10,
     },
     dense: {
-
+      width: 20,
+      height: 20,
     },
   },
   laptop: {
     normal: {
-
+      width: 10,
+      height: 10,
     },
     dense: {
-
+      width: 20,
+      height: 20,
     },
   },
   tablet: {
     normal: {
-
+      width: 5,
+      height: 5,
     },
     dense: {
-
+      width: 10,
+      height: 10,
     },
   },
   mobile: {
     normal: {
-
+      width: 6,
+      height: 4,
     },
     dense: {
-
+      width: 12,
+      height: 8,
     },
   },
 };

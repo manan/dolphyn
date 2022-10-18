@@ -500,7 +500,7 @@ export default {
       }, 'left');
     },
     addBlock() {
-      const action = this.blockStore.createPage({});
+      const action = this.blockStore.createPage({ display: this.displayMode, density: this.density });
       action.then((id) => { this.selectedBlockId = id; });
     },
   },

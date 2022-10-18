@@ -12,26 +12,23 @@ import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
 import { isActionButton } from '@/logic/definitions/components';
 import blockConfig from '@/global/blockConfig';
 
-const getDefaultPosition = ({ width = 3, height = 2, x = 0, y = 0, display = 'desktop', density = 'normal' }) => {
+const getDefaultPosition = ({ x = 0, y = 0, display = 'desktop', density = 'normal', blockType = 'actionButton' }) => {
   const defaultDict = {
-    width: 0,
-    height: 0,
-    x: 0,
-    y: 0,
+    x,
+    y,
     density: 'normal',
     setByUser: false,
   };
 
   const result = {
-    mobile: { ...defaultDict },
-    tablet: { ...defaultDict },
-    laptop: { ...defaultDict },
-    desktop: { ...defaultDict },
+    mobile: { ...defaultDict, ...blockConfig.state.configs[blockType].defaultDimensions.mobile.normal },
+    tablet: { ...defaultDict, ...blockConfig.state.configs[blockType].defaultDimensions.tablet.normal },
+    laptop: { ...defaultDict, ...blockConfig.state.configs[blockType].defaultDimensions.laptop.normal },
+    desktop: { ...defaultDict, ...blockConfig.state.configs[blockType].defaultDimensions.desktop.normal },
   };
 
   result[display] = {
-    width,
-    height,
+    ...(blockConfig.state.configs[blockType].defaultDimensions[display][density]),
     x,
     y,
     density,
@@ -236,12 +233,12 @@ export const useBlockStore = defineStore('blockStore', {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['title'], value: title });
     },
-    async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | null, title: string }) {
+    async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'desktop', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
       if (id == null) id = helpers.guid();
       if (title === '' || title == null) {
         title = `button${this.allButtons.length + 1}`;
       }
-      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({}), config: JSON.parse(JSON.stringify(getDefaultConfig())) };
+      const object: BlockObject = { id, parentId, pageType, pageSubtype, title, isDeleted: false, position: getDefaultPosition({ blockType: pageSubtype, display, density }), config: JSON.parse(JSON.stringify(getDefaultConfig())) };
       this.blockData[id] = { ...object };
       await helpers.sleep(100);
       return id;
