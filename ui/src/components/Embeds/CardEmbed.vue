@@ -12,7 +12,7 @@
       :key="idx"
       :mode="mode"
       button
-      :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center' }"
+      :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
     >
       <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
         <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
