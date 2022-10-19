@@ -205,12 +205,12 @@ export const defaultConfig = {
   cardSize: {
     id: 'cardSize',
     value: null,
-    selectedId: null,
+    selectedId: 'full',
   },
   orientation: {
     id: 'orientation',
     value: null,
-    selectedId: null,
+    selectedId: 'vertical',
   },
   aspectRatio: {
     id: 'aspectRatio',

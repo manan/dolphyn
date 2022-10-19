@@ -258,6 +258,18 @@ export default {
           result.aspectRatio = this.blockConfig.state.options.aspectRatio[index].value;
         }
       }
+      if ('cardSize' in config) {
+        const index = this.blockConfig.state.options.cardSize.map((option) => option.id).indexOf(config.cardSize.selectedId);
+        if (index >= 0) {
+          result.cardSize = this.blockConfig.state.options.cardSize[index].value;
+        }
+      }
+      if ('orientation' in config) {
+        const index = this.blockConfig.state.options.orientation.map((option) => option.id).indexOf(config.orientation.selectedId);
+        if (index >= 0) {
+          result.orientation = this.blockConfig.state.options.orientation[index].value;
+        }
+      }
       return result;
     },
     propsForComponent(key) {
