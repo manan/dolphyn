@@ -3,7 +3,7 @@
 <template>
   <IonList
     :mode="mode"
-    :inset="inset"
+    :inset="false"
     lines="none"
     :style="{ borderRadius, background: normalBackground }"
   >
@@ -21,11 +21,11 @@
         </IonAvatar>
       </div>
       <ion-card-header :style="{ padding: '8px' }">
-        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.header }}</ion-card-title>
+        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
         <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.title }}</ion-card-subtitle>
       </ion-card-header>
 
-      <ion-card-content v-if="item.details">
+      <ion-card-content :style="{ padding: '0px 8px 8px 8px', color: subtitleColor, fontWeight: 300, fontSize: fontSizeSubtitle }" v-if="item.details">
         {{ item.details }}
       </ion-card-content>
     </ion-card>
@@ -78,14 +78,6 @@ export default {
         ];
       },
     },
-    lines: {
-      type: String,
-      default: 'none',
-    },
-    inset: {
-      type: Boolean,
-      default: false,
-    },
     colorDict: {
       type: Object,
       default() {
@@ -106,6 +98,14 @@ export default {
     aspectRatio: {
       type: Number,
       default: 1,
+    },
+    size: {
+      type: String,
+      default: 'full',
+    },
+    orientation: {
+      type: String,
+      default: 'vertical',
     },
   },
   setup() {

@@ -212,9 +212,9 @@ export default {
 
         for (let i = 0; i < numRows; i += 1) {
           const tempObject = {};
+          tempObject.header = (itemObject.header ?? [])[i];
           tempObject.title = (itemObject.title ?? [])[i];
-          tempObject.subtitle = (itemObject.subtitle ?? [])[i];
-          tempObject.details = (itemObject.caption ?? [])[i];
+          tempObject.details = (itemObject.details ?? [])[i];
           tempObject.iconObject = (itemObject.iconObject ?? [])[i];
           items.push(tempObject);
         }
