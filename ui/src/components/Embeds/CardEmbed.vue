@@ -35,7 +35,7 @@
       <div
         v-for="itemRow, idx in itemsVerticalSplit"
         :key="idx"
-        :style="{ width: '100%', display: 'flex', justifyContent: itemRow.length === 2 ? 'center' : 'center', margin: 'auto' }"
+        :style="itemRowStyle"
       >
         <ion-card
           v-for="item, idx in itemRow"
@@ -245,6 +245,10 @@ export default {
         result.overflowX = 'auto';
       }
       return result;
+    },
+    itemRowStyle() {
+      // return { width: '100%', display: 'flex', justifyContent: 'center', margin: 'auto' };
+      return { display: 'grid', columnGap: '0px', gridTemplateColumns: 'repeat(2, 1fr)' };
     },
   },
 };
