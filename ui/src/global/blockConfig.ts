@@ -100,6 +100,32 @@ const state = reactive({
         value: 'horizontal',
       },
     ],
+    aspectRatio: [
+      {
+        id: '1',
+        label: 'Square (1:1)',
+        name: 'Square (1:1)',
+        value: '1',
+      },
+      {
+        id: '2',
+        label: 'Wide (2:1)',
+        name: 'Wide (2:1)',
+        value: '2',
+      },
+      {
+        id: '3',
+        label: 'Extra Wide (3:1)',
+        name: 'Extra Wide (3:1)',
+        value: '3',
+      },
+      {
+        id: '4',
+        label: 'Narrow (1:2)',
+        name: 'Narrow (1:2)',
+        value: '0.5',
+      },
+    ],
     overlayButton: [
       {
         id: null,

@@ -77,6 +77,15 @@ export const configPaneSkaffold = [
         options: [],
         isRequired: true,
       },
+      {
+        type: 'keyValue',
+        label: 'Aspect Ratio',
+        id: 'aspectRatio',
+        value: null,
+        selectedId: null,
+        options: [],
+        isRequired: true,
+      },
     ],
   },
   {
@@ -184,6 +193,11 @@ export const defaultConfig = {
     id: 'orientation',
     value: null,
     selectedId: null,
+  },
+  aspectRatio: {
+    id: 'aspectRatio',
+    value: null,
+    selectedId: '1',
   },
   overlayButton: {
     id: 'overlayButton',

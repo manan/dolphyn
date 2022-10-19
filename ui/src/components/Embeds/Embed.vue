@@ -222,6 +222,12 @@ export default {
           result.fill = this.blockConfig.state.options.buttonStates[index].value;
         }
       }
+      if ('aspectRatio' in config) {
+        const index = this.blockConfig.state.options.aspectRatio.map((option) => option.id).indexOf(config.aspectRatio.selectedId);
+        if (index >= 0) {
+          result.aspectRatio = this.blockConfig.state.options.aspectRatio[index].value;
+        }
+      }
       return result;
     },
     propsForComponent(key) {
