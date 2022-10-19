@@ -134,10 +134,10 @@ const state = reactive({
         value: null,
       },
       {
-        id: 'favourite',
+        id: 'HeartIcon',
         label: 'Favourite',
         name: 'Favourite',
-        value: 'favourite',
+        value: 'HeartIcon',
       },
     ],
     scroll: [

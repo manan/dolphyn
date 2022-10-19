@@ -216,6 +216,7 @@ export default {
           tempObject.title = (itemObject.title ?? [])[i];
           tempObject.details = (itemObject.details ?? [])[i];
           tempObject.iconObject = (itemObject.iconObject ?? [])[i];
+          tempObject.isFavourite = false;
           items.push(tempObject);
         }
         result.items = items;
@@ -268,6 +269,12 @@ export default {
         const index = this.blockConfig.state.options.orientation.map((option) => option.id).indexOf(config.orientation.selectedId);
         if (index >= 0) {
           result.orientation = this.blockConfig.state.options.orientation[index].value;
+        }
+      }
+      if ('overlayButton' in config) {
+        const index = this.blockConfig.state.options.overlayButton.map((option) => option.id).indexOf(config.overlayButton.selectedId);
+        if (index >= 0) {
+          result.overlayButton = this.blockConfig.state.options.overlayButton[index].value;
         }
       }
       return result;

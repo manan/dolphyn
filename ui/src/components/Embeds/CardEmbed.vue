@@ -13,13 +13,23 @@
         :key="idx"
         :mode="mode"
         button
-        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px', borderRadius }"
       >
         <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
           <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
           <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
             <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
           </IonAvatar>
+          <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
+            @click="item.isFavourite = !item.isFavourite"
+          >
+            <Icon
+              :src="overlayButton"
+              :style="iconStyleToUse"
+              :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
+              :isFromLibrary="true"
+            />
+          </div>
         </div>
         <ion-card-header :style="{ padding: '8px' }">
           <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
@@ -42,13 +52,23 @@
           :key="idx"
           :mode="mode"
           button
-          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px', borderRadius }"
         >
           <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
             <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
             <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
               <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
             </IonAvatar>
+            <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
+              @click="item.isFavourite = !item.isFavourite"
+            >
+              <Icon
+                :src="overlayButton"
+                :style="iconStyleToUse"
+                :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
+                :isFromLibrary="true"
+              />
+            </div>
           </div>
           <ion-card-header :style="{ padding: '8px' }">
             <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
@@ -76,7 +96,7 @@ import { IonCard, IonCardHeader, IonList, IonCardTitle, IonCardSubtitle, IonCard
 export default {
   name: 'CardEmbed',
   components: {
-    // Icon,
+    Icon,
     // IonList,
     IonCard,
     IonCardHeader,
@@ -93,6 +113,7 @@ export default {
             header: 'GTO',
             title: 'long term winning',
             details: '',
+            isFavourite: false,
             iconObject: {
               icon: 'TrashIcon',
               isFromLibrary: true,
@@ -102,6 +123,7 @@ export default {
             header: 'Exploitative',
             title: 'short term winning',
             details: '',
+            isFavourite: false,
             iconObject: {
               icon: '💪',
               isEmoji: true,
@@ -138,6 +160,10 @@ export default {
     orientation: {
       type: String,
       default: 'vertical',
+    },
+    overlayButton: {
+      type: String,
+      default: null,
     },
   },
   setup() {
@@ -230,11 +256,10 @@ export default {
       return this.isCompact ? 24 : 30; // TOOD - not sure which sizes to pick - images are 36 X 26 when coming from ion-avatar
     },
     iconVProps() {
-      return { stroke: this.normalColor, height: this.iconDims, width: this.iconDims };
+      return { stroke: this.appTheme.palette.neutral[0], height: this.iconDims, width: this.iconDims };
     },
     wrapperStyle() {
       const result = {
-        borderRadius: this.borderRadius,
         background: this.normalBackground,
         display: 'flex',
         flexDirection: this.orientation === 'vertical' ? 'column' : 'row',
