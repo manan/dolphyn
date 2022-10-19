@@ -14,10 +14,15 @@
       button
       :style="{}"
     >
-      <img alt="Silhouette of mountains" :style="{ width: '100%', aspectRatio }" src="https://ionicframework.com/docs/img/demos/card-media.png" />
+      <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
+        <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
+        <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
+          <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
+        </IonAvatar>
+      </div>
       <ion-card-header :style="{ padding: '8px' }">
-        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.title }}</ion-card-title>
-        <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.subtitle }}</ion-card-subtitle>
+        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500 }">{{ item.header }}</ion-card-title>
+        <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.title }}</ion-card-subtitle>
       </ion-card-header>
 
       <ion-card-content v-if="item.details">
@@ -53,8 +58,8 @@ export default {
       default() {
         return [
           {
-            title: 'GTO',
-            subtitle: 'long term winning',
+            header: 'GTO',
+            title: 'long term winning',
             details: '',
             iconObject: {
               icon: 'TrashIcon',
@@ -62,12 +67,11 @@ export default {
             },
           },
           {
-            title: 'Exploitative',
-            subtitle: 'short term winning',
+            header: 'Exploitative',
+            title: 'short term winning',
             details: '',
             iconObject: {
               icon: '💪',
-              // isFromLibrary: true,
               isEmoji: true,
             },
           },
