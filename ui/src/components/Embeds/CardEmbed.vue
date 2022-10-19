@@ -1,18 +1,18 @@
 <!-- eslint-disable max-len -->
 <!-- eslint-disable vue/no-deprecated-slot-attribute -->
 <template>
-  <IonList
+  <div
     :mode="mode"
     :inset="false"
     lines="none"
-    :style="{ borderRadius, background: normalBackground }"
+    :style="wrapperStyle"
   >
     <ion-card
       v-for="item, idx in items"
       :key="idx"
       :mode="mode"
       button
-      :style="{}"
+      :style="{ flexShrink: 0, flexBasis: '80%', scrollSnapAlign: 'center' }"
     >
       <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
         <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
@@ -29,7 +29,7 @@
         {{ item.details }}
       </ion-card-content>
     </ion-card>
-  </IonList>
+  </div>
 </template>
 
 <script>
@@ -45,7 +45,7 @@ export default {
   name: 'CardEmbed',
   components: {
     // Icon,
-    IonList,
+    // IonList,
     IonCard,
     IonCardHeader,
     IonCardTitle,
@@ -190,6 +190,20 @@ export default {
     },
     iconVProps() {
       return { stroke: this.normalColor, height: this.iconDims, width: this.iconDims };
+    },
+    wrapperStyle() {
+      const result = {
+        borderRadius: this.borderRadius,
+        background: this.normalBackground,
+        display: 'flex',
+        flexDirection: this.orientation === 'vertical' ? 'column' : 'row',
+        scrollSnapType: 'inline mandatory',
+        scrollBehavior: 'smooth',
+      };
+      if (this.orientation === 'horizontal') {
+        result.overflowX = 'auto';
+      }
+      return result;
     },
   },
 };
