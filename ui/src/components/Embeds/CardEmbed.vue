@@ -7,28 +7,60 @@
     lines="none"
     :style="wrapperStyle"
   >
-    <ion-card
-      v-for="item, idx in items"
-      :key="idx"
-      :mode="mode"
-      button
-      :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
-    >
-      <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
-        <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
-        <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
-          <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
-        </IonAvatar>
-      </div>
-      <ion-card-header :style="{ padding: '8px' }">
-        <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
-        <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.title }}</ion-card-subtitle>
-      </ion-card-header>
+    <template v-if="orientation !== 'vertical' || cardSize !== 'half'">
+      <ion-card
+        v-for="item, idx in items"
+        :key="idx"
+        :mode="mode"
+        button
+        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+      >
+        <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
+          <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
+          <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
+            <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
+          </IonAvatar>
+        </div>
+        <ion-card-header :style="{ padding: '8px' }">
+          <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
+          <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.title }}</ion-card-subtitle>
+        </ion-card-header>
 
-      <ion-card-content :style="{ padding: '0px 8px 8px 8px', color: subtitleColor, fontWeight: 300, fontSize: fontSizeSubtitle }" v-if="item.details">
-        {{ item.details }}
-      </ion-card-content>
-    </ion-card>
+        <ion-card-content :style="{ padding: '0px 8px 8px 8px', color: subtitleColor, fontWeight: 300, fontSize: fontSizeSubtitle }" v-if="item.details">
+          {{ item.details }}
+        </ion-card-content>
+      </ion-card>
+    </template>
+    <template v-else>
+      <div
+        v-for="itemRow, idx in itemsVerticalSplit"
+        :key="idx"
+        :style="{ width: '100%', display: 'flex', justifyContent: itemRow.length === 2 ? 'center' : 'center', margin: 'auto' }"
+      >
+        <ion-card
+          v-for="item, idx in itemRow"
+          :key="idx"
+          :mode="mode"
+          button
+          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+        >
+          <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
+            <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
+            <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
+              <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
+            </IonAvatar>
+          </div>
+          <ion-card-header :style="{ padding: '8px' }">
+            <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
+            <ion-card-subtitle class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.title }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content :style="{ padding: '0px 8px 8px 8px', color: subtitleColor, fontWeight: 300, fontSize: fontSizeSubtitle }" v-if="item.details">
+            {{ item.details }}
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -129,6 +161,15 @@ export default {
     };
   },
   computed: {
+    itemsVerticalSplit() {
+      const numRows = Math.ceil(this.items.length / 2);
+      const result = [];
+      for (let i = 0; i < numRows; i += 1) {
+        const tempResult = [this.items[i * 2], this.items[i * 2 + 1]].filter((x) => x != null);
+        result.push(tempResult);
+      }
+      return result;
+    },
     mode() {
       return 'ios'; // to be inferred from a central store TODO
     },
