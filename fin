@@ -80,12 +80,12 @@ setup_colors
 
 case $cmd in
 up)
-  echo "==> docker-compose -f docker-compose.dev.yml up --abort-on-container-exit --build"
-  docker-compose -f docker-compose.dev.yml up --abort-on-container-exit --build
+  echo "==> docker-compose up --abort-on-container-exit --build"
+  docker-compose up --abort-on-container-exit --build
   ;;
 down)
-  echo  "==> docker-compose -f docker-compose.dev.yml down"
-  docker-compose -f docker-compose.dev.yml down
+  echo  "==> docker-compose down"
+  docker-compose down
   ;;
 tf)
   echo  "==> yet to implement"

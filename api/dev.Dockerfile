@@ -20,7 +20,7 @@ RUN apk --no-cache add --virtual \
 
 
 # Set working directory
-WORKDIR /code/app
+WORKDIR /code
 
 # Copy package.json
 COPY package.json .
@@ -38,7 +38,7 @@ COPY wait.sh .
 # Run process as docker user
 RUN ln -s /usr/local/bin/node /usr/sbin/node
 RUN addgroup -S dockergroup && adduser -S docker -G dockergroup
-RUN chown -R docker: /code/app
+RUN chown -R docker: /code
 USER docker
 
 # Port
