@@ -131,7 +131,7 @@
                   class="smooth"
                 >
                   <template v-slot:top>
-                    <ActionButtonEmbed :isInApp="false" :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
+                    <ActionButtonEmbed :isUsedOutsideOfApp="true" :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
                   </template>
                   <template v-slot:content>
                     <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>

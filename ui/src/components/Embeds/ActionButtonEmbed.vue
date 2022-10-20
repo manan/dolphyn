@@ -89,9 +89,9 @@ export default {
       type: String,
       default: '1rem',
     },
-    isInApp: {
+    isUsedOutsideOfApp: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   setup() {
@@ -122,9 +122,8 @@ export default {
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
-      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
-      // if (this.fill === 'outline') return { type: 'neutral', level: 0 };
-      if (this.fill === 'outline') return this.isInApp ? this.appBackgroundColorDict : { type: 'neutral', level: 0 };
+      if (this.fill === 'clear') return this.isUsedOutsideOfApp ? { type: 'neutral', level: 0 } : this.appBackgroundColorDict;
+      if (this.fill === 'outline') return this.isUsedOutsideOfApp ? { type: 'neutral', level: 0 } : this.appBackgroundColorDict;
       return { type: 'neutral', level: 0 };
     },
     normalBackground() {
