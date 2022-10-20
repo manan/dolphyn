@@ -30,6 +30,10 @@
               :isFromLibrary="true"
             />
           </div>
+          <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
+          >
+            <span class="ellipsis">{{ overlayTag }}</span>
+          </div>
         </div>
         <ion-card-header :style="{ padding: '8px' }">
           <ion-card-title class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.header }}</ion-card-title>
@@ -68,6 +72,10 @@
                 :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
                 :isFromLibrary="true"
               />
+            </div>
+            <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
+            >
+              <span class="ellipsis">{{ overlayTag }}</span>
             </div>
           </div>
           <ion-card-header :style="{ padding: '8px' }">
@@ -162,6 +170,18 @@ export default {
       default: 'vertical',
     },
     overlayButton: {
+      type: String,
+      default: null,
+    },
+    overlayTag: {
+      type: String,
+      default: null,
+    },
+    overlayAvatarText: {
+      type: String,
+      default: null,
+    },
+    overlayCaption: {
       type: String,
       default: null,
     },

@@ -277,6 +277,15 @@ export default {
           result.overlayButton = this.blockConfig.state.options.overlayButton[index].value;
         }
       }
+      if ('overlayTag' in config) {
+        result.overlayTag = config.overlayTag.value;
+      }
+      if ('overlayAvatarText' in config) {
+        result.overlayAvatarText = config.overlayAvatarText.value;
+      }
+      if ('overlayCaption' in config) {
+        result.overlayCaption = config.overlayCaption.value;
+      }
       return result;
     },
     propsForComponent(key) {

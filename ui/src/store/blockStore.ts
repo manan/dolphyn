@@ -128,8 +128,8 @@ export const useBlockStore = defineStore('blockStore', {
             setByUser: false,
           },
           desktop: {
-            width: 6,
-            height: 2,
+            width: 10,
+            height: 10,
             x: 10,
             y: 15,
             density: 'normal',

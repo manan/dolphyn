@@ -225,7 +225,6 @@ export const defaultConfig = {
   overlayTag: {
     id: 'overlayTag',
     value: null,
-    selectedId: null,
   },
   overlayAvatar: {
     id: 'overlayAvatar',
@@ -235,12 +234,10 @@ export const defaultConfig = {
   overlayAvatarText: {
     id: 'overlayAvatarText',
     value: null,
-    selectedId: null,
   },
   overlayCaption: {
     id: 'overlayCaption',
     value: null,
-    selectedId: null,
   },
   borderRadius: {
     id: 'borderRadius',
