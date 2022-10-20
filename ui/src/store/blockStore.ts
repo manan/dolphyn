@@ -94,12 +94,12 @@ export const useBlockStore = defineStore('blockStore', {
       def: {
         id: 'def',
         pageType: 'embed',
-        pageSubtype: 'actionButton',
-        title: 'button2',
+        pageSubtype: 'card',
+        title: 'card1',
         parentId: '95b8886187154b89a0829830a86f4ac0',
         isDeleted: false,
         config: {
-          ...(JSON.parse(JSON.stringify(getDefaultConfig()))),
+          ...(JSON.parse(JSON.stringify(getDefaultConfig('card')))),
           content: { id: 'content', value: 'your block' },
         },
         position: {
@@ -128,8 +128,8 @@ export const useBlockStore = defineStore('blockStore', {
             setByUser: false,
           },
           desktop: {
-            width: 6,
-            height: 2,
+            width: 10,
+            height: 10,
             x: 10,
             y: 15,
             density: 'normal',
@@ -232,6 +232,11 @@ export const useBlockStore = defineStore('blockStore', {
     updateTitle(id, title) {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['title'], value: title });
+    },
+    updatePageSubtype(id, type) {
+      const blockStorage = useBlockStore();
+      blockStorage.updateProps(id, { keyPath: ['pageSubtype'], value: type });
+      blockStorage.updateProps(id, { keyPath: ['config'], value: { ...getDefaultConfig(type), ...blockStorage.config(id) } });
     },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'desktop', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
       if (id == null) id = helpers.guid();

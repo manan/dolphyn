@@ -29,6 +29,7 @@ import RichTextEmbed from './RichTextEmbed.vue';
 import InputParameterEmbed from './InputParameterEmbed.vue';
 import ActionButtonEmbed from './ActionButtonEmbed.vue';
 import ListEmbed from './ListEmbed.vue';
+import CardEmbed from './CardEmbed.vue';
 
 export default {
   name: 'Embed',
@@ -94,6 +95,9 @@ export default {
     isListEmbed() {
       return definitions.isListEmbed(this.page);
     },
+    isCardEmbed() {
+      return definitions.isCardEmbed(this.page);
+    },
     containerStyle() {
       const tempStyle = {
         ...this.containerStyleDefault,
@@ -111,14 +115,14 @@ export default {
         alignItems: 'center',
         justifyContent: 'center',
       };
-      if (this.isListEmbed) {
+      if (this.isListEmbed || this.isCardEmbed) {
         const scrollId = this.config?.scroll?.selectedId;
         if (scrollId === 'container') {
           result.alignItems = 'flex-start';
           result.overflow = 'scroll';
         } else {
-          result.alignItems = 'center';
-          result.overflow = 'revert';
+          result.alignItems = 'flex-start';
+          result.overflow = 'hidden';
         }
 
         const paddingId = this.config?.padding?.selectedId;
@@ -141,6 +145,7 @@ export default {
     componentFor(key) {
       if (this.isActionButton) return ActionButtonEmbed;
       if (this.isListEmbed) return ListEmbed;
+      if (this.isCardEmbed) return CardEmbed;
       return ActionButtonEmbed;
     },
     transformConfig(config) {
@@ -186,6 +191,37 @@ export default {
         result.items = items;
       }
 
+      if ('contentTitle' in config && 'contentDetails' in config && 'contentHeader' in config && 'contentImage' in config) {
+        const items = [];
+        const data = this.tableStore.tableData('users'); // TODO - need to use the dataId - but havent decided where to access dataId from for a given embed - for example, can an embed have references to multiple data ids? or only one?
+        const columnNames = Object.keys(data); // TODO - add column length check codnition
+        const numRows = data[columnNames[0]].length;
+        const itemObject = {};
+        if (config.contentHeader.selectedId) {
+          itemObject.header = data[config.contentHeader.selectedId];
+        }
+        if (config.contentTitle.selectedId) {
+          itemObject.title = data[config.contentTitle.selectedId];
+        }
+        if (config.contentDetails.selectedId) {
+          itemObject.details = data[config.contentDetails.selectedId];
+        }
+        if (config.contentImage.selectedId) {
+          itemObject.iconObject = data[config.contentImage.selectedId].map((media) => ({ avatar: media }));
+        }
+
+        for (let i = 0; i < numRows; i += 1) {
+          const tempObject = {};
+          tempObject.header = (itemObject.header ?? [])[i];
+          tempObject.title = (itemObject.title ?? [])[i];
+          tempObject.details = (itemObject.details ?? [])[i];
+          tempObject.iconObject = (itemObject.iconObject ?? [])[i];
+          tempObject.isFavourite = false;
+          items.push(tempObject);
+        }
+        result.items = items;
+      }
+
       if ('icons' in config) {
         const iconIndex = this.blockConfig.state.options.icons.map((option) => option.id).indexOf(config.icons.selectedId);
         if (iconIndex >= 0) {
@@ -216,6 +252,39 @@ export default {
         if (index >= 0) {
           result.fill = this.blockConfig.state.options.buttonStates[index].value;
         }
+      }
+      if ('aspectRatio' in config) {
+        const index = this.blockConfig.state.options.aspectRatio.map((option) => option.id).indexOf(config.aspectRatio.selectedId);
+        if (index >= 0) {
+          result.aspectRatio = this.blockConfig.state.options.aspectRatio[index].value;
+        }
+      }
+      if ('cardSize' in config) {
+        const index = this.blockConfig.state.options.cardSize.map((option) => option.id).indexOf(config.cardSize.selectedId);
+        if (index >= 0) {
+          result.cardSize = this.blockConfig.state.options.cardSize[index].value;
+        }
+      }
+      if ('orientation' in config) {
+        const index = this.blockConfig.state.options.orientation.map((option) => option.id).indexOf(config.orientation.selectedId);
+        if (index >= 0) {
+          result.orientation = this.blockConfig.state.options.orientation[index].value;
+        }
+      }
+      if ('overlayButton' in config) {
+        const index = this.blockConfig.state.options.overlayButton.map((option) => option.id).indexOf(config.overlayButton.selectedId);
+        if (index >= 0) {
+          result.overlayButton = this.blockConfig.state.options.overlayButton[index].value;
+        }
+      }
+      if ('overlayTag' in config) {
+        result.overlayTag = config.overlayTag.value;
+      }
+      if ('overlayAvatarText' in config) {
+        result.overlayAvatarText = config.overlayAvatarText.value;
+      }
+      if ('overlayCaption' in config) {
+        result.overlayCaption = config.overlayCaption.value;
       }
       return result;
     },
