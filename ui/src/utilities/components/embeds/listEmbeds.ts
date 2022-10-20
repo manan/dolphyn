@@ -10,7 +10,6 @@ export const configPaneSkaffold = [
         value: null,
         selectedId: 'list',
         options: [],
-        isRequired: true,
       },
     ],
   },
@@ -168,6 +167,11 @@ export const defaultConfig = {
     id: 'actions',
     value: null,
     selectedId: null,
+  },
+  tableViewSwitcher: {
+    id: 'tableViewSwitcher',
+    value: null,
+    selectedId: 'list',
   },
 };
 

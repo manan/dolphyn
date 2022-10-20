@@ -97,7 +97,7 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" :options="item.options" />
                   </PopoverPanel>
                 </Popover>
-                <div :style="{ width: '180px' }" v-else-if="'selectedId' in item">
+                <div :style="{ width: '180px' }" v-else-if="'selectedId' in item && item.options != null">
                   <StyledSelect
                     :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                     :placeholder="'Select a value'"
@@ -394,6 +394,8 @@ export default {
       this.blockStore.updatePageSubtype(this.vProps.blockId, type);
       const storedConfig = this.blockStore.config(this.vProps.blockId);
       this.configRows = this.constructConfigRows(storedConfig);
+      // console.log(storedConfig);
+      // console.log(this.configRows);
     },
     handleMoreMenuAction(actionId) {
       if (actionId === 'delete') {

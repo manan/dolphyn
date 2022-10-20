@@ -24,6 +24,7 @@ export const configPaneSkaffold = [
         selectedId: null,
         dataId: null,
         isRequired: false,
+        options: [],
       },
       {
         type: 'keyValue',
@@ -33,6 +34,7 @@ export const configPaneSkaffold = [
         selectedId: null,
         dataId: null,
         isRequired: false,
+        options: [],
       },
       {
         type: 'keyValue',
@@ -42,6 +44,7 @@ export const configPaneSkaffold = [
         selectedId: null,
         dataId: null,
         isRequired: true,
+        options: [],
       },
       {
         type: 'keyValue',
@@ -51,6 +54,7 @@ export const configPaneSkaffold = [
         selectedId: null,
         dataId: null,
         isRequired: false,
+        options: [],
       },
     ],
   },
