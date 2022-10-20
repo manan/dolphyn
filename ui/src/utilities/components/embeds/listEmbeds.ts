@@ -2,6 +2,19 @@
 
 export const configPaneSkaffold = [
   {
+    title: 'View',
+    items: [
+      {
+        type: 'tableViewSwitcher',
+        id: 'tableViewSwitcher',
+        value: null,
+        selectedId: 'list',
+        options: [],
+        isRequired: true,
+      },
+    ],
+  },
+  {
     title: 'Content',
     items: [
       {

@@ -188,6 +188,22 @@ const state = reactive({
         icon: 'icon-zap.svg',
       },
     ],
+    tableViewSwitcher: [
+      {
+        id: 'list',
+        name: 'List',
+        label: 'List',
+        icon: 'QueueListIcon',
+        value: 'list',
+      },
+      {
+        id: 'card',
+        name: 'Cards',
+        label: 'Cards',
+        icon: 'CreditCardIcon',
+        value: 'card',
+      },
+    ],
   },
   configs: componentUtils.componentConfigs,
 });

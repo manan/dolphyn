@@ -121,6 +121,23 @@
                   </template>
                 </StackedButton>
               </div>
+              <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'tableViewSwitcher'">
+                <StackedButton
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
+                  class="smooth"
+                >
+                  <template v-slot:top>
+                    <Icon :src="option.icon" :isFromLibrary="true" :style="{ marginBottom: '4px' }" />
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
+              </div>
               <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
                 <StackedButton
                   v-for="option in item.options"
@@ -212,7 +229,7 @@ export default {
   },
   components: {
     Input,
-    // Icon,
+    Icon,
     Button,
     ActionButtonEmbed,
     // StyledComboBox,
@@ -350,6 +367,7 @@ export default {
               options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users', !(item.isRequired)));
             } else {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
+              console.log(options);
             }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
 
