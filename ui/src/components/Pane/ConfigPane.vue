@@ -97,7 +97,7 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" :options="item.options" />
                   </PopoverPanel>
                 </Popover>
-                <div :style="{ width: '180px' }" v-else-if="'selectedId' in item">
+                <div :style="{ width: '180px' }" v-else-if="'selectedId' in item && item.options != null">
                   <StyledSelect
                     :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)"
                     :placeholder="'Select a value'"
@@ -121,6 +121,23 @@
                   </template>
                 </StackedButton>
               </div>
+              <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'tableViewSwitcher'">
+                <StackedButton
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); updatePageSubtype(option.value) }"
+                  :isSelected="item.selectedId === option.id"
+                  class="smooth"
+                >
+                  <template v-slot:top>
+                    <Icon :src="option.icon" :isFromLibrary="true" :style="{ marginBottom: '4px' }" />
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
+              </div>
               <div :style="{ display: 'flex', gap: '8px', }" v-if="item.type === 'buttonStates'">
                 <StackedButton
                   v-for="option in item.options"
@@ -131,7 +148,7 @@
                   class="smooth"
                 >
                   <template v-slot:top>
-                    <ActionButtonEmbed :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
+                    <ActionButtonEmbed :isUsedOutsideOfApp="true" :fill="option.value" :fontSize="appTheme.fontSize.f4" :title="'Abc'" :style="{ height: '24px', marginBottom: '4px'  }" />
                   </template>
                   <template v-slot:content>
                     <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
@@ -212,7 +229,7 @@ export default {
   },
   components: {
     Input,
-    // Icon,
+    Icon,
     Button,
     ActionButtonEmbed,
     // StyledComboBox,
@@ -297,6 +314,11 @@ export default {
     },
     sectionContainerStyle() {
       return {
+        height: 'calc(100vh - 90px)',
+        overflowX: 'visible',
+        overflowY: 'auto',
+        marginLeft: '-100px',
+        paddingLeft: '100px',
       };
     },
     sectionInnerStyle() {
@@ -329,9 +351,6 @@ export default {
     },
     isActionButton() {
       return definitions.isActionButton(this.blockStore.page(this.vProps.blockId));
-    },
-    isListEmbed() {
-      return definitions.isListEmbed(this.blockStore.page(this.vProps.blockId));
     },
     keyToUse() {
       return this.blockStore.page(this.vProps.blockId)?.pageSubtype;
@@ -370,6 +389,11 @@ export default {
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+    updatePageSubtype(type) {
+      this.blockStore.updatePageSubtype(this.vProps.blockId, type);
+      const storedConfig = this.blockStore.config(this.vProps.blockId);
+      this.configRows = this.constructConfigRows(storedConfig);
     },
     handleMoreMenuAction(actionId) {
       if (actionId === 'delete') {

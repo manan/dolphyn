@@ -72,6 +72,74 @@ const state = reactive({
         value: '16px',
       },
     ],
+    cardSize: [
+      {
+        id: 'full',
+        label: 'Full Size',
+        name: 'Full Size',
+        value: 'full',
+      },
+      {
+        id: 'half',
+        label: 'Half Size',
+        name: 'Half Size',
+        value: 'half',
+      },
+    ],
+    orientation: [
+      {
+        id: 'vertical',
+        label: 'Vertical',
+        name: 'Vertical',
+        value: 'vertical',
+      },
+      {
+        id: 'horizontal',
+        label: 'Horizontal',
+        name: 'Horizontal',
+        value: 'horizontal',
+      },
+    ],
+    aspectRatio: [
+      {
+        id: '1',
+        label: 'Square (1:1)',
+        name: 'Square (1:1)',
+        value: 1,
+      },
+      {
+        id: '2',
+        label: 'Wide (2:1)',
+        name: 'Wide (2:1)',
+        value: 2,
+      },
+      {
+        id: '3',
+        label: 'Extra Wide (3:1)',
+        name: 'Extra Wide (3:1)',
+        value: 3,
+      },
+      {
+        id: '4',
+        label: 'Narrow (1:2)',
+        name: 'Narrow (1:2)',
+        value: 0.5,
+      },
+    ],
+    overlayButton: [
+      {
+        id: null,
+        label: '-',
+        name: '-',
+        value: null,
+      },
+      {
+        id: 'HeartIcon',
+        label: 'Favourite',
+        name: 'Favourite',
+        value: 'HeartIcon',
+      },
+    ],
     scroll: [
       {
         id: 'page',
@@ -118,6 +186,22 @@ const state = reactive({
         id: 'fireworks_confetti',
         name: '🎊 Fireworks',
         icon: 'icon-zap.svg',
+      },
+    ],
+    tableViewSwitcher: [
+      {
+        id: 'list',
+        name: 'List',
+        label: 'List',
+        icon: 'QueueListIcon',
+        value: 'list',
+      },
+      {
+        id: 'card',
+        name: 'Cards',
+        label: 'Cards',
+        icon: 'CreditCardIcon',
+        value: 'card',
       },
     ],
   },

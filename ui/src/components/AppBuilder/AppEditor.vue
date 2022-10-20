@@ -140,21 +140,12 @@ export default {
       }
     });
 
-    // app store and config
-    const appStore = useAppStore();
-    const appBackgroundColorDict = computed(() => {
-      const id = appStore.config(props.pageId)?.background?.selectedId;
-      const result = { type: 'neutral', level: 0 };
-      if (id === null) return result;
-      result.type = id.split(' ')[0];
-      result.level = parseInt(id.split(' ')[1], 10);
-      return result;
-    });
-
     // grid showing
     const isShowingGrid = inject('isShowingGrid');
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, appStore, appBackgroundColorDict, isShowingGrid };
+    const appBackgroundColorDict = inject('appBackgroundColorDict');
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict };
   },
   inject: ['layout'],
   props: {

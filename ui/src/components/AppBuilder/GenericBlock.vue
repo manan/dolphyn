@@ -268,9 +268,6 @@ export default {
     isActionButton() {
       return definitions.isActionButton(this.blockStore.page(this.pageId));
     },
-    isListEmbed() {
-      return definitions.isListEmbed(this.blockStore.page(this.pageId));
-    },
     showVerticalResizer() {
       return !this.isActionButton;
     },
