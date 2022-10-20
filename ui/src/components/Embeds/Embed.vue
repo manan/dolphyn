@@ -121,8 +121,8 @@ export default {
           result.alignItems = 'flex-start';
           result.overflow = 'scroll';
         } else {
-          result.alignItems = 'center';
-          result.overflow = 'revert';
+          result.alignItems = 'flex-start';
+          result.overflow = 'hidden';
         }
 
         const paddingId = this.config?.padding?.selectedId;
