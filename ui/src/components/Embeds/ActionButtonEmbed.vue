@@ -89,13 +89,18 @@ export default {
       type: String,
       default: '1rem',
     },
+    isInApp: {
+      type: Boolean,
+      default: true,
+    },
   },
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
     const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
     const displayMode = inject('displayMode');
-    return { assetUrl, displayMode };
+    const appBackgroundColorDict = inject('appBackgroundColorDict');
+    return { assetUrl, displayMode, appBackgroundColorDict };
   },
   data() {
     return {
@@ -118,7 +123,8 @@ export default {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
       if (this.fill === 'clear') return { type: 'neutral', level: 0 };
-      if (this.fill === 'outline') return { type: 'neutral', level: 0 };
+      // if (this.fill === 'outline') return { type: 'neutral', level: 0 };
+      if (this.fill === 'outline') return this.isInApp ? this.appBackgroundColorDict : { type: 'neutral', level: 0 };
       return { type: 'neutral', level: 0 };
     },
     normalBackground() {

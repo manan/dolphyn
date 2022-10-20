@@ -99,7 +99,7 @@
 
 import { inject } from 'vue';
 import Icon from '@/components/Common/Icon.vue';
-import { IonCard, IonCardHeader, IonList, IonCardTitle, IonCardSubtitle, IonCardContent } from '@ionic/vue';
+import { IonCard, IonCardHeader, IonList, IonCardTitle, IonCardSubtitle, IonCardContent, IonAvatar } from '@ionic/vue';
 
 export default {
   name: 'CardEmbed',
@@ -111,6 +111,7 @@ export default {
     IonCardTitle,
     IonCardSubtitle,
     IonCardContent,
+    IonAvatar,
   },
   props: {
     items: {
