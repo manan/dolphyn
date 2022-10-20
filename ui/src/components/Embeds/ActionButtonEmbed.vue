@@ -89,13 +89,18 @@ export default {
       type: String,
       default: '1rem',
     },
+    isUsedOutsideOfApp: {
+      type: Boolean,
+      default: false,
+    },
   },
   setup() {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
     const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
     const displayMode = inject('displayMode');
-    return { assetUrl, displayMode };
+    const appBackgroundColorDict = inject('appBackgroundColorDict');
+    return { assetUrl, displayMode, appBackgroundColorDict };
   },
   data() {
     return {
@@ -117,8 +122,8 @@ export default {
     normalBackgroundColorDict() {
       if (this.fill === 'default') return this.colorDict;
       if (this.fill === 'solid') return this.colorDict;
-      if (this.fill === 'clear') return { type: 'neutral', level: 0 };
-      if (this.fill === 'outline') return { type: 'neutral', level: 0 };
+      if (this.fill === 'clear') return this.isUsedOutsideOfApp ? { type: 'neutral', level: 0 } : this.appBackgroundColorDict;
+      if (this.fill === 'outline') return this.isUsedOutsideOfApp ? { type: 'neutral', level: 0 } : this.appBackgroundColorDict;
       return { type: 'neutral', level: 0 };
     },
     normalBackground() {
@@ -173,8 +178,9 @@ export default {
       return { stroke: this.normalColor, height: this.iconObject?.iconSize ?? 20, width: this.iconObject?.iconSize ?? 20 };
     },
     wrapperStyle() {
-      if (this.isDesktopOrLaptop) return { height: '32px' };
-      return {};
+      const style = { margin: '2px 0px' };
+      if (this.isDesktopOrLaptop) return { ...style, height: '32px' };
+      return { ...style };
     },
   },
   methods: {

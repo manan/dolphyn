@@ -1,15 +1,10 @@
 <template>
   <div id="dolphyn-app-inner" :style="cssProps">
-    <div v-if="showApp" :style="mainStyle">
+    <div :style="mainStyle">
       <router-view :key="$route?.fullPath" />
-      <Performance v-if="isDevMode" />
+      <!-- <Performance v-if="isDevMode" /> -->
       <TheOverlayContainer />
     </div>
-    <div v-else>
-      <router-view :key="$route?.fullPath" />
-      <TheOverlayContainer />
-    </div>
-
   </div>
 </template>
 
@@ -52,7 +47,7 @@ export default defineComponent({
   },
   components: {
     TheOverlayContainer,
-    Performance,
+    // Performance,
   },
   data() {
     return {

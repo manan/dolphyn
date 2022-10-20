@@ -37,10 +37,11 @@
 /* eslint-disable prefer-destructuring */
 
 import { mapGetters } from 'vuex';
-import { defineAsyncComponent, defineComponent, ref, provide } from 'vue';
+import { defineAsyncComponent, defineComponent, ref, provide, computed } from 'vue';
 
 import * as helpers from '@/helpers/commonFunctions';
 import * as pageLoaders from '@/logic/pageLoad/loaders';
+import { useAppStore } from '@/store/appStore';
 
 import { useScroll, useEventListener } from '@vueuse/core';
 
@@ -52,7 +53,7 @@ const NotFound = defineAsyncComponent(() => import('@/views/NotFound.vue'));
 const Blank = defineAsyncComponent(() => import('@/views/Blank.vue'));
 
 export default defineComponent({
-  setup() {
+  setup(props) {
     const editorWrapper = ref(null);
     const { x, y } = useScroll(editorWrapper);
     const update = () => {
@@ -71,7 +72,19 @@ export default defineComponent({
     const isShowingGrid = ref(true);
     provide('isShowingGrid', isShowingGrid);
 
-    return { x, y, editorWrapper, selectedBlockId, displayMode, isShowingGrid };
+    // app store and config
+    const appStore = useAppStore();
+    const appBackgroundColorDict = computed(() => {
+      const id = appStore.config(props.pageId)?.background?.selectedId;
+      const result = { type: 'neutral', level: 0 };
+      if (id === null) return result;
+      result.type = id.split(' ')[0];
+      result.level = parseInt(id.split(' ')[1], 10);
+      return result;
+    });
+    provide('appBackgroundColorDict', appBackgroundColorDict);
+
+    return { x, y, editorWrapper, selectedBlockId, displayMode, isShowingGrid, appBackgroundColorDict, appStore };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],
