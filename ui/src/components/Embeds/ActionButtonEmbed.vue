@@ -173,8 +173,9 @@ export default {
       return { stroke: this.normalColor, height: this.iconObject?.iconSize ?? 20, width: this.iconObject?.iconSize ?? 20 };
     },
     wrapperStyle() {
-      if (this.isDesktopOrLaptop) return { height: '32px' };
-      return {};
+      const style = { margin: '2px 0px' };
+      if (this.isDesktopOrLaptop) return { ...style, height: '32px' };
+      return { ...style };
     },
   },
   methods: {
