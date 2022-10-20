@@ -41,7 +41,7 @@ build_and_push_docker_image:
     - apk add python3
     - pip3 install awscli==1.18.8
     - $(aws ecr get-login --no-include-email --region us-west-2)
-    - docker build --pull --compress -t $ECR_REPO:$CI_COMMIT_SHORT_SHA .
+    - docker build -f api/Dockerfile --pull --compress -t $ECR_REPO:$CI_COMMIT_SHORT_SHA .
     - docker push $ECR_REPO:$CI_COMMIT_SHORT_SHA
     - docker tag $ECR_REPO:$CI_COMMIT_SHORT_SHA $ECR_REPO:latest
     - docker push $ECR_REPO:latest
