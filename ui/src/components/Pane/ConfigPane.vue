@@ -126,7 +126,7 @@
                   v-for="option in item.options"
                   :key="option.id"
                   :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
-                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); updatePageSubtype(option.value) }"
                   :isSelected="item.selectedId === option.id"
                   class="smooth"
                 >
@@ -367,7 +367,6 @@ export default {
               options = cloneDeep(this.tableStore.columnOptions(item.dataId ?? 'users', !(item.isRequired)));
             } else {
               options = cloneDeep(this.blockConfig.state.options[item.id] ?? []);
-              console.log(options);
             }
             section.items[index] = { ...item, ...storedConfig[item.id], options };
 
@@ -390,6 +389,11 @@ export default {
     },
     updateTitle() {
       this.blockStore.updateTitle(this.vProps.blockId, this.title);
+    },
+    updatePageSubtype(type) {
+      this.blockStore.updatePageSubtype(this.vProps.blockId, type);
+      const storedConfig = this.blockStore.config(this.vProps.blockId);
+      this.configRows = this.constructConfigRows(storedConfig);
     },
     handleMoreMenuAction(actionId) {
       if (actionId === 'delete') {

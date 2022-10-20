@@ -233,6 +233,10 @@ export const useBlockStore = defineStore('blockStore', {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['title'], value: title });
     },
+    updatePageSubtype(id, type) {
+      const blockStorage = useBlockStore();
+      blockStorage.updateProps(id, { keyPath: ['pageSubtype'], value: type });
+    },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'desktop', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
       if (id == null) id = helpers.guid();
       if (title === '' || title == null) {
