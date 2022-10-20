@@ -236,6 +236,7 @@ export const useBlockStore = defineStore('blockStore', {
     updatePageSubtype(id, type) {
       const blockStorage = useBlockStore();
       blockStorage.updateProps(id, { keyPath: ['pageSubtype'], value: type });
+      blockStorage.updateProps(id, { keyPath: ['config'], value: { ...getDefaultConfig(type), ...blockStorage.config(id) } });
     },
     async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'desktop', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
       if (id == null) id = helpers.guid();

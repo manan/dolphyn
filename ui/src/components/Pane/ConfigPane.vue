@@ -394,8 +394,6 @@ export default {
       this.blockStore.updatePageSubtype(this.vProps.blockId, type);
       const storedConfig = this.blockStore.config(this.vProps.blockId);
       this.configRows = this.constructConfigRows(storedConfig);
-      // console.log(storedConfig);
-      // console.log(this.configRows);
     },
     handleMoreMenuAction(actionId) {
       if (actionId === 'delete') {
