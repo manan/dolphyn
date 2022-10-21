@@ -157,6 +157,11 @@ export const defaultConfig = {
     value: null,
     selectedId: null,
   },
+  contentCheckbox: {
+    id: 'contentCheckbox',
+    value: null,
+    selectedId: null,
+  },
   borderRadius: {
     id: 'borderRadius',
     value: null,

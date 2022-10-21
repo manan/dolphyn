@@ -101,6 +101,9 @@ export default {
     isCardEmbed() {
       return definitions.isCardEmbed(this.page);
     },
+    isTableView() {
+      return definitions.isTableView(this.page);
+    },
     containerStyle() {
       const tempStyle = {
         ...this.containerStyleDefault,
@@ -118,7 +121,7 @@ export default {
         alignItems: 'center',
         justifyContent: 'center',
       };
-      if (this.isListEmbed || this.isCardEmbed) {
+      if (this.isTableView) {
         const scrollId = this.config?.scroll?.selectedId;
         if (scrollId === 'container') {
           result.alignItems = 'flex-start';
@@ -147,7 +150,7 @@ export default {
   methods: {
     componentFor(key) {
       if (this.isActionButton) return ActionButtonEmbed;
-      if (this.isListEmbed) return ListEmbed;
+      if (this.isListEmbed || this.isCheckboxListEmbed) return ListEmbed;
       if (this.isCardEmbed) return CardEmbed;
       return ActionButtonEmbed;
     },
@@ -294,7 +297,7 @@ export default {
     propsForComponent(key) {
       let propsDict = {
         pageId: this.pageId,
-        // hasCheckbox: this.isCheckboxListEmbed,
+        hasCheckbox: this.isCheckboxListEmbed,
       };
       propsDict = {
         ...propsDict,

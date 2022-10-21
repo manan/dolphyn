@@ -126,7 +126,7 @@ export default {
     },
     hasCheckbox: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   setup() {

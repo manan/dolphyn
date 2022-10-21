@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import store from '@/store/index';
 
 export const getPage = (id) => store.getters['modernPages/pageObject'](id);
@@ -28,6 +29,6 @@ export const isListEmbed = (page) => page?.pageSubtype === 'list';
 
 export const isCardEmbed = (page) => page?.pageSubtype === 'card';
 
-export const isTableView = (page) => isListEmbed(page) || isCardEmbed(page);
-
 export const isCheckboxListEmbed = (page) => page?.pageSubtype === 'checkbox';
+
+export const isTableView = (page) => isListEmbed(page) || isCardEmbed(page) || isCheckboxListEmbed(page);
