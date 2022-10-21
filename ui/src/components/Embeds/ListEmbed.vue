@@ -12,7 +12,7 @@
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
       button detail="false">
-      <IonCheckbox slot="start" v-if="hasCheckbox"></IonCheckbox>
+      <IonCheckbox slot="start" v-if="hasCheckbox" :checked="item.checkbox"></IonCheckbox>
       <div v-if="item.iconObject?.icon" slot="start">
         <Icon
           v-if="item.iconObject?.icon"
