@@ -195,7 +195,8 @@ export default {
     const imageUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
     const displayMode = inject('displayMode');
-    return { assetUrl, imageUrl, displayMode };
+    const appBackgroundColorDict = inject('appBackgroundColorDict');
+    return { assetUrl, imageUrl, displayMode, appBackgroundColorDict };
   },
   data() {
     return {
@@ -281,7 +282,7 @@ export default {
     },
     wrapperStyle() {
       const result = {
-        background: this.normalBackground,
+        background: this.getColorFromDict(this.appBackgroundColorDict),
         display: 'flex',
         flexDirection: this.orientation === 'vertical' ? 'column' : 'row',
         scrollSnapType: 'inline mandatory',
