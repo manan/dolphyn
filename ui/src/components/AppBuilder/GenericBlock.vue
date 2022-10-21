@@ -86,11 +86,12 @@ export default {
 
     const title = computed(() => blockStore.title(props.pageId));
     const content = computed(() => blockStore.title(props.pageId));
+    const componentType = computed(() => blockStore.page(props.pageId).pageSubtype);
 
     const positionByDisplay = computed(() => blockStore.positionByDisplay(props.pageId, props.category));
 
-    const storedWidth = computed(() => useUnitsConversionForComponent(positionByDisplay.value.width, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'width' }).convertedUnits);
-    const storedHeight = computed(() => useUnitsConversionForComponent(positionByDisplay.value.height, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'height' }).convertedUnits);
+    const storedWidth = computed(() => useUnitsConversionForComponent(positionByDisplay.value.width, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'width', componentType }).convertedUnits);
+    const storedHeight = computed(() => useUnitsConversionForComponent(positionByDisplay.value.height, { from: { display: props.category, density: positionByDisplay.value.density }, to: { density: props.density, display: props.category }, dimension: 'height', componentType }).convertedUnits);
     const storedX = computed(() => positionByDisplay.value.x);
     const storedY = computed(() => positionByDisplay.value.y);
 
@@ -150,7 +151,7 @@ export default {
     // play snap or lock sound
     const snapSound = useSound(snapFingers, { volume: 0.25 });
 
-    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay, snapSound };
+    return { blockStore, draggableResult, target, title, content, columnWidth, gridCount, storedWidth, storedHeight, storedX, storedY, currentDraggingElementPosition, positionObject, prevDensityDisplay, snapSound, componentType };
   },
   inject: ['layout'],
   emits: ['show-confetti'],
@@ -342,15 +343,15 @@ export default {
         }
         if (!areDisplaysTheSame && !isStoredDensityTheSame) {
           const from = { display: currentDensityDisplay.display, density: positionByDisplay.density };
-          const newWidth = useUnitsConversionForComponent(positionByDisplay.width, { from, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
-          const newHeight = useUnitsConversionForComponent(positionByDisplay.height, { from, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
+          const newWidth = useUnitsConversionForComponent(positionByDisplay.width, { from, to: currentDensityDisplay, dimension: 'width', componentType: this.componentType }).convertedUnits;
+          const newHeight = useUnitsConversionForComponent(positionByDisplay.height, { from, to: currentDensityDisplay, dimension: 'height', componentType: this.componentType }).convertedUnits;
           const newX = useTranslateUnits(positionByDisplay.x, { from, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
           const newY = useTranslateUnits(positionByDisplay.y, { from, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
           return { width: newWidth, height: newHeight, x: newX, y: newY };
         }
       }
-      const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width' }).convertedUnits;
-      const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height' }).convertedUnits;
+      const newWidth = useUnitsConversionForComponent(positionObject.width, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'width', componentType: this.componentType }).convertedUnits;
+      const newHeight = useUnitsConversionForComponent(positionObject.height, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'height', componentType: this.componentType }).convertedUnits;
       const newX = useTranslateUnits(positionObject.x, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'x', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
       const newY = useTranslateUnits(positionObject.y, { from: prevDensityDisplay, to: currentDensityDisplay, dimension: 'y', blocks: this.blockStore.allBlockPages, id: this.pageId, newWidth, newHeight }).convertedUnits;
       return { width: newWidth, height: newHeight, x: newX, y: newY };

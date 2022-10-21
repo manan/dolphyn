@@ -227,6 +227,7 @@ export const useUnitsConversionForComponent = (units: number, options: UnitsConv
   // if going to Mobile, we only really allow 1 or 0.5 * gridCount or gridCount as the new length
   if (toMobile) {
     convertedUnits = Math.max(Math.round((fromColumnWidth * units) / toColumnWidth), 1);
+    if (componentType === 'list' || componentType === 'card') return { convertedUnits: toGridCount };
     if (convertedUnits <= 1) return { convertedUnits };
     if (convertedUnits <= 0.5 * toGridCount) {
       convertedUnits = Math.floor(0.5 * toGridCount);
