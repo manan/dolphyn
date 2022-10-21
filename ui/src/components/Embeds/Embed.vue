@@ -95,6 +95,9 @@ export default {
     isListEmbed() {
       return definitions.isListEmbed(this.page);
     },
+    isCheckboxListEmbed() {
+      return definitions.isCheckboxListEmbed(this.page);
+    },
     isCardEmbed() {
       return definitions.isCardEmbed(this.page);
     },
@@ -291,6 +294,7 @@ export default {
     propsForComponent(key) {
       let propsDict = {
         pageId: this.pageId,
+        // hasCheckbox: this.isCheckboxListEmbed,
       };
       propsDict = {
         ...propsDict,

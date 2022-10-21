@@ -12,6 +12,7 @@
       :key="idx"
       :lines="idx === items.length - 1 ? 'none' : 'full'"
       button detail="false">
+      <IonCheckbox slot="start" v-if="hasCheckbox"></IonCheckbox>
       <div v-if="item.iconObject?.icon" slot="start">
         <Icon
           v-if="item.iconObject?.icon"
@@ -58,7 +59,7 @@
 
 import { inject } from 'vue';
 import Icon from '@/components/Common/Icon.vue';
-import { IonItem, IonLabel, IonList, IonAvatar, IonThumbnail } from '@ionic/vue';
+import { IonItem, IonLabel, IonList, IonAvatar, IonThumbnail, IonCheckbox } from '@ionic/vue';
 
 // may need 2 flavours - serious and playful - series is for more compact list view, playful is for more spacious list view
 
@@ -71,6 +72,7 @@ export default {
     IonAvatar,
     IonThumbnail,
     IonLabel,
+    IonCheckbox,
   },
   props: {
     items: {
@@ -121,6 +123,10 @@ export default {
     look: {
       type: String, // compact, spacious
       default: 'compact',
+    },
+    hasCheckbox: {
+      type: Boolean,
+      default: true,
     },
   },
   setup() {
@@ -228,6 +234,17 @@ ion-item {
   --inner-padding-bottom: 0px;
   --inner-padding-end: 0px;
   --inner-padding-top: 0px;
+}
+
+ion-checkbox {
+  --size: 24px;
+  --background-checked: v-bind(subtitleColor);
+  --background: v-bind(normalBackground);
+}
+
+ion-checkbox::part(container) {
+  border-radius: 6px;
+  border: 2px solid v-bind(borderColor);
 }
 
 </style>

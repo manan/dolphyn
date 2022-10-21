@@ -29,3 +29,5 @@ export const isListEmbed = (page) => page?.pageSubtype === 'list';
 export const isCardEmbed = (page) => page?.pageSubtype === 'card';
 
 export const isTableView = (page) => isListEmbed(page) || isCardEmbed(page);
+
+export const isCheckboxListEmbed = (page) => page?.pageSubtype === 'checkbox';
