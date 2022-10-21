@@ -22,26 +22,28 @@
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'right')"
       @finished-resizing="savePosition('right')"
+      v-if="!hideHorizontalResizer"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'bottom'" :columnWidth="columnWidth" :gridCount="gridCount"
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'bottom')"
       @finished-resizing="savePosition('bottom')"
-      v-if="showVerticalResizer"
+      v-if="!hideVerticalResizer"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'left'" :columnWidth="columnWidth" :gridCount="gridCount"
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'left')"
       @finished-resizing="savePosition('left')"
+      v-if="!hideHorizontalResizer"
     />
     <GenericBlockResizer
       :pageId="pageId" :direction="'top'" :columnWidth="columnWidth" :gridCount="gridCount"
       :widthUnits="widthUnits" :heightUnits="heightUnits" :density="density" :display="category" :blockSelected="blockSelected" :isDragging="isDragging"
       @updated-position="handleUpdatedPosition($event, 'top')"
       @finished-resizing="savePosition('top')"
-      v-if="showVerticalResizer"
+      v-if="!hideVerticalResizer"
     />
   </div>
 </template>
@@ -268,8 +270,14 @@ export default {
     isActionButton() {
       return definitions.isActionButton(this.blockStore.page(this.pageId));
     },
-    showVerticalResizer() {
-      return !this.isActionButton;
+    isTableView() {
+      return definitions.isTableView(this.blockStore.page(this.pageId));
+    },
+    hideVerticalResizer() {
+      return this.isActionButton;
+    },
+    hideHorizontalResizer() {
+      return this.isTableView && this.category === 'mobile';
     },
   },
   watch: {
