@@ -282,7 +282,7 @@ export default {
     },
     wrapperStyle() {
       const result = {
-        background: this.getColorFromDict(this.appBackgroundColorDict),
+        background: 'transparent',
         display: 'flex',
         flexDirection: this.orientation === 'vertical' ? 'column' : 'row',
         scrollSnapType: 'inline mandatory',
