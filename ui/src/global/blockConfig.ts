@@ -203,6 +203,13 @@ const state = reactive({
         icon: 'CreditCardIcon',
         value: 'card',
       },
+      {
+        id: 'checkbox',
+        name: 'Checklist',
+        label: 'Checklist',
+        icon: 'CreditCardIcon',
+        value: 'checkbox',
+      },
     ],
   },
   configs: componentUtils.componentConfigs,
