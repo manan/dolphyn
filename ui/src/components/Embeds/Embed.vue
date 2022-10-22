@@ -234,6 +234,7 @@ export default {
         result.items = items;
       }
 
+      // cardEmbed
       if ('contentTitle' in config && 'contentDetails' in config && 'contentHeader' in config && 'contentImage' in config) {
         const items = [];
         const data = this.tableStore.tableData('users'); // TODO - need to use the dataId - but havent decided where to access dataId from for a given embed - for example, can an embed have references to multiple data ids? or only one?
