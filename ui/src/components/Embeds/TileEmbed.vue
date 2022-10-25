@@ -8,47 +8,15 @@
     :style="wrapperStyle"
   >
     <template v-if="orientation !== 'vertical' || cardSize !== 'half'">
-      <ion-card
+      <div
         v-for="item, idx in items"
         :key="idx"
-        :mode="mode"
-        button
-        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px', borderRadius }"
-      >
-        <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
-          <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
-          <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
-            <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
-          </IonAvatar>
-          <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
-            @click="item.isFavourite = !item.isFavourite"
-          >
-            <Icon
-              :src="overlayButton"
-              :style="iconStyleToUse"
-              :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
-              :isFromLibrary="true"
-            />
-          </div>
-          <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
-          >
-            <span class="ellipsis">{{ overlayTag }}</span>
-          </div>
-        </div>
-      </ion-card>
-    </template>
-    <template v-else>
-      <div
-        v-for="itemRow, idx in itemsVerticalSplit"
-        :key="idx"
-        :style="itemRowStyle"
+        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
       >
         <ion-card
-          v-for="item, idx in itemRow"
-          :key="idx"
           :mode="mode"
           button
-          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px', borderRadius }"
+          :style="{ borderRadius, margin: '0px', marginBottom: '8px' }"
         >
           <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
             <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
@@ -71,6 +39,50 @@
             </div>
           </div>
         </ion-card>
+        <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
+        <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+      </div>
+    </template>
+    <template v-else>
+      <div
+        v-for="itemRow, idx in itemsVerticalSplit"
+        :key="idx"
+        :style="itemRowStyle"
+      >
+        <div
+          v-for="item, idx in itemRow"
+          :key="idx"
+          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+        >
+          <ion-card
+            :mode="mode"
+            button
+            :style="{ borderRadius, margin: '0px', marginBottom: '8px' }"
+          >
+            <div  :style="{ width: '100%', position: 'relative', paddingBottom: `${(1 / aspectRatio * 100)}%`, display: 'flex', justifyContent: 'center', alignItems: 'center' }">
+              <img alt="Silhouette" :style="{ width: '100%', height: '100%', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', maxWidth: '100%', verticalAlign: 'middle' }" :src="imageUrl(item.iconObject?.avatar)" v-if="item.iconObject?.avatar" />
+              <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
+                <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
+              </IonAvatar>
+              <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
+                @click="item.isFavourite = !item.isFavourite"
+              >
+                <Icon
+                  :src="overlayButton"
+                  :style="iconStyleToUse"
+                  :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
+                  :isFromLibrary="true"
+                />
+              </div>
+              <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
+              >
+                <span class="ellipsis">{{ overlayTag }}</span>
+              </div>
+            </div>
+          </ion-card>
+          <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
+          <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+        </div>
       </div>
     </template>
   </div>
