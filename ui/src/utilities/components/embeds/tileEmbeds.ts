@@ -206,10 +206,9 @@ export const defaultConfig = {
     value: null,
     selectedId: null,
   },
-  cardSize: {
-    id: 'cardSize',
+  tilesPerRow: {
+    id: 'tilesPerRow',
     value: null,
-    selectedId: 'full',
   },
   orientation: {
     id: 'orientation',

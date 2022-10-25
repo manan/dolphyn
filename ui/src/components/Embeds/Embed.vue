@@ -363,6 +363,10 @@ export default {
       if ('overlayCaption' in config) {
         result.overlayCaption = config.overlayCaption.value;
       }
+      if ('tilesPerRow' in config) {
+        console.log(parseInt(config.tilesPerRow.value ?? 1, 10));
+        result.tilesPerRow = parseInt(config.tilesPerRow.value ?? 1, 10);
+      }
       return result;
     },
     propsForComponent(key) {

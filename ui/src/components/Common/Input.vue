@@ -73,7 +73,9 @@ export default {
       type: Boolean,
       default: false,
     },
-    modelValue: String,
+    modelValue: {
+      type: [String, Number],
+    },
     hasCloseButton: {
       type: Boolean,
       default: false,

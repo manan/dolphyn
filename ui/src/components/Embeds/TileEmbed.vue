@@ -7,11 +7,11 @@
     lines="none"
     :style="wrapperStyle"
   >
-    <template v-if="orientation !== 'vertical' || cardSize !== 'half'">
+    <template v-if="orientation === 'horizontal' || tilesPerRow === 1">
       <div
         v-for="item, idx in items"
         :key="idx"
-        :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+        :style="{ flexShrink: 0, flexBasis: `${80/tilesPerRow}%`, scrollSnapAlign: 'center', margin: '16px' }"
       >
         <ion-card
           :mode="mode"
@@ -52,7 +52,7 @@
         <div
           v-for="item, idx in itemRow"
           :key="idx"
-          :style="{ flexShrink: 0, flexBasis: cardSize === 'full' ? '80%' : '40%', scrollSnapAlign: 'center', margin: '16px' }"
+          :style="{ flexShrink: 0, scrollSnapAlign: 'center', margin: '16px' }"
         >
           <ion-card
             :mode="mode"
@@ -158,9 +158,9 @@ export default {
       type: Number,
       default: 1,
     },
-    cardSize: {
-      type: String,
-      default: 'full',
+    tilesPerRow: {
+      type: Number,
+      default: 1,
     },
     orientation: {
       type: String,
@@ -206,10 +206,10 @@ export default {
   },
   computed: {
     itemsVerticalSplit() {
-      const numRows = Math.ceil(this.items.length / 2);
+      const numRows = Math.ceil(this.items.length / this.tilesPerRow);
       const result = [];
       for (let i = 0; i < numRows; i += 1) {
-        const tempResult = [this.items[i * 2], this.items[i * 2 + 1]].filter((x) => x != null);
+        const tempResult = this.items.slice(i * this.tilesPerRow, i * this.tilesPerRow + this.tilesPerRow).filter((x) => x != null);
         result.push(tempResult);
       }
       return result;
@@ -291,7 +291,7 @@ export default {
     },
     itemRowStyle() {
       // return { width: '100%', display: 'flex', justifyContent: 'center', margin: 'auto' };
-      return { display: 'grid', columnGap: '0px', gridTemplateColumns: 'repeat(2, 1fr)' };
+      return { display: 'grid', columnGap: '0px', gridTemplateColumns: `repeat(${this.tilesPerRow}, 1fr)` };
     },
   },
 };
