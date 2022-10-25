@@ -30,6 +30,7 @@ import InputParameterEmbed from './InputParameterEmbed.vue';
 import ActionButtonEmbed from './ActionButtonEmbed.vue';
 import ListEmbed from './ListEmbed.vue';
 import CardEmbed from './CardEmbed.vue';
+import TileEmbed from './TileEmbed.vue';
 
 export default {
   name: 'Embed',
@@ -101,6 +102,9 @@ export default {
     isCardEmbed() {
       return definitions.isCardEmbed(this.page);
     },
+    isTileEmbed() {
+      return definitions.isTileEmbed(this.page);
+    },
     isTableView() {
       return definitions.isTableView(this.page);
     },
@@ -152,6 +156,7 @@ export default {
       if (this.isActionButton) return ActionButtonEmbed;
       if (this.isListEmbed || this.isCheckboxListEmbed) return ListEmbed;
       if (this.isCardEmbed) return CardEmbed;
+      if (this.isTileEmbed) return TileEmbed;
       return ActionButtonEmbed;
     },
     transformConfig(config) {

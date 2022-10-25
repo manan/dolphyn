@@ -86,7 +86,7 @@ import Icon from '@/components/Common/Icon.vue';
 import { IonCard, IonCardHeader, IonList, IonCardTitle, IonCardSubtitle, IonCardContent, IonAvatar } from '@ionic/vue';
 
 export default {
-  name: 'CardEmbed',
+  name: 'TileEmbed',
   components: {
     Icon,
     // IonList,
