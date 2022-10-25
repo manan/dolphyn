@@ -121,7 +121,7 @@
                   </template>
                 </StackedButton>
               </div>
-              <div :style="{ display: 'flex', gap: '8px' }" v-if="item.type === 'tableViewSwitcher'">
+              <div :style="{ display: 'flex', gap: '8px', flexWrap: 'wrap' }" v-if="item.type === 'tableViewSwitcher'">
                 <StackedButton
                   v-for="option in item.options"
                   :key="option.id"
@@ -131,7 +131,7 @@
                   class="smooth"
                 >
                   <template v-slot:top>
-                    <Icon :src="option.icon" :isFromLibrary="true" :style="{ marginBottom: '4px' }" />
+                    <Icon :src="assetUrl(option.icon)" :vProps="{ stroke: item.selectedId === option.id ? appTheme.palette.primary[500] : null }"  :isFromLibrary="false" :style="{ marginBottom: '4px' }" />
                   </template>
                   <template v-slot:content>
                     <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
@@ -174,6 +174,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-param-reassign */
 /* eslint-disable prefer-destructuring */
+/* eslint-disable object-curly-newline */
 
 import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
@@ -212,7 +213,9 @@ export default {
     const blockStore = useBlockStore();
     const tableStore = useTableStore();
     const selectedBlockId = inject('selectedBlockId');
-    return { blockStore, tableStore, selectedBlockId };
+    const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+    return { blockStore, tableStore, selectedBlockId, assetUrl };
   },
   props: {
     vProps: Object,
