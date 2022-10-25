@@ -67,12 +67,15 @@ export const configPaneSkaffold = [
     items: [
       {
         type: 'keyValue',
-        label: 'Size',
-        id: 'cardSize',
+        label: 'Tiles per row',
+        id: 'tilesPerRow',
         value: null,
-        selectedId: null,
-        options: [],
         isRequired: true,
+        constraints: {
+          min: 1,
+          max: 4,
+        },
+        valueType: 'range',
       },
       {
         type: 'keyValue',

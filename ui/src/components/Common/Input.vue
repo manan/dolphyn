@@ -3,6 +3,7 @@
     :style="containerStyle"
     class="input-container"
   >
+    <label v-if="inputType === 'range'">{{ localValue }}</label>
     <input
       v-model="localValue"
       :style="inputStyle"
@@ -11,7 +12,8 @@
       @keyup.enter="didEnter"
       @blur="didBlur"
       @keydown.esc="clearInputViaEscape"
-      :type="inputType"
+      :type="inputTypeToUse"
+      v-bind="constraints"
       ref="input"
     />
     <div
@@ -96,6 +98,16 @@ export default {
       type: Boolean,
       default: false,
     },
+    inputType: {
+      type: String,
+      default: 'text',
+    },
+    constraints: {
+      type: Object,
+      default() {
+        return {};
+      },
+    },
   },
   computed: {
     localValue: {
@@ -122,8 +134,9 @@ export default {
     showInfoIcon() {
       return (this.hasInfoIcon || this.isPassword) && !this.hasCloseButton;
     },
-    inputType() {
-      return this.hideText ? 'password' : 'text';
+    inputTypeToUse() {
+      if (this.inputType === 'text') return this.hideText ? 'password' : 'text';
+      return this.inputType;
     },
     containerStyle() {
       let width = '100%';
@@ -153,6 +166,7 @@ export default {
         background,
         boxShadow,
         width,
+        gap: '4px',
       };
     },
     closeButtonStyle() {

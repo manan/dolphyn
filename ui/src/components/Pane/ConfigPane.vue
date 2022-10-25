@@ -77,7 +77,16 @@
                   :placeholder="'Add block content'"
                   :modelValue="item.value"
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
-                  v-if="!('selectedId' in item)"
+                  v-if="!('selectedId' in item) && item.valueType !== 'range'"
+                />
+                <Input
+                  :style="{ height: '36px', width: '180px', marginLeft: 'auto', }"
+                  :placeholder="'Add number'"
+                  :inputType="'range'"
+                  :constraints="{ ...item.constraints }"
+                  :modelValue="item.value ?? item.constraints?.min ?? 0"
+                  @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
+                  v-if="!('selectedId' in item) && item.valueType === 'range'"
                 />
                 <Popover :style="{ position: 'relative' }" v-else-if="item.id === 'background'">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], padding: 0, height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: 'none', fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
