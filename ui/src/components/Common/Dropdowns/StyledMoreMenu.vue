@@ -9,7 +9,7 @@
         :style="{ width: '28px', height: '28px' }"
       />
     </MenuButton>
-    <MenuItems as="div" :style="{ position: 'absolute', transform: 'translateX(-70%)', background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, zIndex: open ? 1 : 0, maxHeight: '500px', overflow: 'hidden auto' }">
+    <MenuItems as="div" :style="{ position: 'absolute', transform: 'translateX(-84%)', background: appTheme.palette.neutral[0], borderRadius: appTheme.borderRadius.large, padding: `${appTheme.spacing.s1} 0`, marginTop: appTheme.spacing.s1, boxShadow: 'var(--shadow-elevation-medium)', border: `1px solid ${appTheme.palette.neutral[100]}`, zIndex: open ? 1 : 0, maxHeight: '500px', width: '180px', overflow: 'hidden auto' }">
       <MenuItem
         v-for="item in items"
         :key="item?.id"
