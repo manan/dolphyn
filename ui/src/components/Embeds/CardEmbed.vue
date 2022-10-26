@@ -328,7 +328,8 @@ ion-card-header.ios {
 }
 
 ion-card {
-  --background: v-bind(normalBackground);;
+  --background: v-bind(normalBackground);
+  box-shadow: none;
 }
 
 .ellipsis {
