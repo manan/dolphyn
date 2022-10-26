@@ -92,12 +92,14 @@ const state = reactive({
         label: 'Vertical',
         name: 'Vertical',
         value: 'vertical',
+        icon: 'icon-vertical.svg',
       },
       {
         id: 'horizontal',
         label: 'Horizontal',
         name: 'Horizontal',
         value: 'horizontal',
+        icon: 'icon-horizontal.svg',
       },
     ],
     aspectRatio: [

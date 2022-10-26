@@ -88,6 +88,23 @@
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item) && item.valueType === 'range'"
                 />
+                <div v-if="item.id === 'orientation'" :style="{ display: 'flex', gap: '8px' }">
+                  <StackedButton
+                    v-for="option in item.options"
+                    :key="option.id"
+                    :style="{ width: '80px', height: '64px', padding: '8px', paddingTop: '12px', borderRadius: '8px', cursor: 'pointer' }"
+                    @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                    :isSelected="item.selectedId === option.id"
+                    class="smooth"
+                  >
+                    <template v-slot:top>
+                      <Icon :src="assetUrl(option.icon)" />
+                    </template>
+                    <template v-slot:content>
+                      <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                    </template>
+                  </StackedButton>
+                </div>
                 <Popover :style="{ position: 'relative' }" v-else-if="item.id === 'background'">
                   <PopoverButton :style="{ background: appTheme.palette.neutral[0], padding: 0, height: '36px', width: '180px', marginLeft: 'auto', borderRadius: appTheme.borderRadius.large, border: 'none', fontSize: appTheme.fontSize.f4, display: 'flex', alignItems: 'center', gap: appTheme.spacing.s2 }">
                     <Button
