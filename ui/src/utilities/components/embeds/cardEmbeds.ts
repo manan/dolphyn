@@ -102,15 +102,15 @@ export const configPaneSkaffold = [
         options: [],
         isRequired: true,
       },
-      {
-        type: 'keyValue',
-        label: 'Padding',
-        id: 'padding',
-        value: null,
-        selectedId: null,
-        options: [],
-        isRequired: true,
-      },
+      // {
+      //   type: 'keyValue',
+      //   label: 'Padding',
+      //   id: 'padding',
+      //   value: null,
+      //   selectedId: null,
+      //   options: [],
+      //   isRequired: true,
+      // },
       {
         type: 'keyValue',
         label: 'Scroll',
@@ -260,11 +260,11 @@ export const defaultConfig = {
     value: null,
     selectedId: 'friendly',
   },
-  padding: {
-    id: 'padding',
-    value: null,
-    selectedId: 'none',
-  },
+  // padding: {
+  //   id: 'padding',
+  //   value: null,
+  //   selectedId: 'none',
+  // },
   scroll: {
     id: 'scroll',
     value: null,

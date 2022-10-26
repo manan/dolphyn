@@ -85,6 +85,7 @@
                   :inputType="'range'"
                   :constraints="{ ...item.constraints }"
                   :modelValue="item.value ?? item.constraints?.min ?? 0"
+                  :isTransparent="true"
                   @update:modelValue="newValue => { item.value = newValue; updateConfig(['config', item.id, 'value'], newValue) }"
                   v-if="!('selectedId' in item) && item.valueType === 'range'"
                 />
@@ -98,10 +99,10 @@
                     class="smooth"
                   >
                     <template v-slot:top>
-                      <Icon :src="assetUrl(option.icon)" />
+                      <Icon :vProps="{ height: 24, width: 24 }" :src="assetUrl(option.icon)" />
                     </template>
                     <template v-slot:content>
-                      <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                      <span :style="{ color: appTheme.palette.neutral[300], marginTop: '4px' }">{{ option.label }}</span>
                     </template>
                   </StackedButton>
                 </div>
