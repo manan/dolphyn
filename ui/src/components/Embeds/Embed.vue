@@ -129,7 +129,7 @@ export default {
         const scrollId = this.config?.scroll?.selectedId;
         if (scrollId === 'container') {
           result.alignItems = 'flex-start';
-          result.overflow = 'scroll';
+          result.overflow = 'auto';
         } else {
           result.alignItems = 'flex-start';
           result.overflow = 'hidden';
