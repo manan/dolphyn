@@ -7,11 +7,11 @@
     lines="none"
     :style="wrapperStyle"
   >
-    <template v-if="orientation === 'horizontal' || tilesPerRow === 1">
+    <template v-if="orientation === 'horizontal'">
       <div
         v-for="item, idx in items"
         :key="idx"
-        :style="{ flexShrink: 0, flexBasis: `${80/tilesPerRow}%`, scrollSnapAlign: 'center', margin: '16px' }"
+        :style="{ flexShrink: 0, maxWidth: `${widthPercentage}%`, flexBasis: `${widthPercentage}%`, scrollSnapAlign: 'center', margin: `${this.marginCalc}px` }"
       >
         <ion-card
           :mode="mode"
@@ -39,8 +39,10 @@
             </div>
           </div>
         </ion-card>
-        <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
-        <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+        <div :style="{ display: 'block', width: '100%' }">
+          <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
+          <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+        </div>
       </div>
     </template>
     <template v-else>
@@ -294,6 +296,20 @@ export default {
     itemRowStyle() {
       // return { width: '100%', display: 'flex', justifyContent: 'center', margin: 'auto' };
       return { display: 'grid', columnGap: '0px', gridTemplateColumns: `repeat(${this.tilesPerRow}, minmax(0, 1fr))` };
+    },
+    widthPercentage() {
+      if (this.tilesPerRow === 1) return 80;
+      if (this.tilesPerRow === 2) return 40;
+      if (this.tilesPerRow === 3) return 27;
+      if (this.tilesPerRow === 4) return 22;
+      return 80;
+    },
+    marginCalc() {
+      if (this.tilesPerRow === 1) return 16;
+      if (this.tilesPerRow === 2) return 12;
+      if (this.tilesPerRow === 3) return 8;
+      if (this.tilesPerRow === 4) return 4;
+      return 16;
     },
   },
 };
