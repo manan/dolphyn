@@ -67,6 +67,15 @@ export const configPaneSkaffold = [
     items: [
       {
         type: 'keyValue',
+        label: 'Orientation',
+        id: 'orientation',
+        value: null,
+        selectedId: null,
+        options: [],
+        isRequired: true,
+      },
+      {
+        type: 'keyValue',
         label: 'Tiles per row',
         id: 'tilesPerRow',
         value: null,
@@ -76,15 +85,6 @@ export const configPaneSkaffold = [
           max: 4,
         },
         valueType: 'range',
-      },
-      {
-        type: 'keyValue',
-        label: 'Orientation',
-        id: 'orientation',
-        value: null,
-        selectedId: null,
-        options: [],
-        isRequired: true,
       },
       {
         type: 'keyValue',

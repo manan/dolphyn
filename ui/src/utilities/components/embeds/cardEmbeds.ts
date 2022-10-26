@@ -77,8 +77,8 @@ export const configPaneSkaffold = [
     items: [
       {
         type: 'keyValue',
-        label: 'Size',
-        id: 'cardSize',
+        label: 'Orientation',
+        id: 'orientation',
         value: null,
         selectedId: null,
         options: [],
@@ -86,8 +86,8 @@ export const configPaneSkaffold = [
       },
       {
         type: 'keyValue',
-        label: 'Orientation',
-        id: 'orientation',
+        label: 'Size',
+        id: 'cardSize',
         value: null,
         selectedId: null,
         options: [],
