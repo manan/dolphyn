@@ -52,7 +52,7 @@
         <div
           v-for="item, idx in itemRow"
           :key="idx"
-          :style="{ flexShrink: 0, scrollSnapAlign: 'center', margin: '16px' }"
+          :style="{ scrollSnapAlign: 'center', margin: '16px', display: 'block' }"
         >
           <ion-card
             :mode="mode"
@@ -80,8 +80,10 @@
               </div>
             </div>
           </ion-card>
-          <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
-          <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+          <div :style="{ display: 'block', width: '100%' }">
+            <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
+            <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
+          </div>
         </div>
       </div>
     </template>
@@ -291,7 +293,7 @@ export default {
     },
     itemRowStyle() {
       // return { width: '100%', display: 'flex', justifyContent: 'center', margin: 'auto' };
-      return { display: 'grid', columnGap: '0px', gridTemplateColumns: `repeat(${this.tilesPerRow}, 1fr)` };
+      return { display: 'grid', columnGap: '0px', gridTemplateColumns: `repeat(${this.tilesPerRow}, minmax(0, 1fr))` };
     },
   },
 };
