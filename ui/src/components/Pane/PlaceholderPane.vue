@@ -157,6 +157,11 @@ export default {
     },
     sectionContainerStyle() {
       return {
+        height: 'calc(100vh - 80px)',
+        overflowX: 'visible',
+        overflowY: 'auto',
+        marginLeft: '-100px',
+        paddingLeft: '100px',
       };
     },
     sectionInnerStyle() {

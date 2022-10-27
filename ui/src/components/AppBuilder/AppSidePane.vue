@@ -94,6 +94,8 @@ export default {
       return {
         ...this.defaultContainerStyle,
         width: `${this.layout.getStickyMenuWidth(this.side)}px`,
+        height: 'calc(100vh - 45px)',
+        maxHeight: 'calc(100vh - 45px)',
       };
     },
     verticalStyle() {
