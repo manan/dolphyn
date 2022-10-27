@@ -8,8 +8,8 @@
     @mouseleave="mouseLeaveEditor"
     @mouseover="mouseOverEditor"
   >
-    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: 'transparent' }">
-      <Icon :src="assetUrl('icon-phone-top.svg')" />
+    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: headerBackground }">
+      <Icon :src="assetUrl('icon-phone-top.svg')" :vProps="{ fill: appTheme.palette.neutral[0], stroke: appTheme.palette.neutral[0] }" />
     </div>
     <div :style="{ paddingTop: displayMode === 'mobile' ? '44px' : '0px', paddingBottom: displayMode === 'mobile' ? '34px' : '0px', ...innerContainerStyle }" ref="innerEl">
       <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
@@ -61,7 +61,7 @@
           </ion-toolbar>
         </ion-footer>
     </div>
-    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: 'transparent' }">
+    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: footerBackground }">
       <Icon :src="assetUrl('icon-phone-bottom.svg')" />
     </div>
   </div>
