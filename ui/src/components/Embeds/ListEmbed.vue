@@ -118,7 +118,7 @@ export default {
     },
     borderRadius: {
       type: String,
-      default: '4px',
+      default: '8px',
     },
     look: {
       type: String, // compact, spacious

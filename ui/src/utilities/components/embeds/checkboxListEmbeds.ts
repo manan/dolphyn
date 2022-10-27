@@ -103,19 +103,19 @@ export const configPaneSkaffold = [
       },
     ],
   },
-  {
-    title: 'Border Radius',
-    items: [
-      {
-        type: 'borderRadius',
-        id: 'borderRadius',
-        value: null,
-        selectedId: 'friendly',
-        options: [],
-        isRequired: true,
-      },
-    ],
-  },
+  // {
+  //   title: 'Border Radius',
+  //   items: [
+  //     {
+  //       type: 'borderRadius',
+  //       id: 'borderRadius',
+  //       value: null,
+  //       selectedId: 'friendly',
+  //       options: [],
+  //       isRequired: true,
+  //     },
+  //   ],
+  // },
   {
     title: 'Action',
     items: [
@@ -162,11 +162,11 @@ export const defaultConfig = {
     value: null,
     selectedId: null,
   },
-  borderRadius: {
-    id: 'borderRadius',
-    value: null,
-    selectedId: 'friendly',
-  },
+  // borderRadius: {
+  //   id: 'borderRadius',
+  //   value: null,
+  //   selectedId: 'friendly',
+  // },
   padding: {
     id: 'padding',
     value: null,

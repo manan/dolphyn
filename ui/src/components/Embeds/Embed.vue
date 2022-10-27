@@ -326,6 +326,12 @@ export default {
           result.borderRadius = this.blockConfig.state.options.borderRadius[index].value;
         }
       }
+      if ('padding' in config && (this.isListEmbed || this.isCheckboxListEmbed)) {
+        const paddingId = this.config?.padding?.selectedId;
+        if (paddingId === 'none') {
+          result.borderRadius = '0px';
+        }
+      }
       if ('buttonStates' in config) {
         const index = this.blockConfig.state.options.buttonStates.map((option) => option.id).indexOf(config.buttonStates.selectedId);
         if (index >= 0) {
