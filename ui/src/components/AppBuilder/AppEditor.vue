@@ -8,11 +8,16 @@
     @mouseleave="mouseLeaveEditor"
     @mouseover="mouseOverEditor"
   >
-    <div :style="innerContainerStyle" ref="innerEl">
-      <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: 'transparent' }">
-        <Icon :src="assetUrl('icon-phone-top.svg')" />
-      </div>
-      <div :style="{ paddingTop: displayMode === 'mobile' ? '44px' : '0px', paddingBottom: displayMode === 'mobile' ? '34px' : '0px', ...innerContainerStyle }">
+    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: 'transparent' }">
+      <Icon :src="assetUrl('icon-phone-top.svg')" />
+    </div>
+    <div :style="{ paddingTop: displayMode === 'mobile' ? '44px' : '0px', paddingBottom: displayMode === 'mobile' ? '34px' : '0px', ...innerContainerStyle }" ref="innerEl">
+      <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
+        <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
+          <ion-title>Header</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <div :style="{ ...deepInnerContainerStyle }" ref="deepInnerEl">
         <div :style="gridContainterStyle"
           @mousedown.stop="showMouseDownBox = true"
           @mouseup.stop="showMouseDownBox = false"
@@ -33,12 +38,6 @@
         </div>
         <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
 
-        <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-          <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-            <ion-title>Header</ion-title>
-          </ion-toolbar>
-        </ion-header>
-
         <GenericBlock
           v-for="id in allBlocks"
           :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
@@ -46,13 +45,6 @@
           @show-confetti="handleShowConfetti($event)"
           @mouseover.stop="mouseOverGenericBlock"
         />
-
-        <ion-footer mode="ios" class="ion-no-border">
-          <ion-toolbar>
-            <ion-title>Footer</ion-title>
-          </ion-toolbar>
-        </ion-footer>
-
         <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
           <Particles
             id="tsparticles"
@@ -63,9 +55,14 @@
           />
         </div>
       </div>
-      <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: 'transparent' }">
-        <Icon :src="assetUrl('icon-phone-bottom.svg')" />
-      </div>
+      <ion-footer mode="ios" class="ion-no-border">
+          <ion-toolbar>
+            <ion-title>Footer</ion-title>
+          </ion-toolbar>
+        </ion-footer>
+    </div>
+    <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: 'transparent' }">
+      <Icon :src="assetUrl('icon-phone-bottom.svg')" />
     </div>
   </div>
 </template>
@@ -102,7 +99,8 @@ const useScaling = false;
 export default {
   setup(props) {
     const el = ref(null);
-    const { x, y } = usePointerWithinElement(el);
+    const deepInnerEl = ref(null);
+    const { x, y } = usePointerWithinElement(deepInnerEl);
 
     const { displayMode, density, totalStickyMenuWidth } = toRefs(props);
 
@@ -158,7 +156,7 @@ export default {
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
     const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict, assetUrl };
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, deepInnerEl, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict, assetUrl };
   },
   inject: ['layout'],
   props: {
@@ -215,7 +213,8 @@ export default {
         overflow: 'hidden',
         scrollbarWidth: 'thin',
         transform: useScaling ? `scale(${this.scale})` : 'revert',
-        background: this.getColorFromDict(this.appBackgroundColorDict),
+        // background: this.getColorFromDict(this.appBackgroundColorDict),
+        position: 'relative',
       };
     },
     innerContainerStyle() {
@@ -224,14 +223,18 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
-        minHeight: `${this.maxHeight}px`,
+        overflow: 'hidden auto',
       };
     },
     deepInnerContainerStyle() {
       return {
-        ...this.innerContainerStyle,
-        minHeight: `${this.maxHeight - 44 - 34}px`,
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        width: '100%',
+        minHeight: this.displayMode === 'mobile' ? `${this.maxHeight - 44 - 34 - 44 - 34}px` : `${this.maxHeight}px`,
         overflow: 'hidden auto',
+        background: this.getColorFromDict(this.appBackgroundColorDict),
       };
     },
     gridContainterStyle() {
@@ -390,7 +393,7 @@ export default {
       const dist = this.columnWidth * columnIndex;
       const { type, level } = this.getContrastCloseColorDictFromBaseDict(this.appBackgroundColorDict);
       const result = {
-        height: '100%',
+        height: `${this.maxHeight}px`,
         transform: `translateX(${dist}px)`,
         width: '0px',
         border: `0.5px solid ${this.appTheme.palette[type][level]}`,
