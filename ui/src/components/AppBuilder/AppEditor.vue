@@ -42,6 +42,12 @@
       </transition> -->
       <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
 
+      <ion-header mode="ios">
+        <ion-toolbar>
+          <ion-title>Header</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
       <GenericBlock
         v-for="id in allBlocks"
         :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
@@ -49,6 +55,13 @@
         @show-confetti="handleShowConfetti($event)"
         @mouseover.stop="mouseOverGenericBlock"
       />
+
+      <ion-footer mode="ios">
+        <ion-toolbar>
+          <ion-title>Footer</ion-title>
+        </ion-toolbar>
+      </ion-footer>
+
       <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
         <Particles
           id="tsparticles"
@@ -84,6 +97,7 @@ import plusIcon from '@/assets/icons/icon-plus.svg';
 
 import { loadFull } from 'tsparticles';
 import { loadConfettiPreset } from 'tsparticles-preset-confetti';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonFooter } from '@ionic/vue';
 
 import GenericBlock from './GenericBlock.vue';
 
@@ -170,6 +184,11 @@ export default {
   components: {
     // Button,
     GenericBlock,
+    // IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonFooter,
   },
   emits: ['clicked-grid-cell'],
   directives: {
