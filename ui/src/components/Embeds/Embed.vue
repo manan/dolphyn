@@ -15,6 +15,7 @@
 /* eslint-disable function-paren-newline */
 
 import { mapGetters } from 'vuex';
+import { inject } from 'vue';
 
 import Button from '@/components/Common/Button/Button.vue';
 
@@ -46,7 +47,8 @@ export default {
   setup(props) {
     const blockStore = useBlockStore();
     const tableStore = useTableStore();
-    return { blockStore, tableStore };
+    const selectedBlockId = inject('selectedBlockId');
+    return { blockStore, tableStore, selectedBlockId };
   },
   data() {
     return {
@@ -364,7 +366,6 @@ export default {
         result.overlayCaption = config.overlayCaption.value;
       }
       if ('tilesPerRow' in config) {
-        console.log(parseInt(config.tilesPerRow.value ?? 1, 10));
         result.tilesPerRow = parseInt(config.tilesPerRow.value ?? 1, 10);
       }
       return result;
@@ -379,6 +380,10 @@ export default {
         ...this.transformConfig(this.config),
       };
       return propsDict;
+    },
+    handleDelete() {
+      this.selectedBlockId = null;
+      this.blockStore.deletePage(this.pageId);
     },
   },
 };
