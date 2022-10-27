@@ -237,6 +237,7 @@ export default defineComponent({
         paddingBottom: '80px',
         paddingLeft: '32px',
         paddingRight: '32px',
+        background: this.appTheme.palette.neutral[50],
       };
     },
     totalStickyMenuWidth() {
