@@ -95,6 +95,15 @@ export const configPaneSkaffold = [
         options: [],
         isRequired: true,
       },
+      {
+        type: 'keyValue',
+        label: 'Text Position',
+        id: 'textPosition',
+        value: null,
+        selectedId: null,
+        options: [],
+        isRequired: true,
+      },
       // {
       //   type: 'keyValue',
       //   label: 'Padding',
@@ -220,6 +229,11 @@ export const defaultConfig = {
     value: null,
     selectedId: '1',
   },
+  textPosition: {
+    id: 'textPosition',
+    value: null,
+    selectedId: 'below',
+  },
   overlayButton: {
     id: 'overlayButton',
     value: null,
@@ -247,11 +261,11 @@ export const defaultConfig = {
     value: null,
     selectedId: 'friendly',
   },
-  padding: {
-    id: 'padding',
-    value: null,
-    selectedId: 'none',
-  },
+  // padding: {
+  //   id: 'padding',
+  //   value: null,
+  //   selectedId: 'none',
+  // },
   scroll: {
     id: 'scroll',
     value: null,

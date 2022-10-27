@@ -350,6 +350,12 @@ export default {
           result.cardSize = this.blockConfig.state.options.cardSize[index].value;
         }
       }
+      if ('textPosition' in config) {
+        const index = this.blockConfig.state.options.textPosition.map((option) => option.id).indexOf(config.textPosition.selectedId);
+        if (index >= 0) {
+          result.textPosition = this.blockConfig.state.options.textPosition[index].value;
+        }
+      }
       if ('orientation' in config) {
         const index = this.blockConfig.state.options.orientation.map((option) => option.id).indexOf(config.orientation.selectedId);
         if (index >= 0) {

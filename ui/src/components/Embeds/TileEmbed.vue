@@ -23,23 +23,29 @@
             <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
               <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
             </IonAvatar>
-            <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
-              @click="item.isFavourite = !item.isFavourite"
-            >
-              <Icon
-                :src="overlayButton"
-                :style="iconStyleToUse"
-                :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
-                :isFromLibrary="true"
-              />
-            </div>
-            <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
-            >
-              <span class="ellipsis">{{ overlayTag }}</span>
+            <div :style="{ position: 'absolute', top: '0px', left: '0px', width: '100%', height: '100%', background: textPosition === 'overlay' ? rgbWithOpacity(appTheme.palette.neutral[700], 0.6) : 'transparent' }">
+              <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
+                @click="item.isFavourite = !item.isFavourite"
+              >
+                <Icon
+                  :src="overlayButton"
+                  :style="iconStyleToUse"
+                  :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
+                  :isFromLibrary="true"
+                />
+              </div>
+              <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
+              >
+                <span class="ellipsis">{{ overlayTag }}</span>
+              </div>
+              <div :style="{ position: 'absolute', top: '50%', left: '8px', right: '8px', transform: `translateY(-50%)`, display: 'flex', flexDirection: 'column', alignItems: 'center' }" v-if="textPosition === 'overlay'">
+                <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[0] }">{{ item.title }}</div>
+                <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: appTheme.palette.neutral[100] }">{{ item.details }}</div>
+              </div>
             </div>
           </div>
         </ion-card>
-        <div :style="{ display: 'block', width: '100%' }">
+        <div :style="{ display: 'block', width: '100%' }" v-if="textPosition === 'below'">
           <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
           <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
         </div>
@@ -66,23 +72,29 @@
               <IonAvatar :style="{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'absolute', left: '0px', top: '0px', objectFit: 'cover', width: '100%', height: '100%' }"  v-else >
                 <div :style="{ width: '100%', height: '100%', background: appTheme.palette.neutral[100] }"></div>
               </IonAvatar>
-              <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
-                @click="item.isFavourite = !item.isFavourite"
-              >
-                <Icon
-                  :src="overlayButton"
-                  :style="iconStyleToUse"
-                  :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
-                  :isFromLibrary="true"
-                />
-              </div>
-              <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
-              >
-                <span class="ellipsis">{{ overlayTag }}</span>
+              <div :style="{ position: 'absolute', top: '0px', left: '0px', width: '100%', height: '100%', background: textPosition === 'overlay' ? rgbWithOpacity(appTheme.palette.neutral[700], 0.6) : 'transparent' }">
+                <div v-if="overlayButton" :style="{ position: 'absolute', top: '8px', right: '8px', width: '30px', height: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }"
+                  @click="item.isFavourite = !item.isFavourite"
+                >
+                  <Icon
+                    :src="overlayButton"
+                    :style="iconStyleToUse"
+                    :vProps="{ ...iconVProps, fill: item.isFavourite ? appTheme.palette.neutral[0] : null }"
+                    :isFromLibrary="true"
+                  />
+                </div>
+                <div v-if="overlayTag" :style="{ position: 'absolute', top: '8px', left: '8px', width: 'fit-content', maxWidth: '30%' , height: '20px', textAlign: 'center', display: 'flex', alignItems: 'center', padding: '2px 4px', borderRadius: '100px', background: appTheme.palette.neutral[900], color: appTheme.palette.neutral[0], fontSize: fontSizeSubtitle, fontWeight: 400, textTransform: 'uppercase' }"
+                >
+                  <span class="ellipsis">{{ overlayTag }}</span>
+                </div>
+                <div :style="{ position: 'absolute', top: '50%', left: '8px', right: '8px', transform: `translateY(-50%)`, display: 'flex', flexDirection: 'column', alignItems: 'center' }" v-if="textPosition === 'overlay'">
+                  <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[0] }">{{ item.title }}</div>
+                  <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: appTheme.palette.neutral[100] }">{{ item.details }}</div>
+                </div>
               </div>
             </div>
           </ion-card>
-          <div :style="{ display: 'block', width: '100%' }">
+          <div :style="{ display: 'block', width: '100%' }" v-if="textPosition === 'below'">
             <div class="ellipsis" :style="{ fontSize: fontSizeTitle, fontWeight: 500, color: appTheme.palette.neutral[900] }">{{ item.title }}</div>
             <div class="ellipsis" :style="{ fontSize: fontSizeSubtitle, fontWeight: 400, color: subtitleColor }">{{ item.details }}</div>
           </div>
@@ -185,6 +197,10 @@ export default {
     overlayCaption: {
       type: String,
       default: null,
+    },
+    textPosition: {
+      type: String,
+      default: 'below',
     },
   },
   setup() {

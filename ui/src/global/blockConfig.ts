@@ -52,6 +52,20 @@ const state = reactive({
         value: '16px',
       },
     ],
+    textPosition: [
+      {
+        id: 'below',
+        label: 'Below',
+        name: 'Below',
+        value: 'below',
+      },
+      {
+        id: 'overlay',
+        label: 'Overlay',
+        name: 'Overlay',
+        value: 'overlay',
+      },
+    ],
     padding: [
       {
         id: 'none',
