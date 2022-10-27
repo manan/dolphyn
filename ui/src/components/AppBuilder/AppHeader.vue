@@ -64,14 +64,14 @@
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div style="display: flex; align-items: stretch; flex-grow: 0; flex-shrink: 0; gap: 4px">
-          <Button
+          <!-- <Button
             title="Share"
             :tooltip="tooltips.share"
             @click="sharePage($event)"
             :style="{ height: '28px' }"
             v-if="showShareButton"
-          />
-          <Button
+          /> -->
+          <!-- <Button
             title="Insert"
             :leftIcon="{ icon: insertIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
@@ -79,8 +79,8 @@
             @click="toggleStickyMenu('insert')"
             :isStickyActiveBackground="isInsertSticky('right') && isStickyMenuShowing('right')"
             v-if="permissions.code.run"
-          />
-          <Button
+          /> -->
+          <!-- <Button
             :leftIcon="{ icon: commentIcon, iconSize: 18,  vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.comment"
@@ -88,13 +88,13 @@
             @click="toggleStickyMenu('comment')"
             :isStickyActiveBackground="isCommentSticky('right') && isStickyMenuShowing('right')"
             v-if="permissions.code.run"
-          />
-          <Button
+          /> -->
+          <!-- <Button
             :leftIcon="{ icon: moreIcon, iconSize: 18, vProps: { stroke: appTheme.palette.neutral[900] } }"
             :style="{ height: '28px' }"
             :tooltip="tooltips.more"
             @click="moreMenu($event)"
-          />
+          /> -->
         </div>
         <div v-if="!isLoggedIn" :style="publicDivStyle">
           <div :style="dividerStyle" />
