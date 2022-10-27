@@ -42,8 +42,8 @@
       </transition> -->
       <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
 
-      <ion-header mode="ios">
-        <ion-toolbar>
+      <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
+        <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
           <ion-title>Header</ion-title>
         </ion-toolbar>
       </ion-header>
@@ -56,7 +56,7 @@
         @mouseover.stop="mouseOverGenericBlock"
       />
 
-      <ion-footer mode="ios">
+      <ion-footer mode="ios" class="ion-no-border">
         <ion-toolbar>
           <ion-title>Footer</ion-title>
         </ion-toolbar>
@@ -358,6 +358,12 @@ export default {
     isLargeScreen() {
       return this.category === 'desktop' || this.category === 'laptop';
     },
+    headerBackground() {
+      return this.appTheme.palette.primary[500];
+    },
+    footerBackground() {
+      return this.appTheme.palette.primary[500];
+    },
   },
   methods: {
     handleClickedGridCell(rowIndex, columnIndex) {
@@ -459,6 +465,14 @@ export default {
 
 .macIcon {
   transition: transform 200ms !important;
+}
+
+ion-header {
+  --ion-toolbar-background: v-bind(headerBackground);
+}
+
+ion-footer {
+  --ion-toolbar-background: v-bind(footerBackground);
 }
 
 </style>
