@@ -106,7 +106,7 @@ export default {
 
     // grid calc logic
     const { gridCount, columnWidth, maxWidth, category, defaultHeight, scale } = useGridSetting({ displayMode, density, totalStickyMenuWidth });
-    const maxHeight = computed(() => defaultHeight.value - (defaultHeight.value % columnWidth.value));
+    const maxHeight = computed(() => defaultHeight.value - (defaultHeight.value % columnWidth.value) + (defaultHeight.value % columnWidth.value));
 
     const yWithScroll = computed(() => y.value + props.scrollPositionY);
     const gridY = computed(() => Math.floor(yWithScroll.value / ((useScaling ? scale.value : 1) * columnWidth.value)));
@@ -232,7 +232,7 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
-        minHeight: this.displayMode === 'mobile' ? `${this.maxHeight - 44 - 34 - 44 - 34}px` : `${this.maxHeight}px`,
+        minHeight: this.displayMode === 'mobile' ? `${this.maxHeight - 44 - 34 - 44 - 44}px` : `${this.maxHeight}px`,
         overflow: 'hidden auto',
         background: this.getColorFromDict(this.appBackgroundColorDict),
       };
