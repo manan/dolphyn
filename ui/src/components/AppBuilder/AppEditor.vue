@@ -9,67 +9,62 @@
     @mouseover="mouseOverEditor"
   >
     <div :style="innerContainerStyle" ref="innerEl">
-      <div :style="gridContainterStyle"
-        @mousedown.stop="showMouseDownBox = true"
-        @mouseup.stop="showMouseDownBox = false"
-        @mousemove.stop="showMouseDownBox = false"
-        @click.stop="handleClickedGridCell(gridX, gridY)"
-        v-if="isShowingGrid"
-      >
-        <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
-        :style="yAxisStyle(columnIndex)"></div>
-        <div v-for="count, rowIndex in (new Array(numRows))" :key="rowIndex"
-        :style="xAxisStyle(rowIndex)"></div>
-        <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
-        <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
-        <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
-        <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
-        <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing) && selectedBlockId == null"></div>
-        <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
+      <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: 'transparent' }">
+        <Icon :src="assetUrl('icon-phone-top.svg')" />
       </div>
-      <!-- <transition name="slide">
-        <div v-if="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing)" :style="componentMenuWrapperStyle">
-          <Button
-            :leftIcon="{
-              icon: command.icon,
-              iconSize: `${menuButtonWrapperConfig.height / 2}px`,
-            }"
-            :style="menuButtonStyle"
-            :className="'macIcon'"
-            v-for="command in commands" :key="command">
-          </Button>
+      <div :style="{ paddingTop: displayMode === 'mobile' ? '44px' : '0px', paddingBottom: displayMode === 'mobile' ? '34px' : '0px', ...innerContainerStyle }">
+        <div :style="gridContainterStyle"
+          @mousedown.stop="showMouseDownBox = true"
+          @mouseup.stop="showMouseDownBox = false"
+          @mousemove.stop="showMouseDownBox = false"
+          @click.stop="handleClickedGridCell(gridX, gridY)"
+          v-if="isShowingGrid"
+        >
+          <div v-for="count, columnIndex in (new Array(gridCount))" :key="columnIndex"
+          :style="yAxisStyle(columnIndex)"></div>
+          <div v-for="count, rowIndex in (new Array(numRows))" :key="rowIndex"
+          :style="xAxisStyle(rowIndex)"></div>
+          <div :style="firstThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+          <div :style="secondThirdLine" v-if="isAnyBlockDragging || isAnyBlockResizing"></div>
+          <div :style="topBoundingLine" v-if="isAnyBlockDragging"></div>
+          <div :style="leftBoundingLine" v-if="isAnyBlockDragging"></div>
+          <div :style="selectionBoxStyle" v-show="showComponentMenu && !(isAnyBlockDragging || isAnyBlockResizing) && selectedBlockId == null"></div>
+          <div :style="hoverBoxStyle" v-show="showHoverBox && !(isAnyBlockDragging || isAnyBlockResizing)"></div>
         </div>
-      </transition> -->
-      <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
+        <div :style="{ height: '100%', width: '100%' }" @click="handleClickOnGhost($event)"></div>
 
-      <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-        <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-          <ion-title>Header</ion-title>
-        </ion-toolbar>
-      </ion-header>
+        <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
+          <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
+            <ion-title>Header</ion-title>
+          </ion-toolbar>
+        </ion-header>
 
-      <GenericBlock
-        v-for="id in allBlocks"
-        :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
-        @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
-        @show-confetti="handleShowConfetti($event)"
-        @mouseover.stop="mouseOverGenericBlock"
-      />
-
-      <ion-footer mode="ios" class="ion-no-border">
-        <ion-toolbar>
-          <ion-title>Footer</ion-title>
-        </ion-toolbar>
-      </ion-footer>
-
-      <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
-        <Particles
-          id="tsparticles"
-          :particlesInit="particlesInit"
-          :options="{ preset: 'confetti', fullScreen: { enable: false } }"
-          v-if="showConfetti"
-          :style="{ position: 'absolute', height: '400px', width: '400px' }"
+        <GenericBlock
+          v-for="id in allBlocks"
+          :pageId="id" :category="category" :density="density" :blockSelected="selectedBlockId === id" :key="id"
+          @mousedown="setSelectedBlockId(id)" @pointerdown="setSelectedBlockId(id)"
+          @show-confetti="handleShowConfetti($event)"
+          @mouseover.stop="mouseOverGenericBlock"
         />
+
+        <ion-footer mode="ios" class="ion-no-border">
+          <ion-toolbar>
+            <ion-title>Footer</ion-title>
+          </ion-toolbar>
+        </ion-footer>
+
+        <div :style="{ position: 'absolute', left: 'calc(50% - 200px)', top: 'calc(50% - 200px)', zIndex: 2 }">
+          <Particles
+            id="tsparticles"
+            :particlesInit="particlesInit"
+            :options="{ preset: 'confetti', fullScreen: { enable: false } }"
+            v-if="showConfetti"
+            :style="{ position: 'absolute', height: '400px', width: '400px' }"
+          />
+        </div>
+      </div>
+      <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: 'transparent' }">
+        <Icon :src="assetUrl('icon-phone-bottom.svg')" />
       </div>
     </div>
   </div>
@@ -94,6 +89,7 @@ import { useAppStore } from '@/store/appStore';
 
 import Button from '@/components/Common/Button/Button.vue';
 import plusIcon from '@/assets/icons/icon-plus.svg';
+import Icon from '@/components/Common/Icon.vue';
 
 import { loadFull } from 'tsparticles';
 import { loadConfettiPreset } from 'tsparticles-preset-confetti';
@@ -159,7 +155,10 @@ export default {
 
     const appBackgroundColorDict = inject('appBackgroundColorDict');
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict };
+    const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict, assetUrl };
   },
   inject: ['layout'],
   props: {
@@ -189,6 +188,7 @@ export default {
     IonTitle,
     IonToolbar,
     IonFooter,
+    Icon,
   },
   emits: ['clicked-grid-cell'],
   directives: {
@@ -212,7 +212,7 @@ export default {
         maxWidth: `${this.maxWidth}px`,
         transition: 'width 400ms ease-in-out',
         outline: `4px solid ${this.appTheme.palette.primary[700]}`,
-        overflow: 'hidden auto',
+        overflow: 'hidden',
         scrollbarWidth: 'thin',
         transform: useScaling ? `scale(${this.scale})` : 'revert',
         background: this.getColorFromDict(this.appBackgroundColorDict),
@@ -225,6 +225,13 @@ export default {
         flexDirection: 'column',
         width: '100%',
         minHeight: `${this.maxHeight}px`,
+      };
+    },
+    deepInnerContainerStyle() {
+      return {
+        ...this.innerContainerStyle,
+        minHeight: `${this.maxHeight - 44 - 34}px`,
+        overflow: 'hidden auto',
       };
     },
     gridContainterStyle() {
