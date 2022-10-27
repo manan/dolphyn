@@ -108,7 +108,7 @@ export default {
         const el = document.querySelector(`*[data-block-id="${props.pageId}"]`);
         if (el == null) return;
         const elPos = el.getBoundingClientRect();
-        const editor = document.getElementById('editor');
+        const editor = document.getElementById('deepInnerEditor');
         if (editor == null) return;
         const editorPos = editor.getBoundingClientRect();
         let newTranslateValue = Math.max(elPos.right - newUnitValue * props.columnWidth - editorPos.left, 0);
@@ -123,7 +123,7 @@ export default {
         const el = document.querySelector(`*[data-block-id="${props.pageId}"]`);
         if (el == null) return;
         const elPos = el.getBoundingClientRect();
-        const editor = document.getElementById('editor');
+        const editor = document.getElementById('deepInnerEditor');
         if (editor == null) return;
         const editorPos = editor.getBoundingClientRect();
         let newTranslateValue = Math.max(elPos.bottom - newUnitValue * props.columnWidth - editorPos.top, 0);

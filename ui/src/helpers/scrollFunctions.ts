@@ -21,7 +21,7 @@
 
 export const adjustScrollCore = (pos, isAtBoundary, direction, evt, timer) => {
   let scrollSpeed = 0;
-  const scroller = document.getElementById('editor');
+  const scroller = document.getElementById('deepInnerEditor');
   if (scroller == null) return { scrollAmount: 0, totalScroll: 0 };
   const scrollerRect = scroller?.getBoundingClientRect();
   const scrollerHeight = scrollerRect.bottom - scrollerRect.top;

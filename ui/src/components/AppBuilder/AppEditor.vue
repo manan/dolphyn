@@ -17,7 +17,7 @@
           <ion-title>Header</ion-title>
         </ion-toolbar>
       </ion-header>
-      <div :style="{ ...deepInnerContainerStyle }" ref="deepInnerEl">
+      <div :style="{ ...deepInnerContainerStyle }" ref="deepInnerEl" id="deepInnerEditor">
         <div :style="gridContainterStyle"
           @mousedown.stop="showMouseDownBox = true"
           @mouseup.stop="showMouseDownBox = false"

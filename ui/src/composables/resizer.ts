@@ -207,7 +207,7 @@ export function useResizerInGrid(target: MaybeComputedRef<HTMLElement | SVGEleme
     const totalWidth = resolveUnref(options.gridCount) * resolveUnref(options.columnWidth);
     const totalHeight = resolveUnref(options.maxHeight) ?? 700;
 
-    const editorPos = document.getElementById('editor')?.getBoundingClientRect();
+    const editorPos = document.getElementById('deepInnerEditor')?.getBoundingClientRect();
 
     if (direction === 'right') {
       isAtBoundary.value = position.value.x + startRect.x - (editorPos?.left ?? 0) >= totalWidth;
