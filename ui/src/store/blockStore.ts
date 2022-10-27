@@ -12,7 +12,7 @@ import type { BlockObject, BlockObjects, BlockConfig } from '@/types/blocks';
 import { isActionButton } from '@/logic/definitions/components';
 import blockConfig from '@/global/blockConfig';
 
-const getDefaultPosition = ({ x = 0, y = 0, display = 'desktop', density = 'normal', blockType = 'actionButton' }) => {
+const getDefaultPosition = ({ x = 0, y = 0, display = 'mobile', density = 'normal', blockType = 'actionButton' }) => {
   const defaultDict = {
     x,
     y,
@@ -58,12 +58,12 @@ export const useBlockStore = defineStore('blockStore', {
         },
         position: {
           mobile: {
-            width: 0,
-            height: 0,
+            width: 6,
+            height: 6,
             x: 0,
-            y: 0,
+            y: 2,
             density: 'normal',
-            setByUser: false,
+            setByUser: true,
           },
           tablet: {
             width: 0,
@@ -284,7 +284,7 @@ export const useBlockStore = defineStore('blockStore', {
       blockStorage.updateProps(id, { keyPath: ['pageSubtype'], value: type });
       blockStorage.updateProps(id, { keyPath: ['config'], value: { ...getDefaultConfig(type), ...blockStorage.config(id) } });
     },
-    async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'desktop', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
+    async createPage({ id = null, parentId, pageType = 'embed', pageSubtype = 'actionButton', title = '', display = 'mobile', density = 'normal' }: { id: string | null, parentId: string | null, pageType: string | null, pageSubtype: string | undefined, title: string, display: string, density: string }) {
       if (id == null) id = helpers.guid();
       if (title === '' || title == null) {
         title = `button${this.allButtons.length + 1}`;

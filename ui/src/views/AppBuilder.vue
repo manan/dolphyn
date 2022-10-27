@@ -66,7 +66,7 @@ export default defineComponent({
     const selectedBlockId = ref(null);
     provide('selectedBlockId', selectedBlockId);
 
-    const displayMode = ref('desktop');
+    const displayMode = ref('mobile');
     provide('displayMode', displayMode);
 
     const isShowingGrid = ref(true);
