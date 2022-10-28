@@ -55,7 +55,7 @@
 import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
 
-import { useAppStore } from '@/store/appStore';
+import { usePageStore } from '@/store/pageStore';
 import { useTableStore } from '@/store/tableStore';
 import * as helpers from '@/helpers/commonFunctions';
 import * as definitions from '@/logic/definitions/components';
@@ -85,15 +85,15 @@ import IconPicker from '@/components/Common/Dropdowns/IconPicker.vue';
 
 export default {
   setup() {
-    const appStore = useAppStore();
+    const pageStore = usePageStore();
     const tableStore = useTableStore();
     const selectedBlockId = inject('selectedBlockId');
-    return { appStore, tableStore, selectedBlockId };
+    return { pageStore, tableStore, selectedBlockId };
   },
   props: {
     vProps: Object,
   },
-  inject: ['appConfig'],
+  inject: ['pageConfig'],
   data() {
     return {
       configRows: [],
@@ -181,7 +181,7 @@ export default {
       };
     },
     configRowsCore() {
-      return this.appConfig.state.configs.app?.configPaneSkaffold ?? [];
+      return this.pageConfig.state.configs.app?.configPaneSkaffold ?? [];
     },
   },
   methods: {
@@ -191,7 +191,7 @@ export default {
         section.items.forEach((item, index) => {
           if (item.id in storedConfig) {
             let options = [];
-            options = cloneDeep(this.appConfig.state.options[item.id] ?? []);
+            options = cloneDeep(this.pageConfig.state.options[item.id] ?? []);
             section.items[index] = { ...item, ...storedConfig[item.id], options };
           }
         });
@@ -199,7 +199,7 @@ export default {
       return result;
     },
     updateConfig(keyPath, value) {
-      this.appStore.updateProps(this.vProps.pageId, { keyPath, value });
+      this.pageStore.updateProps(this.vProps.pageId, { keyPath, value });
     },
     updateConfigFromDropdown(event, item) {
       item.selectedId = event;
@@ -207,7 +207,7 @@ export default {
     },
   },
   mounted() {
-    const storedConfig = this.appStore.config(this.vProps.pageId);
+    const storedConfig = this.pageStore.config(this.vProps.pageId);
     this.configRows = this.constructConfigRows(storedConfig);
   },
 };

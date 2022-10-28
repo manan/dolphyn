@@ -18,6 +18,8 @@ import global from '@/global/global';
 import layout from '@/global/layout';
 import blockConfig from '@/global/blockConfig';
 import appConfig from '@/global/appConfig';
+import pageConfig from '@/global/pageConfig';
+
 import socketEditor from '@/global/socketEditor';
 import jwtActions from '@/global/magicAuth';
 
@@ -44,6 +46,7 @@ export default defineComponent({
     layout,
     blockConfig,
     appConfig,
+    pageConfig,
   },
   components: {
     TheOverlayContainer,
