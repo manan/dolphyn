@@ -327,7 +327,7 @@ export default defineComponent({
   },
   mounted() {
     this.layout.pushStickyMenu({
-      name: 'PlaceholderPane',
+      name: 'AppConfigPane',
       displayName: '',
       context: {
         hasCloseButton: false,

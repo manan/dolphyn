@@ -53,7 +53,7 @@ import { mapGetters } from 'vuex';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
 import ConfigPane from '@/components/Pane/ConfigPane.vue';
-import PlaceholderPane from '@/components/Pane/PlaceholderPane.vue';
+import AppConfigPane from '@/components/Pane/AppConfigPane.vue';
 
 import * as insertMenu from '@/utilities/insertMenu';
 import * as customAPIForm from '@/logic/paneMenu/customAPIForm';
@@ -322,7 +322,7 @@ export default {
         InsertListMenu,
         InsertSchemaMenu,
         ConfigPane,
-        PlaceholderPane,
+        AppConfigPane,
       };
 
       return components[menu.name];

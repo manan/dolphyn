@@ -40,9 +40,9 @@ const state = reactive({
       name: 'ConfigPane',
       displayName: '',
     },
-    PlaceholderPane: {
-      name: 'PlaceholderPane',
-      displayName: 'placeholder',
+    AppConfigPane: {
+      name: 'AppConfigPane',
+      displayName: '',
     },
   },
   isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
@@ -178,7 +178,7 @@ const pushStickyMenu = (menu, side = 'right') => {
 
 const popStickyMenu = (side = 'right') => {
   pushStickyMenu({
-    name: 'PlaceholderPane',
+    name: 'AppConfigPane',
     displayName: '',
     context: {
       hasCloseButton: false,

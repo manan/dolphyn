@@ -445,7 +445,7 @@ export default {
       return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'InsertListMenu').length > 0;
     },
     isAppConfigSticky(side = 'right') {
-      return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'PlaceholderPane').length > 0;
+      return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'AppConfigPane').length > 0;
     },
     toggleStickyMenu(name, side = 'right') {
       if (this.isStickyMenuShowing(side)) {

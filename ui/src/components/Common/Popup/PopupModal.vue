@@ -40,7 +40,7 @@ import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
 import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertMapMenu from '@/components/Pane/InsertMapMenu.vue';
 import ConfigPane from '@/components/Pane/ConfigPane.vue';
-import PlaceHolderPane from '@/components/Pane/PlaceholderPane.vue';
+import AppConfigPane from '@/components/Pane/AppConfigPane.vue';
 
 export default {
   name: 'PopupModal',
@@ -107,7 +107,7 @@ export default {
         InsertListMenu,
         InsertMapMenu,
         ConfigPane,
-        PlaceHolderPane,
+        AppConfigPane,
       };
 
       return components[this.component];
