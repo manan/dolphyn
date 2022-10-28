@@ -53,11 +53,13 @@
             :leftIcon="{ icon: assetUrl('icon-settings.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
             :style="{ height: '32px', width: '32px' }"
             :state="isAppConfigSticky('right') && isStickyMenuShowing('right') ? 'selected' : null"
+            @click.stop="this.showPane('AppConfigPane')"
           />
           <Button
             :leftIcon="{ icon: assetUrl('icon-hammer.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
             :style="{ height: '32px', width: '32px' }"
             :state="!isAppConfigSticky('right') && isStickyMenuShowing('right') ? 'selected' : null"
+            @click.stop="this.showPane('PageConfigPane')"
           />
           <!-- <Button
             title="Share"
@@ -496,14 +498,14 @@ export default {
       }
       this.toggleStickyMenu(name, side);
     },
-    showLeftPane() {
+    showPane(name, side = 'right') {
       this.layout.pushStickyMenu({
-        name: 'CommentHouse',
-        displayName: 'Comments',
+        name,
+        displayName: '',
         context: {
-          hasCloseButton: true,
+          hasCloseButton: false,
         },
-      }, 'left');
+      }, side);
     },
     addBlock() {
       const action = this.blockStore.createPage({ display: this.displayMode, density: this.density });
