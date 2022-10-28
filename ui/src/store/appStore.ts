@@ -14,6 +14,11 @@ export const useAppStore = defineStore('appStore', {
             selectedId: 'neutral 0',
             value: null,
           },
+          theme: {
+            id: 'theme',
+            selectedId: 'light1',
+            value: null,
+          },
         },
       },
     },

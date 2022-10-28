@@ -34,11 +34,11 @@
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <div :style="{ width: '180px', height: '36px', display: 'flex' }">
+        <!-- <div :style="{ width: '180px', height: '36px', display: 'flex' }">
           <StyledSelect
             :items="themeList" :selectedId="themeName" @selected-item-id="theme.changeTheme($event)"
           />
-        </div>
+        </div> -->
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button

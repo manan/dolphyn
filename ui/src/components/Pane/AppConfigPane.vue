@@ -37,6 +37,12 @@
                     <ColorPicker :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item)" :options="item.options" />
                   </PopoverPanel>
                 </Popover>
+                <div v-if="item.id === 'theme'" :style="{ width: '180px' }">
+                  <StyledSelect
+                    :items="item.options" :selectedId="item.selectedId" @selected-item-id="updateConfigFromDropdown($event, item); theme.changeTheme($event)"
+                    :placeholder="'Select a theme'"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -51,6 +57,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-param-reassign */
 /* eslint-disable prefer-destructuring */
+/* eslint-disable object-curly-newline */
 
 import { ref, computed, inject } from 'vue';
 import { cloneDeep } from 'lodash';
@@ -88,7 +95,10 @@ export default {
     const appStore = useAppStore();
     const tableStore = useTableStore();
     const selectedBlockId = inject('selectedBlockId');
-    return { appStore, tableStore, selectedBlockId };
+
+    const theme = inject('theme');
+
+    return { appStore, tableStore, selectedBlockId, theme };
   },
   props: {
     vProps: Object,
@@ -106,7 +116,7 @@ export default {
     Popover,
     PopoverButton,
     PopoverPanel,
-    // StyledSelect,
+    StyledSelect,
   },
   computed: {
     containerStyle() {

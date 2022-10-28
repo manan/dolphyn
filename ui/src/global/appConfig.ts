@@ -25,6 +25,7 @@ const state = reactive({
   options: {
     colors: getColorConfig(),
     background: getColorConfig(),
+    theme: theme.state.themeList,
   },
   configs: {
     app: {
@@ -38,6 +39,20 @@ const state = reactive({
               id: 'background',
               value: null,
               selectedId: 'neutral 0',
+              options: [],
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          title: 'Theme',
+          items: [
+            {
+              type: 'keyValue',
+              label: 'Theme',
+              id: 'theme',
+              value: null,
+              selectedId: 'light1',
               options: [],
               isRequired: true,
             },
