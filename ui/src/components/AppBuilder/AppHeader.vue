@@ -3,13 +3,13 @@
   <div :style="containerStyle">
     <div :style="topbarStyle">
       <div :style="headerStyle">
-        <div style="display: flex; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 24px">
+          <Button :leftIcon="{ icon: assetUrl('icon-home.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }" :style="{ height: '32px', width: '32px' }" />
           <div>
             <Button
-              :leftIcon="{ icon: pageFilledIcon, iconSize: 18 }"
+              :leftIcon="{ icon: assetUrl('icon-app-home.svg'), iconSize: 32, vProps: { fill: 'white', stroke: 'white' } }"
               :title="currentName"
-              :style="{ height: '28px' }"
-              :hasBorder="true"
+              :style="{ height: '44px' }"
             />
           </div>
         </div>
@@ -137,6 +137,9 @@ export default {
 
     const isShowingGrid = inject('isShowingGrid');
 
+    const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
+    const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
+
     return {
       blockStore,
       expandIcon,
@@ -157,6 +160,7 @@ export default {
       themeName,
       themeList,
       isShowingGrid,
+      assetUrl,
     };
   },
   props: {
