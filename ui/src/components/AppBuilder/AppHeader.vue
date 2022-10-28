@@ -14,13 +14,6 @@
           </div>
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
-        <!-- <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
-          <Button
-            :style="{ height: '28px' }"
-            :title="'Data'"
-            @click.stop="toggleStickyMenu('comment', 'left')"
-          />
-        </div> -->
         <div style="flex-grow: 0.2; flex-shrink: 1;" />
         <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
@@ -33,21 +26,6 @@
           />
         </div>
         <div style="flex-grow: 0.2; flex-shrink: 1;" />
-        <!-- <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
-          <Button
-            :style="{ height: '28px' }"
-            :leftIcon="{ icon: densityChoice.icon }"
-            :state="density === densityChoice.mode ? 'selected' : ''"
-            @click.stop="$emit('selected-density', densityChoice.mode)"
-            v-for="densityChoice in densityChoices"
-            :key="densityChoice.mode"
-          />
-          <Button
-            :style="{ height: '28px' }"
-            :title="isShowingGrid ? 'Grid' : 'No grid'"
-            @click.stop="isShowingGrid = !isShowingGrid"
-          />
-        </div> -->
         <div :style="{ width: '180px', height: '36px', display: 'flex' }">
           <StyledSelect
             :items="densityList" :selectedId="density" @selected-item-id="handleSelectedDensity($event)"
