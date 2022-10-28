@@ -33,7 +33,7 @@
           />
         </div>
         <div style="flex-grow: 0.2; flex-shrink: 1;" />
-        <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
+        <!-- <div :style="{ display: 'flex', alignItems: 'stretch', flexGrow: 0, flexShrink: 0, gap: '4px' }">
           <Button
             :style="{ height: '28px' }"
             :leftIcon="{ icon: densityChoice.icon }"
@@ -46,6 +46,11 @@
             :style="{ height: '28px' }"
             :title="isShowingGrid ? 'Grid' : 'No grid'"
             @click.stop="isShowingGrid = !isShowingGrid"
+          />
+        </div> -->
+        <div :style="{ width: '180px', height: '36px', display: 'flex' }">
+          <StyledSelect
+            :items="densityList" :selectedId="density" @selected-item-id="$emit('selected-density', $event)"
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
@@ -300,18 +305,16 @@ export default {
           icon: desktopIcon,
         },
       ],
-      densityChoices: [
-        // {
-        //   mode: 'sparse',
-        //   icon: sparseIcon,
-        // },
+      densityList: [
         {
-          mode: 'normal',
+          id: 'normal',
           icon: normalDensityIcon,
+          name: 'Normal',
         },
         {
-          mode: 'dense',
+          id: 'dense',
           icon: denseIcon,
+          name: 'Dense',
         },
       ],
     };
