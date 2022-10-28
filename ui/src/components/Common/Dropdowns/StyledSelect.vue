@@ -1,7 +1,7 @@
 <!-- eslint-disable max-len -->
 <template>
   <Listbox v-model="selectedItem" as="div" :style="{ height: '36px', width: '100%' }" v-slot="{ open }" nullable>
-    <div :style="{ position: 'relative', zIndex: open ? 1 : 0 }">
+    <div :style="{ position: 'relative', zIndex: open ? 11 : 0 }">
       <div :style="{ position: 'relative', width: '100%'}">
         <ListboxButton
           :style="{ padding: 0, height: '36px', width: '100%', borderRadius: appTheme.borderRadius.large, border: 'none', background: appTheme.palette.neutral[0], fontSize: appTheme.fontSize.f4, select: 'none', position: 'relative' }"

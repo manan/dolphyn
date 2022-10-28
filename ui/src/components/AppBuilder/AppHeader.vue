@@ -50,7 +50,7 @@
         </div> -->
         <div :style="{ width: '180px', height: '36px', display: 'flex' }">
           <StyledSelect
-            :items="densityList" :selectedId="density" @selected-item-id="$emit('selected-density', $event)"
+            :items="densityList" :selectedId="density" @selected-item-id="handleSelectedDensity($event)"
           />
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
@@ -141,6 +141,7 @@ import desktopIcon from '@/assets/icons/icon-desktop.svg';
 import sparseIcon from '@/assets/icons/icon-sparse-density.svg';
 import normalDensityIcon from '@/assets/icons/icon-normal-density.svg';
 import denseIcon from '@/assets/icons/icon-dense-density.svg';
+import emptyGridIcon from '@/assets/icons/icon-square.svg';
 import plusIcon from '@/assets/icons/icon-plus.svg';
 import closeIcon from '@/assets/icons/icon-close.svg';
 
@@ -315,6 +316,11 @@ export default {
           id: 'dense',
           icon: denseIcon,
           name: 'Dense',
+        },
+        {
+          id: 'none',
+          icon: emptyGridIcon,
+          name: 'No Grid',
         },
       ],
     };
@@ -505,6 +511,14 @@ export default {
     addBlock() {
       const action = this.blockStore.createPage({ display: this.displayMode, density: this.density });
       action.then((id) => { this.selectedBlockId = id; });
+    },
+    handleSelectedDensity(value) {
+      if (value === 'none') {
+        this.isShowingGrid = !this.isShowingGrid;
+        return;
+      }
+      this.isShowingGrid = true;
+      this.$emit('selected-density', value);
     },
   },
   watch: {
