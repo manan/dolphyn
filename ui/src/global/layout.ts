@@ -44,6 +44,10 @@ const state = reactive({
       name: 'AppConfigPane',
       displayName: '',
     },
+    PageConfigPane: {
+      name: 'PageConfigPane',
+      displayName: '',
+    },
   },
   isWideScreen: (localStorage.getItem('d_is_wide_screen') ?? false) === 'true',
   deviceCategoryConfig: {
@@ -178,7 +182,7 @@ const pushStickyMenu = (menu, side = 'right') => {
 
 const popStickyMenu = (side = 'right') => {
   pushStickyMenu({
-    name: 'AppConfigPane',
+    name: 'PageConfigPane',
     displayName: '',
     context: {
       hasCloseButton: false,

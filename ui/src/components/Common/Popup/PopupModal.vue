@@ -41,6 +41,7 @@ import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertMapMenu from '@/components/Pane/InsertMapMenu.vue';
 import ConfigPane from '@/components/Pane/ConfigPane.vue';
 import AppConfigPane from '@/components/Pane/AppConfigPane.vue';
+import PageConfigPane from '@/components/Pane/PageConfigPane.vue';
 
 export default {
   name: 'PopupModal',
@@ -108,6 +109,7 @@ export default {
         InsertMapMenu,
         ConfigPane,
         AppConfigPane,
+        PageConfigPane,
       };
 
       return components[this.component];

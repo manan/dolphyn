@@ -54,6 +54,7 @@ import InsertSchemaMenu from '@/components/Pane/InsertSchemaMenu.vue';
 import InsertListMenu from '@/components/Pane/InsertListMenu.vue';
 import ConfigPane from '@/components/Pane/ConfigPane.vue';
 import AppConfigPane from '@/components/Pane/AppConfigPane.vue';
+import PageConfigPane from '@/components/Pane/PageConfigPane.vue';
 
 import * as insertMenu from '@/utilities/insertMenu';
 import * as customAPIForm from '@/logic/paneMenu/customAPIForm';
@@ -323,6 +324,7 @@ export default {
         InsertSchemaMenu,
         ConfigPane,
         AppConfigPane,
+        PageConfigPane,
       };
 
       return components[menu.name];
