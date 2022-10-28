@@ -41,7 +41,7 @@ const state = reactive({
       displayName: '',
     },
     PlaceholderPane: {
-      name: 'Placeholder Pane',
+      name: 'PlaceholderPane',
       displayName: 'placeholder',
     },
   },

@@ -52,10 +52,12 @@
           <Button
             :leftIcon="{ icon: assetUrl('icon-settings.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
             :style="{ height: '32px', width: '32px' }"
+            :state="isAppConfigSticky('right') && isStickyMenuShowing('right') ? 'selected' : null"
           />
           <Button
             :leftIcon="{ icon: assetUrl('icon-hammer.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
             :style="{ height: '32px', width: '32px' }"
+            :state="!isAppConfigSticky('right') && isStickyMenuShowing('right') ? 'selected' : null"
           />
           <!-- <Button
             title="Share"
@@ -441,6 +443,9 @@ export default {
     },
     isInsertSticky(side = 'right') {
       return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'InsertListMenu').length > 0;
+    },
+    isAppConfigSticky(side = 'right') {
+      return this.layout.getStickyMenuItems(side).filter((m) => m.name === 'PlaceholderPane').length > 0;
     },
     toggleStickyMenu(name, side = 'right') {
       if (this.isStickyMenuShowing(side)) {
