@@ -9,11 +9,11 @@ export const usePageStore = defineStore('pageStore', {
       '95b8886187154b89a0829830a86f4ac0': {
         id: '95b8886187154b89a0829830a86f4ac0',
         config: {
-          background: {
-            id: 'background',
-            selectedId: 'neutral 0',
-            value: null,
-          },
+          // background: {
+          //   id: 'background',
+          //   selectedId: 'neutral 0',
+          //   value: null,
+          // },
         },
       },
     },

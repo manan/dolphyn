@@ -182,7 +182,7 @@ const pushStickyMenu = (menu, side = 'right') => {
 
 const popStickyMenu = (side = 'right') => {
   pushStickyMenu({
-    name: 'PageConfigPane',
+    name: 'AppConfigPane',
     displayName: '',
     context: {
       hasCloseButton: false,
