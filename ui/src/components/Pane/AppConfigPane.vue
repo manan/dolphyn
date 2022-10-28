@@ -54,7 +54,15 @@
                   class="smooth"
                 >
                   <template v-slot:top>
-                    <div :style="{ border: `2px solid ${appTheme.palette.neutral[900] }`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px', borderBottom: null , width: '100%', height: '100%' }">
+                    <div v-if="option.id === 'none'" :style="{ fontSize: '1rem' }">No header</div>
+                    <div v-if="option.id === 'plainWithBorder'" :style="{ border: `2px solid ${appTheme.palette.neutral[900] }`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px', borderBottom: null , width: '100%', height: '100%' }">
+                      <div :style="{ borderBottom: `2px solid ${appTheme.palette.neutral[300] }`, height: '70%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 500 }">Header</div>
+                    </div>
+                    <div v-if="option.id === 'plainWithoutBorder'" :style="{ overflow: 'hidden', border: `2px solid ${appTheme.palette.neutral[900] }`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px', borderBottom: null , width: '100%', height: '100%' }">
+                      <div :style="{ height: '80%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 700 }"><div :style="{ transform: 'translate(-14px, 7px)' }">Header</div></div>
+                    </div>
+                    <div v-if="option.id === 'colored'" :style="{ overflow: 'hidden', border: `2px solid ${appTheme.palette.neutral[900] }`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px', borderBottom: null , width: '100%', height: '100%' }">
+                      <div :style="{ background: appTheme.palette.primary[500], height: '80%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 700, color: appTheme.palette.neutral[0] }"><div :style="{ transform: 'translate(-14px, 7px)' }">Header</div></div>
                     </div>
                   </template>
                   <template v-slot:content>
