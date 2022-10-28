@@ -44,6 +44,24 @@
                   />
                 </div>
               </div>
+              <div :style="{ display: 'flex', gap: '8px', flexWrap: 'wrap' }" v-if="item.type === 'headerStyle'">
+                <StackedButton
+                  v-for="option in item.options"
+                  :key="option.id"
+                  :style="{ width: '124px', height: '80px', padding: '12px', cursor: 'pointer' }"
+                  @click.stop="() => { item.selectedId = option.id; updateConfig(['config', item.id, 'selectedId'], option.id); }"
+                  :isSelected="item.selectedId === option.id"
+                  class="smooth"
+                >
+                  <template v-slot:top>
+                    <div :style="{ border: `2px solid ${appTheme.palette.neutral[900] }`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px', borderBottom: null , width: '100%', height: '100%' }">
+                    </div>
+                  </template>
+                  <template v-slot:content>
+                    <span :style="{ color: appTheme.palette.neutral[300] }">{{ option.label }}</span>
+                  </template>
+                </StackedButton>
+              </div>
             </div>
           </div>
         </div>
@@ -117,6 +135,7 @@ export default {
     PopoverButton,
     PopoverPanel,
     StyledSelect,
+    StackedButton,
   },
   computed: {
     containerStyle() {

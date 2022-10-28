@@ -26,6 +26,28 @@ const state = reactive({
     colors: getColorConfig(),
     background: getColorConfig(),
     theme: theme.state.themeList,
+    headerStyle: [
+      {
+        id: 'none',
+        label: '',
+        value: 'none',
+      },
+      {
+        id: 'plainWithBorder',
+        label: '',
+        value: 'plainWithBorder',
+      },
+      {
+        id: 'plainWithoutBorder',
+        label: '',
+        value: 'plainWithoutBorder',
+      },
+      {
+        id: 'colored',
+        label: '',
+        value: 'colored',
+      },
+    ],
   },
   configs: {
     app: {
@@ -53,6 +75,20 @@ const state = reactive({
               id: 'theme',
               value: null,
               selectedId: 'light1',
+              options: [],
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          title: 'Header Style',
+          items: [
+            {
+              type: 'headerStyle',
+              label: 'Header Style',
+              id: 'headerStyle',
+              value: null,
+              selectedId: 'colored',
               options: [],
               isRequired: true,
             },
