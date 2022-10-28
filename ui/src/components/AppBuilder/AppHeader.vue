@@ -49,6 +49,14 @@
         </div>
         <div style="flex-grow: 1; flex-shrink: 1;" />
         <div style="display: flex; align-items: stretch; flex-grow: 0; flex-shrink: 0; gap: 4px">
+          <Button
+            :leftIcon="{ icon: assetUrl('icon-settings.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
+            :style="{ height: '32px', width: '32px' }"
+          />
+          <Button
+            :leftIcon="{ icon: assetUrl('icon-hammer.svg'), iconSize: 20, vProps: { stroke: appTheme.palette.neutral[300] } }"
+            :style="{ height: '32px', width: '32px' }"
+          />
           <!-- <Button
             title="Share"
             :tooltip="tooltips.share"
