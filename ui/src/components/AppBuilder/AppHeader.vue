@@ -25,7 +25,9 @@
             :key="displayModeChoice.mode"
           />
         </div>
-        <div style="flex-grow: 0.2; flex-shrink: 1;" />
+        <div style="flex-grow: 0.1; flex-shrink: 1;" />
+        <div :style="{ border: `0.5px solid ${appTheme.palette.neutral[300]}`, borderRadius: '4px', width: '1px', height: '30px' }"></div>
+        <div style="flex-grow: 0.1; flex-shrink: 1;" />
         <div :style="{ width: '180px', height: '36px', display: 'flex' }">
           <StyledSelect
             :items="densityList" :selectedId="density" @selected-item-id="handleSelectedDensity($event)"
