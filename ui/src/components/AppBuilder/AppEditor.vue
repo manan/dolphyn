@@ -9,12 +9,12 @@
     @mouseover="mouseOverEditor"
   >
     <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', top: '0px', left: '0px', right: '0px', height: '44px', background: headerBackground }">
-      <Icon :src="assetUrl('icon-phone-top.svg')" :vProps="{ fill: appTheme.palette.neutral[0], stroke: appTheme.palette.neutral[0] }" />
+      <Icon :src="assetUrl('icon-phone-top.svg')" :vProps="{ fill: getColorFromDict(getContrastColorDictFromBaseDict(headerBackgroundDict)), stroke: getColorFromDict(getContrastColorDictFromBaseDict(headerBackgroundDict)) }" />
     </div>
     <div :style="{ paddingTop: displayMode === 'mobile' ? '44px' : '0px', paddingBottom: displayMode === 'mobile' ? '34px' : '0px', ...innerContainerStyle }" ref="innerEl">
-      <ion-header mode="ios" class="ion-no-border" :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-        <ion-toolbar :style="{ background: `${appTheme.palette.primary[900]} !important` }">
-          <ion-title>Header</ion-title>
+      <ion-header v-if="showHeader" mode="ios" :class="{ 'ion-no-border': !headerHasBorder }" :style="{}">
+        <ion-toolbar :style="{}">
+          <ion-title :style="{ color: getColorFromDict(getContrastColorDictFromBaseDict(headerBackgroundDict)) }">Header</ion-title>
         </ion-toolbar>
       </ion-header>
       <div :style="{ ...deepInnerContainerStyle }" ref="deepInnerEl" id="deepInnerEditor">
@@ -56,10 +56,10 @@
         </div>
       </div>
       <ion-footer mode="ios" class="ion-no-border">
-          <ion-toolbar>
-            <ion-title>Footer</ion-title>
-          </ion-toolbar>
-        </ion-footer>
+        <ion-toolbar>
+          <ion-title>Footer</ion-title>
+        </ion-toolbar>
+      </ion-footer>
     </div>
     <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: footerBackground }">
       <Icon :src="assetUrl('icon-phone-bottom.svg')" />
@@ -152,11 +152,12 @@ export default {
     const isShowingGrid = inject('isShowingGrid');
 
     const appBackgroundColorDict = inject('appBackgroundColorDict');
+    const appHeaderStyle = inject('appHeaderStyle');
 
     const images = import.meta.globEager('@/assets/icons/*.svg', { as: 'url' });
     const assetUrl = (name) => images[Object.keys(images).find((path) => path.endsWith(name))];
 
-    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, deepInnerEl, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict, assetUrl };
+    return { maxWidth, maxHeight, numRows, gridCount, columnWidth, plusIcon, el, deepInnerEl, x, y, gridX, gridY, yWithScroll, blockStore, allBlocks, isAnyBlockDragging, isAnyBlockResizing, currentDraggingElementPosition, category, selectedBlockId, particlesInit, confettiBlockPosition, showConfetti, showComponentMenu, scale, isShowingGrid, appBackgroundColorDict, assetUrl, appHeaderStyle };
   },
   inject: ['layout'],
   props: {
@@ -368,8 +369,19 @@ export default {
     isLargeScreen() {
       return this.category === 'desktop' || this.category === 'laptop';
     },
+    showHeader() {
+      return this.appHeaderStyle !== 'none';
+    },
+    headerHasBorder() {
+      return this.appHeaderStyle === 'plainWithBorder';
+    },
+    headerBackgroundDict() {
+      if (this.appHeaderStyle === 'colored') return { type: 'primary', level: 500 };
+      if (this.appHeaderStyle === 'none') return { type: 'neutral', level: 0 };
+      return { type: 'neutral', level: 0 };
+    },
     headerBackground() {
-      return this.appTheme.palette.primary[500];
+      return this.getColorFromDict(this.headerBackgroundDict);
     },
     footerBackground() {
       return this.appTheme.palette.primary[500];

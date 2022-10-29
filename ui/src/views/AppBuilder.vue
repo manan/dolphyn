@@ -83,8 +83,10 @@ export default defineComponent({
       return result;
     });
     provide('appBackgroundColorDict', appBackgroundColorDict);
+    const appHeaderStyle = computed(() => appStore.config(props.pageId)?.headerStyle?.selectedId);
+    provide('appHeaderStyle', appHeaderStyle);
 
-    return { x, y, editorWrapper, selectedBlockId, displayMode, isShowingGrid, appBackgroundColorDict, appStore };
+    return { x, y, editorWrapper, selectedBlockId, displayMode, isShowingGrid, appBackgroundColorDict, appStore, appHeaderStyle };
   },
   name: 'AppBuilder',
   inject: ['global', 'jwtActions', 'socketEditor', 'layout'],
