@@ -233,7 +233,7 @@ export default {
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
-        minHeight: this.displayMode === 'mobile' ? `${this.maxHeight - 44 - 34 - 44 - 44}px` : `${this.maxHeight}px`,
+        minHeight: this.displayMode === 'mobile' ? `${this.maxHeight - 44 - 34 - (this.showHeader ? 44 : 0) - 44}px` : `${this.maxHeight}px`,
         overflow: 'hidden auto',
         background: this.getColorFromDict(this.appBackgroundColorDict),
       };
