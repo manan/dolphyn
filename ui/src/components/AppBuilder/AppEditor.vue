@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/no-deprecated-slot-attribute -->
 <!-- eslint-disable max-len -->
 <template>
   <div
@@ -60,6 +61,21 @@
           <ion-title>Footer</ion-title>
         </ion-toolbar>
       </ion-footer>
+      <!-- <ion-page>
+        <ion-tabs>
+          <ion-router-outlet></ion-router-outlet>
+          <ion-tab-bar slot="bottom">
+            <ion-tab-button tab="home">
+              <Icon :src="assetUrl('icon-home.svg')" />
+              <ion-label>Home</ion-label>
+            </ion-tab-button>
+            <ion-tab-button tab="speakers">
+              <Icon :src="assetUrl('icon-person.svg')" />
+              <ion-label>Speakers</ion-label>
+            </ion-tab-button>
+          </ion-tab-bar>
+        </ion-tabs>
+      </ion-page> -->
     </div>
     <div v-if="displayMode === 'mobile'" :style="{ position: 'absolute', bottom: '0px', left: '0px', right: '0px', height: '34px', background: footerBackground }">
       <Icon :src="assetUrl('icon-phone-bottom.svg')" />
@@ -90,7 +106,7 @@ import Icon from '@/components/Common/Icon.vue';
 
 import { loadFull } from 'tsparticles';
 import { loadConfettiPreset } from 'tsparticles-preset-confetti';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonFooter } from '@ionic/vue';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonFooter, IonPage, IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonBadge, IonRouterOutlet } from '@ionic/vue';
 
 import GenericBlock from './GenericBlock.vue';
 
@@ -188,6 +204,12 @@ export default {
     IonToolbar,
     IonFooter,
     Icon,
+    // IonPage,
+    // IonTabs,
+    // IonTabBar,
+    // IonTabButton,
+    // IonLabel,
+    // IonRouterOutlet,
   },
   emits: ['clicked-grid-cell'],
   directives: {
