@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+main() {
+ aws eks --region us-west-2 update-kubeconfig --name fin-production-cluster
+}
+
+main

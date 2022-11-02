@@ -19,11 +19,21 @@ export const env = {
     app: {
         version: getOsEnv('APP_VERSION', '-'),
         port: normalizePort(process.env.PORT || getOsEnv('APP_PORT', '3000')),
-        signingSecret: getOsEnv('APP_SIGNING_SECRET', ''),
+        signingSecret: getOsEnv('APP_SIGNING_SECRET'),
         controllers: getPath('api/services/**/*.controller.ts')
     },
     log: {
         level: getOsEnv('LOG_LEVEL', 'info'),
         json: toBool(getOsEnvOptional('LOG_JSON')),
     },
+    db: {
+        pg: {
+            uri: getOsEnv('POSTGRES_DB_URI'),
+            migrations: getPath('api/migrations/*.ts'),
+            entities: getPath('api/services/**/entities/*.ts')
+        },
+        mongo: {
+            uri: getOsEnv('MONGO_DB_URI')
+        }
+    }
 };

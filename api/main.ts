@@ -6,6 +6,7 @@ import {processLoader} from './loaders/processLoader';
 import {winstonLoader} from './loaders/winstonLoader';
 import {expressLoader} from './loaders/expressLoader';
 import {serverLoader} from './loaders/serverLoader';
+import {typeormLoader} from './loaders/typeormLoader';
 
 import {Logger} from './lib/logger';
 import {env} from './env';
@@ -30,6 +31,7 @@ const log = new Logger(__filename);
             loaders: [
                 processLoader,
                 winstonLoader,
+                typeormLoader,
                 expressLoader,
                 serverLoader,
             ],
