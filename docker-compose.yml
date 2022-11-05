@@ -26,7 +26,7 @@ services:
     depends_on:
       - pg
       - mongo
-    command: ./wait.sh --wait "nc -z pg 5432" -s -t 60 -- npx tsc-watch --onSuccess "node ./out/api/main.js"
+    command: ./wait.sh --wait "nc -z pg 5432" -s -t 60 -- npx tsc-watch --project ./api/tsconfig.json --onSuccess "node ./api/out/main.js"
 
   pg:
     image: postgres:13.7-alpine
@@ -42,8 +42,11 @@ services:
     environment:
       - PGADMIN_DEFAULT_EMAIL=fin@dev.co
       - PGADMIN_DEFAULT_PASSWORD=password
+      - PGADMIN_CONFIG_SERVER_MODE=False
     ports:
       - "5050:80"
+    volumes:
+      - ./pgadmin/servers.json:/pgadmin4/servers.json
     depends_on:
       - pg
 

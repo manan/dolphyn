@@ -1,8 +1,6 @@
 FROM node:14.17-alpine
 LABEL maintainer="me@argv.io"
 
-ENV PORT=3000
-
 # Add dependencies
 RUN apk update && apk add --no-cache \
     bash \
@@ -42,8 +40,8 @@ RUN chown -R docker: /code
 USER docker
 
 # Port
+ENV PORT=3000
 EXPOSE 3000
 
 # Start Application
-ENV NODE_ENV=development
-CMD ["npx", "tsc-watch", "--onSuccess", "\"node ./out/api/main.js\""]
+CMD ["node", "./api/out/main.js"]

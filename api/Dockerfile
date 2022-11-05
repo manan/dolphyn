@@ -1,1 +1,1 @@
-prod.Dockerfile
+dev.Dockerfile

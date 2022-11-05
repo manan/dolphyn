@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "Fin": {
+      "Name": "local",
+      "Group": "",
+      "Host": "pg",
+      "Port": 5432,
+      "MaintenanceDB": "postgres",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}
