@@ -21,8 +21,8 @@ export function getOsEnvArray(key: string, _default?: string, delimiter = ','): 
 
 export function getPath(path: string): string {
     return path.slice(-3) === '.ts'
-        ? join(process.cwd(), 'out', path.slice(0, -3) + '.js')
-        : join(process.cwd(), 'out', path);
+        ? join(process.cwd(), 'api', 'out', path.slice(0, -3) + '.js')
+        : join(process.cwd(), 'api', 'out', path);
 }
 
 export function toBool(value?: string): boolean {

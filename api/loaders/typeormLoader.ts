@@ -1,24 +1,16 @@
 import {Loader, Settings} from '../lib/bootstrapframework';
-import {DataSource} from 'typeorm';
-
-import {env} from '../env';
+import * as mongo from '../db/mongo';
+import * as pg from '../db/pg';
 
 
 export const typeormLoader: Loader = async (settings: Settings | undefined): Promise<void> => {
-    const dataSource = new DataSource({
-        type: 'postgres',
-        url: env.db.pg.uri,
-        logging: env.isProduction ? false : [ 'query' ],
-        migrationsRun: true,
-        synchronize: false,
-        entities: [ env.db.pg.entities ],
-        migrations: [ env.db.pg.migrations ]
-    });
-
-    await dataSource.initialize()
+    await pg.init();
+    await mongo.init();
 
     if (settings) {
-        settings.setData('connection', dataSource);
-        settings.onShutdown((): Promise<void> => dataSource.destroy());
+        settings.setData('pg', await pg.conn());
+        settings.setData('mongo', await mongo.conn());
+        settings.onShutdown((): Promise<void> => mongo.conn().destroy());
+        settings.onShutdown((): Promise<void> => pg.conn().destroy());
     }
 };

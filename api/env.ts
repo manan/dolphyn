@@ -20,7 +20,7 @@ export const env = {
         version: getOsEnv('APP_VERSION', '-'),
         port: normalizePort(process.env.PORT || getOsEnv('APP_PORT', '3000')),
         signingSecret: getOsEnv('APP_SIGNING_SECRET'),
-        controllers: getPath('api/services/**/*.controller.ts')
+        controllers: getPath('services/**/*.controller.ts')
     },
     log: {
         level: getOsEnv('LOG_LEVEL', 'info'),
@@ -29,8 +29,8 @@ export const env = {
     db: {
         pg: {
             uri: getOsEnv('POSTGRES_DB_URI'),
-            migrations: getPath('api/migrations/*.ts'),
-            entities: getPath('api/services/**/entities/*.ts')
+            migrations: getPath('migrations/*.ts'),
+            entities: getPath('services/**/entities/*.ts')
         },
         mongo: {
             uri: getOsEnv('MONGO_DB_URI')

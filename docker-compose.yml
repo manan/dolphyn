@@ -18,11 +18,11 @@ services:
     env_file: .env
     environment:
       - POSTGRES_DB_URI=postgres://postgres:password@pg:5432/fin
-      - MONGO_DB_URI=mongo://mongo:password@mongo:27020
+      - MONGO_DB_URI=mongodb://mongo:password@mongo:27017
     ports:
       - "3000:3000"
     volumes:
-      - ./api:/code/app/api
+      - ./api:/code/api
     depends_on:
       - pg
       - mongo
@@ -46,7 +46,7 @@ services:
     ports:
       - "5050:80"
     volumes:
-      - ./pgadmin/servers.json:/pgadmin4/servers.json
+      - ./compose/pgadmin/servers.json:/pgadmin4/servers.json
     depends_on:
       - pg
 
@@ -55,6 +55,8 @@ services:
     environment:
       - MONGO_INITDB_ROOT_USERNAME=mongo
       - MONGO_INITDB_ROOT_PASSWORD=password
+    ports:
+      - "27017:27017"
     volumes:
       - mongovol:/data/db
 

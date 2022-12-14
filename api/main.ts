@@ -39,7 +39,7 @@ const log = new Logger(__filename);
 
         log.info('LISTENING', { port: env.app.port, version: env.app.version, env: env.node });
     } catch (err: any) {
-        log.info('FAILED', { version: env.app.version, message: err.message });
+        log.error('FAILED', { version: env.app.version, message: err.message });
         process.exit(1);
     }
 })();
